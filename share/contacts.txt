@@ -1,0 +1,7 @@
+# One friend or WhatsApp group name per line. Lines starting with # are ignored.
+# Every day the pipeline picks 3 people (least recently asked first, random order)
+# and writes them with a ready message to share/today_contacts.txt.
+# Change how many with the repo variable SHARE_PER_DAY.
+# Example (delete these and add your own):
+# Ramesh bhai
+# Family group

@@ -99,10 +99,9 @@ def main():
         counts["hook"] = counts.get("hook", 0) + 1
         counts[cat] = counts.get(cat, 0) + 1
         link = f"https://www.facebook.com/reel/{record['reel_id']}" if record.get("reel_id") else ""
-        share = ROOT / "share" / "latest.txt"
-        share.parent.mkdir(exist_ok=True)
-        share.write_text(growth.share_text(topic, link), encoding="utf-8")
-        print(share.read_text(encoding="utf-8"))
+        import share
+        share.write_share_files(topic["title"], link)
+        print((ROOT / "share" / "latest.txt").read_text(encoding="utf-8"))
     state["posted"].append(record)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 

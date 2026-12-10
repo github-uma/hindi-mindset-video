@@ -72,5 +72,5 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add state.json 2>/dev/null || true
-          git add share/latest.txt 2>/dev/null || true
+          git add share/latest.txt share/today_contacts.txt share/share_state.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record posted topic" && git pull --rebase && git push)

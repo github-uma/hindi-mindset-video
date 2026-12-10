@@ -42,6 +42,15 @@ def main():
     a = ap.parse_args()
 
     topics, state = load_topics(), load_state()
+    # Don't flood the Page: the scheduled run skips if a public post went out
+    # in the last 12 hours (e.g. after a manual post the same evening).
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not a.dry_run:
+        public = [p for p in state["posted"] if p.get("published", True)]
+        if public:
+            last = datetime.fromisoformat(public[-1]["at"])
+            if (datetime.now(timezone.utc) - last).total_seconds() < 12 * 3600:
+                print(f"Skipping: last public post was at {last.isoformat()}")
+                return
     topic = next_topic(topics, state)
     print(f"Topic: {topic['id']} | {topic['title']}")
     mp4 = make_video(topic, ROOT / "output",

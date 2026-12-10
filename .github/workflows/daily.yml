@@ -8,6 +8,9 @@ on:
       mode:
         description: "post, unpublished (hidden test), or dry-run"
         default: "unpublished"
+      background:
+        description: "video (stock footage) or slides; empty = repo variable BACKGROUND"
+        default: ""
 
 permissions:
   contents: write
@@ -39,7 +42,7 @@ jobs:
           # Footage backgrounds: always in dry-run samples; in real posts only once
           # the repo variable BACKGROUND is set to "video".
           if [ "$MODE" = "dry-run" ]; then export BACKGROUND=video
-          else export BACKGROUND="${{ vars.BACKGROUND || 'slides' }}"; fi
+          else export BACKGROUND="${{ github.event.inputs.background || vars.BACKGROUND || 'slides' }}"; fi
           if [ "$MODE" = "dry-run" ]; then python run_daily.py --dry-run
           elif [ "$MODE" = "unpublished" ]; then python run_daily.py --unpublished
           else python run_daily.py; fi

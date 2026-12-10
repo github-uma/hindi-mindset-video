@@ -145,6 +145,15 @@ def main():
                 "slot": rec.get("slot") or growth.slot(when)}
         learn["posts"][vid] = {"id": rec["id"], "at": rec["at"], "score": sc, **parts, **dims}
     learn["stats"] = summarise(learn["posts"])
+    try:  # total Page followers, tracked over time (the goal is measured in this)
+        page = gget(os.environ.get("FB_PAGE_ID") or "me", fields="followers_count,fan_count")
+        n = page.get("followers_count") or page.get("fan_count")
+        if n is not None:
+            learn["followers"] = int(n)
+            hist = learn.setdefault("followers_history", {})
+            hist[now.date().isoformat()] = int(n)
+    except Exception as exc:
+        notes_all.add(f"followers: {str(exc)[:90]}")
     learn["updated"] = now.isoformat()
     learn["warnings"] = sorted(notes_all)
     LEARN.write_text(json.dumps(learn, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -160,6 +169,11 @@ def write_report(learn):
         out += ["> ⚠️ Full insights need the **read_insights** permission on the Page token. "
                 "Only comments and reactions were counted.", ""]
     tot = lambda k: int(sum(p.get(k, 0) for p in posts))
+    if "followers" in learn:
+        hist = sorted(learn.get("followers_history", {}).items())
+        week_ago = [v for d, v in hist if d <= (datetime.fromisoformat(learn["updated"]) - timedelta(days=7)).date().isoformat()]
+        change = f" ({learn['followers'] - week_ago[-1]:+d} in 7 days)" if week_ago else ""
+        out += [f"**Page followers: {learn['followers']}**{change}", ""]
     out += [f"Posts scored: {len(posts)} · reach {tot('reach')} · non-follower reach "
             f"{tot('nonfollower_reach')} · follows gained {tot('follows')} · shares {tot('shares')}", ""]
     out += ["## Top posts", "", "| Score | Topic | Reach | Non-followers | Follows | Shares |", "|---|---|---|---|---|---|"]

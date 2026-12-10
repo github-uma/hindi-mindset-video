@@ -106,6 +106,10 @@ def main():
     out.parent.mkdir(exist_ok=True)
     make_poster(q, idx, out)
     print(f"Poster {idx}: {q['text']}")
+    # Copy for WhatsApp status: open the repo on your phone > share > download.
+    share = ROOT / "share"
+    share.mkdir(exist_ok=True)
+    Image.open(out).save(share / "latest_poster.jpg", quality=80)
     if a.dry_run:
         return
     res = post_photo(out, caption(q))

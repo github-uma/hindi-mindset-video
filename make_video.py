@@ -1,0 +1,227 @@
+"""Turn one Hindi topic from content/topics.json into a vertical MP4 (1080x1920).
+
+Each line of the script becomes one slide with a Hindi caption and a Hindi
+voiceover. Usage:
+    python make_video.py --topic habit-66-days
+    python make_video.py --index 0 --tts espeak
+"""
+import argparse
+import asyncio
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent
+W, H = 1080, 1920
+PAUSE_SEC = 0.5  # silence after each line
+
+FONT_CANDIDATES = [
+    ROOT / "fonts" / "NotoSansDevanagari-Bold.ttf",
+    Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"),
+    Path("/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf"),
+    Path("C:/Windows/Fonts/Nirmala.ttf"),
+    Path("/System/Library/Fonts/Supplemental/Devanagari Sangam MN.ttc"),
+]
+
+THEMES = [
+    ((20, 30, 70), (90, 40, 120)),
+    ((10, 60, 70), (20, 120, 110)),
+    ((70, 25, 25), (150, 80, 30)),
+    ((25, 25, 35), (60, 70, 110)),
+]
+
+
+def load_env():
+    env_file = ROOT / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip())
+
+
+def find_font():
+    for p in FONT_CANDIDATES:
+        if p.exists():
+            return str(p)
+    sys.exit("No Devanagari font found. Put NotoSansDevanagari-Bold.ttf in ./fonts/")
+
+
+def font(size):
+    # RAQM layout shapes Devanagari conjuncts and matras correctly.
+    layout = ImageFont.Layout.RAQM if ImageFont.core.HAVE_RAQM else ImageFont.Layout.BASIC
+    return ImageFont.truetype(find_font(), size, layout_engine=layout)
+
+
+def wrap(draw, text, fnt, max_w):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if draw.textlength(trial, font=fnt) <= max_w:
+            cur = trial
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def gradient(top, bottom):
+    img = Image.new("RGB", (W, H))
+    px = img.load()
+    for y in range(H):
+        t = y / (H - 1)
+        c = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
+        for x in range(W):
+            px[x, y] = c
+    return img
+
+
+def render_slide(path, theme, header, body, footer, step=None, total=None, big=False):
+    img = theme.copy()
+    d = ImageDraw.Draw(img)
+    # header
+    hf = font(46)
+    for i, ln in enumerate(wrap(d, header, hf, W - 160)):
+        d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm")
+    # body caption, centered vertically
+    size = 84 if big else 72
+    bf = font(size)
+    lines = wrap(d, body, bf, W - 140)
+    while len(lines) > 7 and size > 48:
+        size -= 6
+        bf = font(size)
+        lines = wrap(d, body, bf, W - 140)
+    lh = int(size * 1.55)
+    y0 = H // 2 - (len(lines) * lh) // 2
+    pad = 40
+    box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle((50, y0 - pad, W - 50, y0 + len(lines) * lh + pad),
+                                          radius=40, fill=(0, 0, 0, 110),
+                                          outline=(255, 220, 120, 200), width=4)
+    img = Image.alpha_composite(img.convert("RGBA"), box).convert("RGB")
+    d = ImageDraw.Draw(img)
+    for i, ln in enumerate(lines):
+        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm")
+    # progress bar
+    if step and total:
+        bw = int((W - 200) * step / total)
+        d.rounded_rectangle((100, H - 300, W - 100, H - 285), radius=8, fill=(80, 80, 100))
+        d.rounded_rectangle((100, H - 300, 100 + bw, H - 285), radius=8, fill=(255, 220, 120))
+    # footer
+    ff = font(34)
+    for i, ln in enumerate(wrap(d, footer, ff, W - 160)):
+        d.text((W // 2, H - 220 + i * 50), ln, font=ff, fill=(220, 220, 220), anchor="mm")
+    img.save(path)
+
+
+async def _edge_tts(text, out, voice):
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate="-5%").save(out)
+
+
+def tts(text, out_base, engine, voice):
+    """Write speech for text, return the audio file path."""
+    if engine == "edge":
+        out = out_base + ".mp3"
+        asyncio.run(_edge_tts(text, out, voice))
+    elif engine == "gtts":
+        from gtts import gTTS
+        out = out_base + ".mp3"
+        gTTS(text, lang="hi").save(out)
+    elif engine == "espeak":
+        out = out_base + ".wav"
+        subprocess.run(["espeak-ng", "-v", "hi", "-s", "140", "-w", out, text], check=True)
+    else:
+        sys.exit(f"Unknown TTS engine {engine}")
+    if not os.path.getsize(out):
+        raise RuntimeError(f"TTS produced an empty file for: {text}")
+    return out
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+def make_segment(img, audio, out):
+    run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", img, "-i", audio,
+         "-af", f"apad=pad_dur={PAUSE_SEC}", "-shortest",
+         "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+         "-r", "30", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", out])
+
+
+def build_description(topic):
+    body = "\n".join(topic["lines"])
+    return (f"{topic['title']}\n\n{body}\n\n"
+            f"स्रोत (Source): {topic['source']}\n\n" + " ".join(topic.get("hashtags", [])))
+
+
+def make_video(topic, out_dir, engine, voice):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="hv_"))
+    top, bottom = THEMES[sum(map(ord, topic["id"])) % len(THEMES)]
+    theme = gradient(top, bottom)
+    page_name = os.environ.get("PAGE_NAME", "")
+    source_line = "स्रोत: " + topic["source"]
+
+    slides = [(topic["title"], topic["title"], True)]
+    slides += [(line, line, False) for line in topic["lines"]]
+    outro = "ऐसी और रिसर्च-आधारित बातों के लिए पेज को फ़ॉलो करें।"
+    slides.append((outro, outro + "\n", False))
+
+    segs = []
+    total = len(topic["lines"])
+    for i, (caption, speech, big) in enumerate(slides):
+        img = str(tmp / f"s{i:02d}.png")
+        footer = source_line if i == len(slides) - 1 else (page_name or "मन और व्यापार")
+        step = i if 0 < i <= total else None
+        render_slide(img, theme, topic["title"] if i else "आज की सीख", caption, footer,
+                     step, total, big=big)
+        audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
+        seg = str(tmp / f"seg{i:02d}.mp4")
+        make_segment(img, audio, seg)
+        segs.append(seg)
+
+    listfile = tmp / "list.txt"
+    listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
+    mp4 = out_dir / f"{topic['id']}.mp4"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
+         "-c", "copy", "-movflags", "+faststart", str(mp4)])
+    (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
+    shutil.copy(tmp / "s01.png", out_dir / f"{topic['id']}_preview.png")
+    shutil.rmtree(tmp, ignore_errors=True)
+    return mp4
+
+
+def load_topics():
+    return json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
+
+
+def main():
+    load_env()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--topic", help="topic id")
+    ap.add_argument("--index", type=int, default=0)
+    ap.add_argument("--tts", default=os.environ.get("TTS_ENGINE", "edge"))
+    ap.add_argument("--voice", default=os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural"))
+    ap.add_argument("--out", default=str(ROOT / "output"))
+    a = ap.parse_args()
+    topics = load_topics()
+    topic = next((t for t in topics if t["id"] == a.topic), None) if a.topic else topics[a.index]
+    if not topic:
+        sys.exit(f"Topic {a.topic} not found")
+    print(make_video(topic, a.out, a.tts, a.voice))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,85 @@
+# Daily Hindi mindset video → Facebook Page
+
+Every day this pipeline picks the next research-backed topic, makes a vertical
+1080×1920 MP4 with a Hindi voiceover and Hindi captions, and posts it to your
+Facebook Page through Meta's official Graph API.
+
+## What's inside
+
+| File | What it does |
+|---|---|
+| `content/topics.json` | Hindi scripts. Each has a title, 6–7 lines, a research source and hashtags. Add more here. |
+| `make_video.py` | Script → MP4 (Hindi TTS voice + caption slides + progress bar + source on the last slide). |
+| `post_facebook.py` | Uploads an MP4 to your Page (`/{page-id}/videos`). |
+| `run_daily.py` | Picks the next unposted topic, makes it, posts it, records it in `state.json`. |
+| `get_page_token.py` | One-time helper to get a long-lived Page token. |
+| `.github/workflows/daily.yml` | Runs it every day at 9:00 AM India time on GitHub (free). |
+
+Content rules: every script names a real study or a proven business practice in
+its source line, and the topics are family-friendly (habits, decisions, teams,
+negotiation, learning).
+
+## 1. One-time Facebook setup (about 15 minutes)
+
+You need to be an admin of the Page. Never paste tokens or passwords into chat.
+
+1. Go to <https://developers.facebook.com> → **My Apps** → **Create App**.
+   Choose the use case for managing your Page (named like
+   *"Manage everything on your Page"*). Any app name is fine.
+2. In the app's **Settings → Basic**, copy the **App ID** and **App Secret**.
+   Add a privacy policy URL (any simple page you own, e.g. a Google Doc made
+   public) so the app can be switched to **Live** later.
+3. Open the **Graph API Explorer** (Tools menu). Pick your app, then
+   **Get Token → Get User Access Token** with these permissions:
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`.
+   Approve the pop-up and select your Page.
+4. On your computer, run:
+   ```
+   python get_page_token.py --app-id APP_ID --app-secret APP_SECRET --user-token TOKEN_FROM_EXPLORER
+   ```
+   It prints `FB_PAGE_ID=...` and `FB_PAGE_TOKEN=...` for each Page. This Page
+   token doesn't expire on a timer; it stops if you change your Facebook
+   password or remove the app.
+5. Switch the app from **Development** to **Live** (top of the app dashboard).
+   Posts made by an app in Development mode may be visible only to you, so check
+   this before going public. As the Page admin posting to your own Page, you
+   should not need Meta's App Review (verify on the first test).
+
+## 2. Run it on your own computer (Windows / Mac / Linux)
+
+Install Python 3.10+, FFmpeg, then:
+```
+pip install -r requirements.txt
+copy .env.example .env      (Mac/Linux: cp .env.example .env)
+```
+Fill `FB_PAGE_ID` and `FB_PAGE_TOKEN` in `.env`.
+
+```
+python run_daily.py --dry-run        # only makes output/<topic>.mp4, check it
+python run_daily.py --unpublished    # uploads hidden to the Page, safe test
+python run_daily.py                  # real public post
+```
+Daily on Windows: Task Scheduler → Create Basic Task → Daily 9:00 →
+Program `python`, arguments `run_daily.py`, "Start in" = this folder.
+Daily on Mac/Linux: `crontab -e` → `0 9 * * * cd /path/to/pipeline && python3 run_daily.py`.
+
+## 3. Or run it on GitHub automatically (no computer needed)
+
+1. Put this folder in a **private** GitHub repository.
+2. Repo **Settings → Secrets and variables → Actions**: add secrets
+   `FB_PAGE_ID` and `FB_PAGE_TOKEN`. Optional variable `PAGE_NAME`
+   (shown on each slide).
+3. **Actions → Daily Hindi video → Run workflow** with mode `unpublished` to
+   test. After that it posts every day at 9:00 AM IST.
+
+## Voice options
+
+`TTS_ENGINE=edge` (default) uses Microsoft's free neural Hindi voices:
+`hi-IN-MadhurNeural` (male) or `hi-IN-SwaraNeural` (female). `gtts` uses
+Google's voice. `espeak` works offline but sounds robotic.
+
+## Adding topics
+
+Copy an entry in `content/topics.json`, give it a new `id`, write 5–8 short
+Hindi lines, and fill `source` with the study or practice it is based on. When
+all topics are used, the pipeline starts again from the first one.

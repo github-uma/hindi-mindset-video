@@ -13,7 +13,7 @@ Facebook Page through Meta's official Graph API.
 | `post_facebook.py` | Uploads an MP4 to your Page (`/{page-id}/videos`). |
 | `run_daily.py` | Picks the next unposted topic, makes it, posts it, records it in `state.json`. |
 | `get_page_token.py` | One-time helper to get a long-lived Page token. |
-| `.github/workflows/daily.yml` | Runs it every day at 9:00 AM India time on GitHub (free). |
+| `.github/workflows/daily.yml` | Runs it every day at 8:00 PM India time on GitHub (free). |
 
 Content rules: every script names a real study or a proven business practice in
 its source line, and the topics are family-friendly (habits, decisions, teams,
@@ -59,9 +59,9 @@ python run_daily.py --dry-run        # only makes output/<topic>.mp4, check it
 python run_daily.py --unpublished    # uploads hidden to the Page, safe test
 python run_daily.py                  # real public post
 ```
-Daily on Windows: Task Scheduler → Create Basic Task → Daily 9:00 →
+Daily on Windows: Task Scheduler → Create Basic Task → Daily 20:00 →
 Program `python`, arguments `run_daily.py`, "Start in" = this folder.
-Daily on Mac/Linux: `crontab -e` → `0 9 * * * cd /path/to/pipeline && python3 run_daily.py`.
+Daily on Mac/Linux: `crontab -e` → `0 20 * * * cd /path/to/pipeline && python3 run_daily.py`.
 
 ## 3. Or run it on GitHub automatically (no computer needed)
 
@@ -70,7 +70,7 @@ Daily on Mac/Linux: `crontab -e` → `0 9 * * * cd /path/to/pipeline && python3 
    `FB_PAGE_ID` and `FB_PAGE_TOKEN`. Optional variable `PAGE_NAME`
    (shown on each slide).
 3. **Actions → Daily Hindi video → Run workflow** with mode `unpublished` to
-   test. After that it posts every day at 9:00 AM IST.
+   test. After that it posts every day at 8:00 PM IST.
 
 ## Voice options
 

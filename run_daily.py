@@ -26,7 +26,7 @@ def load_state():
 
 
 def next_topic(topics, state):
-    done = {p["id"] for p in state["posted"]}
+    done = {p["id"] for p in state["posted"] if p.get("published", True)}
     for t in topics:
         if t["id"] not in done:
             return t

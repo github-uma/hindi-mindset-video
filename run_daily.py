@@ -73,6 +73,8 @@ def main():
         return
     desc = build_description(topic)
     record = {"id": topic["id"], "at": datetime.now(timezone.utc).isoformat(),
+              "category": cat, "hook": topic["_hook"], "style": os.environ.get("STYLE", "slides"),
+              "slot": growth.slot(),
               "published": not a.unpublished}
     if a.unpublished:
         # Reels have no hidden mode, so tests use a hidden normal video post.

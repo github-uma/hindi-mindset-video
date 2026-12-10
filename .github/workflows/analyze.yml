@@ -1,0 +1,32 @@
+name: Daily growth analyser
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 02:30 UTC = 8:00 AM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-commits
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Analyse posts and learn
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python analyze.py
+      - name: Save learning and report
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add learning.json reports/latest.md
+          git diff --cached --quiet || (git commit -m "Update growth report" && git pull --rebase && git push)

@@ -88,8 +88,34 @@ def theme_for(now=None):
     return aft if slot(now) == "afternoon" else eve
 
 
+MIN_LEARN = 6  # scored posts needed before learning takes over
+
+
+def learned_stats(dim):
+    """Per-option averages written by analyze.py (empty until enough data)."""
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / "learning.json"
+    if not f.exists():
+        return {}
+    data = json.loads(f.read_text(encoding="utf-8"))
+    if len(data.get("posts", {})) < MIN_LEARN:
+        return {}
+    return data.get("stats", {}).get(dim, {})
+
+
 def pick_topic(candidates, now=None):
-    """First unposted topic in today's theme, else the first unposted one."""
+    """Learned best category (bandit) 75% of the time once there is data;
+    otherwise today's weekday theme; else the first unposted topic."""
+    import random
+    stats = learned_stats("category")
+    if stats and random.random() < 0.75:
+        from analyze import ucb_pick
+        cats = sorted({category(t) for t in candidates})
+        best = ucb_pick(cats, stats)
+        for t in candidates:
+            if category(t) == best:
+                return t
     want = theme_for(now)
     if want:
         for t in candidates:
@@ -111,7 +137,13 @@ def style_for(now=None):
 
 
 def hook(topic, n):
-    return topic.get("hook") or HOOKS[n % len(HOOKS)]
+    if topic.get("hook"):
+        return topic["hook"]
+    stats = learned_stats("hook")
+    if stats:
+        from analyze import ucb_pick
+        return ucb_pick(HOOKS, stats)
+    return HOOKS[n % len(HOOKS)]
 
 
 def series_title(topic, part):

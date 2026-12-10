@@ -1,11 +1,20 @@
 # Growth report — 2026-12-10
 
-Posts scored: 0 · reach 0 · non-follower reach 0 · follows gained 0 · shares 0
+Posts scored: 1 · reach 0 · non-follower reach 0 · follows gained 0 · shares 0
 
 ## Top posts
 
 | Score | Topic | Reach | Non-followers | Follows | Shares |
 |---|---|---|---|---|---|
+| 0.0 | sunk-cost | 0 | 0 | 0 | 0 |
+
+## By category
+
+- psychology: avg 0.0 over 1 posts
+
+## By slot
+
+- evening: avg 0.0 over 1 posts
 
 ## What the pipeline does with this
 

@@ -1,11 +1,41 @@
 {
-  "posts": {},
+  "posts": {
+    "2986653731709921": {
+      "id": "sunk-cost",
+      "at": "2026-12-10T15:25:20.828704+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "psychology",
+      "hook": null,
+      "style": null,
+      "slot": "evening"
+    }
+  },
   "stats": {
-    "category": {},
+    "category": {
+      "psychology": {
+        "n": 1,
+        "avg": 0.0
+      }
+    },
     "hook": {},
     "style": {},
-    "slot": {}
+    "slot": {
+      "evening": {
+        "n": 1,
+        "avg": 0.0
+      }
+    }
   },
-  "updated": "2026-12-10T16:04:26.468513+00:00",
-  "warnings": []
+  "updated": "2026-12-10T16:05:08.695523+00:00",
+  "warnings": [
+    "basic:  (#100) Tried accessing nonexisting field (reactions)",
+    "insights:  (#100) The value must be a valid insights metric"
+  ]
 }

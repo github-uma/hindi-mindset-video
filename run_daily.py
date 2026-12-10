@@ -51,7 +51,9 @@ def main():
             if (datetime.now(timezone.utc) - last).total_seconds() < 6 * 3600:
                 print(f"Skipping: last public post was at {last.isoformat()}")
                 return
-    topic = next_topic(topics, state)
+    forced = os.environ.get("TOPIC")
+    topic = next((t for t in topics if t["id"] == forced), None) if forced else None
+    topic = topic or next_topic(topics, state)
     print(f"Topic: {topic['id']} | {topic['title']}")
     mp4 = make_video(topic, ROOT / "output",
                      os.environ.get("TTS_ENGINE", "edge"),

@@ -18,6 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import animate
 import backgrounds
 
 ROOT = Path(__file__).resolve().parent
@@ -199,6 +200,39 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv4
        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
 
 
+def caption_overlay(title, caption, footer):
+    """Transparent overlay for animation: title on top, subtitles at bottom."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    hf = font(50)
+    tl = wrap(d, title, hf, W - 120)
+    d.rounded_rectangle((40, 70, W - 40, 110 + len(tl) * 72), 30, fill=(0, 0, 0, 120))
+    for i, ln in enumerate(tl):
+        d.text((W // 2, 125 + i * 72), ln, font=hf, fill=(255, 220, 120), anchor="mm",
+               stroke_width=3, stroke_fill=(0, 0, 0))
+    size = 64
+    bf = font(size)
+    lines = wrap(d, caption, bf, W - 120)
+    while len(lines) > 4 and size > 44:
+        size -= 6
+        bf = font(size)
+        lines = wrap(d, caption, bf, W - 120)
+    lh = int(size * 1.5)
+    y1 = H - 190
+    y0 = y1 - len(lines) * lh
+    d.rounded_rectangle((30, y0 - 30, W - 30, y1 + 25), 34, fill=(0, 0, 0, 165))
+    for i, ln in enumerate(lines):
+        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
+               stroke_width=2, stroke_fill=(0, 0, 0))
+    ff = font(32)
+    d.text((W // 2, H - 110), footer, font=ff, fill=(255, 255, 255), anchor="mm",
+           stroke_width=3, stroke_fill=(0, 0, 0))
+    return img
+
+
+DEFAULT_SCENES = ["talk", "think", "idea", "grow", "climb", "crowd", "target", "coins"]
+
+
 def make_segment(img, audio, out, bg_video=None):
     """One slide: caption image (+ optional moving footage) for the length of the audio."""
     dur = duration(audio) + PAUSE_SEC
@@ -241,7 +275,10 @@ def make_video(topic, out_dir, engine, voice):
     tmp = Path(tempfile.mkdtemp(prefix="hv_"))
     top, bottom = THEMES[sum(map(ord, topic["id"])) % len(THEMES)]
     theme = gradient(top, bottom)
-    use_video = backgrounds.enabled()
+    animated = os.environ.get("STYLE", "slides") == "animation"
+    use_video = backgrounds.enabled() and not animated
+    scenes = topic.get("scenes") or []
+    words = topic.get("bubbles") or []
     # Light dark tint over the footage so white captions stay readable.
     tint = Image.new("RGBA", (W, H), (0, 0, 0, 70))
     queries = topic.get("video_queries") or ["business office", "city sunrise", "nature calm"]
@@ -261,6 +298,21 @@ def make_video(topic, out_dir, engine, voice):
         img = str(tmp / f"s{i:02d}.png")
         footer = source_line if i == len(slides) - 1 else (page_name or "मन और व्यापार")
         step = i if 0 < i <= total else None
+        if animated:
+            audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
+            seg = str(tmp / f"seg{i:02d}.mp4")
+            name = scenes[i] if i < len(scenes) else DEFAULT_SCENES[i % len(DEFAULT_SCENES)]
+            word = words[i % len(words)] if words else "?"
+            bfont = font(70)
+            bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
+            cap = caption_overlay(topic["title"] if i else "आज की कहानी", caption, footer)
+            animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
+            segs.append(seg)
+            if i == 1:
+                run(["ffmpeg", "-y", "-ss", "1.5", "-i", seg, "-frames:v", "1",
+                     str(out_dir / f"{topic['id']}_preview.png")])
+                preview_done = True
+            continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
         render_slide(img, tint if bg else theme, topic["title"] if i else "आज की सीख", caption,
                      footer, step, total, big=big)

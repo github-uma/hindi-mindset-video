@@ -9,6 +9,12 @@ on:
       mode:
         description: "post, unpublished (hidden test), or dry-run"
         default: "unpublished"
+      style:
+        description: "animation (cartoon) or slides; empty = repo variable STYLE"
+        default: ""
+      topic:
+        description: "topic id to render (optional, for samples)"
+        default: ""
       background:
         description: "video (stock footage) or slides; empty = repo variable BACKGROUND"
         default: ""
@@ -38,6 +44,8 @@ jobs:
           PAGE_NAME: ${{ vars.PAGE_NAME }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          STYLE: ${{ github.event.inputs.style || vars.STYLE || 'slides' }}
+          TOPIC: ${{ github.event.inputs.topic }}
         run: |
           MODE="${{ github.event.inputs.mode || 'post' }}"
           # Footage backgrounds: always in dry-run samples; in real posts only once

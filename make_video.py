@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -129,8 +130,7 @@ async def _edge_tts(text, out, voice):
     await edge_tts.Communicate(text, voice, rate="-5%").save(out)
 
 
-def tts(text, out_base, engine, voice):
-    """Write speech for text, return the audio file path."""
+def _tts_one(text, out_base, engine, voice):
     if engine == "edge":
         out = out_base + ".mp3"
         asyncio.run(_edge_tts(text, out, voice))
@@ -142,10 +142,37 @@ def tts(text, out_base, engine, voice):
         out = out_base + ".wav"
         subprocess.run(["espeak-ng", "-v", "hi", "-s", "140", "-w", out, text], check=True)
     else:
-        sys.exit(f"Unknown TTS engine {engine}")
-    if not os.path.getsize(out):
-        raise RuntimeError(f"TTS produced an empty file for: {text}")
+        raise ValueError(f"Unknown TTS engine {engine}")
+    if not os.path.exists(out) or not os.path.getsize(out):
+        raise RuntimeError(f"{engine} produced an empty file")
     return out
+
+
+_dead_engines = set()
+
+
+def tts(text, out_base, engine, voice):
+    """Write speech for text and return the audio path.
+
+    Tries the chosen engine first (with retries), then falls back:
+    edge -> gtts (-> espeak if TTS_OFFLINE_FALLBACK=1). An engine that fails 3 times is skipped for
+    the rest of the video so all slides use the same voice where possible.
+    """
+    fallbacks = ["edge", "gtts"]
+    if os.environ.get("TTS_OFFLINE_FALLBACK") == "1":
+        fallbacks.append("espeak")  # robotic; off by default so it never posts publicly
+    chain = [engine] + [e for e in fallbacks if e != engine]
+    for eng in chain:
+        if eng in _dead_engines:
+            continue
+        for attempt in range(3):
+            try:
+                return _tts_one(text, out_base, eng, voice)
+            except Exception as exc:  # network/voice service hiccups
+                print(f"TTS {eng} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
+                time.sleep(2 * (attempt + 1))
+        _dead_engines.add(eng)
+    raise RuntimeError("All TTS engines failed")
 
 
 def run(cmd):

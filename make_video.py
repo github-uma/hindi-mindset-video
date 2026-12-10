@@ -18,6 +18,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import backgrounds
+
 ROOT = Path(__file__).resolve().parent
 W, H = 1080, 1920
 PAUSE_SEC = 0.5  # silence after each line
@@ -88,12 +90,16 @@ def gradient(top, bottom):
 
 
 def render_slide(path, theme, header, body, footer, step=None, total=None, big=False):
+    """Draw one slide. If theme is RGBA (video mode) the PNG stays transparent
+    so the footage shows through; otherwise it is a solid colour slide."""
+    overlay = theme.mode == "RGBA"
     img = theme.copy()
     d = ImageDraw.Draw(img)
     # header
     hf = font(46)
     for i, ln in enumerate(wrap(d, header, hf, W - 160)):
-        d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm")
+        d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm",
+               stroke_width=3, stroke_fill=(0, 0, 0))
     # body caption, centered vertically
     size = 84 if big else 72
     bf = font(size)
@@ -107,12 +113,15 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     pad = 40
     box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(box).rounded_rectangle((50, y0 - pad, W - 50, y0 + len(lines) * lh + pad),
-                                          radius=40, fill=(0, 0, 0, 110),
+                                          radius=40, fill=(0, 0, 0, 150 if overlay else 110),
                                           outline=(255, 220, 120, 200), width=4)
-    img = Image.alpha_composite(img.convert("RGBA"), box).convert("RGB")
+    img = Image.alpha_composite(img.convert("RGBA"), box)
+    if not overlay:
+        img = img.convert("RGB")
     d = ImageDraw.Draw(img)
     for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm")
+        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
+               stroke_width=2, stroke_fill=(0, 0, 0))
     # progress bar
     if step and total:
         bw = int((W - 200) * step / total)
@@ -121,7 +130,8 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     # footer
     ff = font(34)
     for i, ln in enumerate(wrap(d, footer, ff, W - 160)):
-        d.text((W // 2, H - 220 + i * 50), ln, font=ff, fill=(220, 220, 220), anchor="mm")
+        d.text((W // 2, H - 220 + i * 50), ln, font=ff, fill=(230, 230, 230), anchor="mm",
+               stroke_width=2, stroke_fill=(0, 0, 0))
     img.save(path)
 
 
@@ -179,17 +189,37 @@ def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
-def make_segment(img, audio, out):
-    run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", img, "-i", audio,
-         "-af", f"apad=pad_dur={PAUSE_SEC}", "-shortest",
-         "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
-         "-r", "30", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", out])
+def duration(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", path], check=True, capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-r", "30",
+       "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
+
+
+def make_segment(img, audio, out, bg_video=None):
+    """One slide: caption image (+ optional moving footage) for the length of the audio."""
+    dur = duration(audio) + PAUSE_SEC
+    af = ["-af", f"apad=pad_dur={PAUSE_SEC}", "-t", f"{dur:.3f}"]
+    if bg_video:
+        # Fill 9:16 frame, slow the clip slightly, darken it, put captions on top.
+        vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"setsar=1,fps=30,eq=brightness=-0.08:saturation=0.9[bg];"
+              f"[bg][1:v]overlay=0:0,format=yuv420p[v]")
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", bg_video, "-loop", "1", "-i", img,
+             "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *af, *ENC, out])
+    else:
+        run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", img, "-i", audio,
+             "-map", "0:v", "-map", "1:a", *af, *ENC, out])
 
 
 def build_description(topic):
     body = "\n".join(topic["lines"])
     return (f"{topic['title']}\n\n{body}\n\n"
-            f"स्रोत (Source): {topic['source']}\n\n" + " ".join(topic.get("hashtags", [])))
+            f"स्रोत (Source): {topic['source']}\n\n" + " ".join(topic.get("hashtags", []))
+            + ("\n\nVideo footage: Pexels" if backgrounds.enabled() else ""))
 
 
 def make_video(topic, out_dir, engine, voice):
@@ -198,6 +228,12 @@ def make_video(topic, out_dir, engine, voice):
     tmp = Path(tempfile.mkdtemp(prefix="hv_"))
     top, bottom = THEMES[sum(map(ord, topic["id"])) % len(THEMES)]
     theme = gradient(top, bottom)
+    use_video = backgrounds.enabled()
+    # Light dark tint over the footage so white captions stay readable.
+    tint = Image.new("RGBA", (W, H), (0, 0, 0, 70))
+    queries = topic.get("video_queries") or ["business office", "city sunrise", "nature calm"]
+    used_ids = set()
+    preview_done = False
     page_name = os.environ.get("PAGE_NAME", "")
     source_line = "स्रोत: " + topic["source"]
 
@@ -212,11 +248,16 @@ def make_video(topic, out_dir, engine, voice):
         img = str(tmp / f"s{i:02d}.png")
         footer = source_line if i == len(slides) - 1 else (page_name or "मन और व्यापार")
         step = i if 0 < i <= total else None
-        render_slide(img, theme, topic["title"] if i else "आज की सीख", caption, footer,
-                     step, total, big=big)
+        bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
+        render_slide(img, tint if bg else theme, topic["title"] if i else "आज की सीख", caption,
+                     footer, step, total, big=big)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
-        make_segment(img, audio, seg)
+        make_segment(img, audio, seg, bg)
+        if bg and i == 1:
+            run(["ffmpeg", "-y", "-ss", "1", "-i", seg, "-frames:v", "1",
+                 str(out_dir / f"{topic['id']}_preview.png")])
+            preview_done = True
         segs.append(seg)
 
     listfile = tmp / "list.txt"
@@ -225,7 +266,8 @@ def make_video(topic, out_dir, engine, voice):
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
          "-c", "copy", "-movflags", "+faststart", str(mp4)])
     (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
-    shutil.copy(tmp / "s01.png", out_dir / f"{topic['id']}_preview.png")
+    if not preview_done:
+        shutil.copy(tmp / "s01.png", out_dir / f"{topic['id']}_preview.png")
     shutil.rmtree(tmp, ignore_errors=True)
     return mp4
 

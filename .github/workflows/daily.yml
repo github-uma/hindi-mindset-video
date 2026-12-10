@@ -32,8 +32,13 @@ jobs:
           TTS_ENGINE: edge
           TTS_VOICE: hi-IN-MadhurNeural
           PAGE_NAME: ${{ vars.PAGE_NAME }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode || 'post' }}"
+          # Footage backgrounds: always in dry-run samples; in real posts only once
+          # the repo variable BACKGROUND is set to "video".
+          if [ "$MODE" = "dry-run" ]; then export BACKGROUND=video
+          else export BACKGROUND="${{ vars.BACKGROUND || 'slides' }}"; fi
           if [ "$MODE" = "dry-run" ]; then python run_daily.py --dry-run
           elif [ "$MODE" = "unpublished" ]; then python run_daily.py --unpublished
           else python run_daily.py; fi
@@ -41,7 +46,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video
-          path: output/*.mp4
+          path: |
+            output/*.mp4
+            output/*_preview.png
       - name: Save progress
         run: |
           git config user.name "daily-bot"

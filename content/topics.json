@@ -12,7 +12,22 @@
       "इसलिए हार मत मानिए, बस रोज़ थोड़ा-थोड़ा करते रहिए।"
     ],
     "source": "Lally et al. (2009), European Journal of Social Psychology",
-    "hashtags": ["#आदत", "#मानसिकता", "#Mindset", "#HabitScience"]
+    "hashtags": [
+      "#आदत",
+      "#मानसिकता",
+      "#Mindset",
+      "#HabitScience"
+    ],
+    "video_queries": [
+      "morning routine",
+      "calendar planning",
+      "jogging sunrise",
+      "writing journal",
+      "drinking water morning",
+      "reading book",
+      "stairs climbing",
+      "sunrise city"
+    ]
   },
   {
     "id": "loss-aversion",
@@ -27,7 +42,22 @@
       "फ़ैसला लेते समय पूछिए, अगर आज नए सिरे से चुनना हो, तो क्या यही चुनूँगा?"
     ],
     "source": "Kahneman & Tversky (1979), Econometrica",
-    "hashtags": ["#बिज़नेस", "#मनोविज्ञान", "#Psychology", "#DecisionMaking"]
+    "hashtags": [
+      "#बिज़नेस",
+      "#मनोविज्ञान",
+      "#Psychology",
+      "#DecisionMaking"
+    ],
+    "video_queries": [
+      "counting money",
+      "stock market screen",
+      "businessman thinking",
+      "coins falling",
+      "shopping market india",
+      "worried man office",
+      "chess game",
+      "sunset city"
+    ]
   },
   {
     "id": "if-then-planning",
@@ -41,7 +71,21 @@
       "आज अपने एक लक्ष्य के लिए एक अगर-तो वाक्य लिखिए।"
     ],
     "source": "Gollwitzer (1999), American Psychologist; Gollwitzer & Sheeran (2006) meta-analysis",
-    "hashtags": ["#लक्ष्य", "#सफलता", "#GoalSetting", "#Mindset"]
+    "hashtags": [
+      "#लक्ष्य",
+      "#सफलता",
+      "#GoalSetting",
+      "#Mindset"
+    ],
+    "video_queries": [
+      "writing to do list",
+      "alarm clock morning",
+      "tea cup morning",
+      "reading book",
+      "planning notebook",
+      "checklist",
+      "walking city"
+    ]
   },
   {
     "id": "growth-mindset",
@@ -55,7 +99,21 @@
       "इसलिए 'मैं नहीं कर सकता' की जगह कहिए, 'मैं अभी नहीं कर सकता'।"
     ],
     "source": "Dweck (2006), Mindset; Yeager et al. (2019), Nature",
-    "hashtags": ["#GrowthMindset", "#मानसिकता", "#सीखना", "#Motivation"]
+    "hashtags": [
+      "#GrowthMindset",
+      "#मानसिकता",
+      "#सीखना",
+      "#Motivation"
+    ],
+    "video_queries": [
+      "student studying",
+      "learning piano",
+      "child learning",
+      "writing notes",
+      "mountain climbing",
+      "plant growing",
+      "sunrise"
+    ]
   },
   {
     "id": "sunk-cost",
@@ -70,7 +128,21 @@
       "सिर्फ़ यह देखिए कि आगे क्या फ़ायदेमंद है।"
     ],
     "source": "Arkes & Blumer (1985), Organizational Behavior and Human Decision Processes",
-    "hashtags": ["#बिज़नेस", "#निर्णय", "#SunkCost", "#Entrepreneur"]
+    "hashtags": [
+      "#बिज़नेस",
+      "#निर्णय",
+      "#SunkCost",
+      "#Entrepreneur"
+    ],
+    "video_queries": [
+      "cinema audience",
+      "money wallet",
+      "construction site",
+      "businessman thinking",
+      "road fork",
+      "office meeting",
+      "walking forward"
+    ]
   },
   {
     "id": "deliberate-practice",
@@ -84,7 +156,21 @@
       "अपने काम का एक हिस्सा चुनिए और रोज़ उसे थोड़ा बेहतर कीजिए।"
     ],
     "source": "Ericsson, Krampe & Tesch-Römer (1993), Psychological Review",
-    "hashtags": ["#अभ्यास", "#सफलता", "#Skills", "#Mindset"]
+    "hashtags": [
+      "#अभ्यास",
+      "#सफलता",
+      "#Skills",
+      "#Mindset"
+    ],
+    "video_queries": [
+      "violin playing",
+      "practicing guitar",
+      "athlete training",
+      "chess practice",
+      "writing notes",
+      "basketball practice",
+      "piano hands"
+    ]
   },
   {
     "id": "anchoring-negotiation",
@@ -98,7 +184,21 @@
       "तैयारी कीजिए, फिर आत्मविश्वास से पहला ऑफ़र रखिए।"
     ],
     "source": "Tversky & Kahneman (1974), Science; Galinsky & Mussweiler (2001), JPSP",
-    "hashtags": ["#बिज़नेस", "#Negotiation", "#सेल्स", "#Psychology"]
+    "hashtags": [
+      "#बिज़नेस",
+      "#Negotiation",
+      "#सेल्स",
+      "#Psychology"
+    ],
+    "video_queries": [
+      "business handshake",
+      "market bargaining",
+      "price tag",
+      "office meeting",
+      "calculator",
+      "signing contract",
+      "handshake"
+    ]
   },
   {
     "id": "psychological-safety",
@@ -112,7 +212,21 @@
       "अगर आप मालिक या लीडर हैं, तो आज किसी की गलती पर गुस्से की जगह सवाल पूछिए।"
     ],
     "source": "Edmondson (1999), Administrative Science Quarterly; Google re:Work, Project Aristotle (2015)",
-    "hashtags": ["#लीडरशिप", "#टीम", "#Leadership", "#Business"]
+    "hashtags": [
+      "#लीडरशिप",
+      "#टीम",
+      "#Leadership",
+      "#Business"
+    ],
+    "video_queries": [
+      "team meeting office",
+      "teamwork",
+      "people discussing",
+      "brainstorming whiteboard",
+      "office colleagues",
+      "team high five",
+      "smiling coworkers"
+    ]
   },
   {
     "id": "kaizen",
@@ -126,7 +240,21 @@
       "एक साल में यही छोटे कदम बड़ा फ़र्क बना देते हैं।"
     ],
     "source": "Imai (1986), Kaizen; Toyota Production System practice",
-    "hashtags": ["#काइज़ेन", "#बिज़नेस", "#Kaizen", "#ContinuousImprovement"]
+    "hashtags": [
+      "#काइज़ेन",
+      "#बिज़नेस",
+      "#Kaizen",
+      "#ContinuousImprovement"
+    ],
+    "video_queries": [
+      "factory assembly line",
+      "car factory",
+      "workers teamwork",
+      "small steps",
+      "shop owner",
+      "office work",
+      "stairs climbing"
+    ]
   },
   {
     "id": "grit",
@@ -140,6 +268,20 @@
       "एक लक्ष्य चुनिए, और मुश्किल आने पर भी उस पर टिके रहिए।"
     ],
     "source": "Duckworth et al. (2007), JPSP; Credé et al. (2017) meta-analysis",
-    "hashtags": ["#लगन", "#सफलता", "#Grit", "#Motivation"]
+    "hashtags": [
+      "#लगन",
+      "#सफलता",
+      "#Grit",
+      "#Motivation"
+    ],
+    "video_queries": [
+      "runner training",
+      "military training",
+      "mountain hiking",
+      "rain running",
+      "boxing training",
+      "climbing rock",
+      "sunrise mountain"
+    ]
   }
 ]

@@ -72,6 +72,21 @@ Daily on Mac/Linux: `crontab -e` → `0 20 * * * cd /path/to/pipeline && python3
 3. **Actions → Daily Hindi video → Run workflow** with mode `unpublished` to
    test. After that it posts every day at 8:00 PM IST.
 
+## Video footage backgrounds (optional)
+
+With a free Pexels API key, each line plays over a matching stock video clip
+(e.g. "morning routine", "business handshake") instead of a plain colour.
+Pexels footage is free for commercial use, no credit required.
+
+1. Sign up at <https://www.pexels.com/join/>, then request a key at
+   <https://www.pexels.com/api/new/> (instant, free).
+2. Add it as repo secret `PEXELS_API_KEY`.
+3. Run the workflow in `dry-run` mode and download the sample from the run page.
+4. To use footage in real posts, add repo variable `BACKGROUND` = `video`.
+
+Search terms live in `video_queries` for each topic in `content/topics.json`.
+If Pexels fails for a line, that line falls back to the colour slide.
+
 ## Voice options
 
 `TTS_ENGINE=edge` (default) uses Microsoft's free neural Hindi voices:

@@ -3,14 +3,14 @@
     "2986653731709921": {
       "id": "sunk-cost",
       "at": "2026-12-10T15:25:20.828704+00:00",
-      "score": 0.0,
-      "reach": 0.0,
-      "nonfollower_reach": 0.0,
+      "score": 10.49,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 0.0,
+      "avg_watch_s": 52.2,
       "category": "psychology",
       "hook": null,
       "style": null,
@@ -21,7 +21,7 @@
     "category": {
       "psychology": {
         "n": 1,
-        "avg": 0.0
+        "avg": 10.49
       }
     },
     "hook": {},
@@ -29,17 +29,12 @@
     "slot": {
       "evening": {
         "n": 1,
-        "avg": 0.0
+        "avg": 10.49
       }
     }
   },
-  "updated": "2026-12-10T16:05:53.070755+00:00",
+  "updated": "2026-12-10T16:15:12.809713+00:00",
   "warnings": [
-    "fb_reels_total_plays:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
-    "post_impressions_unique:  (#100) The value must be a valid insights metric",
-    "post_video_avg_time_watched:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
-    "post_video_followers:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
-    "post_video_social_actions:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
-    "post_video_view_time:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions"
+    "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ]
 }

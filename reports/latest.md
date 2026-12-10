@@ -1,22 +1,20 @@
 # Growth report — 2026-12-10
 
-> ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
-
-Posts scored: 1 · reach 0 · non-follower reach 0 · follows gained 0 · shares 0
+Posts scored: 1 · reach 1 · non-follower reach 1 · follows gained 0 · shares 0
 
 ## Top posts
 
 | Score | Topic | Reach | Non-followers | Follows | Shares |
 |---|---|---|---|---|---|
-| 0.0 | sunk-cost | 0 | 0 | 0 | 0 |
+| 10.49 | sunk-cost | 1 | 1 | 0 | 0 |
 
 ## By category
 
-- psychology: avg 0.0 over 1 posts
+- psychology: avg 10.49 over 1 posts
 
 ## By slot
 
-- evening: avg 0.0 over 1 posts
+- evening: avg 10.49 over 1 posts
 
 ## What the pipeline does with this
 

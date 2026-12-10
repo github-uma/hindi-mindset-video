@@ -13,6 +13,24 @@ import requests
 API = "https://api.pexels.com/videos/search"
 CACHE = Path(__file__).resolve().parent / "output" / "bg_cache"
 
+# Family-friendly guard. Any clip whose tags/description or search term contains
+# one of these words is skipped, on top of the site's own safe-search filter.
+BLOCKED_WORDS = {
+    "sexy", "sex", "sexual", "erotic", "nude", "nudity", "naked", "topless", "bikini",
+    "lingerie", "underwear", "bra", "panties", "swimsuit", "swimwear", "beachwear",
+    "kiss", "kissing", "romance", "romantic", "couple", "lovers", "love", "date", "dating",
+    "bed", "bedroom", "bath", "bathtub", "shower", "sensual", "seductive", "flirt",
+    "hot", "body", "skin", "legs", "cleavage", "pole", "stripper", "strip", "club",
+    "nightclub", "party", "alcohol", "beer", "wine", "whisky", "cocktail", "drunk",
+    "smoking", "cigarette", "vape", "drugs", "weapon", "gun", "blood", "violence",
+    "fight", "horror", "religion", "temple", "church", "mosque", "flag", "politics",
+}
+
+
+def is_safe(text):
+    words = {w for w in "".join(c.lower() if c.isalnum() else " " for c in text).split()}
+    return not (words & BLOCKED_WORDS)
+
 
 def provider():
     if os.environ.get("BACKGROUND", "video") == "slides":
@@ -40,12 +58,16 @@ def _download(url, path):
 
 
 def fetch_pixabay(query, used_ids, min_seconds=5):
+    if not is_safe(query):
+        print(f"Skipping unsafe search term: {query}")
+        return None
     r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
         "key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "safesearch": "true",
         "video_type": "film", "per_page": 20})
     r.raise_for_status()
     hits = [h for h in r.json().get("hits", [])
-            if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds]
+            if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
+            and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)
     for h in hits:
         v = h.get("videos", {})
@@ -83,12 +105,17 @@ def _best_file(video):
 
 
 def fetch_pexels(query, used_ids, min_seconds=5):
+    if not is_safe(query):
+        print(f"Skipping unsafe search term: {query}")
+        return None
     key = os.environ["PEXELS_API_KEY"]
     r = requests.get(API, headers={"Authorization": key}, timeout=30, params={
-        "query": query, "orientation": "portrait", "size": "medium", "per_page": 15})
+        "query": query, "orientation": "portrait", "size": "medium", "per_page": 15,
+        "safe_search": "true"})
     r.raise_for_status()
     videos = [v for v in r.json().get("videos", [])
-              if v["id"] not in used_ids and v.get("duration", 0) >= min_seconds]
+              if v["id"] not in used_ids and v.get("duration", 0) >= min_seconds
+              and is_safe(v.get("url", ""))]
     random.shuffle(videos)
     for v in videos:
         f = _best_file(v)

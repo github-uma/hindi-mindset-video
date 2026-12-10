@@ -129,7 +129,8 @@ def main():
         if not vid or not rec.get("published", True):
             continue
         age = now - datetime.fromisoformat(rec["at"])
-        if age < timedelta(hours=12) or age > timedelta(days=30):
+        min_age = timedelta(hours=float(os.environ.get("MIN_AGE_HOURS", "12")))
+        if age < min_age or age > timedelta(days=30):
             continue
         m, notes = fetch(vid)
         notes_all.update(n.split(":")[0] + ": " + n.split(":", 1)[1][:90] for n in notes)

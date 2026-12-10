@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "30 2 * * *"   # 02:30 UTC = 8:00 AM India time
   workflow_dispatch:
+    inputs:
+      min_age_hours:
+        description: "only score posts older than this (hours)"
+        default: "12"
 
 permissions:
   contents: write
@@ -23,6 +27,7 @@ jobs:
       - name: Analyse posts and learn
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          MIN_AGE_HOURS: ${{ github.event.inputs.min_age_hours || '12' }}
         run: python analyze.py
       - name: Save learning and report
         run: |

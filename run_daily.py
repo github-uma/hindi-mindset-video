@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from make_video import ROOT, load_env, load_topics, make_video, build_description
-from post_facebook import publish
+from post_facebook import publish, post_reel, post_story
+from make_video import story_version
 
 STATE = ROOT / "state.json"
 
@@ -61,11 +62,31 @@ def main():
     print(f"Video: {mp4}")
     if a.dry_run:
         return
-    result = publish(str(mp4), topic["title"], build_description(topic), published=not a.unpublished)
-    print(f"Posted: {result}")
-    state["posted"].append({"id": topic["id"], "video_id": result.get("id"),
-                            "at": datetime.now(timezone.utc).isoformat(),
-                            "published": not a.unpublished})
+    desc = build_description(topic)
+    record = {"id": topic["id"], "at": datetime.now(timezone.utc).isoformat(),
+              "published": not a.unpublished}
+    if a.unpublished:
+        # Reels have no hidden mode, so tests use a hidden normal video post.
+        record["video_id"] = publish(str(mp4), topic["title"], desc, published=False).get("id")
+    else:
+        formats = os.environ.get("FB_FORMATS", "reel,story").split(",")
+        if "reel" in formats:
+            r = post_reel(str(mp4), desc)
+            record["reel_id"] = r.get("video_id")
+            print(f"Reel posted: {r}")
+        if "video" in formats:
+            record["video_id"] = publish(str(mp4), topic["title"], desc).get("id")
+        if "story" in formats:
+            try:
+                story_mp4 = story_version(mp4)
+                if story_mp4:
+                    st = post_story(str(story_mp4))
+                    record["story_id"] = st.get("post_id")
+                    print(f"Story posted: {st}")
+            except Exception as exc:  # a failed story shouldn't undo the reel
+                print(f"Story failed: {exc}")
+    print(f"Posted: {record}")
+    state["posted"].append(record)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

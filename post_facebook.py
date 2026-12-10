@@ -64,6 +64,36 @@ def post_resumable(page_id, page_token, app_id, user_token, video, title, descri
         "published": "true" if published else "false"}, timeout=TIMEOUT))
 
 
+def _rupload(page_id, token, edge, video, finish_params):
+    """Reels/Stories 3-step flow: start -> binary upload -> finish."""
+    v = api_version()
+    base = f"https://graph.facebook.com/{v}/{page_id}/{edge}"
+    start = check(requests.post(base, data={"upload_phase": "start", "access_token": token}, timeout=60))
+    vid = start["video_id"]
+    url = start.get("upload_url") or f"https://rupload.facebook.com/video-upload/{v}/{vid}"
+    size = os.path.getsize(video)
+    with open(video, "rb") as f:
+        check(requests.post(url, headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                          "file_size": str(size),
+                                          "Content-Type": "application/octet-stream"},
+                            data=f, timeout=TIMEOUT))
+    fin = check(requests.post(base, data={"upload_phase": "finish", "video_id": vid,
+                                          "access_token": token, **finish_params}, timeout=120))
+    fin["video_id"] = vid
+    return fin
+
+
+def post_reel(video, description):
+    """Reels are shown to non-followers too (best for reach). 3-90 s, 9:16."""
+    return _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_reels", video,
+                    {"video_state": "PUBLISHED", "description": description})
+
+
+def post_story(video):
+    """Page Story (24 h). Max 60 s, needs its own upload."""
+    return _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_stories", video, {})
+
+
 def publish(video, title, description, published=True):
     page_id = os.environ.get("FB_PAGE_ID")
     token = os.environ.get("FB_PAGE_TOKEN")

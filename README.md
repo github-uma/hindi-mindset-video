@@ -89,6 +89,20 @@ Pixabay footage is free for commercial use; the post description credits it.
 Search terms live in `video_queries` for each topic in `content/topics.json`.
 If the footage site fails for a line, that line falls back to the colour slide.
 
+## Reach: Reels + Stories
+
+Real posts go out as a **Facebook Reel** (shown to non-followers too) and a
+**Page Story**. Set `FB_FORMATS` (comma list of `reel`, `story`, `video`) to
+change this; default `reel,story`. Same token permissions as before
+(`pages_manage_posts`, `pages_read_engagement`, `pages_show_list`).
+Stories must be 60 s or less; slightly longer videos are sped up (max 1.2x),
+longer ones skip the Story. `--unpublished` test runs still use a hidden normal
+video, because Reels have no hidden mode.
+
+Each video opens with "क्या आप जानते हैं?" + the title as a hook, and ends with a
+comment question and a follow request. Add `"question": "..."` to a topic to
+customise the question.
+
 ## Voice options
 
 `TTS_ENGINE=edge` (default) uses Microsoft's free neural Hindi voices:

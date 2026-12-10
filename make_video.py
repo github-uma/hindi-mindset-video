@@ -197,7 +197,8 @@ def duration(path):
 
 
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-r", "30",
-       "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
+       "-g", "60", "-keyint_min", "60", "-sc_threshold", "0",
+       "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 
 
 def caption_overlay(title, caption, footer):
@@ -250,10 +251,31 @@ def make_segment(img, audio, out, bg_video=None):
 
 
 def build_description(topic):
-    body = "\n".join(topic["lines"])
-    return (f"{topic['title']}\n\n{body}\n\n"
-            f"स्रोत (Source): {topic['source']}\n\n" + " ".join(topic.get("hashtags", []))
-            + (f"\n\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() else ""))
+    """Caption: hook, short summary, comment question, follow CTA, 3-5 hashtags."""
+    tags = list(dict.fromkeys(topic.get("hashtags", []) + ["#हिंदी", "#मोटिवेशन", "#Reels"]))[:5]
+    question = topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में बताइए 👇"
+    body = "\n".join(topic["lines"][:3])
+    credit = f"\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() and \
+        os.environ.get("STYLE", "slides") != "animation" else ""
+    return (f"{topic['title']}\n\n{body}...\n\n{question}\n"
+            f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
+            f"स्रोत (Source): {topic['source']}{credit}\n\n" + " ".join(tags))
+
+
+def story_version(mp4, limit=59.5):
+    """Stories must be <= 60 s. Speed up slightly (max 1.2x) if needed, else skip."""
+    dur = duration(str(mp4))
+    if dur <= limit:
+        return mp4
+    r = dur / limit
+    if r > 1.2:
+        print(f"Video is {dur:.0f}s, too long for a Story; skipping Story.")
+        return None
+    out = Path(mp4).with_name(Path(mp4).stem + "_story.mp4")
+    run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",
+         f"[0:v]setpts=PTS/{r:.4f}[v];[0:a]atempo={r:.4f}[a]", "-map", "[v]", "-map", "[a]",
+         *ENC, str(out)])
+    return out
 
 
 HINDI_BLOCKED = ["सेक्स", "यौन", "नग्न", "अश्लील", "चुंबन", "रोमांस", "कामुक", "बिकिनी",
@@ -289,7 +311,8 @@ def make_video(topic, out_dir, engine, voice):
 
     slides = [(topic["title"], topic["title"], True)]
     slides += [(line, line, False) for line in topic["lines"]]
-    outro = "ऐसी और रिसर्च-आधारित बातों के लिए पेज को फ़ॉलो करें।"
+    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
+        " और रोज़ ऐसे वीडियो के लिए पेज को फ़ॉलो कीजिए।"
     slides.append((outro, outro + "\n", False))
 
     segs = []
@@ -305,7 +328,7 @@ def make_video(topic, out_dir, engine, voice):
             word = words[i % len(words)] if words else "?"
             bfont = font(70)
             bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
-            cap = caption_overlay(topic["title"] if i else "आज की कहानी", caption, footer)
+            cap = caption_overlay(topic["title"] if i else "क्या आप जानते हैं?", caption, footer)
             animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
             segs.append(seg)
             if i == 1:
@@ -314,7 +337,7 @@ def make_video(topic, out_dir, engine, voice):
                 preview_done = True
             continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
-        render_slide(img, tint if bg else theme, topic["title"] if i else "आज की सीख", caption,
+        render_slide(img, tint if bg else theme, topic["title"] if i else "क्या आप जानते हैं?", caption,
                      footer, step, total, big=big)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")

@@ -28,7 +28,7 @@ STATE = ROOT / "state.json"
 LEARN = ROOT / "learning.json"
 REPORT = ROOT / "reports" / "latest.md"
 V = os.environ.get("FB_API_VERSION", "v26.0")
-METRICS = ["post_impressions_unique", "post_video_followers", "post_video_social_actions",
+METRICS = ["post_impressions_unique", "blue_reels_play_count", "post_video_followers", "post_video_social_actions",
            "post_video_avg_time_watched", "fb_reels_total_plays", "post_video_view_time"]
 DIMS = ["category", "hook", "style", "slot"]
 
@@ -77,7 +77,9 @@ def score(m):
     social = m.get("post_video_social_actions") or {}
     if not isinstance(social, dict):
         social = {}
-    reach = float(m.get("post_impressions_unique") or 0)
+    # Reach if Meta returns it, else unique-ish plays as the closest stand-in.
+    reach = float(m.get("post_impressions_unique") or m.get("blue_reels_play_count")
+                  or m.get("fb_reels_total_plays") or 0)
     fans = float(m.get("fan_reach") or 0)
     nonfollow = max(reach - fans, 0)
     shares = float(social.get("SHARE", social.get("share", 0)) or 0)

@@ -2,8 +2,8 @@ name: Daily Hindi video
 
 on:
   schedule:
-    - cron: "30 3 * * *"   # 03:30 UTC = 9:00 AM India time
-    - cron: "30 14 * * *"  # 14:30 UTC = 8:00 PM India time
+    - cron: "0 8 * * *"    # 08:00 UTC = 1:30 PM India time
+    - cron: "0 15 * * *"   # 15:00 UTC = 8:30 PM India time
   workflow_dispatch:
     inputs:
       mode:
@@ -46,6 +46,8 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           STYLE: ${{ github.event.inputs.style || vars.STYLE || 'slides' }}
           TOPIC: ${{ github.event.inputs.topic }}
+          # Cartoon style for evening + weekend-afternoon posts when set to "animation".
+          STORY_STYLE: ${{ github.event.inputs.style || vars.STORY_STYLE }}
         run: |
           MODE="${{ github.event.inputs.mode || 'post' }}"
           # Footage backgrounds: always in dry-run samples; in real posts only once
@@ -67,4 +69,5 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add state.json 2>/dev/null || true
+          git add share/latest.txt 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record posted topic" && git push)

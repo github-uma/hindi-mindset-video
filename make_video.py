@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import animate
 import backgrounds
+import growth
 
 ROOT = Path(__file__).resolve().parent
 W, H = 1080, 1920
@@ -252,12 +253,13 @@ def make_segment(img, audio, out, bg_video=None):
 
 def build_description(topic):
     """Caption: hook, short summary, comment question, follow CTA, 3-5 hashtags."""
-    tags = list(dict.fromkeys(topic.get("hashtags", []) + ["#हिंदी", "#मोटिवेशन", "#Reels"]))[:5]
+    tags = growth.hashtags(topic)
     question = topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में बताइए 👇"
     body = "\n".join(topic["lines"][:3])
     credit = f"\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() and \
         os.environ.get("STYLE", "slides") != "animation" else ""
-    return (f"{topic['title']}\n\n{body}...\n\n{question}\n"
+    series = f"{topic['_series']}\n" if topic.get("_series") else ""
+    return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n\n" + " ".join(tags))
 
@@ -309,7 +311,8 @@ def make_video(topic, out_dir, engine, voice):
     page_name = os.environ.get("PAGE_NAME", "")
     source_line = "स्रोत: " + topic["source"]
 
-    slides = [(topic["title"], topic["title"], True)]
+    hook_line = topic.get("_hook") or "क्या आप जानते हैं?"
+    slides = [(topic["title"], f"{hook_line}। {topic['title']}" if topic.get("_hook") else topic["title"], True)]
     slides += [(line, line, False) for line in topic["lines"]]
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
         " और रोज़ ऐसे वीडियो के लिए पेज को फ़ॉलो कीजिए।"
@@ -328,7 +331,7 @@ def make_video(topic, out_dir, engine, voice):
             word = words[i % len(words)] if words else "?"
             bfont = font(70)
             bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
-            cap = caption_overlay(topic["title"] if i else "क्या आप जानते हैं?", caption, footer)
+            cap = caption_overlay(topic["title"] if i else hook_line, caption, footer)
             animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
             segs.append(seg)
             if i == 1:
@@ -337,7 +340,7 @@ def make_video(topic, out_dir, engine, voice):
                 preview_done = True
             continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
-        render_slide(img, tint if bg else theme, topic["title"] if i else "क्या आप जानते हैं?", caption,
+        render_slide(img, tint if bg else theme, topic["title"] if i else hook_line, caption,
                      footer, step, total, big=big)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")

@@ -1,0 +1,135 @@
+"""Growth rules from the 1,000-follower plan.
+
+- Weekday themes: each day has an afternoon and an evening theme (IST).
+- Hook rotation: 8 opening patterns, one per post in turn.
+- Series numbering: "Psychology Facts | भाग 7" in the caption title.
+- Hashtags: 2 broad + 3 niche, 5 in total.
+- Story style: evening and weekend-afternoon posts use the cartoon style when
+  the repo variable STORY_STYLE=animation is set (about 60% of posts).
+- Share text: a ready-to-send WhatsApp message saved to share/latest.txt.
+"""
+import os
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+CATEGORIES = {
+    "psychology": "loss-aversion sunk-cost pygmalion-effect zeigarnik-effect dunning-kruger "
+                  "confirmation-bias choice-overload endowment-effect planning-fallacy peak-end-rule "
+                  "halo-effect framing-effect default-effect overjustification marshmallow-test "
+                  "bystander-effect asch-conformity mere-exposure status-quo-bias ikea-effect because-effect",
+    "money": "anchoring-negotiation rule-of-72 diversification save-more-tomorrow "
+             "experiences-vs-things spending-on-others",
+    "habits": "habit-66-days if-then-planning deliberate-practice kaizen grit pomodoro eisenhower-matrix "
+              "pareto-principle multitasking-myth flow-state goal-setting-theory spacing-effect "
+              "testing-effect deep-work power-of-small-goals growth-mindset self-efficacy",
+    "people": "psychological-safety reciprocity social-proof foot-in-the-door feedback-done-right "
+              "pratfall-effect ben-franklin-effect first-impressions active-listening weak-ties "
+              "social-loafing groupthink",
+    "business": "customer-retention five-whys two-pizza-team lean-startup progress-principle "
+                "self-determination scarcity-effect decoy-effect",
+    "wellbeing": "gratitude-journal sleep-performance learned-optimism stress-mindset exercise-mind "
+                 "hedonic-adaptation",
+}
+_BY_ID = {tid: cat for cat, ids in CATEGORIES.items() for tid in ids.split()}
+
+SERIES = {
+    "psychology": "Psychology Facts",
+    "money": "पैसे की समझ",
+    "habits": "आदतों का विज्ञान",
+    "people": "लोगों को समझें",
+    "business": "बिज़नेस माइंडसेट",
+    "wellbeing": "मज़बूत मन",
+}
+
+# (afternoon, evening) theme per weekday, Monday first. None = any topic.
+WEEK = [
+    ("psychology", "psychology"),
+    ("money", "business"),
+    ("psychology", "habits"),
+    ("psychology", "psychology"),
+    ("people", "business"),
+    ("habits", "wellbeing"),
+    (None, "habits"),
+]
+
+# 8 hook patterns: shown at the top of the first slide and spoken before the title.
+HOOKS = [
+    "99% लोग यह बात नहीं जानते",            # curiosity
+    "रिसर्च ने यह साबित किया है",             # research
+    "क्या आप भी ऐसा करते हैं?",               # direct question
+    "एक सच्ची रिसर्च की कहानी",              # story start
+    "रुकिए! यह आपके काम की बात है",          # warning
+    "सिर्फ़ 1 मिनट में एक बड़ी सीख",            # number
+    "सफल लोग यह बात जानते हैं",              # contrast
+    "यह वीडियो आपके लिए है",                 # you-focused
+]
+
+BROAD_TAGS = ["#motivation", "#psychology"]
+NICHE_TAGS = ["#hindimotivation", "#मोटिवेशन", "#successmindset", "#businessmindset"]
+
+
+def category(topic):
+    return topic.get("category") or _BY_ID.get(topic["id"], "psychology")
+
+
+def now_ist():
+    return datetime.now(IST)
+
+
+def slot(now=None):
+    """'afternoon' before 5 PM IST, else 'evening'."""
+    return "afternoon" if (now or now_ist()).hour < 17 else "evening"
+
+
+def theme_for(now=None):
+    now = now or now_ist()
+    aft, eve = WEEK[now.weekday()]
+    return aft if slot(now) == "afternoon" else eve
+
+
+def pick_topic(candidates, now=None):
+    """First unposted topic in today's theme, else the first unposted one."""
+    want = theme_for(now)
+    if want:
+        for t in candidates:
+            if category(t) == want:
+                return t
+    return candidates[0]
+
+
+def is_story_slot(now=None):
+    now = now or now_ist()
+    return slot(now) == "evening" or now.weekday() >= 5
+
+
+def style_for(now=None):
+    """Cartoon style on story slots when STORY_STYLE=animation, else STYLE."""
+    base = os.environ.get("STYLE", "slides")
+    story = os.environ.get("STORY_STYLE", "")
+    return story if story and is_story_slot(now) else base
+
+
+def hook(topic, n):
+    return topic.get("hook") or HOOKS[n % len(HOOKS)]
+
+
+def series_title(topic, part):
+    return f"{SERIES[category(topic)]} | भाग {part}"
+
+
+def hashtags(topic):
+    niche = [t for t in topic.get("hashtags", []) if t.lower() not in BROAD_TAGS]
+    tags = BROAD_TAGS + NICHE_TAGS[:1] + niche[:2] + NICHE_TAGS[1:]
+    return list(dict.fromkeys(tags))[:5]
+
+
+def share_text(topic, link):
+    lines = [f"{topic['title']}"]
+    if link:
+        lines.append(link)
+    lines.append("")
+    lines.append("WhatsApp पर भेजने के लिए:")
+    lines.append(f"आज की वीडियो में एक कमाल की psychology बात है: \"{topic['title']}\" "
+                 f"देखकर बताइए कैसी लगी 🙏" + (f"\n{link}" if link else ""))
+    return "\n".join(lines) + "\n"

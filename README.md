@@ -13,7 +13,7 @@ Facebook Page through Meta's official Graph API.
 | `post_facebook.py` | Uploads an MP4 to your Page (`/{page-id}/videos`). |
 | `run_daily.py` | Picks the next unposted topic, makes it, posts it, records it in `state.json`. |
 | `get_page_token.py` | One-time helper to get a long-lived Page token. |
-| `.github/workflows/daily.yml` | Runs it every day at 8:00 PM India time on GitHub (free). |
+| `.github/workflows/daily.yml` | Runs it twice a day, 1:30 PM and 8:30 PM India time, on GitHub (free). |
 
 Content rules: every script names a real study or a proven business practice in
 its source line, and the topics are family-friendly (habits, decisions, teams,
@@ -70,7 +70,7 @@ Daily on Mac/Linux: `crontab -e` → `0 20 * * * cd /path/to/pipeline && python3
    `FB_PAGE_ID` and `FB_PAGE_TOKEN`. Optional variable `PAGE_NAME`
    (shown on each slide).
 3. **Actions → Daily Hindi video → Run workflow** with mode `unpublished` to
-   test. After that it posts every day at 8:00 PM IST.
+   test. After that it posts every day at 1:30 PM and 8:30 PM IST.
 
 ## Video footage backgrounds (optional)
 
@@ -114,3 +114,12 @@ Google's voice. `espeak` works offline but sounds robotic.
 Copy an entry in `content/topics.json`, give it a new `id`, write 5–8 short
 Hindi lines, and fill `source` with the study or practice it is based on. When
 all topics are used, the pipeline starts again from the first one.
+
+## Growth rules (growth.py)
+
+- **Weekday themes:** each day has an afternoon and an evening theme (psychology, money, habits, people, business, wellbeing). The next unposted topic in that theme is used, else the next unposted topic.
+- **Hooks:** 8 opening lines rotate, one per post. A topic can set its own `"hook"`.
+- **Series:** the caption starts with a numbered series title, such as "Psychology Facts | भाग 7".
+- **Hashtags:** 5 per post: #motivation, #psychology, #hindimotivation and 2 from the topic.
+- **Story style:** set the repo variable `STORY_STYLE=animation` to use the cartoon style on evening and weekend-afternoon posts (about 60% of posts).
+- **Share text:** after each public post, `share/latest.txt` holds the Reel link and a WhatsApp message to copy.

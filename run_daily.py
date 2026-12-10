@@ -16,6 +16,7 @@ from pathlib import Path
 from make_video import ROOT, load_env, load_topics, make_video, build_description
 from post_facebook import publish, post_reel, post_story
 from make_video import story_version
+import growth
 
 STATE = ROOT / "state.json"
 
@@ -27,12 +28,13 @@ def load_state():
 
 
 def next_topic(topics, state):
+    """First unposted topic in today's weekday theme (see growth.py)."""
     done = {p["id"] for p in state["posted"] if p.get("published", True)}
-    for t in topics:
-        if t["id"] not in done:
-            return t
-    state["posted"] = []  # all used: start a new cycle
-    return topics[0]
+    left = [t for t in topics if t["id"] not in done]
+    if not left:
+        state["posted"] = []  # all used: start a new cycle
+        left = topics
+    return growth.pick_topic(left)
 
 
 def main():
@@ -55,7 +57,14 @@ def main():
     forced = os.environ.get("TOPIC")
     topic = next((t for t in topics if t["id"] == forced), None) if forced else None
     topic = topic or next_topic(topics, state)
-    print(f"Topic: {topic['id']} | {topic['title']}")
+    # Growth plan: rotate hooks, number each series, story style on story slots.
+    counts = state.setdefault("counts", {})
+    cat = growth.category(topic)
+    topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
+                 _series=growth.series_title(topic, counts.get(cat, 0) + 1))
+    os.environ["STYLE"] = growth.style_for()
+    print(f"Topic: {topic['id']} | {topic['title']} | {topic['_series']} | "
+          f"hook: {topic['_hook']} | style: {os.environ['STYLE']}")
     mp4 = make_video(topic, ROOT / "output",
                      os.environ.get("TTS_ENGINE", "edge"),
                      os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural"))
@@ -86,6 +95,14 @@ def main():
             except Exception as exc:  # a failed story shouldn't undo the reel
                 print(f"Story failed: {exc}")
     print(f"Posted: {record}")
+    if record["published"]:
+        counts["hook"] = counts.get("hook", 0) + 1
+        counts[cat] = counts.get(cat, 0) + 1
+        link = f"https://www.facebook.com/reel/{record['reel_id']}" if record.get("reel_id") else ""
+        share = ROOT / "share" / "latest.txt"
+        share.parent.mkdir(exist_ok=True)
+        share.write_text(growth.share_text(topic, link), encoding="utf-8")
+        print(share.read_text(encoding="utf-8"))
     state["posted"].append(record)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 

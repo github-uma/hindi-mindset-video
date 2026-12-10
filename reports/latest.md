@@ -1,5 +1,7 @@
 # Growth report — 2026-12-10
 
+> ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
+
 Posts scored: 1 · reach 0 · non-follower reach 0 · follows gained 0 · shares 0
 
 ## Top posts

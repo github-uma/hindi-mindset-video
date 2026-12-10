@@ -33,9 +33,13 @@
       }
     }
   },
-  "updated": "2026-12-10T16:05:08.695523+00:00",
+  "updated": "2026-12-10T16:05:53.070755+00:00",
   "warnings": [
-    "basic:  (#100) Tried accessing nonexisting field (reactions)",
-    "insights:  (#100) The value must be a valid insights metric"
+    "fb_reels_total_plays:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
+    "post_impressions_unique:  (#100) The value must be a valid insights metric",
+    "post_video_avg_time_watched:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
+    "post_video_followers:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
+    "post_video_social_actions:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions",
+    "post_video_view_time:  (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions"
   ]
 }

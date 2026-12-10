@@ -50,13 +50,14 @@ def _val(v):
 
 def fetch(video_id):
     m, notes = {}, []
-    try:
-        data = gget(f"{video_id}/video_insights", metric=",".join(METRICS))
-        for item in data.get("data", []):
-            vals = item.get("values") or [{}]
-            m[item["name"]] = _val(vals[-1].get("value"))
-    except Exception as exc:
-        notes.append(f"insights: {exc}")
+    for metric in METRICS:  # one by one, so one unsupported metric doesn't hide the rest
+        try:
+            data = gget(f"{video_id}/video_insights", metric=metric)
+            for item in data.get("data", []):
+                vals = item.get("values") or [{}]
+                m[item["name"]] = _val(vals[-1].get("value"))
+        except Exception as exc:
+            notes.append(f"{metric}: {exc}")
     try:  # people who already like the Page (to estimate non-follower reach)
         data = gget(f"{video_id}/video_insights", metric="total_video_impressions_fan_unique")
         for item in data.get("data", []):
@@ -64,9 +65,9 @@ def fetch(video_id):
     except Exception:
         pass
     try:  # always works with pages_read_engagement
-        data = gget(video_id, fields="comments.summary(true).limit(0),reactions.summary(true).limit(0)")
+        data = gget(video_id, fields="comments.summary(true).limit(0),likes.summary(true).limit(0)")
         m["comments_total"] = data.get("comments", {}).get("summary", {}).get("total_count", 0)
-        m["reactions_total"] = data.get("reactions", {}).get("summary", {}).get("total_count", 0)
+        m["reactions_total"] = data.get("likes", {}).get("summary", {}).get("total_count", 0)
     except Exception as exc:
         notes.append(f"basic: {exc}")
     return m, notes

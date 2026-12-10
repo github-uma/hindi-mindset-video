@@ -2,7 +2,8 @@ name: Daily Hindi video
 
 on:
   schedule:
-    - cron: "30 14 * * *"  # 14:30 UTC = 8:00 PM India time, every day
+    - cron: "30 3 * * *"   # 03:30 UTC = 9:00 AM India time
+    - cron: "30 14 * * *"  # 14:30 UTC = 8:00 PM India time
   workflow_dispatch:
     inputs:
       mode:

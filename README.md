@@ -74,18 +74,20 @@ Daily on Mac/Linux: `crontab -e` → `0 20 * * * cd /path/to/pipeline && python3
 
 ## Video footage backgrounds (optional)
 
-With a free Pexels API key, each line plays over a matching stock video clip
+With a free Pixabay API key, each line plays over a matching stock video clip
 (e.g. "morning routine", "business handshake") instead of a plain colour.
-Pexels footage is free for commercial use, no credit required.
+Pixabay footage is free for commercial use; the post description credits it.
 
-1. Sign up at <https://www.pexels.com/join/>, then request a key at
-   <https://www.pexels.com/api/new/> (instant, free).
-2. Add it as repo secret `PEXELS_API_KEY`.
+1. Sign up / log in at <https://pixabay.com>, then open
+   <https://pixabay.com/api/docs/>. Your key is shown in the "Parameters"
+   section (green text next to `key`).
+2. Add it as repo secret `PIXABAY_API_KEY`. (A Pexels key also works as
+   `PEXELS_API_KEY`.)
 3. Run the workflow in `dry-run` mode and download the sample from the run page.
 4. To use footage in real posts, add repo variable `BACKGROUND` = `video`.
 
 Search terms live in `video_queries` for each topic in `content/topics.json`.
-If Pexels fails for a line, that line falls back to the colour slide.
+If the footage site fails for a line, that line falls back to the colour slide.
 
 ## Voice options
 

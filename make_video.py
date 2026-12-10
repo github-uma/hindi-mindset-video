@@ -219,7 +219,7 @@ def build_description(topic):
     body = "\n".join(topic["lines"])
     return (f"{topic['title']}\n\n{body}\n\n"
             f"स्रोत (Source): {topic['source']}\n\n" + " ".join(topic.get("hashtags", []))
-            + ("\n\nVideo footage: Pexels" if backgrounds.enabled() else ""))
+            + (f"\n\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() else ""))
 
 
 def make_video(topic, out_dir, engine, voice):

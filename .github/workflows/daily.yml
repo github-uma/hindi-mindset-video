@@ -32,6 +32,7 @@ jobs:
           TTS_ENGINE: edge
           TTS_VOICE: hi-IN-MadhurNeural
           PAGE_NAME: ${{ vars.PAGE_NAME }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode || 'post' }}"

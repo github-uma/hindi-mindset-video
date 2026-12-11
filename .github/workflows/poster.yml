@@ -2,7 +2,7 @@ name: Daily quote poster
 
 on:
   schedule:
-    - cron: "30 3 * * *"   # 03:30 UTC = 9:00 AM India time
+    - cron: "35 3 * * *"   # 03:35 UTC = 9:05 AM India time
   workflow_dispatch:
     inputs:
       mode:

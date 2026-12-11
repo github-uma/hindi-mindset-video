@@ -24,6 +24,21 @@
       "published": true,
       "reel_id": "2986653731709921",
       "story_id": "2029494451801324"
+    },
+    {
+      "id": "psychological-safety",
+      "at": "2026-12-11T09:44:01.877648+00:00",
+      "category": "people",
+      "hook": "99% लोग यह बात नहीं जानते",
+      "style": "slides",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1173258438635356",
+      "story_id": "2181645392436470"
     }
-  ]
+  ],
+  "counts": {
+    "hook": 1,
+    "people": 1
+  }
 }

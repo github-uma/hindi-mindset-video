@@ -136,6 +136,12 @@ def style_for(now=None):
     return story if story and is_story_slot(now) else base
 
 
+def mix_for(now=None):
+    """Scheduled posts alternate looks: afternoon = real stock footage,
+    evening = cartoon animation. Returns (STYLE, BACKGROUND)."""
+    return ("animation", "slides") if slot(now) == "evening" else ("slides", "video")
+
+
 def hook(topic, n):
     if topic.get("hook"):
         return topic["hook"]

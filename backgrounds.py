@@ -61,11 +61,20 @@ def fetch_pixabay(query, used_ids, min_seconds=5):
     if not is_safe(query):
         print(f"Skipping unsafe search term: {query}")
         return None
-    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
-        "key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "safesearch": "true",
-        "video_type": "film", "per_page": 20})
-    r.raise_for_status()
-    hits = [h for h in r.json().get("hits", [])
+    params = {"key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "safesearch": "true",
+              "video_type": "film", "per_page": 20}
+    raw = []
+    # Real people on screen first (Pixabay "people" category), then any clip.
+    if os.environ.get("PEOPLE_FIRST", "on") != "off":
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30,
+                         params=dict(params, category="people"))
+        r.raise_for_status()
+        raw = r.json().get("hits", [])
+    if not raw:
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+        r.raise_for_status()
+        raw = r.json().get("hits", [])
+    hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
             and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)

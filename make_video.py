@@ -251,6 +251,9 @@ def make_segment(img, audio, out, bg_video=None):
              "-map", "0:v", "-map", "1:a", *af, *ENC, out])
 
 
+AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
+
+
 def build_description(topic):
     """Caption: hook, short summary, comment question, follow CTA, 3-5 hashtags."""
     tags = growth.hashtags(topic)
@@ -261,7 +264,8 @@ def build_description(topic):
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत (Source): {topic['source']}{credit}\n\n" + " ".join(tags))
+            f"स्रोत (Source): {topic['source']}{credit}\n"
+            f"{AI_NOTE}\n\n" + " ".join(tags))
 
 
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
@@ -375,7 +379,8 @@ def make_video(topic, out_dir, engine, voice):
     listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
     mp4 = out_dir / f"{topic['id']}.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
-         "-c", "copy", "-movflags", "+faststart", str(mp4)])
+         "-c", "copy", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     fit_reel(mp4)
     (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     if not preview_done:

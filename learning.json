@@ -3,14 +3,14 @@
     "2986653731709921": {
       "id": "sunk-cost",
       "at": "2026-12-10T15:25:20.828704+00:00",
-      "score": 10.49,
-      "reach": 1.0,
-      "nonfollower_reach": 1.0,
+      "score": 6.64,
+      "reach": 9.0,
+      "nonfollower_reach": 9.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
-      "reactions": 0.0,
-      "avg_watch_s": 52.2,
+      "reactions": 1.0,
+      "avg_watch_s": 26.4,
       "category": "psychology",
       "hook": null,
       "style": null,
@@ -21,7 +21,7 @@
     "category": {
       "psychology": {
         "n": 1,
-        "avg": 10.49
+        "avg": 6.64
       }
     },
     "hook": {},
@@ -29,12 +29,16 @@
     "slot": {
       "evening": {
         "n": 1,
-        "avg": 10.49
+        "avg": 6.64
       }
     }
   },
-  "updated": "2026-12-10T16:15:12.809713+00:00",
+  "updated": "2026-12-11T05:36:57.722064+00:00",
   "warnings": [
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
-  ]
+  ],
+  "followers": 7,
+  "followers_history": {
+    "2026-12-11": 7
+  }
 }

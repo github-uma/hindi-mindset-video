@@ -35,10 +35,22 @@
       "published": true,
       "reel_id": "1173258438635356",
       "story_id": "2181645392436470"
+    },
+    {
+      "id": "scarcity-effect",
+      "at": "2026-12-11T15:00:19.865772+00:00",
+      "category": "business",
+      "hook": "रिसर्च ने यह साबित किया है",
+      "style": "animation",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2221937511730223",
+      "story_id": "2050661295568416"
     }
   ],
   "counts": {
-    "hook": 1,
-    "people": 1
+    "hook": 2,
+    "people": 1,
+    "business": 1
   }
 }

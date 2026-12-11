@@ -57,7 +57,30 @@ def _download(url, path):
     return str(path)
 
 
-def fetch_pixabay(query, used_ids, min_seconds=5):
+def _pixabay_hits(params):
+    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+    r.raise_for_status()
+    return r.json().get("hits", [])
+
+
+def best_creator(queries):
+    """Pixabay user id whose clips match the most scene queries (same actor/series)."""
+    if provider() != "Pixabay" or not queries:
+        return None
+    from collections import Counter
+    votes = Counter()
+    for q in queries:
+        try:
+            hits = _pixabay_hits({"key": os.environ["PIXABAY_API_KEY"], "q": q[:100],
+                                  "safesearch": "true", "category": "people", "per_page": 50})
+        except Exception:
+            continue
+        for uid in {h["user_id"] for h in hits if is_safe(h.get("tags", ""))}:
+            votes[uid] += 1
+    return votes.most_common(1)[0][0] if votes else None
+
+
+def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
     if not is_safe(query):
         print(f"Skipping unsafe search term: {query}")
         return None
@@ -74,6 +97,14 @@ def fetch_pixabay(query, used_ids, min_seconds=5):
         r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
         r.raise_for_status()
         raw = r.json().get("hits", [])
+    if creator:  # that creator's clips first, keeping the same actor on screen
+        try:
+            more = _pixabay_hits(dict(params, category="people", per_page=50))
+        except Exception:
+            more = []
+        mine = [h for h in more + raw if h.get("user_id") == creator]
+        if mine:
+            raw = mine
     hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
             and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
@@ -93,11 +124,11 @@ def fetch_pixabay(query, used_ids, min_seconds=5):
     return None
 
 
-def fetch(query, used_ids, min_seconds=5):
+def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
     try:
         if provider() == "Pixabay":
-            return fetch_pixabay(query, used_ids, min_seconds)
+            return fetch_pixabay(query, used_ids, min_seconds, creator)
         if provider() == "Pexels":
             return fetch_pexels(query, used_ids, min_seconds)
     except Exception as exc:  # fall back to colour slide for this line

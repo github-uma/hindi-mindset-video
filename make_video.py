@@ -187,6 +187,61 @@ def tts(text, out_base, engine, voice):
         _dead_engines.add(eng)
     raise RuntimeError("All TTS engines failed")
 
+_PUNCT = set(" \t\n।,.?!:;'\"-—()|")
+
+
+def _norm_len(text):
+    return sum(1 for c in text if c not in _PUNCT)
+
+
+async def _edge_narration(text, out, voice, rate, pitch):
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="SentenceBoundary")
+    marks = []
+    with open(out, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "SentenceBoundary":
+                marks.append((chunk["offset"] / 1e7, chunk["text"]))
+    return marks
+
+
+def narrate(lines, tmp, voice):
+    """Read the whole story in ONE voice take (natural flow and intonation, not
+    line-by-line), then cut it per line using the sentence timings. Returns a
+    list of audio files, one per line, or None if it can't be done."""
+    texts = [ln.strip().rstrip("।.!?") + "।" for ln in lines]
+    full = str(tmp / "narration.mp3")
+    rate = os.environ.get("STORY_RATE", "-8%")
+    pitch = os.environ.get("STORY_PITCH", "-2Hz")
+    try:
+        marks = asyncio.run(_edge_narration(" ".join(texts), full, voice, rate, pitch))
+    except Exception as exc:
+        print(f"Narration failed, using line-by-line voice: {exc}", file=sys.stderr)
+        return None
+    if not marks:
+        return None
+    total = duration(full)
+    starts, si, acc = [], 0, 0
+    for t in texts:  # first sentence mark of each line = its start time
+        if si >= len(marks):
+            return None
+        starts.append(marks[si][0] if starts else 0.0)
+        need = _norm_len(t)
+        while si < len(marks) and acc < need * 0.9:
+            acc += _norm_len(marks[si][1])
+            si += 1
+        acc -= need
+    ends = starts[1:] + [total]
+    outs = []
+    for i, (a, b) in enumerate(zip(starts, ends)):
+        o = str(tmp / f"n{i:02d}.wav")
+        run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-ar", "48000", o])
+        outs.append(o)
+    print(f"Narration: one take, {total:.1f}s, line starts {[round(x, 1) for x in starts]}")
+    return outs
+
 
 def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -239,11 +294,11 @@ DEFAULT_SCENES = ["talk", "think", "idea", "grow", "climb", "crowd", "target", "
 HQ_ENC = [x if x != "23" else "18" for x in ENC]
 
 
-def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None):
-    enc = enc or ENC
+def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PAUSE_SEC):
     """One slide: caption image (+ optional moving footage) for the length of the audio."""
-    dur = duration(audio) + PAUSE_SEC
-    af = ["-af", f"apad=pad_dur={PAUSE_SEC}", "-t", f"{dur:.3f}"]
+    enc = enc or ENC
+    dur = duration(audio) + pad
+    af = ["-af", f"apad=pad_dur={pad}", "-t", f"{dur:.3f}"]
     if bg_video:
         # Fill 9:16 frame, slow the clip slightly, darken it, put captions on top.
         vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
@@ -369,7 +424,13 @@ def make_story_video(topic, out_dir, engine, voice):
         else:
             os.environ["PEOPLE_FIRST"] = old
     plain = gradient((15, 15, 25), (40, 40, 60))
+    parts = narrate([sp for _, sp, _ in slides], tmp, voice) if engine == "edge" else None
+    pad = 0.0 if parts else PAUSE_SEC
     segs, t, used_scenes = [], 0.0, set()
+    # Same actor all through: pick the Pixabay creator with the most clips that
+    # match this story's scenes, and use their clips first.
+    creator = backgrounds.best_creator(topic.get("story_scenes") or []) if bg else None
+    print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
         story_text(img, caption, big)
@@ -377,7 +438,7 @@ def make_story_video(topic, out_dir, engine, voice):
             base = plain.copy().convert("RGBA")
             base.alpha_composite(Image.open(img))
             base.convert("RGB").save(img)
-        audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
+        audio = parts[i] if parts else tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
         # "Movie" mode: a scene clip per story line (people, shop, money...) when the
         # topic lists story_scenes; otherwise the one calm clip keeps playing.
@@ -385,12 +446,13 @@ def make_story_video(topic, out_dir, engine, voice):
         scenes = topic.get("story_scenes") or []
         if bg and 0 < i <= len(scenes):
             os.environ["HQ_FOOTAGE"] = "1"
-            scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4)
+            scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4,
+                                      creator=creator)
         if scene:
-            make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC)
+            make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC, pad=pad)
         else:
-            make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC)
-        t += duration(audio) + PAUSE_SEC
+            make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC, pad=pad)
+        t += duration(audio) + pad
         segs.append(seg)
     listfile = tmp / "list.txt"
     listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")

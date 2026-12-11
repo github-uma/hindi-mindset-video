@@ -82,9 +82,12 @@ def fetch_pixabay(query, used_ids, min_seconds=5):
         v = h.get("videos", {})
         # medium is ~1920x1080 and always present; small as backup. Skip 4K "large".
         f = v.get("medium") if v.get("medium", {}).get("url") else v.get("small")
+        # Sharper vertical crop: 4K/2K "large" when HQ_FOOTAGE=1 (story style).
+        if os.environ.get("HQ_FOOTAGE") == "1" and v.get("large", {}).get("url"):
+            f = v["large"]
         if not f or not f.get("url"):
             continue
-        path = _download(f["url"], CACHE / f"pixabay_{h['id']}.mp4")
+        path = _download(f["url"], CACHE / f"pixabay_{h['id']}_{f.get('width', 0)}.mp4")
         used_ids.add(h["id"])
         return path
     return None

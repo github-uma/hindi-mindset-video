@@ -236,21 +236,25 @@ def caption_overlay(title, caption, footer):
 DEFAULT_SCENES = ["talk", "think", "idea", "grow", "climb", "crowd", "target", "coins"]
 
 
-def make_segment(img, audio, out, bg_video=None, bg_offset=0.0):
+HQ_ENC = [x if x != "23" else "18" for x in ENC]
+
+
+def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None):
+    enc = enc or ENC
     """One slide: caption image (+ optional moving footage) for the length of the audio."""
     dur = duration(audio) + PAUSE_SEC
     af = ["-af", f"apad=pad_dur={PAUSE_SEC}", "-t", f"{dur:.3f}"]
     if bg_video:
         # Fill 9:16 frame, slow the clip slightly, darken it, put captions on top.
-        vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
               f"setsar=1,fps=30,eq=brightness=-0.08:saturation=0.9[bg];"
               f"[bg][1:v]overlay=0:0,format=yuv420p[v]")
         run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{bg_offset:.3f}", "-i", bg_video,
              "-loop", "1", "-i", img,
-             "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *af, *ENC, out])
+             "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *af, *enc, out])
     else:
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", img, "-i", audio,
-             "-map", "0:v", "-map", "1:a", *af, *ENC, out])
+             "-map", "0:v", "-map", "1:a", *af, *enc, out])
 
 
 AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
@@ -354,6 +358,7 @@ def make_story_video(topic, out_dir, engine, voice):
     if backgrounds.enabled():
         old = os.environ.get("PEOPLE_FIRST")
         os.environ["PEOPLE_FIRST"] = "off"  # calm scenery, like a phone shot from a window
+        os.environ["HQ_FOOTAGE"] = "1"
         used = set()
         for q in topic.get("story_queries") or random.sample(STORY_QUERIES, len(STORY_QUERIES)):
             bg = backgrounds.fetch(q, used, min_seconds=10)
@@ -374,14 +379,16 @@ def make_story_video(topic, out_dir, engine, voice):
             base.convert("RGB").save(img)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
-        make_segment(img, audio, seg, bg, bg_offset=t)
+        make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC)
         t += duration(audio) + PAUSE_SEC
         segs.append(seg)
     listfile = tmp / "list.txt"
     listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
     mp4 = Path(out_dir) / f"{topic['id']}.mp4"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c", "copy",
-         "-movflags", "+faststart",
+    # Even, clear voice: loudness-normalise the whole track (-14 LUFS, like phone videos).
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c:v", "copy",
+         "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
+         "-ar", "48000", "-movflags", "+faststart",
          "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     fit_reel(mp4)
     (Path(out_dir) / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")

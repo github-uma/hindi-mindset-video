@@ -429,7 +429,8 @@ def make_story_video(topic, out_dir, engine, voice):
     segs, t, used_scenes = [], 0.0, set()
     # Same actor all through: pick the Pixabay creator with the most clips that
     # match this story's scenes, and use their clips first.
-    creator = backgrounds.best_creator(topic.get("story_scenes") or []) if bg else None
+    creator = backgrounds.best_creator(topic.get("story_scenes") or
+                                       topic.get("video_queries") or []) if bg else None
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
@@ -443,7 +444,7 @@ def make_story_video(topic, out_dir, engine, voice):
         # "Movie" mode: a scene clip per story line (people, shop, money...) when the
         # topic lists story_scenes; otherwise the one calm clip keeps playing.
         scene = None
-        scenes = topic.get("story_scenes") or []
+        scenes = topic.get("story_scenes") or topic.get("video_queries") or []
         if bg and 0 < i <= len(scenes):
             os.environ["HQ_FOOTAGE"] = "1"
             scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4,

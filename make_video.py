@@ -264,19 +264,36 @@ def build_description(topic):
             f"स्रोत (Source): {topic['source']}{credit}\n\n" + " ".join(tags))
 
 
+REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
+
+
+def fit_reel(mp4):
+    """Keep a Reel within 90 s by speeding it up slightly if a script runs long."""
+    dur = duration(str(mp4))
+    print(f"Video length: {dur:.1f}s")
+    if dur <= REEL_MAX:
+        return
+    r = dur / REEL_MAX
+    tmp = Path(mp4).with_name(Path(mp4).stem + "_fit.mp4")
+    run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",
+         f"[0:v]setpts=PTS/{r:.4f}[v];[0:a]atempo={r:.4f}[a]", "-map", "[v]", "-map", "[a]",
+         *ENC, "-movflags", "+faststart", str(tmp)])
+    tmp.replace(mp4)
+
+
 def story_version(mp4, limit=59.5):
-    """Stories must be <= 60 s. Speed up slightly (max 1.2x) if needed, else skip."""
+    """Stories must be <= 60 s. Speed up a little (max 1.15x), then keep the
+    first 60 s with a short fade so a longer Reel still makes a Story."""
     dur = duration(str(mp4))
     if dur <= limit:
         return mp4
-    r = dur / limit
-    if r > 1.2:
-        print(f"Video is {dur:.0f}s, too long for a Story; skipping Story.")
-        return None
+    r = min(dur / limit, 1.15)
     out = Path(mp4).with_name(Path(mp4).stem + "_story.mp4")
+    fade = limit - 1.0
     run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",
-         f"[0:v]setpts=PTS/{r:.4f}[v];[0:a]atempo={r:.4f}[a]", "-map", "[v]", "-map", "[a]",
-         *ENC, str(out)])
+         f"[0:v]setpts=PTS/{r:.4f},fade=t=out:st={fade}:d=1[v];"
+         f"[0:a]atempo={r:.4f},afade=t=out:st={fade}:d=1[a]", "-map", "[v]", "-map", "[a]",
+         "-t", str(limit), *ENC, str(out)])
     return out
 
 
@@ -314,6 +331,9 @@ def make_video(topic, out_dir, engine, voice):
     hook_line = topic.get("_hook") or "क्या आप जानते हैं?"
     slides = [(topic["title"], f"{hook_line}। {topic['title']}" if topic.get("_hook") else topic["title"], True)]
     slides += [(line, line, False) for line in topic["lines"]]
+    # Recap slide: repeats the key lesson so each Reel lands at about 50-75 seconds.
+    recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
+    slides.append((recap, recap, True))
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
         " और रोज़ ऐसे वीडियो के लिए पेज को फ़ॉलो कीजिए।"
     slides.append((outro, outro + "\n", False))
@@ -356,6 +376,7 @@ def make_video(topic, out_dir, engine, voice):
     mp4 = out_dir / f"{topic['id']}.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
          "-c", "copy", "-movflags", "+faststart", str(mp4)])
+    fit_reel(mp4)
     (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     if not preview_done:
         shutil.copy(tmp / "s01.png", out_dir / f"{topic['id']}_preview.png")

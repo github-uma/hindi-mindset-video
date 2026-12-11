@@ -123,3 +123,8 @@ all topics are used, the pipeline starts again from the first one.
 - **Hashtags:** 5 per post: #motivation, #psychology, #hindimotivation and 2 from the topic.
 - **Story style:** set the repo variable `STORY_STYLE=animation` to use the cartoon style on evening and weekend-afternoon posts (about 60% of posts).
 - **Share text:** after each public post, `share/latest.txt` holds the Reel link and a WhatsApp message to copy.
+
+## Video length and look (Dec 2026)
+- Each video ends with a recap slide ("याद रखिए: ..."), so Reels run about 50-75 s. Anything over 89 s is sped up slightly to fit Facebook's 90 s Reel limit.
+- Stories: videos over 60 s are sped up a little (max 1.15x) and the first 60 s is kept, with a short fade.
+- Scheduled posts alternate looks: afternoon = real Pixabay footage, evening = cartoon animation. Set repo variable `MIX=off` to go back to the old `STYLE`/`BACKGROUND`/`STORY_STYLE` settings (the workflow must pass `MIX` through for that).

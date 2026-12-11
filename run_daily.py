@@ -62,7 +62,11 @@ def main():
     cat = growth.category(topic)
     topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
                  _series=growth.series_title(topic, counts.get(cat, 0) + 1))
-    os.environ["STYLE"] = growth.style_for()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and os.environ.get("MIX", "on") != "off":
+        # Real footage in the afternoon, cartoon in the evening (set MIX=off to stop).
+        os.environ["STYLE"], os.environ["BACKGROUND"] = growth.mix_for()
+    else:
+        os.environ["STYLE"] = growth.style_for()
     print(f"Topic: {topic['id']} | {topic['title']} | {topic['_series']} | "
           f"hook: {topic['_hook']} | style: {os.environ['STYLE']}")
     mp4 = make_video(topic, ROOT / "output",

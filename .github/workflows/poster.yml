@@ -1,8 +1,7 @@
 name: Daily quote poster
 
 on:
-  schedule:
-    - cron: "35 3 * * *"   # 03:35 UTC = 9:05 AM India time
+  # Timed posting moved to schedule-ahead.yml (Facebook publishes on the minute).
   workflow_dispatch:
     inputs:
       mode:

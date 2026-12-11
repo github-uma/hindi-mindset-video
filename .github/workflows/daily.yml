@@ -1,10 +1,7 @@
 name: Daily Hindi video
 
 on:
-  schedule:
-    - cron: "35 2 * * *"   # 02:35 UTC = 8:05 AM India time
-    - cron: "5 8 * * *"    # 08:05 UTC = 1:35 PM India time
-    - cron: "5 15 * * *"   # 15:05 UTC = 8:35 PM India time
+  # Timed posting moved to schedule-ahead.yml (Facebook publishes on the minute).
   workflow_dispatch:
     inputs:
       mode:

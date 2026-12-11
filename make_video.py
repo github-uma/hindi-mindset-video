@@ -369,7 +369,7 @@ def make_story_video(topic, out_dir, engine, voice):
         else:
             os.environ["PEOPLE_FIRST"] = old
     plain = gradient((15, 15, 25), (40, 40, 60))
-    segs, t = [], 0.0
+    segs, t, used_scenes = [], 0.0, set()
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
         story_text(img, caption, big)
@@ -379,7 +379,17 @@ def make_story_video(topic, out_dir, engine, voice):
             base.convert("RGB").save(img)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
-        make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC)
+        # "Movie" mode: a scene clip per story line (people, shop, money...) when the
+        # topic lists story_scenes; otherwise the one calm clip keeps playing.
+        scene = None
+        scenes = topic.get("story_scenes") or []
+        if bg and 0 < i <= len(scenes):
+            os.environ["HQ_FOOTAGE"] = "1"
+            scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4)
+        if scene:
+            make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC)
+        else:
+            make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC)
         t += duration(audio) + PAUSE_SEC
         segs.append(seg)
     listfile = tmp / "list.txt"

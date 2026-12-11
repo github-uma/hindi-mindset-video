@@ -57,15 +57,55 @@ def _download(url, path):
     return str(path)
 
 
-def fetch_pixabay(query, used_ids, min_seconds=5):
+def _pixabay_hits(params):
+    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+    r.raise_for_status()
+    return r.json().get("hits", [])
+
+
+def best_creator(queries):
+    """Pixabay user id whose clips match the most scene queries (same actor/series)."""
+    if provider() != "Pixabay" or not queries:
+        return None
+    from collections import Counter
+    votes = Counter()
+    for q in queries:
+        try:
+            hits = _pixabay_hits({"key": os.environ["PIXABAY_API_KEY"], "q": q[:100],
+                                  "safesearch": "true", "category": "people", "per_page": 50})
+        except Exception:
+            continue
+        for uid in {h["user_id"] for h in hits if is_safe(h.get("tags", ""))}:
+            votes[uid] += 1
+    return votes.most_common(1)[0][0] if votes else None
+
+
+def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
     if not is_safe(query):
         print(f"Skipping unsafe search term: {query}")
         return None
-    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
-        "key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "safesearch": "true",
-        "video_type": "film", "per_page": 20})
-    r.raise_for_status()
-    hits = [h for h in r.json().get("hits", [])
+    params = {"key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "safesearch": "true",
+              "video_type": "film", "per_page": 20}
+    raw = []
+    # Real people on screen first (Pixabay "people" category), then any clip.
+    if os.environ.get("PEOPLE_FIRST", "on") != "off":
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30,
+                         params=dict(params, category="people"))
+        r.raise_for_status()
+        raw = r.json().get("hits", [])
+    if not raw:
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+        r.raise_for_status()
+        raw = r.json().get("hits", [])
+    if creator:  # that creator's clips first, keeping the same actor on screen
+        try:
+            more = _pixabay_hits(dict(params, category="people", per_page=50))
+        except Exception:
+            more = []
+        mine = [h for h in more + raw if h.get("user_id") == creator]
+        if mine:
+            raw = mine
+    hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
             and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)
@@ -73,19 +113,22 @@ def fetch_pixabay(query, used_ids, min_seconds=5):
         v = h.get("videos", {})
         # medium is ~1920x1080 and always present; small as backup. Skip 4K "large".
         f = v.get("medium") if v.get("medium", {}).get("url") else v.get("small")
+        # Sharper vertical crop: 4K/2K "large" when HQ_FOOTAGE=1 (story style).
+        if os.environ.get("HQ_FOOTAGE") == "1" and v.get("large", {}).get("url"):
+            f = v["large"]
         if not f or not f.get("url"):
             continue
-        path = _download(f["url"], CACHE / f"pixabay_{h['id']}.mp4")
+        path = _download(f["url"], CACHE / f"pixabay_{h['id']}_{f.get('width', 0)}.mp4")
         used_ids.add(h["id"])
         return path
     return None
 
 
-def fetch(query, used_ids, min_seconds=5):
+def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
     try:
         if provider() == "Pixabay":
-            return fetch_pixabay(query, used_ids, min_seconds)
+            return fetch_pixabay(query, used_ids, min_seconds, creator)
         if provider() == "Pexels":
             return fetch_pexels(query, used_ids, min_seconds)
     except Exception as exc:  # fall back to colour slide for this line

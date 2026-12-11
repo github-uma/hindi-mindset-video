@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -186,6 +187,61 @@ def tts(text, out_base, engine, voice):
         _dead_engines.add(eng)
     raise RuntimeError("All TTS engines failed")
 
+_PUNCT = set(" \t\n।,.?!:;'\"-—()|")
+
+
+def _norm_len(text):
+    return sum(1 for c in text if c not in _PUNCT)
+
+
+async def _edge_narration(text, out, voice, rate, pitch):
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="SentenceBoundary")
+    marks = []
+    with open(out, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "SentenceBoundary":
+                marks.append((chunk["offset"] / 1e7, chunk["text"]))
+    return marks
+
+
+def narrate(lines, tmp, voice):
+    """Read the whole story in ONE voice take (natural flow and intonation, not
+    line-by-line), then cut it per line using the sentence timings. Returns a
+    list of audio files, one per line, or None if it can't be done."""
+    texts = [ln.strip().rstrip("।.!?") + "।" for ln in lines]
+    full = str(tmp / "narration.mp3")
+    rate = os.environ.get("STORY_RATE", "-8%")
+    pitch = os.environ.get("STORY_PITCH", "-2Hz")
+    try:
+        marks = asyncio.run(_edge_narration(" ".join(texts), full, voice, rate, pitch))
+    except Exception as exc:
+        print(f"Narration failed, using line-by-line voice: {exc}", file=sys.stderr)
+        return None
+    if not marks:
+        return None
+    total = duration(full)
+    starts, si, acc = [], 0, 0
+    for t in texts:  # first sentence mark of each line = its start time
+        if si >= len(marks):
+            return None
+        starts.append(marks[si][0] if starts else 0.0)
+        need = _norm_len(t)
+        while si < len(marks) and acc < need * 0.9:
+            acc += _norm_len(marks[si][1])
+            si += 1
+        acc -= need
+    ends = starts[1:] + [total]
+    outs = []
+    for i, (a, b) in enumerate(zip(starts, ends)):
+        o = str(tmp / f"n{i:02d}.wav")
+        run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-ar", "48000", o])
+        outs.append(o)
+    print(f"Narration: one take, {total:.1f}s, line starts {[round(x, 1) for x in starts]}")
+    return outs
+
 
 def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -235,20 +291,28 @@ def caption_overlay(title, caption, footer):
 DEFAULT_SCENES = ["talk", "think", "idea", "grow", "climb", "crowd", "target", "coins"]
 
 
-def make_segment(img, audio, out, bg_video=None):
+HQ_ENC = [x if x != "23" else "18" for x in ENC]
+
+
+def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PAUSE_SEC):
     """One slide: caption image (+ optional moving footage) for the length of the audio."""
-    dur = duration(audio) + PAUSE_SEC
-    af = ["-af", f"apad=pad_dur={PAUSE_SEC}", "-t", f"{dur:.3f}"]
+    enc = enc or ENC
+    dur = duration(audio) + pad
+    af = ["-af", f"apad=pad_dur={pad}", "-t", f"{dur:.3f}"]
     if bg_video:
         # Fill 9:16 frame, slow the clip slightly, darken it, put captions on top.
-        vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
               f"setsar=1,fps=30,eq=brightness=-0.08:saturation=0.9[bg];"
               f"[bg][1:v]overlay=0:0,format=yuv420p[v]")
-        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", bg_video, "-loop", "1", "-i", img,
-             "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *af, *ENC, out])
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{bg_offset:.3f}", "-i", bg_video,
+             "-loop", "1", "-i", img,
+             "-i", audio, "-filter_complex", vf, "-map", "[v]", "-map", "2:a", *af, *enc, out])
     else:
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", img, "-i", audio,
-             "-map", "0:v", "-map", "1:a", *af, *ENC, out])
+             "-map", "0:v", "-map", "1:a", *af, *enc, out])
+
+
+AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
 
 
 def build_description(topic):
@@ -261,7 +325,8 @@ def build_description(topic):
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत (Source): {topic['source']}{credit}\n\n" + " ".join(tags))
+            f"स्रोत (Source): {topic['source']}{credit}\n"
+            f"{AI_NOTE}\n\n" + " ".join(tags))
 
 
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
@@ -309,8 +374,108 @@ def check_script_safe(topic):
         raise ValueError(f"Topic {topic['id']} failed the family-friendly check: {hits}")
 
 
+STORY_QUERIES = ["window city evening", "balcony sunset", "rain window", "sunset clouds",
+                 "evening street lights", "tea cup window"]
+
+
+def story_text(path, text, big=False):
+    """Plain white words over the footage, no box: the 'phone story' look."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    size = 88 if big else 66
+    f = font(size)
+    lines = []
+    for part in text.split("\n"):
+        lines += wrap(d, part, f, W - 160)
+    lh = int(size * 1.4)
+    y0 = int(H * 0.30) - (len(lines) * lh) // 2
+    for i, ln in enumerate(lines):
+        y = y0 + i * lh + lh // 2
+        d.text((W // 2 + 4, y + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
+        d.text((W // 2, y), ln, font=f, fill="white", anchor="mm", stroke_width=2,
+               stroke_fill=(0, 0, 0))
+    img.save(path)
+
+
+def make_story_video(topic, out_dir, engine, voice):
+    """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
+    card, then the story told line by line in plain white text with voiceover.
+    Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
+    tmp = Path(tempfile.mkdtemp(prefix="hs_"))
+    part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
+    lines = topic.get("story") or topic["lines"]
+    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
+        " अगला भाग देखने के लिए पेज को फ़ॉलो कीजिए।"
+    recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
+    slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
+    slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
+    bg = None
+    if backgrounds.enabled():
+        old = os.environ.get("PEOPLE_FIRST")
+        os.environ["PEOPLE_FIRST"] = "off"  # calm scenery, like a phone shot from a window
+        os.environ["HQ_FOOTAGE"] = "1"
+        used = set()
+        for q in topic.get("story_queries") or random.sample(STORY_QUERIES, len(STORY_QUERIES)):
+            bg = backgrounds.fetch(q, used, min_seconds=10)
+            if bg:
+                break
+        if old is None:
+            os.environ.pop("PEOPLE_FIRST", None)
+        else:
+            os.environ["PEOPLE_FIRST"] = old
+    plain = gradient((15, 15, 25), (40, 40, 60))
+    parts = narrate([sp for _, sp, _ in slides], tmp, voice) if engine == "edge" else None
+    pad = 0.0 if parts else PAUSE_SEC
+    segs, t, used_scenes = [], 0.0, set()
+    # Same actor all through: pick the Pixabay creator with the most clips that
+    # match this story's scenes, and use their clips first.
+    creator = backgrounds.best_creator(topic.get("story_scenes") or
+                                       topic.get("video_queries") or []) if bg else None
+    print(f"Story creator: {creator}")
+    for i, (caption, speech, big) in enumerate(slides):
+        img = str(tmp / f"s{i:02d}.png")
+        story_text(img, caption, big)
+        if not bg:
+            base = plain.copy().convert("RGBA")
+            base.alpha_composite(Image.open(img))
+            base.convert("RGB").save(img)
+        audio = parts[i] if parts else tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
+        seg = str(tmp / f"seg{i:02d}.mp4")
+        # "Movie" mode: a scene clip per story line (people, shop, money...) when the
+        # topic lists story_scenes; otherwise the one calm clip keeps playing.
+        scene = None
+        scenes = topic.get("story_scenes") or topic.get("video_queries") or []
+        if bg and 0 < i <= len(scenes):
+            os.environ["HQ_FOOTAGE"] = "1"
+            scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4,
+                                      creator=creator)
+        if scene:
+            make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC, pad=pad)
+        else:
+            make_segment(img, audio, seg, bg, bg_offset=t, enc=HQ_ENC, pad=pad)
+        t += duration(audio) + pad
+        segs.append(seg)
+    listfile = tmp / "list.txt"
+    listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
+    mp4 = Path(out_dir) / f"{topic['id']}.mp4"
+    # Even, clear voice: loudness-normalise the whole track (-14 LUFS, like phone videos).
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c:v", "copy",
+         "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
+         "-ar", "48000", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
+    fit_reel(mp4)
+    (Path(out_dir) / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
+    run(["ffmpeg", "-y", "-ss", "4", "-i", str(mp4), "-frames:v", "1",
+         str(Path(out_dir) / f"{topic['id']}_preview.png")])
+    shutil.rmtree(tmp, ignore_errors=True)
+    return mp4
+
+
 def make_video(topic, out_dir, engine, voice):
     check_script_safe(topic)
+    if os.environ.get("STYLE") == "story":
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        return make_story_video(topic, out_dir, engine, voice)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="hv_"))
@@ -375,7 +540,8 @@ def make_video(topic, out_dir, engine, voice):
     listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
     mp4 = out_dir / f"{topic['id']}.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
-         "-c", "copy", "-movflags", "+faststart", str(mp4)])
+         "-c", "copy", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     fit_reel(mp4)
     (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     if not preview_done:

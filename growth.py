@@ -78,14 +78,15 @@ def now_ist():
 
 
 def slot(now=None):
-    """'afternoon' before 5 PM IST, else 'evening'."""
-    return "afternoon" if (now or now_ist()).hour < 17 else "evening"
+    """'morning' before noon IST, 'afternoon' before 5 PM, else 'evening'."""
+    h = (now or now_ist()).hour
+    return "morning" if h < 12 else "afternoon" if h < 17 else "evening"
 
 
 def theme_for(now=None):
     now = now or now_ist()
     aft, eve = WEEK[now.weekday()]
-    return aft if slot(now) == "afternoon" else eve
+    return eve if slot(now) == "evening" else aft
 
 
 MIN_LEARN = 6  # scored posts needed before learning takes over
@@ -138,7 +139,14 @@ def style_for(now=None):
 
 def mix_for(now=None):
     """Scheduled posts alternate looks: afternoon = real stock footage,
-    evening = cartoon animation. Returns (STYLE, BACKGROUND)."""
+    evening = cartoon animation (MIX_MODE=classic). Returns (STYLE, BACKGROUND)."""
+    now = now or now_ist()
+    if os.environ.get("MIX_MODE", "story") == "story":
+        # Viewers liked the movie-style story most: use it for every slot, with a
+        # cartoon on weekend afternoons for variety.
+        if slot(now) == "afternoon" and now.weekday() >= 5:
+            return ("animation", "slides")
+        return ("story", "video")
     return ("animation", "slides") if slot(now) == "evening" else ("slides", "video")
 
 

@@ -88,6 +88,9 @@ def main():
         if "reel" in formats:
             r = post_reel(str(mp4), desc)
             record["reel_id"] = r.get("video_id")
+            if record["reel_id"]:
+                from post_facebook import mark_ai
+                record["ai_label"] = mark_ai(record["reel_id"])
             print(f"Reel posted: {r}")
         if "video" in formats:
             record["video_id"] = publish(str(mp4), topic["title"], desc).get("id")

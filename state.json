@@ -46,11 +46,23 @@
       "published": true,
       "reel_id": "2221937511730223",
       "story_id": "2050661295568416"
+    },
+    {
+      "id": "active-listening",
+      "at": "2026-12-11T16:59:29.174314+00:00",
+      "category": "people",
+      "hook": "क्या आप भी ऐसा करते हैं?",
+      "style": "slides",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1695749795531746",
+      "ai_label": true,
+      "story_id": "1966343201410522"
     }
   ],
   "counts": {
-    "hook": 2,
-    "people": 1,
+    "hook": 3,
+    "people": 2,
     "business": 1
   }
 }

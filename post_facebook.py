@@ -89,6 +89,20 @@ def post_reel(video, description):
                     {"video_state": "PUBLISHED", "description": description})
 
 
+def mark_ai(object_id):
+    """Best effort: set Meta's AI-content flag (is_ai_generated, Graph API v27+).
+    The caption always carries an AI note too, so a failure here is harmless."""
+    try:
+        r = requests.post(f"https://graph.facebook.com/{os.environ.get('FB_AI_API_VERSION', 'v27.0')}/{object_id}",
+                          data={"is_ai_generated": "true",
+                                "access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+        print(f"AI label for {object_id}: {r.status_code} {r.text[:200]}")
+        return r.ok
+    except Exception as exc:
+        print(f"AI label for {object_id} failed: {exc}")
+        return False
+
+
 def post_story(video):
     """Page Story (24 h). Max 60 s, needs its own upload."""
     return _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_stories", video, {})

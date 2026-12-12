@@ -3,17 +3,49 @@
     "2986653731709921": {
       "id": "sunk-cost",
       "at": "2026-12-10T15:25:20.828704+00:00",
-      "score": 6.64,
-      "reach": 9.0,
-      "nonfollower_reach": 9.0,
+      "score": 6.65,
+      "reach": 17.0,
+      "nonfollower_reach": 17.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 1.0,
-      "avg_watch_s": 26.4,
+      "avg_watch_s": 24.8,
       "category": "psychology",
       "hook": null,
       "style": null,
+      "slot": "evening"
+    },
+    "1173258438635356": {
+      "id": "psychological-safety",
+      "at": "2026-12-11T09:44:01.877648+00:00",
+      "score": 6.21,
+      "reach": 8.0,
+      "nonfollower_reach": 8.0,
+      "follows": 0.0,
+      "shares": 1.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 9.4,
+      "category": "people",
+      "hook": "99% लोग यह बात नहीं जानते",
+      "style": "slides",
+      "slot": "afternoon"
+    },
+    "2221937511730223": {
+      "id": "scarcity-effect",
+      "at": "2026-12-11T15:00:19.865772+00:00",
+      "score": 3.66,
+      "reach": 8.0,
+      "nonfollower_reach": 8.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 16.7,
+      "category": "business",
+      "hook": "रिसर्च ने यह साबित किया है",
+      "style": "animation",
       "slot": "evening"
     }
   },
@@ -21,24 +53,57 @@
     "category": {
       "psychology": {
         "n": 1,
-        "avg": 6.64
+        "avg": 6.65
+      },
+      "people": {
+        "n": 1,
+        "avg": 6.21
+      },
+      "business": {
+        "n": 1,
+        "avg": 3.66
       }
     },
-    "hook": {},
-    "style": {},
+    "hook": {
+      "99% लोग यह बात नहीं जानते": {
+        "n": 1,
+        "avg": 6.21
+      },
+      "रिसर्च ने यह साबित किया है": {
+        "n": 1,
+        "avg": 3.66
+      }
+    },
+    "style": {
+      "slides": {
+        "n": 1,
+        "avg": 6.21
+      },
+      "animation": {
+        "n": 1,
+        "avg": 3.66
+      }
+    },
     "slot": {
       "evening": {
+        "n": 2,
+        "avg": 5.16
+      },
+      "afternoon": {
         "n": 1,
-        "avg": 6.64
+        "avg": 6.21
       }
     }
   },
-  "updated": "2026-12-11T05:36:57.722064+00:00",
+  "updated": "2026-12-12T04:09:36.953346+00:00",
   "warnings": [
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 7,
   "followers_history": {
-    "2026-12-11": 7
-  }
+    "2026-12-11": 7,
+    "2026-12-12": 7
+  },
+  "cards": {},
+  "card_stats": {}
 }

@@ -2,6 +2,10 @@
 
 **Page followers: 7**
 
+**Different people who saw the Page each day** (the number that must grow first):
+
+12-06: 4 seen, +0 follows · 12-07: 4 seen, +0 follows · 12-08: 4 seen, +1 follows · 12-09: 3 seen, +0 follows · 12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows
+
 Posts scored: 4 · reach 40 · non-follower reach 40 · follows gained 0 · shares 2
 
 ## Top posts

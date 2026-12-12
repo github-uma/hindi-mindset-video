@@ -96,18 +96,6 @@
       "reel_id": "1519349906806234"
     },
     {
-      "id": "deliberate-practice",
-      "at": "2026-12-13T02:35:00+00:00",
-      "slot_time": "2026-12-13T08:05:00+05:30",
-      "scheduled": true,
-      "category": "habits",
-      "hook": "रिसर्च ने यह साबित किया है",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1751061533399456"
-    },
-    {
       "id": "anchoring-negotiation",
       "at": "2026-12-13T08:05:00+00:00",
       "slot_time": "2026-12-13T13:35:00+05:30",
@@ -132,18 +120,6 @@
       "reel_id": "1860983305139925"
     },
     {
-      "id": "pygmalion-effect",
-      "at": "2026-12-14T02:35:00+00:00",
-      "slot_time": "2026-12-14T08:05:00+05:30",
-      "scheduled": true,
-      "category": "psychology",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1210083488364604"
-    },
-    {
       "id": "sunk-cost",
       "at": "2026-12-12T04:35:04.022006+00:00",
       "published": true,
@@ -164,15 +140,27 @@
       "category": "psychology",
       "slot": "morning",
       "manual": true
+    },
+    {
+      "id": "pygmalion-effect",
+      "at": "2026-12-14T08:05:00+00:00",
+      "slot_time": "2026-12-14T13:35:00+05:30",
+      "scheduled": true,
+      "category": "psychology",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1218968297308565"
     }
   ],
   "counts": {
-    "hook": 21,
+    "hook": 22,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
     "money": 3,
-    "psychology": 2
+    "psychology": 3
   }
 }

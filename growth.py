@@ -141,6 +141,15 @@ def mix_for(now=None):
     """Scheduled posts alternate looks: afternoon = real stock footage,
     evening = cartoon animation (MIX_MODE=classic). Returns (STYLE, BACKGROUND)."""
     now = now or now_ist()
+    looks = {"story": ("story", "video"), "animation": ("animation", "slides")}
+    stats = learned_stats("style")
+    if os.environ.get("MIX_MODE", "story") == "story" and stats:
+        # Once the analyser has scores, let results decide the look (bandit:
+        # mostly the winner, sometimes the other one so it keeps learning).
+        import random
+        from analyze import ucb_pick
+        if random.random() < 0.8:
+            return looks[ucb_pick(list(looks), stats)]
     if os.environ.get("MIX_MODE", "story") == "story":
         # Viewers liked the movie-style story most: use it for every slot, with a
         # cartoon on weekend afternoons for variety.

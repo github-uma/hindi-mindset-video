@@ -122,6 +122,47 @@ def ucb_pick(options, stats, explore=1.0):
     return max(options, key=val)
 
 
+def score_cards(learn, now, notes_all):
+    """Photo cards (truth / rule / explainer): score each one 12h+ after it went
+    live, so poster.py can post more of the type that works best."""
+    f = ROOT / "poster_state.json"
+    if not f.exists():
+        return
+    cards = learn.setdefault("cards", {})
+    for h in json.loads(f.read_text(encoding="utf-8")).get("history", []):
+        if not h.get("id"):
+            continue
+        age = now - datetime.fromisoformat(h["at"])
+        if age < timedelta(hours=12) or age > timedelta(days=30):
+            continue
+        m = {}
+        try:
+            d = gget(h["id"], fields="comments.summary(true).limit(0),likes.summary(true).limit(0)")
+            m["comments"] = d.get("comments", {}).get("summary", {}).get("total_count", 0)
+            m["reactions"] = d.get("likes", {}).get("summary", {}).get("total_count", 0)
+        except Exception as exc:
+            notes_all.add(f"card {h['id']}: {str(exc)[:80]}")
+            continue
+        try:  # shares + reach live on the feed post, if we know it
+            d = gget(h["id"], fields="page_story_id")
+            sid = d.get("page_story_id")
+            if sid:
+                m["shares"] = gget(sid, fields="shares").get("shares", {}).get("count", 0)
+                ins = gget(f"{sid}/insights", metric="post_impressions_unique")
+                for item in ins.get("data", []):
+                    m["reach"] = _val((item.get("values") or [{}])[-1].get("value"))
+        except Exception:
+            pass
+        sc = round(4 * float(m.get("shares", 0)) + 2 * float(m.get("comments", 0))
+                   + float(m.get("reactions", 0)) + float(m.get("reach", 0)) / 100, 2)
+        cards[h["id"]] = {"kind": h["kind"], "at": h["at"], "score": sc, **m}
+    stats = defaultdict(lambda: [0, 0.0])
+    for c in cards.values():
+        stats[c["kind"]][0] += 1
+        stats[c["kind"]][1] += c["score"]
+    learn["card_stats"] = {k: {"n": n, "avg": round(t / n, 2)} for k, (n, t) in stats.items()}
+
+
 def main():
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"posted": []}
     learn = json.loads(LEARN.read_text(encoding="utf-8")) if LEARN.exists() else {"posts": {}}
@@ -145,6 +186,7 @@ def main():
                 "slot": rec.get("slot") or growth.slot(when)}
         learn["posts"][vid] = {"id": rec["id"], "at": rec["at"], "score": sc, **parts, **dims}
     learn["stats"] = summarise(learn["posts"])
+    score_cards(learn, now, notes_all)
     try:  # total Page followers, tracked over time (the goal is measured in this)
         page = gget(os.environ.get("FB_PAGE_ID") or "me", fields="followers_count,fan_count")
         n = page.get("followers_count") or page.get("fan_count")
@@ -187,9 +229,15 @@ def write_report(learn):
             continue
         ranked = sorted(st.items(), key=lambda kv: -kv[1]["avg"])
         out += [f"## By {d}", ""] + [f"- {k}: avg {v['avg']} over {v['n']} posts" for k, v in ranked] + [""]
+    if learn.get("card_stats"):
+        out += ["## Photo cards by type", ""] + [f"- {k}: avg {v['avg']} over {v['n']} posts"
+                                                 for k, v in sorted(learn["card_stats"].items(),
+                                                                    key=lambda kv: -kv[1]["avg"])] + [""]
     out += ["## What the pipeline does with this", "",
             "- Picks the next topic **category** and **hook** mostly from the best-scoring ones,",
             "  while still trying less-used ones now and then (bandit with exploration).",
+            "- Picks the video look (real-footage story vs cartoon) and the photo card type",
+            "  (life truth / if-then rule / science explainer) the same way.",
             "- Style and time slot results are shown above; change the repo variables",
             "  `STYLE` / `STORY_STYLE` if one clearly wins."]
     REPORT.write_text("\n".join(out) + "\n", encoding="utf-8")

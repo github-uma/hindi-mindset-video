@@ -130,16 +130,9 @@ def redo_videos(now, ahead_h):
 def schedule_poster(slot_time):
     import requests
     import poster
-    from make_video import HINDI_BLOCKED
     from post_facebook import api_version, check
-    quotes = json.loads((poster.ROOT / "content" / "quotes.json").read_text(encoding="utf-8"))
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
-    idx = st.get("next", 0) % len(quotes)
-    q = quotes[idx]
-    if any(w in q["text"] for w in HINDI_BLOCKED):
-        st["next"] = idx + 1
-        poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
-        return
+    q, idx = poster.next_card(st)
     out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d}.jpg"
     out.parent.mkdir(exist_ok=True)
     poster.make_poster(q, idx, out)
@@ -149,14 +142,13 @@ def schedule_poster(slot_time):
             "access_token": os.environ["FB_PAGE_TOKEN"], "message": poster.caption(q),
             "published": "false", "scheduled_publish_time": str(int(slot_time.timestamp()))},
             files={"source": ("poster.jpg", f, "image/jpeg")}, timeout=120))
-    print(f"[{slot_time:%a %d %b %H:%M} IST] poster {idx} scheduled: {res}", flush=True)
+    print(f"[{slot_time:%a %d %b %H:%M} IST] {q['kind']} card scheduled: {res}", flush=True)
     from PIL import Image
     (poster.ROOT / "share").mkdir(exist_ok=True)
     Image.open(out).save(poster.ROOT / "share" / "latest_poster.jpg", quality=80)
-    st["next"] = idx + 1
+    poster.record_card(st, q, res.get("post_id") or res.get("id"), slot_time.isoformat())
     st.setdefault("scheduled", []).append(slot_time.isoformat())
     st["scheduled"] = st["scheduled"][-60:]
-    st["last"] = {"index": idx, "id": res.get("id"), "at": slot_time.isoformat()}
     poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

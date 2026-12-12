@@ -30,7 +30,32 @@ PALETTES = [
 CTA = "रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें"
 
 
+CARD_TYPES = ["truth", "rule", "explainer"]
+QUESTION = {"rule": "आप इसे आज कैसे अपनाएँगे? कमेंट में लिखिए 👇",
+            "explainer": "क्या आपने भी ऐसा महसूस किया है? कमेंट में बताइए 👇"}
+
+
+def _latin_font(size):
+    from PIL import ImageFont
+    for f in ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return font(size)
+
+
+def _fit(d, parts, width, start, floor, room):
+    size = start
+    while True:
+        f = font(size)
+        lines = [ln for part in parts for ln in wrap(d, part, f, width)]
+        if len(lines) * size * 1.5 < room or size <= floor:
+            return f, size, lines
+        size -= 4
+
+
 def make_poster(q, idx, out):
+    """q: {"text", optional "author"/"heading"/"sub"/"source"/"question"/"kind"}."""
     a, b = PALETTES[idx % len(PALETTES)]
     img = Image.new("RGB", (PW, PH))
     d = ImageDraw.Draw(img)
@@ -46,26 +71,46 @@ def make_poster(q, idx, out):
     dd.rounded_rectangle((60, 170, PW - 60, PH - 230), 50, fill=(0, 0, 0, 90))
     img = Image.alpha_composite(img.convert("RGBA"), deco)
     d = ImageDraw.Draw(img)
-    label = "जीवन का सच" if idx % 2 else "आज की प्रेरणा"
+    kind = q.get("kind", "truth")
+    label = {"rule": "आज का नियम", "explainer": "मन का विज्ञान"}.get(
+        kind, "जीवन का सच" if idx % 2 else "आज की प्रेरणा")
     d.text((PW // 2, 105), label, font=font(54), fill=(255, 255, 255), anchor="mm",
            stroke_width=3, stroke_fill=(0, 0, 0))
-    d.text((150, 270), "“", font=font(200), fill=(255, 230, 150), anchor="mm")
-    size = 78
-    while True:
-        f = font(size)
-        parts = q["text"].replace("। ", "।\n").split("\n") if q.get("author") else [q["text"]]
-        lines = [ln for part in parts for ln in wrap(d, part, f, PW - 220)]
-        if len(lines) * size * 1.55 < PH - 620 or size <= 46:
-            break
-        size -= 4
-    lh = int(size * 1.55)
-    top = (170 + PH - 230) // 2 - len(lines) * lh // 2 - (30 if q.get("author") else 0)
+    y = 230
+    if q.get("heading"):  # card title (rule / explainer)
+        hf, hs, hl = _fit(d, [q["heading"]], PW - 200, 62, 44, 220)
+        for ln in hl:
+            d.text((PW // 2, y + hs // 2), ln, font=hf, fill=(255, 230, 150), anchor="mm",
+                   stroke_width=2, stroke_fill=(0, 0, 0))
+            y += int(hs * 1.4)
+        d.line([(PW // 2 - 120, y + 10), (PW // 2 + 120, y + 10)], fill=(255, 230, 150), width=4)
+        y += 50
+    else:
+        d.text((150, 270), "“", font=font(200), fill=(255, 230, 150), anchor="mm")
+        y = 300
+    has_by = bool(q.get("source") or q.get("author"))
+    bottom = PH - 250 - (80 if q.get("question") else 0) - (70 if has_by else 0)
+    parts = q["text"].replace("। ", "।\n").split("\n") if q.get("author") else [q["text"]]
+    if q.get("sub"):
+        parts.append(q["sub"])
+    f, size, lines = _fit(d, parts, PW - 220, 60 if q.get("heading") else 78, 38, bottom - y)
+    lh = int(size * 1.5)
+    top = y + max(0, (bottom - y - len(lines) * lh) // 2)
     for i, ln in enumerate(lines):
         d.text((PW // 2, top + i * lh + lh // 2), ln, font=f, fill="white", anchor="mm",
                stroke_width=2, stroke_fill=(0, 0, 0))
+    yy = top + len(lines) * lh + 40
     if q.get("author"):
-        d.text((PW // 2, top + len(lines) * lh + 50), "— " + q["author"], font=font(44),
-               fill=(255, 230, 150), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
+        d.text((PW // 2, yy), "— " + q["author"], font=font(44), fill=(255, 230, 150),
+               anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
+    elif q.get("source"):  # small research line (Latin text needs a Latin font)
+        lf = _latin_font(28)
+        for i, ln in enumerate(wrap(d, "Source: " + q["source"], lf, PW - 240)[:2]):
+            d.text((PW // 2, yy + i * 38), ln, font=lf, fill=(255, 230, 150), anchor="mm")
+    if q.get("question"):
+        qtext = "".join(c for c in q["question"] if ord(c) < 0x2000).strip()  # no emoji in image
+        d.text((PW // 2, PH - 290), qtext, font=font(40), fill=(255, 255, 255),
+               anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
     # CTA band
     d.rounded_rectangle((90, PH - 190, PW - 90, PH - 80), 55, fill=(255, 255, 255))
     d.text((PW // 2, PH - 135), CTA, font=font(44), fill=(30, 30, 40), anchor="mm")
@@ -76,8 +121,80 @@ def make_poster(q, idx, out):
     img.convert("RGB").save(out, quality=92)
 
 
+def _topics_for_cards():
+    """Topics already made into Reels first (repurpose what's working), then the rest."""
+    topics = json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
+    topics = topics if isinstance(topics, list) else topics["topics"]
+    st = ROOT / "state.json"
+    used = []
+    if st.exists():
+        for p in json.loads(st.read_text(encoding="utf-8")).get("posted", []):
+            if p.get("published", True) and p["id"] not in used:
+                used.append(p["id"])
+    by_id = {t["id"]: t for t in topics}
+    return [by_id[i] for i in used if i in by_id] + [t for t in topics if t["id"] not in used]
+
+
+def _study_line(t):
+    import re
+    for ln in t["lines"][1:-1]:
+        if re.search(r"(1[89]|20)\d\d", ln):
+            return ln
+    return t["lines"][1] if len(t["lines"]) > 2 else t["lines"][0]
+
+
+def pick_kind(state):
+    """Which card to post. Once the analyser has scored 6+ photo cards, a bandit
+    picks the best-performing type (still trying the others sometimes); before
+    that, the three types take turns. CARD_TYPE forces one."""
+    forced = os.environ.get("CARD_TYPE")
+    if forced in CARD_TYPES:
+        return forced
+    learn = ROOT / "learning.json"
+    stats = json.loads(learn.read_text(encoding="utf-8")).get("card_stats", {}) if learn.exists() else {}
+    if sum(v.get("n", 0) for v in stats.values()) >= 6:
+        from analyze import ucb_pick
+        return ucb_pick(CARD_TYPES, stats)
+    return CARD_TYPES[state.get("cards_made", 0) % len(CARD_TYPES)]
+
+
+def next_card(state):
+    """Return (card, colour index). Updates the counters in state."""
+    kind = pick_kind(state)
+    if kind == "truth":
+        quotes = json.loads((ROOT / "content" / "quotes.json").read_text(encoding="utf-8"))
+        idx = state.get("next", 0) % len(quotes)
+        state["next"] = idx + 1
+        card = dict(quotes[idx], kind="truth")
+    else:
+        topics = _topics_for_cards()
+        idx = state.get("topic_card_next", 0) % len(topics)
+        state["topic_card_next"] = idx + 1
+        t = topics[idx]
+        if kind == "rule":
+            tip = t["lines"][-1]
+            for w in ("इसलिए ", "तो ", "यानी ", "अगली बार "):
+                if tip.startswith(w) and w != "अगली बार ":
+                    tip = tip[len(w):].lstrip(", ")
+            card = {"heading": t["title"], "text": tip}
+        else:
+            card = {"heading": t["title"], "text": _study_line(t), "sub": t["lines"][-2]}
+        card.update(kind=kind, source=t.get("source", ""), question=QUESTION[kind], topic=t["id"])
+        idx += 3
+    state["cards_made"] = state.get("cards_made", 0) + 1
+    if any(w in " ".join(str(v) for v in card.values()) for w in HINDI_BLOCKED):
+        raise RuntimeError("Card failed the family-friendly check")
+    return card, idx
+
+
 def caption(q):
     by = f"\n— {q['author']}" if q.get("author") else ""
+    if q.get("heading"):
+        body = f"{q['heading']}\n\n{q['text']}" + (f"\n{q['sub']}" if q.get("sub") else "")
+        src = f"\n\nस्रोत: {q['source']}" if q.get("source") else ""
+        return (f"{body}{src}\n\n{q['question']}\n"
+                f"दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
+                "#मनोविज्ञान #सुविचार #बिज़नेस #हिंदी #Psychology")
     return (f"{q['text']}{by}\n\nक्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇\n"
             f"दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             "#सुविचार #मोटिवेशन #जीवन #हिंदी #Motivation")
@@ -91,21 +208,24 @@ def post_photo(path, message):
                                    files={"source": ("poster.jpg", f, "image/jpeg")}, timeout=120))
 
 
+def record_card(state, q, post_id, at):
+    state["last"] = {"kind": q["kind"], "id": post_id, "at": at}
+    state.setdefault("history", []).append({"id": post_id, "kind": q["kind"], "at": at,
+                                            "topic": q.get("topic")})
+    state["history"] = state["history"][-120:]
+
+
 def main():
     load_env()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    quotes = json.loads((ROOT / "content" / "quotes.json").read_text(encoding="utf-8"))
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"next": 0}
-    idx = state["next"] % len(quotes)
-    q = quotes[idx]
-    if any(w in q["text"] for w in HINDI_BLOCKED):
-        raise SystemExit("Quote failed the family-friendly check")
+    q, idx = next_card(state)
     out = ROOT / "output" / "poster.jpg"
     out.parent.mkdir(exist_ok=True)
     make_poster(q, idx, out)
-    print(f"Poster {idx}: {q['text']}")
+    print(f"Poster ({q['kind']}): {q.get('heading', '')} {q['text']}")
     # Copy for WhatsApp status: open the repo on your phone > share > download.
     share = ROOT / "share"
     share.mkdir(exist_ok=True)
@@ -114,9 +234,7 @@ def main():
         return
     res = post_photo(out, caption(q))
     print(f"Posted: {res}")
-    state["next"] = idx + 1
-    state["last"] = {"index": idx, "id": res.get("post_id") or res.get("id"),
-                     "at": datetime.now(timezone.utc).isoformat()}
+    record_card(state, q, res.get("post_id") or res.get("id"), datetime.now(timezone.utc).isoformat())
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

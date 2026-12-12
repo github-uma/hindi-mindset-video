@@ -2190,7 +2190,7 @@
    "मुश्किल बड़ी हो, तो छोटे-छोटे कंकड़ डालते रहिए।"
   ],
   "story_scenes": [
-   "hot summer village",
+   "summer village afternoon",
    "crow",
    "clay pot water",
    "water drops",
@@ -2206,7 +2206,7 @@
   "video_queries": [
    "crow",
    "clay pot water",
-   "hot summer village"
+   "summer village afternoon"
   ],
   "question": "आपने कोई मुश्किल ऐसे छोटे कदमों से हल की है? 👇"
  },
@@ -2233,13 +2233,13 @@
    "सबको नहीं बचा सकते, पर एक को तो बचा सकते हैं।"
   ],
   "story_scenes": [
-   "beach morning walk",
-   "starfish beach",
-   "child beach",
-   "man beach talking",
-   "child throwing sea",
-   "man and child beach",
-   "sea waves sunrise"
+   "sea waves rocks",
+   "starfish sand",
+   "seashells sand",
+   "old man walking",
+   "starfish sand",
+   "sea waves rocks",
+   "sunrise sea"
   ],
   "source": "Inspired by Loren Eiseley, 'The Star Thrower' (1969)",
   "hashtags": [
@@ -2247,9 +2247,9 @@
    "#कहानी"
   ],
   "video_queries": [
-   "starfish beach",
-   "beach morning walk",
-   "sea waves sunrise"
+   "starfish sand",
+   "sea waves rocks",
+   "sunrise sea"
   ],
   "question": "आज आप किसकी एक छोटी मदद करेंगे? 👇"
  },

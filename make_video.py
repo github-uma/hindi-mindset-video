@@ -254,7 +254,8 @@ def narrate(lines, tmp, voice):
     outs = []
     for i, (a, b) in enumerate(zip(starts, ends)):
         o = str(tmp / f"n{i:02d}.wav")
-        run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+        # Seek on the INPUT side: atempo changes output timestamps.
+        run(["ffmpeg", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", full,
              "-af", f"atempo={voice_speed():.3f}", "-ar", "48000", o])
         outs.append(o)
     print(f"Narration: one take, {total:.1f}s, line starts {[round(x, 1) for x in starts]}")

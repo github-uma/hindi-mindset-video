@@ -321,7 +321,9 @@ def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PA
     if bg_video:
         # Fill 9:16 frame, slow the clip slightly, darken it, put captions on top.
         vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
-              f"setsar=1,fps=30,eq=brightness=-0.08:saturation=0.9[bg];"
+              f"setsar=1,fps=30,eq=brightness=-0.08:saturation=0.9,"
+              # one warm film look on every clip, so different clips feel like one shoot
+              f"colorbalance=rs=0.04:gs=0.01:bs=-0.04,vignette=PI/5[bg];"
               f"[bg][1:v]overlay=0:0,format=yuv420p[v]")
         run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{bg_offset:.3f}", "-i", bg_video,
              "-loop", "1", "-i", img,
@@ -451,6 +453,34 @@ def story_text(path, text, big=False):
     img.save(path)
 
 
+def join_smooth(segs, out, tmp, fade=0.4):
+    """Join scenes with soft cross-dissolves (like one continuous film) instead
+    of hard cuts. Each scene's last frame is held for the dissolve, so the
+    narration timing doesn't move. Audio is joined separately, unchanged."""
+    durs = [duration(s) for s in segs]
+    inputs, parts, last = [], [], "[v0]"
+    for i, sgm in enumerate(segs):
+        inputs += ["-i", sgm]
+        pad = f",tpad=stop_mode=clone:stop_duration={fade}" if i < len(segs) - 1 else ""
+        parts.append(f"[{i}:v]settb=AVTB,fps=30{pad}[v{i}]")
+    off = 0.0
+    for i in range(1, len(segs)):
+        off += durs[i - 1]
+        parts.append(f"{last}[v{i}]xfade=transition=fade:duration={fade}:offset={off:.3f}[x{i}]")
+        last = f"[x{i}]"
+    video = str(tmp / "smooth_v.mp4")
+    venc = HQ_ENC[:HQ_ENC.index("-c:a")]
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", last,
+         *venc, "-an", video])
+    lst = tmp / "alist.txt"
+    lst.write_text("".join(f"file '{x}'\n" for x in segs), encoding="utf-8")
+    run(["ffmpeg", "-y", "-i", video, "-f", "concat", "-safe", "0", "-i", str(lst),
+         "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
+         "-ar", "48000", "-shortest", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(out)])
+
+
 def make_story_video(topic, out_dir, engine, voice):
     """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
     card, then the story told line by line in plain white text with voiceover.
@@ -483,8 +513,9 @@ def make_story_video(topic, out_dir, engine, voice):
     segs, t, used_scenes = [], 0.0, set()
     # Same actor all through: pick the Pixabay creator with the most clips that
     # match this story's scenes, and use their clips first.
-    creator = backgrounds.best_creator(topic.get("story_scenes") or
-                                       topic.get("video_queries") or []) if bg else None
+    creator = backgrounds.best_creator([q for q in (topic.get("story_scenes") or
+                                        topic.get("video_queries") or [])
+                                        if not q.startswith("demo:")]) if bg else None
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
@@ -499,9 +530,23 @@ def make_story_video(topic, out_dir, engine, voice):
         # topic lists story_scenes; otherwise the one calm clip keeps playing.
         scene = None
         scenes = topic.get("story_scenes") or topic.get("video_queries") or []
-        if bg and 0 < i <= len(scenes):
+        want = scenes[i - 1] if 0 < i <= len(scenes) else ""
+        if want.startswith("demo:"):
+            # 'See it yourself' visual (illusion, maths, science) drawn in code.
+            import demos
+            demo_bg = str(tmp / f"d{i:02d}.png")
+            demos.draw(want[5:], demo_bg)
+            story_text(img, caption, big)  # fresh transparent caption layer
+            base = Image.open(demo_bg).convert("RGBA")
+            base.alpha_composite(Image.open(img))
+            base.convert("RGB").save(img)
+            make_segment(img, audio, seg, None, enc=HQ_ENC, pad=pad)
+            t += duration(audio) + pad
+            segs.append(seg)
+            continue
+        if bg and want:
             os.environ["HQ_FOOTAGE"] = "1"
-            scene = backgrounds.fetch(scenes[i - 1], used_scenes, min_seconds=4,
+            scene = backgrounds.fetch(want, used_scenes, min_seconds=4,
                                       creator=creator)
         if scene:
             make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC, pad=pad)
@@ -512,11 +557,19 @@ def make_story_video(topic, out_dir, engine, voice):
     listfile = tmp / "list.txt"
     listfile.write_text("".join(f"file '{s}'\n" for s in segs), encoding="utf-8")
     mp4 = Path(out_dir) / f"{topic['id']}.mp4"
+    smooth_ok = False
+    if os.environ.get("SMOOTH", "on") != "off" and len(segs) > 1:
+        try:
+            join_smooth(segs, mp4, tmp)
+            smooth_ok = True
+        except Exception as exc:
+            print(f"Smooth join failed, using plain cuts: {exc}", file=sys.stderr)
     # Even, clear voice: loudness-normalise the whole track (-14 LUFS, like phone videos).
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c:v", "copy",
-         "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
-         "-ar", "48000", "-movflags", "+faststart",
-         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
+    if not smooth_ok:
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c:v", "copy",
+             "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-movflags", "+faststart",
+             "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     add_music(mp4)
     fit_reel(mp4)
     (Path(out_dir) / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")

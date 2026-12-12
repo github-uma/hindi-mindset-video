@@ -40,17 +40,23 @@ SERIES = {
     "people": "लोगों को समझें",
     "business": "बिज़नेस माइंडसेट",
     "wellbeing": "मज़बूत मन",
+    "visual": "आँखों देखा सच",
+    "maths": "गणित का जादू",
+    "science": "विज्ञान की कहानी",
+    "moral": "सीख वाली कहानी",
+    "living": "जीने का बेहतर तरीका",
 }
 
-# (afternoon, evening) theme per weekday, Monday first. None = any topic.
+# (morning, afternoon, evening) theme per weekday, Monday first. None = any topic.
+# A different kind of post in each slot keeps people curious about what comes next.
 WEEK = [
-    ("psychology", "psychology"),
-    ("money", "business"),
-    ("psychology", "habits"),
-    ("psychology", "psychology"),
-    ("people", "business"),
-    ("habits", "wellbeing"),
-    (None, "habits"),
+    ("living", "psychology", "visual"),
+    ("moral", "money", "science"),
+    ("habits", "psychology", "maths"),
+    ("living", "people", "visual"),
+    ("moral", "business", "science"),
+    ("wellbeing", "visual", "maths"),
+    ("moral", "habits", "psychology"),
 ]
 
 # 8 hook patterns: shown at the top of the first slide and spoken before the title.
@@ -85,8 +91,8 @@ def slot(now=None):
 
 def theme_for(now=None):
     now = now or now_ist()
-    aft, eve = WEEK[now.weekday()]
-    return eve if slot(now) == "evening" else aft
+    mor, aft, eve = WEEK[now.weekday()]
+    return {"morning": mor, "afternoon": aft}.get(slot(now), eve)
 
 
 MIN_LEARN = 6  # scored posts needed before learning takes over

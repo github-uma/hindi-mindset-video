@@ -102,6 +102,31 @@ def schedule_video(slot_time):
         print(f"  share text skipped: {exc}")
 
 
+def redo_videos(now, ahead_h):
+    """Delete already-scheduled (not yet published) Reels in the window so they
+    get rendered again with the current settings. Only slots 40+ min away."""
+    import requests
+    from post_facebook import api_version
+    from run_daily import load_state, STATE
+    state = load_state()
+    keep, n = [], 0
+    for p in state["posted"]:
+        st = p.get("slot_time")
+        if st and p.get("scheduled"):
+            t = datetime.fromisoformat(st)
+            if now + timedelta(minutes=40) <= t <= now + timedelta(hours=ahead_h):
+                if p.get("reel_id"):
+                    r = requests.delete(f"https://graph.facebook.com/{api_version()}/{p['reel_id']}",
+                                        params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+                    print(f"  removed old scheduled reel {p['reel_id']} ({st}): {r.status_code} {r.text[:120]}")
+                n += 1
+                continue
+        keep.append(p)
+    state["posted"] = keep
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Redo: {n} scheduled videos will be made again")
+
+
 def schedule_poster(slot_time):
     import requests
     import poster
@@ -139,6 +164,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
     a = ap.parse_args()
+    redo = os.environ.get("REDO_VIDEOS") == "1"
     ahead = float(os.environ.get("AHEAD_HOURS") or 48)
     vids, posters = todo(datetime.now(timezone.utc), ahead)
     print(f"Need: {len(vids)} videos, {len(posters)} posters (next {ahead:.0f} h)")
@@ -148,10 +174,13 @@ def main():
         # For the workflow: skip installing video tools when nothing is due.
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                f.write(f"work={'yes' if vids or posters else 'no'}\n")
+                f.write(f"work={'yes' if vids or posters or redo else 'no'}\n")
         return
     from make_video import load_env
     load_env()
+    if os.environ.get("REDO_VIDEOS") == "1":
+        redo_videos(datetime.now(timezone.utc), ahead)
+        vids, posters = todo(datetime.now(timezone.utc), ahead)
     failed = 0
     for s in posters:
         try:

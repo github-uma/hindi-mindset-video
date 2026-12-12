@@ -164,6 +164,23 @@ def _tts_one(text, out_base, engine, voice):
 _dead_engines = set()
 
 
+def voice_speed():
+    """Narration speed multiplier (user asked for 1.3x). VOICE_SPEED=1 turns it off."""
+    try:
+        return min(2.0, max(0.5, float(os.environ.get("VOICE_SPEED") or 1.3)))
+    except ValueError:
+        return 1.3
+
+
+def _speed_up(path):
+    sp = voice_speed()
+    if abs(sp - 1) < 0.01:
+        return path
+    out = os.path.splitext(path)[0] + "_fast.wav"
+    run(["ffmpeg", "-y", "-i", path, "-af", f"atempo={sp:.3f}", "-ar", "48000", out])
+    return out
+
+
 def tts(text, out_base, engine, voice):
     """Write speech for text and return the audio path.
 
@@ -180,7 +197,7 @@ def tts(text, out_base, engine, voice):
             continue
         for attempt in range(3):
             try:
-                return _tts_one(text, out_base, eng, voice)
+                return _speed_up(_tts_one(text, out_base, eng, voice))
             except Exception as exc:  # network/voice service hiccups
                 print(f"TTS {eng} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
                 time.sleep(2 * (attempt + 1))
@@ -237,7 +254,8 @@ def narrate(lines, tmp, voice):
     outs = []
     for i, (a, b) in enumerate(zip(starts, ends)):
         o = str(tmp / f"n{i:02d}.wav")
-        run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-ar", "48000", o])
+        run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+             "-af", f"atempo={voice_speed():.3f}", "-ar", "48000", o])
         outs.append(o)
     print(f"Narration: one take, {total:.1f}s, line starts {[round(x, 1) for x in starts]}")
     return outs

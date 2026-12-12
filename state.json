@@ -77,66 +77,30 @@
       "slot_time": "2026-12-12T13:35:00+05:30",
       "scheduled": true,
       "category": "habits",
-      "hook": "रुकिए! यह आपके काम की बात है",
+      "hook": "रिसर्च ने यह साबित किया है",
       "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "2661508994297774"
-    },
-    {
-      "id": "gratitude-journal",
-      "at": "2026-12-12T15:05:00+00:00",
-      "slot_time": "2026-12-12T20:35:00+05:30",
-      "scheduled": true,
-      "category": "wellbeing",
-      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
-      "style": "story",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "1156115327023847"
+      "reel_id": "1183178194411060"
     },
     {
       "id": "deliberate-practice",
-      "at": "2026-12-13T02:35:00+00:00",
-      "slot_time": "2026-12-13T08:05:00+05:30",
-      "scheduled": true,
-      "category": "habits",
-      "hook": "सफल लोग यह बात जानते हैं",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1202544889026894"
-    },
-    {
-      "id": "anchoring-negotiation",
       "at": "2026-12-13T08:05:00+00:00",
       "slot_time": "2026-12-13T13:35:00+05:30",
       "scheduled": true,
-      "category": "money",
-      "hook": "यह वीडियो आपके लिए है",
+      "category": "habits",
+      "hook": "क्या आप भी ऐसा करते हैं?",
       "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1180737944414669"
-    },
-    {
-      "id": "kaizen",
-      "at": "2026-12-13T15:05:00+00:00",
-      "slot_time": "2026-12-13T20:35:00+05:30",
-      "scheduled": true,
-      "category": "habits",
-      "hook": "99% लोग यह बात नहीं जानते",
-      "style": "story",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "1952280092400521"
+      "reel_id": "1167659305667135"
     }
   ],
   "counts": {
-    "hook": 9,
+    "hook": 11,
     "people": 2,
     "business": 1,
-    "habits": 4,
+    "habits": 6,
     "wellbeing": 1,
     "money": 1
   }

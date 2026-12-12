@@ -47,6 +47,22 @@
       "hook": "रिसर्च ने यह साबित किया है",
       "style": "animation",
       "slot": "evening"
+    },
+    "1695749795531746": {
+      "id": "active-listening",
+      "at": "2026-12-11T16:59:29.174314+00:00",
+      "score": 8.53,
+      "reach": 7.0,
+      "nonfollower_reach": 7.0,
+      "follows": 0.0,
+      "shares": 1.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 21.3,
+      "category": "people",
+      "hook": "क्या आप भी ऐसा करते हैं?",
+      "style": "slides",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -56,8 +72,8 @@
         "avg": 6.65
       },
       "people": {
-        "n": 1,
-        "avg": 6.21
+        "n": 2,
+        "avg": 7.37
       },
       "business": {
         "n": 1,
@@ -72,12 +88,16 @@
       "रिसर्च ने यह साबित किया है": {
         "n": 1,
         "avg": 3.66
+      },
+      "क्या आप भी ऐसा करते हैं?": {
+        "n": 1,
+        "avg": 8.53
       }
     },
     "style": {
       "slides": {
-        "n": 1,
-        "avg": 6.21
+        "n": 2,
+        "avg": 7.37
       },
       "animation": {
         "n": 1,
@@ -86,8 +106,8 @@
     },
     "slot": {
       "evening": {
-        "n": 2,
-        "avg": 5.16
+        "n": 3,
+        "avg": 6.28
       },
       "afternoon": {
         "n": 1,
@@ -95,7 +115,7 @@
       }
     }
   },
-  "updated": "2026-12-12T04:09:36.953346+00:00",
+  "updated": "2026-12-12T07:53:37.215810+00:00",
   "warnings": [
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],

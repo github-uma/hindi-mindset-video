@@ -37,8 +37,10 @@ def _state():
 
 
 def to_post(now, ahead_h):
-    """Times still to schedule on the Facebook Page (20+ min away)."""
-    if os.environ.get("STATUS_POST", "on") == "off":
+    """Times still to schedule on the Facebook Page (20+ min away).
+    Off by default since Dec 12: 6 extra photo posts a day reached ~1 person each
+    and diluted the Page. STATUS_POST=on brings them back."""
+    if os.environ.get("STATUS_POST", "off") == "off":
         return []
     done = set(_state().get("posted", []))
     return [t for t in due(now, ahead_h) if t >= now + timedelta(minutes=20)

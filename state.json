@@ -94,14 +94,63 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1167659305667135"
+    },
+    {
+      "id": "gratitude-journal",
+      "at": "2026-12-12T15:05:00+00:00",
+      "slot_time": "2026-12-12T20:35:00+05:30",
+      "scheduled": true,
+      "category": "wellbeing",
+      "hook": "एक सच्ची रिसर्च की कहानी",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1178450974602069"
+    },
+    {
+      "id": "anchoring-negotiation",
+      "at": "2026-12-13T02:35:00+00:00",
+      "slot_time": "2026-12-13T08:05:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "28870582095952357"
+    },
+    {
+      "id": "kaizen",
+      "at": "2026-12-13T15:05:00+00:00",
+      "slot_time": "2026-12-13T20:35:00+05:30",
+      "scheduled": true,
+      "category": "habits",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2562667660885289"
+    },
+    {
+      "id": "pygmalion-effect",
+      "at": "2026-12-14T02:35:00+00:00",
+      "slot_time": "2026-12-14T08:05:00+05:30",
+      "scheduled": true,
+      "category": "psychology",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1855301118950909"
     }
   ],
   "counts": {
-    "hook": 11,
+    "hook": 15,
     "people": 2,
     "business": 1,
-    "habits": 6,
-    "wellbeing": 1,
-    "money": 1
+    "habits": 7,
+    "wellbeing": 2,
+    "money": 2,
+    "psychology": 1
   }
 }

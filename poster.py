@@ -54,7 +54,8 @@ def _fit(d, parts, width, start, floor, room):
         size -= 4
 
 
-def make_poster(q, idx, out):
+def make_poster(q, idx, out, ph=None):
+    PH = ph or globals()["PH"]
     """q: {"text", optional "author"/"heading"/"sub"/"source"/"question"/"kind"}."""
     a, b = PALETTES[idx % len(PALETTES)]
     img = Image.new("RGB", (PW, PH))
@@ -93,7 +94,8 @@ def make_poster(q, idx, out):
     parts = q["text"].replace("। ", "।\n").split("\n") if q.get("author") else [q["text"]]
     if q.get("sub"):
         parts.append(q["sub"])
-    f, size, lines = _fit(d, parts, PW - 220, 60 if q.get("heading") else 78, 38, bottom - y)
+    big = 1.35 if PH > 1500 else 1.0  # tall WhatsApp Status poster: bigger text
+    f, size, lines = _fit(d, parts, PW - 220, int((60 if q.get("heading") else 78) * big), 38, bottom - y)
     lh = int(size * 1.5)
     top = y + max(0, (bottom - y - len(lines) * lh) // 2)
     for i, ln in enumerate(lines):
@@ -135,6 +137,14 @@ def _topics_for_cards():
     return [by_id[i] for i in used if i in by_id] + [t for t in topics if t["id"] not in used]
 
 
+def clean_tip(tip):
+    """A topic's last line, standing on its own (drop a leading 'so/that is')."""
+    for w in ("इसलिए ", "तो ", "यानी "):
+        if tip.startswith(w):
+            tip = tip[len(w):].lstrip(", ")
+    return tip
+
+
 def _study_line(t):
     import re
     for ln in t["lines"][1:-1]:
@@ -172,10 +182,7 @@ def next_card(state):
         state["topic_card_next"] = idx + 1
         t = topics[idx]
         if kind == "rule":
-            tip = t["lines"][-1]
-            for w in ("इसलिए ", "तो ", "यानी ", "अगली बार "):
-                if tip.startswith(w) and w != "अगली बार ":
-                    tip = tip[len(w):].lstrip(", ")
+            tip = clean_tip(t["lines"][-1])
             card = {"heading": t["title"], "text": tip}
         else:
             card = {"heading": t["title"], "text": _study_line(t), "sub": t["lines"][-2]}

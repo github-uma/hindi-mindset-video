@@ -166,7 +166,9 @@ def main():
         # For the workflow: skip installing video tools when nothing is due.
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                f.write(f"work={'yes' if vids or posters or redo else 'no'}\n")
+                import status
+                need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
+                f.write(f"work={'yes' if vids or posters or redo or need_status else 'no'}\n")
         return
     from make_video import load_env
     load_env()
@@ -174,6 +176,11 @@ def main():
         redo_videos(datetime.now(timezone.utc), ahead)
         vids, posters = todo(datetime.now(timezone.utc), ahead)
     failed = 0
+    try:  # WhatsApp Status posters (every 4 h), saved in share/status/
+        import status
+        status.fill(datetime.now(timezone.utc), ahead)
+    except Exception as exc:
+        print(f"Status posters failed: {exc}")
     for s in posters:
         try:
             schedule_poster(s)

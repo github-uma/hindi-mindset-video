@@ -152,15 +152,28 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1218968297308565"
+    },
+    {
+      "id": "crow-and-pitcher",
+      "at": "2026-12-14T15:05:00+00:00",
+      "slot_time": "2026-12-14T20:35:00+05:30",
+      "scheduled": true,
+      "category": "moral",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2657812381299429"
     }
   ],
   "counts": {
-    "hook": 22,
+    "hook": 23,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
     "money": 3,
-    "psychology": 3
+    "psychology": 3,
+    "moral": 1
   }
 }

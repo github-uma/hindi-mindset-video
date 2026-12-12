@@ -103,6 +103,23 @@ def mark_ai(object_id):
         return False
 
 
+def schedule_photo(path, message, when_ts):
+    """Scheduled photo post. A photo uploaded with published=false alone stays a
+    hidden photo forever, so: upload it as a temporary unpublished photo, then
+    create a scheduled feed post that attaches it."""
+    import json as _json
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    base = f"https://graph.facebook.com/{api_version()}/{page}"
+    with open(path, "rb") as f:
+        ph = check(requests.post(f"{base}/photos", data={
+            "access_token": token, "published": "false", "temporary": "true"},
+            files={"source": (os.path.basename(path), f, "image/jpeg")}, timeout=120))
+    return check(requests.post(f"{base}/feed", data={
+        "access_token": token, "message": message, "published": "false",
+        "scheduled_publish_time": str(int(when_ts)),
+        "attached_media": _json.dumps([{"media_fbid": ph["id"]}])}, timeout=60))
+
+
 def post_story(video):
     """Page Story (24 h). Max 60 s, needs its own upload."""
     return _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_stories", video, {})

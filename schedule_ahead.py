@@ -130,18 +130,13 @@ def redo_videos(now, ahead_h):
 def schedule_poster(slot_time):
     import requests
     import poster
-    from post_facebook import api_version, check
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
     q, idx = poster.next_card(st)
     out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d}.jpg"
     out.parent.mkdir(exist_ok=True)
     poster.make_poster(q, idx, out)
-    url = f"https://graph.facebook.com/{api_version()}/{os.environ['FB_PAGE_ID']}/photos"
-    with open(out, "rb") as f:
-        res = check(requests.post(url, data={
-            "access_token": os.environ["FB_PAGE_TOKEN"], "message": poster.caption(q),
-            "published": "false", "scheduled_publish_time": str(int(slot_time.timestamp()))},
-            files={"source": ("poster.jpg", f, "image/jpeg")}, timeout=120))
+    from post_facebook import schedule_photo
+    res = schedule_photo(str(out), poster.caption(q), slot_time.timestamp())
     print(f"[{slot_time:%a %d %b %H:%M} IST] {q['kind']} card scheduled: {res}", flush=True)
     from PIL import Image
     (poster.ROOT / "share").mkdir(exist_ok=True)

@@ -116,21 +116,15 @@ CAPTION = ("{text}\n\n📲 यह फ़ोटो सेव करके अप�
 def schedule_on_page(now, ahead_h, st):
     """Schedule each Status poster as a Page photo at its time, so it can be
     saved from Facebook for WhatsApp Status."""
-    import requests
-    from post_facebook import api_version, check
-    url = f"https://graph.facebook.com/{api_version()}/{os.environ['FB_PAGE_ID']}/photos"
+    from post_facebook import schedule_photo
     texts = st.setdefault("texts", {})
     for t in to_post(now, ahead_h):
         img = DIR / f"{t:%Y-%m-%d_%H%M}.jpg"
         if not img.exists():
             continue
         try:
-            with open(img, "rb") as f:
-                res = check(requests.post(url, data={
-                    "access_token": os.environ["FB_PAGE_TOKEN"],
-                    "message": CAPTION.format(text=texts.get(img.stem, "आज की सीख")),
-                    "published": "false", "scheduled_publish_time": str(int(t.timestamp()))},
-                    files={"source": ("status.jpg", f, "image/jpeg")}, timeout=120))
+            res = schedule_photo(str(img), CAPTION.format(text=texts.get(img.stem, "आज की सीख")),
+                                 t.timestamp())
         except Exception as exc:
             print(f"Status {t:%d %b %H:%M} not scheduled: {exc}")
             continue

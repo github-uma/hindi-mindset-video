@@ -116,10 +116,17 @@ def make_poster(q, idx, out, ph=None):
     # CTA band
     d.rounded_rectangle((90, PH - 190, PW - 90, PH - 80), 55, fill=(255, 255, 255))
     d.text((PW // 2, PH - 135), CTA, font=font(44), fill=(30, 30, 40), anchor="mm")
-    page = os.environ.get("PAGE_NAME", "")
-    if page:
-        d.text((PW // 2, PH - 40), page, font=font(32), fill=(255, 255, 255), anchor="mm",
+    # Page name + short link, so a poster saved to WhatsApp Status still leads here.
+    name = os.environ.get("PAGE_NAME") or "महान लोगों की सीख"
+    link = os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
+    nf, lf = font(34), _latin_font(32)
+    sep = "  |  "
+    wn, ws, wl = d.textlength(name, font=nf), d.textlength(sep, font=lf), d.textlength(link, font=lf)
+    x = (PW - (wn + ws + wl)) / 2
+    for txt, f_, w_ in ((name, nf, wn), (sep, lf, ws), (link, lf, wl)):
+        d.text((x, PH - 38), txt, font=f_, fill=(255, 255, 255), anchor="lm",
                stroke_width=2, stroke_fill=(0, 0, 0))
+        x += w_
     img.convert("RGB").save(out, quality=92)
 
 

@@ -1,0 +1,69 @@
+name: Make samples (not posted)
+
+# Renders one of each content type and saves them on the "samples" branch,
+# so you can check them before they go out. Nothing is posted to Facebook.
+on:
+  workflow_dispatch:
+    inputs:
+      story_topic:
+        description: "topic for the real-footage Reel"
+        default: "sunk-cost"
+      cartoon_topic:
+        description: "topic for the cartoon Reel"
+        default: "marshmallow-test"
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 espeak-ng
+          pip install -r requirements.txt
+      - name: Render samples
+        env:
+          TTS_ENGINE: edge
+          TTS_VOICE: hi-IN-MadhurNeural
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
+        run: |
+          mkdir -p samples
+          STYLE=story BACKGROUND=video python make_video.py --topic "${{ github.event.inputs.story_topic }}" --out samples/reel_real_footage
+          STYLE=animation BACKGROUND=slides python make_video.py --topic "${{ github.event.inputs.cartoon_topic }}" --out samples/reel_cartoon
+          python - <<'PY'
+          import json, poster, status
+          from pathlib import Path
+          from PIL import Image
+          out = Path("samples/photos"); out.mkdir(parents=True, exist_ok=True)
+          import os
+          for kind in poster.CARD_TYPES:
+              os.environ["CARD_TYPE"] = kind
+              q, idx = poster.next_card({"next": 7, "topic_card_next": 2})
+              poster.make_poster(q, idx, out / f"card_{kind}.jpg")
+              (out / f"card_{kind}_caption.txt").write_text(poster.caption(q), encoding="utf-8")
+          items = status.pool()
+          poster.make_poster(items[5], 5, out / "whatsapp_status.png", ph=1920)
+          Image.open(out / "whatsapp_status.png").convert("RGB").save(out / "whatsapp_status.jpg", quality=85)
+          (out / "whatsapp_status.png").unlink()
+          PY
+          ls -la samples/*
+      - name: Save to the samples branch
+        run: |
+          cp -r samples /tmp/samples
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git checkout --orphan samples-tmp
+          git rm -rq --cached . && rm -rf -- * .github 2>/dev/null || true
+          cp -r /tmp/samples/* .
+          git add -A && git commit -qm "Samples $(date -u +%F)"
+          git push -f origin HEAD:samples

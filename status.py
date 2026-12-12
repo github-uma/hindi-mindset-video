@@ -7,6 +7,7 @@ the GitHub app on your phone > share/status > pick the time > download > set
 as Status. Old posters are removed automatically.
 """
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -31,8 +32,26 @@ def due(now, ahead_h):
     return out
 
 
-def missing(now, ahead_h):
+def _state():
+    return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"next": 0}
+
+
+def to_post(now, ahead_h):
+    """Times still to schedule on the Facebook Page (20+ min away)."""
+    if os.environ.get("STATUS_POST", "on") == "off":
+        return []
+    done = set(_state().get("posted", []))
+    return [t for t in due(now, ahead_h) if t >= now + timedelta(minutes=20)
+            and t.isoformat() not in done]
+
+
+def no_file(now, ahead_h):
     return [t for t in due(now, ahead_h) if not (DIR / f"{t:%Y-%m-%d_%H%M}.jpg").exists()]
+
+
+def missing(now, ahead_h):
+    """Anything to do (poster files to make or Page posts to schedule)?"""
+    return no_file(now, ahead_h) + to_post(now, ahead_h)
 
 
 def pool():
@@ -63,10 +82,10 @@ def fill(now, ahead_h):
                 f.unlink()
         except ValueError:
             pass
-    st = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"next": 0}
+    st = _state()
     items = pool()
     made = 0
-    for t in missing(now, ahead_h):
+    for t in no_file(now, ahead_h):
         for _ in range(len(items)):
             card = items[st["next"] % len(items)]
             st["next"] += 1
@@ -74,11 +93,51 @@ def fill(now, ahead_h):
                 break
         tmp = DIR / f"{t:%Y-%m-%d_%H%M}.png"
         poster.make_poster(card, st["next"], tmp, ph=1920)
+        txt = card["text"] + (f"\n— {card['author']}" if card.get("author") else "")
+        if card.get("heading"):
+            txt = f"{card['heading']}\n\n{txt}"
+        texts = st.setdefault("texts", {})
+        texts[f"{t:%Y-%m-%d_%H%M}"] = txt
+        for k in sorted(texts)[:-40]:
+            texts.pop(k)
         Image.open(tmp).convert("RGB").save(tmp.with_suffix(".jpg"), quality=82)
         tmp.unlink()
         made += 1
-    STATE.write_text(json.dumps(st, indent=2), encoding="utf-8")
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"WhatsApp status posters: made {made}, ready up to {ahead_h:.0f} h ahead in share/status/")
+    if os.environ.get("FB_PAGE_TOKEN"):
+        schedule_on_page(now, ahead_h, st)
+
+
+CAPTION = ("{text}\n\n📲 यह फ़ोटो सेव करके अपने WhatsApp Status पर लगाइए और दोस्तों तक पहुँचाइए।\n"
+           "रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n#सुविचार #जीवन #मोटिवेशन #हिंदी #Motivation")
+
+
+def schedule_on_page(now, ahead_h, st):
+    """Schedule each Status poster as a Page photo at its time, so it can be
+    saved from Facebook for WhatsApp Status."""
+    import requests
+    from post_facebook import api_version, check
+    url = f"https://graph.facebook.com/{api_version()}/{os.environ['FB_PAGE_ID']}/photos"
+    texts = st.setdefault("texts", {})
+    for t in to_post(now, ahead_h):
+        img = DIR / f"{t:%Y-%m-%d_%H%M}.jpg"
+        if not img.exists():
+            continue
+        try:
+            with open(img, "rb") as f:
+                res = check(requests.post(url, data={
+                    "access_token": os.environ["FB_PAGE_TOKEN"],
+                    "message": CAPTION.format(text=texts.get(img.stem, "आज की सीख")),
+                    "published": "false", "scheduled_publish_time": str(int(t.timestamp()))},
+                    files={"source": ("status.jpg", f, "image/jpeg")}, timeout=120))
+        except Exception as exc:
+            print(f"Status {t:%d %b %H:%M} not scheduled: {exc}")
+            continue
+        st.setdefault("posted", []).append(t.isoformat())
+        st["posted"] = st["posted"][-100:]
+        print(f"Status poster {t:%a %d %b %H:%M} IST scheduled on Page: {res.get('id')}")
+        STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

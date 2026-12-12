@@ -351,6 +351,41 @@ def build_description(topic):
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
 
 
+def _chord_voice(notes):
+    """ffmpeg expression: one note per 4-second bar, cycling through 4 bars."""
+    a, b, c, d = notes
+    return (f"if(lt(mod(t,16),4),{a},if(lt(mod(t,16),8),{b},if(lt(mod(t,16),12),{c},{d})))")
+
+
+def add_music(mp4):
+    """Soft background music under the voice. The music is generated here by
+    ffmpeg (gentle C-Am-F-G pad), so it is our own: free, no copyright claims.
+    MUSIC=off disables it; MUSIC_VOLUME sets the level (default 0.14)."""
+    if os.environ.get("MUSIC", "on") == "off":
+        return
+    vol = float(os.environ.get("MUSIC_VOLUME") or 0.14)
+    dur = duration(str(mp4))
+    # chord tones (Hz, an octave low for a warm, calm sound): C, Am, F, G
+    voices = [(130.81, 110.00, 87.31, 98.00), (164.81, 130.81, 110.00, 123.47),
+              (196.00, 164.81, 130.81, 146.83), (65.41, 55.00, 43.65, 49.00)]
+    env = "(0.35+0.65*sin(PI*mod(t,4)/4))"
+    expr = "+".join(f"{0.22 if i < 3 else 0.3}*sin(2*PI*({_chord_voice(v)})*t)"
+                    for i, v in enumerate(voices))
+    tmp_out = str(mp4) + ".music.mp4"
+    fade = max(dur - 2.5, 0)
+    run(["ffmpeg", "-y", "-i", str(mp4), "-f", "lavfi", "-t", f"{dur:.2f}",
+         "-i", f"aevalsrc='{env}*({expr})':s=48000:c=stereo",
+         "-filter_complex",
+         f"[1:a]lowpass=f=900,aecho=0.8:0.7:60|120:0.3|0.2,volume={vol},"
+         f"afade=t=in:d=2,afade=t=out:st={fade:.2f}:d=2.5[m];"
+         f"[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+         "-ar", "48000", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", tmp_out])
+    os.replace(tmp_out, str(mp4))
+    print(f"Background music added (volume {vol})")
+
+
 def fit_reel(mp4):
     """Keep a Reel within 90 s by speeding it up slightly if a script runs long."""
     dur = duration(str(mp4))
@@ -482,6 +517,7 @@ def make_story_video(topic, out_dir, engine, voice):
          "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
          "-ar", "48000", "-movflags", "+faststart",
          "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
+    add_music(mp4)
     fit_reel(mp4)
     (Path(out_dir) / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     run(["ffmpeg", "-y", "-ss", "4", "-i", str(mp4), "-frames:v", "1",
@@ -561,6 +597,7 @@ def make_video(topic, out_dir, engine, voice):
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile),
          "-c", "copy", "-movflags", "+faststart",
          "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
+    add_music(mp4)
     fit_reel(mp4)
     (out_dir / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     if not preview_done:

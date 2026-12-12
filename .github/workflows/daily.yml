@@ -27,8 +27,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install tools
@@ -59,7 +59,7 @@ jobs:
           elif [ "$MODE" = "unpublished" ]; then python run_daily.py --unpublished
           else python run_daily.py; fi
       - name: Keep video as a download
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: video
           path: |

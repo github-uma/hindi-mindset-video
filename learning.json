@@ -63,13 +63,61 @@
       "hook": "क्या आप भी ऐसा करते हैं?",
       "style": "slides",
       "slot": "evening"
+    },
+    "1146680381588447": {
+      "id": "if-then-planning",
+      "at": "2026-12-12T02:35:00+00:00",
+      "score": 4.53,
+      "reach": 6.0,
+      "nonfollower_reach": 6.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 21.5,
+      "category": "habits",
+      "hook": "एक सच्ची रिसर्च की कहानी",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1395087125967177": {
+      "id": "sunk-cost",
+      "at": "2026-12-12T04:35:04.022006+00:00",
+      "score": 8.87,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 44.0,
+      "category": "psychology",
+      "hook": null,
+      "style": "story",
+      "slot": "morning"
+    },
+    "1152260537851168": {
+      "id": "marshmallow-test",
+      "at": "2026-12-12T04:35:19.075707+00:00",
+      "score": 1.0,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 4.6,
+      "category": "psychology",
+      "hook": null,
+      "style": "animation",
+      "slot": "morning"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 1,
-        "avg": 6.65
+        "n": 3,
+        "avg": 5.51
       },
       "people": {
         "n": 2,
@@ -78,6 +126,10 @@
       "business": {
         "n": 1,
         "avg": 3.66
+      },
+      "habits": {
+        "n": 1,
+        "avg": 4.53
       }
     },
     "hook": {
@@ -92,6 +144,10 @@
       "क्या आप भी ऐसा करते हैं?": {
         "n": 1,
         "avg": 8.53
+      },
+      "एक सच्ची रिसर्च की कहानी": {
+        "n": 1,
+        "avg": 4.53
       }
     },
     "style": {
@@ -100,8 +156,12 @@
         "avg": 7.37
       },
       "animation": {
-        "n": 1,
-        "avg": 3.66
+        "n": 2,
+        "avg": 2.33
+      },
+      "story": {
+        "n": 2,
+        "avg": 6.7
       }
     },
     "slot": {
@@ -112,10 +172,14 @@
       "afternoon": {
         "n": 1,
         "avg": 6.21
+      },
+      "morning": {
+        "n": 3,
+        "avg": 4.8
       }
     }
   },
-  "updated": "2026-12-12T14:34:38.611529+00:00",
+  "updated": "2026-12-12T17:18:24.877206+00:00",
   "warnings": [
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],

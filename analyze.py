@@ -196,6 +196,18 @@ def main():
             hist[now.date().isoformat()] = int(n)
     except Exception as exc:
         notes_all.add(f"followers: {str(exc)[:90]}")
+    try:  # how many different people saw anything from the Page, per day
+        since = int((now - timedelta(days=8)).timestamp())
+        for metric, key in (("page_total_media_view_unique", "daily_unique_viewers"),
+                            ("page_daily_follows_unique", "daily_new_follows")):
+            data = gget(f"{os.environ.get('FB_PAGE_ID') or 'me'}/insights", metric=metric, period="day", since=since)
+            vals = (data.get("data") or [{}])[0].get("values", [])
+            hist = learn.setdefault(key, {})
+            for v in vals:
+                hist[v["end_time"][:10]] = v.get("value", 0)
+            learn[key] = dict(sorted(hist.items())[-30:])
+    except Exception as exc:
+        notes_all.add(f"page reach: {str(exc)[:90]}")
     learn["updated"] = now.isoformat()
     learn["warnings"] = sorted(notes_all)
     LEARN.write_text(json.dumps(learn, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -216,6 +228,11 @@ def write_report(learn):
         week_ago = [v for d, v in hist if d <= (datetime.fromisoformat(learn["updated"]) - timedelta(days=7)).date().isoformat()]
         change = f" ({learn['followers'] - week_ago[-1]:+d} in 7 days)" if week_ago else ""
         out += [f"**Page followers: {learn['followers']}**{change}", ""]
+    if learn.get("daily_unique_viewers"):
+        last7 = sorted(learn["daily_unique_viewers"].items())[-7:]
+        fol = learn.get("daily_new_follows", {})
+        out += ["**Different people who saw the Page each day** (the number that must grow first):", "",
+                " · ".join(f"{d[5:]}: {v} seen, +{fol.get(d, 0)} follows" for d, v in last7), ""]
     out += [f"Posts scored: {len(posts)} · reach {tot('reach')} · non-follower reach "
             f"{tot('nonfollower_reach')} · follows gained {tot('follows')} · shares {tot('shares')}", ""]
     out += ["## Top posts", "", "| Score | Topic | Reach | Non-followers | Follows | Shares |", "|---|---|---|---|---|---|"]

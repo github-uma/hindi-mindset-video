@@ -8,7 +8,8 @@ minute, so a late GitHub run can't delay a post.
     python schedule_ahead.py            # prepare and schedule
     python schedule_ahead.py --plan     # only list the slots that need work
 
-Slots (IST): videos 08:05, 13:35, 20:35 · poster 09:05. Change with
+Slots (IST): videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
+each post reached about 1 person, so volume was only diluting the Page). Change with
 VIDEO_SLOTS / POSTER_SLOTS (comma list of HH:MM). Stories can't be scheduled
 by Facebook, so this mode posts Reels and photos only.
 """
@@ -25,7 +26,7 @@ MIN_LEAD = timedelta(minutes=20)  # Facebook needs at least ~10 min lead time
 
 
 def slots(kind, now, ahead_h):
-    env = {"video": ("VIDEO_SLOTS", "08:05,13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
+    env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
     times = [t.strip() for t in os.environ.get(env[0], env[1]).split(",") if t.strip()]
     start, end = now + MIN_LEAD, now + timedelta(hours=ahead_h)
     day = start.astimezone(IST).date()
@@ -102,6 +103,52 @@ def schedule_video(slot_time):
         print(f"  share text skipped: {exc}")
 
 
+def _allowed_times():
+    vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
+    ps = os.environ.get("POSTER_SLOTS", "09:05")
+    return {t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
+
+
+def prune_queue(now):
+    """Remove posts already scheduled on Facebook at times that are no longer
+    slots (e.g. the old 08:05 Reel and the 4-hourly Status photos), so cutting
+    slots takes effect right away instead of after the queue drains."""
+    import requests
+    from post_facebook import api_version
+    from run_daily import load_state, STATE
+    tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
+    ok = _allowed_times()
+    soon = now + timedelta(minutes=30)
+    state = load_state()
+    keep, n = [], 0
+    for p in state["posted"]:
+        st = p.get("slot_time")
+        if st and p.get("scheduled") and datetime.fromisoformat(st) > soon \
+                and datetime.fromisoformat(st).astimezone(IST).strftime("%H:%M") not in ok:
+            if p.get("reel_id"):
+                requests.delete(f"https://graph.facebook.com/{v}/{p['reel_id']}",
+                                params={"access_token": tok}, timeout=60)
+            n += 1
+            continue
+        keep.append(p)
+    if n:
+        state["posted"] = keep
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        r = requests.get(f"https://graph.facebook.com/{v}/{page}/scheduled_posts",
+                         params={"access_token": tok, "fields": "id,scheduled_publish_time", "limit": 100},
+                         timeout=60).json()
+        for item in r.get("data", []):
+            t = datetime.fromtimestamp(int(item.get("scheduled_publish_time") or 0), timezone.utc)
+            if t > soon and t.astimezone(IST).strftime("%H:%M") not in ok:
+                requests.delete(f"https://graph.facebook.com/{v}/{item['id']}",
+                                params={"access_token": tok}, timeout=60)
+                n += 1
+    except Exception as exc:
+        print(f"Queue check skipped: {exc}")
+    print(f"Pruned {n} scheduled posts outside the current slots")
+
+
 def redo_videos(now, ahead_h):
     """Delete already-scheduled (not yet published) Reels in the window so they
     get rendered again with the current settings. Only slots 40+ min away."""
@@ -170,6 +217,10 @@ def main():
     if os.environ.get("REDO_VIDEOS") == "1":
         redo_videos(datetime.now(timezone.utc), ahead)
         vids, posters = todo(datetime.now(timezone.utc), ahead)
+    try:
+        prune_queue(datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"Prune failed: {exc}")
     failed = 0
     try:  # WhatsApp Status posters (every 4 h), saved in share/status/
         import status

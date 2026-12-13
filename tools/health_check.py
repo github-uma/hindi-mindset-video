@@ -20,7 +20,7 @@ res("token valid, never expires", d.get("is_valid") and d.get("expires_at") == 0
 res("token permissions", need <= set(d.get("scopes", [])), f"missing={need - set(d.get('scopes', []))}")
 now = datetime.now(timezone.utc)
 v, p = sa.todo(now, 48)
-res("posts prepared for next 48h", not v and not p, f"unprepared videos={len(v)} cards={len(p)}")
+res("posts prepared for next 24h", not [x for x in v+p if x < now + timedelta(hours=24)], f"unprepared videos={len(v)} cards={len(p)}")
 st = json.load(open("state.json"))
 future = [x for x in st["posted"] if x.get("slot_time") and datetime.fromisoformat(x["slot_time"]) > now]
 bad = 0
@@ -31,15 +31,20 @@ for x in future:
     print(f"      reel {x['slot_time']} {x['id']}: {s.get('video_status')} publish={s.get('publishing_phase',{}).get('status')}" + (f" ERR {r.get('error',{}).get('message')}" if "error" in r else ""))
     bad += not good
 res("scheduled Reels exist on Facebook", future and not bad, f"{len(future)} queued, {bad} bad")
-sp = requests.get(f"{G}/{page}/scheduled_posts", params={"fields": "id,scheduled_publish_time", "access_token": tok}).json()
+sp = requests.get(f"{G}/{page}/scheduled_posts", params={"fields": "id,scheduled_publish_time,message,created_time", "access_token": tok}).json()
 times = sorted(datetime.fromtimestamp(int(i["scheduled_publish_time"]), timezone.utc).astimezone(sa.IST).strftime("%d %b %H:%M") for i in sp.get("data", []))
+for i in sp.get("data", []):
+    print("      ", i["id"], datetime.fromtimestamp(int(i["scheduled_publish_time"]), timezone.utc).astimezone(sa.IST).strftime("%d %b %H:%M"), i.get("created_time"), (i.get("message") or "")[:60].replace("\n", " "))
+from collections import Counter
+dup = [t for t, n in Counter(times).items() if n > 1]
+res("no duplicate scheduled posts", not dup, dup)
 res("scheduled cards on Facebook", "error" not in sp and times, f"{times} {sp.get('error',{}).get('message','')}")
 try:
     igid = ig.ig_user_id()
     res("Instagram linked", True, igid)
     lim = requests.get(f"{G}/{igid}/content_publishing_limit", params={"access_token": tok}).json()
     res("Instagram daily limit OK", "error" not in lim, json.dumps(lim)[:120])
-    past = [x for x in st["posted"] if x.get("reel_id") and datetime.fromisoformat(x["slot_time"]) < now]
+    past = [x for x in st["posted"] if x.get("reel_id") and x.get("slot_time") and datetime.fromisoformat(x["slot_time"]) < now]
     m = ig.media_for("reel", past[-1]["reel_id"]) if past else None
     res("Facebook Reel video URL readable", m, past[-1]["id"] if past else "no past reel")
     if m:

@@ -143,7 +143,10 @@ def sync(now=None, check=False):
         print("Instagram posting is off (IG_POST=off)")
         return 0
     now = now or datetime.now(timezone.utc)
+    first = not STATE.exists()
     st = load_state()
+    if first:  # remember when Instagram copying started
+        STATE.write_text(json.dumps(st, indent=1), encoding="utf-8")
     todo = due(now, st)
     print(f"Instagram: {len(todo)} post(s) to copy")
     if check or not todo:

@@ -18,9 +18,9 @@ from pathlib import Path
 import make_video as mv
 
 LIMIT = 58.5  # YouTube Shorts: the user wants 60 s or less
-SUBSCRIBE = "ऐसी ही सच्ची सीख रोज़ पाने के लिए चैनल को सब्सक्राइब कीजिए 🔔"
+SUBSCRIBE = "ऐसी ही सच्ची सीख रोज़ पाने के लिए चैनल को सब्सक्राइब कीजिए"
 SUB_SPOKEN = "ऐसी ही सच्ची सीख रोज़ पाने के लिए चैनल को सब्सक्राइब कीजिए।"
-PSY_TITLE = "पीछे का मनोविज्ञान 🧠"
+PSY_TITLE = "पीछे का मनोविज्ञान"
 PSY_SPOKEN = "अब समझिए, इसके पीछे का मनोविज्ञान।"
 
 # Nothing that could hurt a community, religion, caste, region or person.

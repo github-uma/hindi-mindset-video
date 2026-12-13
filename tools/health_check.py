@@ -50,7 +50,7 @@ try:
     if m:
         import subprocess, urllib.request
         urllib.request.urlretrieve(m[0], "/tmp/r.mp4")
-        print(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height,r_frame_rate,sample_rate:format=duration,size","/tmp/r.mp4"],capture_output=True,text=True).stdout)
+        if __import__("shutil").which("ffprobe"): print(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height,r_frame_rate,sample_rate:format=duration,size","/tmp/r.mp4"],capture_output=True,text=True).stdout)
         c = ig.upload_reel(igid, m[0], "test (not published)")
         try:
             ig._wait_ready(c["id"], "reel")

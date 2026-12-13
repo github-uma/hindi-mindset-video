@@ -177,16 +177,84 @@
       "published": true,
       "reel_id": "2964908937241335",
       "yt_id": "x-B8NVkh60o"
+    },
+    {
+      "id": "paper-fold-moon",
+      "at": "2026-12-15T15:05:00+00:00",
+      "slot_time": "2026-12-15T20:35:00+05:30",
+      "scheduled": true,
+      "category": "maths",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1338565061734234",
+      "yt_id": "mfLSOxHi4tQ"
+    },
+    {
+      "id": "why-sky-blue",
+      "at": "2026-12-16T08:05:00+00:00",
+      "slot_time": "2026-12-16T13:35:00+05:30",
+      "scheduled": true,
+      "category": "science",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1160738586811576",
+      "yt_id": "kfNcjOqikl4"
+    },
+    {
+      "id": "muller-lyer-illusion",
+      "at": "2026-12-16T15:05:00+00:00",
+      "slot_time": "2026-12-16T20:35:00+05:30",
+      "scheduled": true,
+      "category": "visual",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1890990231920886",
+      "yt_id": "6vLdGNbCjpM"
+    },
+    {
+      "id": "newton-third-law",
+      "at": "2026-12-17T08:05:00+00:00",
+      "slot_time": "2026-12-17T13:35:00+05:30",
+      "scheduled": true,
+      "category": "science",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1556812146171813",
+      "yt_id": "MNXcQi7jNjA"
+    },
+    {
+      "id": "starfish-story",
+      "at": "2026-12-17T15:05:00+00:00",
+      "slot_time": "2026-12-17T20:35:00+05:30",
+      "scheduled": true,
+      "category": "moral",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1498598812214658",
+      "yt_id": "TduYi9kB6II"
     }
   ],
   "counts": {
-    "hook": 24,
+    "hook": 29,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
     "money": 4,
     "psychology": 3,
-    "moral": 1
+    "moral": 2,
+    "maths": 1,
+    "science": 2,
+    "visual": 1
   }
 }

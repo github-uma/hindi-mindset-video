@@ -17,6 +17,7 @@ IG_POST=off turns it off.
 import argparse
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -146,12 +147,21 @@ def upload_reel(ig, url, caption):
     return c
 
 
+FB_CTA = re.compile(r"(हमारे )?पेज को फ़ॉलो (करें|कीजिए)")
+
+
+def ig_caption(caption):
+    """Facebook captions ask to follow the Page; on Instagram ask to follow
+    the account instead."""
+    return FB_CTA.sub(r"हमें Instagram पर फ़ॉलो \2", caption)
+
+
 def post_one(ig, kind, fid):
     m = media_for(kind, fid)
     if not m:
         return None
     url, caption = m
-    caption = caption[:2200]
+    caption = ig_caption(caption)[:2200]
     if kind == "reel":
         c = upload_reel(ig, url, caption)
     else:

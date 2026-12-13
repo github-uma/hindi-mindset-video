@@ -345,6 +345,7 @@ def build_description(topic):
         os.environ.get("STYLE", "slides") != "animation" else ""
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
+            f"अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n"
             f"{AI_NOTE}\n\n" + " ".join(tags))
@@ -490,7 +491,7 @@ def make_story_video(topic, out_dir, engine, voice):
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अगला भाग देखने के लिए हमें फ़ॉलो कीजिए।"
+        " अच्छा लगे तो शेयर कीजिए, और अगला भाग देखने के लिए हमें फ़ॉलो कीजिए।"
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
@@ -611,7 +612,7 @@ def make_video(topic, out_dir, engine, voice):
     recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
     slides.append((recap, recap, True))
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " और रोज़ ऐसे वीडियो के लिए हमें फ़ॉलो कीजिए।"
+        " अपनों के साथ शेयर कीजिए, और रोज़ ऐसे वीडियो के लिए हमें फ़ॉलो कीजिए।"
     slides.append((outro, outro + "\n", False))
 
     segs = []

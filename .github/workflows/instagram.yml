@@ -1,0 +1,42 @@
+name: Copy posts to Instagram
+
+# Instagram's API can't schedule, so this copies each Facebook post a few
+# minutes after it goes live (09:05, 13:35, 20:35 IST), with a later catch-up.
+on:
+  schedule:
+    - cron: "40 3 * * *"    # 9:10 AM IST (card)
+    - cron: "10 8 * * *"    # 1:40 PM IST (afternoon Reel)
+    - cron: "10 15 * * *"   # 8:40 PM IST (evening Reel)
+    - cron: "40 17 * * *"   # 11:10 PM IST catch-up
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-commits
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Post to Instagram
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_POST: ${{ vars.IG_POST || 'on' }}
+        run: |
+          pip install -q requests
+          python instagram.py
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add ig_state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Record Instagram posts" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)

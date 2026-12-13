@@ -6,13 +6,14 @@
 
 ## क्या काम कर रहा है
 
+- सबसे अच्छा विषय-वर्ग: **people**
 - सबसे अच्छा वीडियो रूप: **slides**
 
 ## अगली पोस्ट के 3 आइडिया
 
-- **अपने लक्ष्य सबको बताने से नुकसान क्यों हो सकता है?** (habits) — Gollwitzer et al. (2009), Psychological Science
-- **दूसरों की मदद से हमारी खुशी कैसे बढ़ती है?** (wellbeing) — Lyubomirsky, Sheldon & Schkade (2005)
-- **काम शुरू करने से पहले 'अगर फ़ेल हुए तो क्यों?' पूछिए** (business) — Klein (2007), Harvard Business Review
+- **अपनी कमज़ोरी मानना दूसरों को हिम्मत क्यों लगता है?** (people) — Bruk, Scholl & Bless (2018), JPSP
+- **बातचीत के बाद लोग आपको जितना सोचते हैं, उससे ज़्यादा पसंद करते हैं** (people) — Boothby et al. (2018), Psychological Science
+- **धन्यवाद कहने का असर हम कम क्यों आँकते हैं?** (people) — Kumar & Epley (2018), Psychological Science
 
 ## आज की एक टिप
 

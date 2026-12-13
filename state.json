@@ -164,15 +164,28 @@
       "slot": "evening",
       "published": true,
       "reel_id": "2657812381299429"
+    },
+    {
+      "id": "rule-of-72",
+      "at": "2026-12-15T08:05:00+00:00",
+      "slot_time": "2026-12-15T13:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "2964908937241335",
+      "yt_id": "x-B8NVkh60o"
     }
   ],
   "counts": {
-    "hook": 23,
+    "hook": 24,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
-    "money": 3,
+    "money": 4,
     "psychology": 3,
     "moral": 1
   }

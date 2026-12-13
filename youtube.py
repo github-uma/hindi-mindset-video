@@ -137,6 +137,10 @@ def schedule_short(path, topic, publish_at):
     meta["snippet"]["description"] = yt_short.description(topic)[:4900]
     meta["status"]["privacyStatus"] = "private"
     meta["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    import safety
+    text = meta["snippet"]["title"] + " " + meta["snippet"]["description"]
+    if not safety.is_clean(text):
+        raise RuntimeError(f"YouTube text failed the family-safe check: {safety.problems(text)}")
     vid, _ = upload(access_token(), Path(path), meta)
     return vid
 
@@ -152,6 +156,9 @@ def post_one(token, fid, tid):
     if not m:
         return None
     url, caption = m
+    import safety
+    if not safety.is_clean(caption):
+        raise RuntimeError(f"caption failed the family-safe check: {safety.problems(caption)}")
     tmp = Path(tempfile.mkdtemp()) / "short.mp4"
     with requests.get(url, stream=True, timeout=300) as r:
         r.raise_for_status()

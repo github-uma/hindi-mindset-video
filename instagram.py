@@ -162,6 +162,9 @@ def post_one(ig, kind, fid):
         return None
     url, caption = m
     caption = ig_caption(caption)[:2200]
+    import safety
+    if not safety.is_clean(caption):
+        raise RuntimeError(f"caption failed the family-safe check: {safety.problems(caption)}")
     if kind == "reel":
         c = upload_reel(ig, url, caption)
     else:

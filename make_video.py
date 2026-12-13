@@ -425,7 +425,8 @@ HINDI_BLOCKED = ["सेक्स", "यौन", "नग्न", "अश्ल�
 def check_script_safe(topic):
     """Refuse to build a video whose script has adult or unsafe words."""
     text = " ".join([topic["title"], *topic["lines"], " ".join(topic.get("video_queries", []))])
-    hits = [w for w in HINDI_BLOCKED if w in text]
+    import safety
+    hits = [w for w in HINDI_BLOCKED if w in text] + safety.problems(text + " " + topic.get("question", ""))
     if hits or not backgrounds.is_safe(" ".join(topic.get("video_queries", []))):
         raise ValueError(f"Topic {topic['id']} failed the family-friendly check: {hits}")
 

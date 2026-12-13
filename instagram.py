@@ -123,6 +123,29 @@ def media_for(kind, fid):
     return (url, r.get("message", "")) if url else None
 
 
+def upload_reel(ig, url, caption):
+    """Download the Reel from Facebook, then send the bytes to Instagram
+    (resumable upload). Asking Instagram to fetch Facebook's own video URL
+    fails with error 2207076."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp()) / "reel.mp4"
+    with requests.get(url, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(tmp, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    c = _post(f"{ig}/media", media_type="REELS", upload_type="resumable",
+              caption=caption, share_to_feed="true")
+    size = tmp.stat().st_size
+    with open(tmp, "rb") as f:
+        up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}",
+                           headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
+                                    "offset": "0", "file_size": str(size)}, data=f, timeout=600)
+    if not up.ok or not up.json().get("success", True):
+        raise RuntimeError(f"Instagram upload failed: {up.status_code} {up.text[:200]}")
+    return c
+
+
 def post_one(ig, kind, fid):
     m = media_for(kind, fid)
     if not m:
@@ -130,8 +153,7 @@ def post_one(ig, kind, fid):
     url, caption = m
     caption = caption[:2200]
     if kind == "reel":
-        c = _post(f"{ig}/media", media_type="REELS", video_url=url, caption=caption,
-                  share_to_feed="true")
+        c = upload_reel(ig, url, caption)
     else:
         c = _post(f"{ig}/media", image_url=url, caption=caption)
     _wait_ready(c["id"], kind)

@@ -48,7 +48,10 @@ try:
     m = ig.media_for("reel", past[-1]["reel_id"]) if past else None
     res("Facebook Reel video URL readable", m, past[-1]["id"] if past else "no past reel")
     if m:
-        c = ig._post(f"{igid}/media", media_type="REELS", video_url=m[0], caption="test (not published)", share_to_feed="true")
+        import subprocess, urllib.request
+        urllib.request.urlretrieve(m[0], "/tmp/r.mp4")
+        print(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height,r_frame_rate,sample_rate:format=duration,size","/tmp/r.mp4"],capture_output=True,text=True).stdout)
+        c = ig.upload_reel(igid, m[0], "test (not published)")
         try:
             ig._wait_ready(c["id"], "reel")
             res("Instagram accepts the Reel (NOT published)", True, c["id"])

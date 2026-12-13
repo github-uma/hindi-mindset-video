@@ -425,7 +425,8 @@ HINDI_BLOCKED = ["सेक्स", "यौन", "नग्न", "अश्ल�
 def check_script_safe(topic):
     """Refuse to build a video whose script has adult or unsafe words."""
     text = " ".join([topic["title"], *topic["lines"], " ".join(topic.get("video_queries", []))])
-    hits = [w for w in HINDI_BLOCKED if w in text]
+    import safety
+    hits = [w for w in HINDI_BLOCKED if w in text] + safety.problems(text + " " + topic.get("question", ""))
     if hits or not backgrounds.is_safe(" ".join(topic.get("video_queries", []))):
         raise ValueError(f"Topic {topic['id']} failed the family-friendly check: {hits}")
 
@@ -489,10 +490,12 @@ def make_story_video(topic, out_dir, engine, voice):
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अगला भाग देखने के लिए पेज को फ़ॉलो कीजिए।"
+        " अगला भाग देखने के लिए हमें फ़ॉलो कीजिए।"
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
+    if topic.get("_slides"):  # a custom cut (e.g. the YouTube Short)
+        slides = topic["_slides"]
     bg = None
     if backgrounds.enabled():
         old = os.environ.get("PEOPLE_FIRST")
@@ -608,7 +611,7 @@ def make_video(topic, out_dir, engine, voice):
     recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
     slides.append((recap, recap, True))
     outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " और रोज़ ऐसे वीडियो के लिए पेज को फ़ॉलो कीजिए।"
+        " और रोज़ ऐसे वीडियो के लिए हमें फ़ॉलो कीजिए।"
     slides.append((outro, outro + "\n", False))
 
     segs = []

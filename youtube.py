@@ -61,6 +61,8 @@ def due(now, st):
     out = []
     for p in instagram._read("state.json").get("posted", []):
         t, fid = p.get("slot_time"), p.get("reel_id")
+        if p.get("yt_id"):  # already scheduled on YouTube as its own Short
+            continue
         if t and fid and back <= datetime.fromisoformat(t) <= now:
             out.append((fid, t, p.get("id")))
     tries = st.get("tries", {})
@@ -83,7 +85,8 @@ def metadata(tid, caption):
     first = next((l for l in caption.splitlines() if l.strip()), "")
     title = (tp.get("title") or first or "मन की बात").strip()
     title = _clean(title)[:90].rstrip() + " #Shorts"
-    desc = _clean(caption)[:4900]
+    desc = re.sub(r"(हमारे )?पेज को फ़ॉलो (करें|कीजिए)[^\n]*",
+                  "चैनल को सब्सक्राइब करें 🔔", _clean(caption))[:4900]
     if "#Shorts" not in desc:
         desc += "\n\n#Shorts"
     tags = [h.lstrip("#") for h in tp.get("hashtags", []) + re.findall(r"#(\w+)", caption)]
@@ -120,11 +123,42 @@ def upload(token, path, meta):
     return v["id"], (v.get("status") or {}).get("privacyStatus")
 
 
+def enabled():
+    return os.environ.get("YT_POST", "on") != "off" and all(
+        os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+
+
+def schedule_short(path, topic, publish_at):
+    """Upload the YouTube cut (yt_short.py) right away, set to go public at
+    publish_at (same minute as the Facebook Reel). Returns the video id."""
+    import yt_short
+    meta = metadata(topic["id"], "")
+    meta["snippet"]["title"] = yt_short.title(topic)
+    meta["snippet"]["description"] = yt_short.description(topic)[:4900]
+    meta["status"]["privacyStatus"] = "private"
+    meta["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    import safety
+    text = meta["snippet"]["title"] + " " + meta["snippet"]["description"]
+    if not safety.is_clean(text):
+        raise RuntimeError(f"YouTube text failed the family-safe check: {safety.problems(text)}")
+    vid, _ = upload(access_token(), Path(path), meta)
+    return vid
+
+
+def delete(vid):
+    r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": vid},
+                        headers={"Authorization": f"Bearer {access_token()}"}, timeout=60)
+    print(f"  removed YouTube video {vid}: {r.status_code}")
+
+
 def post_one(token, fid, tid):
     m = instagram.media_for("reel", fid)
     if not m:
         return None
     url, caption = m
+    import safety
+    if not safety.is_clean(caption):
+        raise RuntimeError(f"caption failed the family-safe check: {safety.problems(caption)}")
     tmp = Path(tempfile.mkdtemp()) / "short.mp4"
     with requests.get(url, stream=True, timeout=300) as r:
         r.raise_for_status()

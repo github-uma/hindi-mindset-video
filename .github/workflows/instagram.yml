@@ -1,5 +1,5 @@
 name: Copy posts to Instagram and YouTube
-
+# Timers saved from the GitHub website (Dec 13) so the schedule runs.
 # Instagram's API can't schedule, so this copies each Facebook post a few
 # minutes after it goes live (09:05, 13:35, 20:35 IST), with a later catch-up.
 on:

@@ -1,0 +1,15 @@
+name: Remove duplicate card (one-off)
+on:
+  push:
+    branches: [claude/remove-dup-card-1797143668]
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          ID=1516764518178303_122099054217580277
+          curl -s "https://graph.facebook.com/v26.0/$ID?fields=is_published,scheduled_publish_time,message&access_token=$FB_PAGE_TOKEN" | head -c 300; echo
+          curl -s -X DELETE "https://graph.facebook.com/v26.0/$ID?access_token=$FB_PAGE_TOKEN"; echo
+          curl -s "https://graph.facebook.com/v26.0/1516764518178303/scheduled_posts?fields=id,scheduled_publish_time&access_token=$FB_PAGE_TOKEN"; echo

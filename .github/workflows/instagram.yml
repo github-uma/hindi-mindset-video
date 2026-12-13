@@ -1,4 +1,4 @@
-name: Copy posts to Instagram
+name: Copy posts to Instagram and YouTube
 
 # Instagram's API can't schedule, so this copies each Facebook post a few
 # minutes after it goes live (09:05, 13:35, 20:35 IST), with a later catch-up.
@@ -33,10 +33,21 @@ jobs:
         run: |
           pip install -q requests
           python instagram.py
+      - name: Post Reels to YouTube Shorts
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_POST: ${{ vars.YT_POST || 'on' }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+        run: python youtube.py
       - name: Save progress
         if: always()
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add ig_state.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Record Instagram posts" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)
+          git add ig_state.json yt_state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Record Instagram/YouTube posts" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)

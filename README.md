@@ -128,3 +128,14 @@ all topics are used, the pipeline starts again from the first one.
 - Each video ends with a recap slide ("याद रखिए: ..."), so Reels run about 50-75 s. Anything over 89 s is sped up slightly to fit Facebook's 90 s Reel limit.
 - Stories: videos over 60 s are sped up a little (max 1.15x) and the first 60 s is kept, with a short fade.
 - Scheduled posts alternate looks: afternoon = real Pixabay footage, evening = cartoon animation. Set repo variable `MIX=off` to go back to the old `STYLE`/`BACKGROUND`/`STORY_STYLE` settings (the workflow must pass `MIX` through for that).
+
+## YouTube Shorts
+
+`youtube.py` copies each Reel to YouTube as a Short a few minutes after it goes
+live on Facebook (same workflow as Instagram, plus the 11:10 PM IST catch-up).
+Free YouTube Data API v3 quota. Shorts are marked as altered/synthetic (AI label).
+Secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (scope
+`youtube.upload`; Google Cloud OAuth consent screen must be "In production",
+or the refresh token dies after 7 days). Until Google's free API audit is
+approved, YouTube keeps API uploads private. Repo variables: `YT_POST=off`
+stops it, `YT_PRIVACY` (public/unlisted/private).

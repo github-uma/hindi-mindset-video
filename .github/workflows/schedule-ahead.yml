@@ -47,6 +47,17 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_POST: ${{ vars.IG_POST || 'on' }}
         run: python instagram.py
+      - name: Copy any missed Reels to YouTube
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_POST: ${{ vars.YT_POST || 'on' }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+        run: python youtube.py
       - name: What needs preparing?
         id: plan
         env:
@@ -81,5 +92,5 @@ jobs:
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add -A state.json poster_state.json status_state.json ig_state.json share/ learning.json reports/ 2>/dev/null || true
+          git add -A state.json poster_state.json status_state.json ig_state.json yt_state.json share/ learning.json reports/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record scheduled posts" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)

@@ -493,6 +493,8 @@ def make_story_video(topic, out_dir, engine, voice):
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
+    if topic.get("_slides"):  # a custom cut (e.g. the YouTube Short)
+        slides = topic["_slides"]
     bg = None
     if backgrounds.enabled():
         old = os.environ.get("PEOPLE_FIRST")

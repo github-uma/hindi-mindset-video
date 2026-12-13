@@ -92,6 +92,16 @@ def schedule_video(slot_time):
               "slot_time": slot_time.isoformat(), "scheduled": True,
               "category": cat, "hook": topic["_hook"], "style": os.environ.get("STYLE", "slides"),
               "slot": growth.slot(slot_time), "published": True, "reel_id": r.get("video_id")}
+    if os.environ.get("YT_CUSTOM", "off") == "on":
+        try:
+            import youtube
+            import yt_short
+            if youtube.enabled():
+                short = yt_short.make_short(topic, ROOT / "output" / "yt")
+                record["yt_id"] = youtube.schedule_short(short, topic, slot_time)
+                print(f"  scheduled YouTube Short {record['yt_id']}", flush=True)
+        except Exception as exc:  # the Reel copy in youtube.py stays as a fallback
+            print(f"  YouTube Short skipped: {exc}", flush=True)
     counts["hook"] = counts.get("hook", 0) + 1
     counts[cat] = counts.get(cat, 0) + 1
     state["posted"].append(record)
@@ -128,6 +138,7 @@ def prune_queue(now):
             if p.get("reel_id"):
                 requests.delete(f"https://graph.facebook.com/{v}/{p['reel_id']}",
                                 params={"access_token": tok}, timeout=60)
+            _drop_yt(p)
             n += 1
             continue
         keep.append(p)
@@ -149,6 +160,15 @@ def prune_queue(now):
     print(f"Pruned {n} scheduled posts outside the current slots")
 
 
+def _drop_yt(p):
+    if p.get("yt_id"):
+        try:
+            import youtube
+            youtube.delete(p["yt_id"])
+        except Exception as exc:
+            print(f"  YouTube delete skipped: {exc}")
+
+
 def redo_videos(now, ahead_h):
     """Delete already-scheduled (not yet published) Reels in the window so they
     get rendered again with the current settings. Only slots 40+ min away."""
@@ -166,6 +186,7 @@ def redo_videos(now, ahead_h):
                     r = requests.delete(f"https://graph.facebook.com/{api_version()}/{p['reel_id']}",
                                         params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
                     print(f"  removed old scheduled reel {p['reel_id']} ({st}): {r.status_code} {r.text[:120]}")
+                _drop_yt(p)
                 n += 1
                 continue
         keep.append(p)

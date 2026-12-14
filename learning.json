@@ -175,13 +175,29 @@
       "hook": "एक सच्ची रिसर्च की कहानी",
       "style": "story",
       "slot": "evening"
+    },
+    "1218968297308565": {
+      "id": "pygmalion-effect",
+      "at": "2026-12-14T08:05:00+00:00",
+      "score": 14.76,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 1.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 53.2,
+      "category": "psychology",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "afternoon"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 3,
-        "avg": 4.14
+        "n": 4,
+        "avg": 6.8
       },
       "people": {
         "n": 2,
@@ -224,6 +240,10 @@
       "यह वीडियो आपके लिए है": {
         "n": 1,
         "avg": 9.25
+      },
+      "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
+        "n": 1,
+        "avg": 14.76
       }
     },
     "style": {
@@ -236,8 +256,8 @@
         "avg": 3.54
       },
       "story": {
-        "n": 4,
-        "avg": 4.26
+        "n": 5,
+        "avg": 6.36
       }
     },
     "slot": {
@@ -246,8 +266,8 @@
         "avg": 5.28
       },
       "afternoon": {
-        "n": 3,
-        "avg": 5.29
+        "n": 4,
+        "avg": 7.66
       },
       "morning": {
         "n": 3,
@@ -255,7 +275,7 @@
       }
     }
   },
-  "updated": "2026-12-14T17:57:39.105442+00:00",
+  "updated": "2026-12-14T20:57:43.864155+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",

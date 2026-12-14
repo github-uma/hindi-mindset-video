@@ -113,6 +113,40 @@ def schedule_video(slot_time):
         print(f"  share text skipped: {exc}")
 
 
+def missing_shorts(now):
+    """Queued Reels (15+ min out) that still lack their own YouTube Short."""
+    if os.environ.get("YT_CUSTOM", "off") != "on":
+        return []
+    soon = now + timedelta(minutes=15)
+    return [p for p in _read("state.json", {}).get("posted", [])
+            if p.get("reel_id") and not p.get("yt_id") and p.get("slot_time")
+            and datetime.fromisoformat(p["slot_time"]) > soon]
+
+
+def fill_shorts(now):
+    """Give older queued Reels the YouTube cut (Subscribe ending), so the
+    copy step doesn't send the Facebook version with its Follow ending."""
+    import youtube
+    import yt_short
+    from make_video import ROOT, load_topics
+    from run_daily import load_state, STATE
+    if not youtube.enabled() or not missing_shorts(now):
+        return
+    topics = {t["id"]: t for t in load_topics()}
+    state = load_state()
+    for p in state["posted"]:
+        if p not in missing_shorts(now) or p.get("id") not in topics:
+            continue
+        try:
+            short = yt_short.make_short(topics[p["id"]], ROOT / "output" / "yt")
+            p["yt_id"] = youtube.schedule_short(short, topics[p["id"]],
+                                                datetime.fromisoformat(p["slot_time"]))
+            print(f"  YouTube Short for {p['id']}: {p['yt_id']}", flush=True)
+            STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception as exc:
+            print(f"  YouTube Short for {p['id']} skipped: {exc}", flush=True)
+
+
 def _allowed_times():
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
@@ -231,7 +265,8 @@ def main():
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 import status
                 need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
-                f.write(f"work={'yes' if vids or posters or redo or need_status else 'no'}\n")
+                need_yt = bool(missing_shorts(datetime.now(timezone.utc)))
+                f.write(f"work={'yes' if vids or posters or redo or need_status or need_yt else 'no'}\n")
         return
     from make_video import load_env
     load_env()
@@ -242,6 +277,10 @@ def main():
         prune_queue(datetime.now(timezone.utc))
     except Exception as exc:
         print(f"Prune failed: {exc}")
+    try:
+        fill_shorts(datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"YouTube Shorts fill failed: {exc}")
     failed = 0
     try:  # WhatsApp Status posters (every 4 h), saved in share/status/
         import status

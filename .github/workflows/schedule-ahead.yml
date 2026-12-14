@@ -63,6 +63,7 @@ jobs:
         env:
           AHEAD_HOURS: ${{ github.event.inputs.ahead_hours || '48' }}
           REDO_VIDEOS: ${{ github.event.inputs.redo == 'true' && '1' || '0' }}
+          YT_CUSTOM: ${{ vars.YT_CUSTOM || 'off' }}
         run: python schedule_ahead.py --plan
       - name: Install tools
         if: steps.plan.outputs.work == 'yes'

@@ -51,14 +51,14 @@
     "1695749795531746": {
       "id": "active-listening",
       "at": "2026-12-11T16:59:29.174314+00:00",
-      "score": 8.06,
+      "score": 4.32,
       "reach": 8.0,
       "nonfollower_reach": 8.0,
       "follows": 0.0,
       "shares": 1.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 18.7,
+      "avg_watch_s": 0.0,
       "category": "people",
       "hook": "क्या आप भी ऐसा करते हैं?",
       "style": "slides",
@@ -83,14 +83,14 @@
     "1395087125967177": {
       "id": "sunk-cost",
       "at": "2026-12-12T04:35:04.022006+00:00",
-      "score": 6.06,
-      "reach": 3.0,
-      "nonfollower_reach": 3.0,
+      "score": 4.95,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 29.7,
+      "avg_watch_s": 24.0,
       "category": "psychology",
       "hook": null,
       "style": "story",
@@ -115,14 +115,14 @@
     "4526978227569572": {
       "id": "growth-mindset",
       "at": "2026-12-12T08:05:00+00:00",
-      "score": 9.25,
+      "score": 1.12,
       "reach": 3.0,
       "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 1.0,
-      "avg_watch_s": 40.7,
+      "avg_watch_s": 0.0,
       "category": "habits",
       "hook": "यह वीडियो आपके लिए है",
       "style": "animation",
@@ -131,16 +131,48 @@
     "1519349906806234": {
       "id": "gratitude-journal",
       "at": "2026-12-12T15:05:00+00:00",
-      "score": 6.18,
-      "reach": 3.0,
-      "nonfollower_reach": 3.0,
+      "score": 4.76,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 30.3,
+      "avg_watch_s": 23.0,
       "category": "wellbeing",
       "hook": "99% लोग यह बात नहीं जानते",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1820555219271081": {
+      "id": "anchoring-negotiation",
+      "at": "2026-12-13T08:05:00+00:00",
+      "score": 0.34,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 1.3,
+      "category": "money",
+      "hook": "क्या आप भी ऐसा करते हैं?",
+      "style": "animation",
+      "slot": "afternoon"
+    },
+    "1860983305139925": {
+      "id": "kaizen",
+      "at": "2026-12-13T15:05:00+00:00",
+      "score": 3.87,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 18.5,
+      "category": "habits",
+      "hook": "एक सच्ची रिसर्च की कहानी",
       "style": "story",
       "slot": "evening"
     }
@@ -149,86 +181,94 @@
     "category": {
       "psychology": {
         "n": 3,
-        "avg": 4.51
+        "avg": 4.14
       },
       "people": {
         "n": 2,
-        "avg": 7.13
+        "avg": 5.27
       },
       "business": {
         "n": 1,
         "avg": 3.66
       },
       "habits": {
-        "n": 2,
-        "avg": 6.65
+        "n": 3,
+        "avg": 3.01
       },
       "wellbeing": {
         "n": 1,
-        "avg": 6.18
+        "avg": 4.76
+      },
+      "money": {
+        "n": 1,
+        "avg": 0.34
       }
     },
     "hook": {
       "99% लोग यह बात नहीं जानते": {
         "n": 2,
-        "avg": 6.2
+        "avg": 5.48
       },
       "रिसर्च ने यह साबित किया है": {
         "n": 1,
         "avg": 3.66
       },
       "क्या आप भी ऐसा करते हैं?": {
-        "n": 1,
-        "avg": 8.06
+        "n": 2,
+        "avg": 2.33
       },
       "एक सच्ची रिसर्च की कहानी": {
-        "n": 1,
-        "avg": 4.05
+        "n": 2,
+        "avg": 3.96
       },
       "यह वीडियो आपके लिए है": {
         "n": 1,
-        "avg": 9.25
+        "avg": 1.12
       }
     },
     "style": {
       "slides": {
         "n": 2,
-        "avg": 7.13
+        "avg": 5.27
       },
       "animation": {
-        "n": 3,
-        "avg": 4.58
+        "n": 4,
+        "avg": 1.49
       },
       "story": {
-        "n": 3,
-        "avg": 5.43
+        "n": 4,
+        "avg": 4.41
       }
     },
     "slot": {
       "evening": {
-        "n": 4,
-        "avg": 6.14
+        "n": 5,
+        "avg": 4.65
       },
       "afternoon": {
-        "n": 2,
-        "avg": 7.73
+        "n": 3,
+        "avg": 2.56
       },
       "morning": {
         "n": 3,
-        "avg": 3.65
+        "avg": 3.28
       }
     }
   },
-  "updated": "2026-12-13T19:09:36.617511+00:00",
+  "updated": "2026-12-14T06:29:32.690114+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
-    "post_impressions_unique:  (#100) The value must be a valid insights metric"
+    "post_impressions_unique:  (#100) The value must be a valid insights metric",
+    "post_video_avg_time_watched:  An unexpected error has occurred. Please retry your request later.",
+    "post_video_social_actions:  An unexpected error has occurred. Please retry your request later.",
+    "post_video_view_time:  An unexpected error has occurred. Please retry your request later."
   ],
-  "followers": 7,
+  "followers": 8,
   "followers_history": {
     "2026-12-11": 7,
     "2026-12-12": 7,
-    "2026-12-13": 7
+    "2026-12-13": 7,
+    "2026-12-14": 8
   },
   "cards": {},
   "card_stats": {},

@@ -51,14 +51,14 @@
     "1695749795531746": {
       "id": "active-listening",
       "at": "2026-12-11T16:59:29.174314+00:00",
-      "score": 4.32,
+      "score": 8.06,
       "reach": 8.0,
       "nonfollower_reach": 8.0,
       "follows": 0.0,
       "shares": 1.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 0.0,
+      "avg_watch_s": 18.7,
       "category": "people",
       "hook": "क्या आप भी ऐसा करते हैं?",
       "style": "slides",
@@ -115,14 +115,14 @@
     "4526978227569572": {
       "id": "growth-mindset",
       "at": "2026-12-12T08:05:00+00:00",
-      "score": 1.12,
+      "score": 9.25,
       "reach": 3.0,
       "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 1.0,
-      "avg_watch_s": 0.0,
+      "avg_watch_s": 40.7,
       "category": "habits",
       "hook": "यह वीडियो आपके लिए है",
       "style": "animation",
@@ -147,9 +147,9 @@
     "1820555219271081": {
       "id": "anchoring-negotiation",
       "at": "2026-12-13T08:05:00+00:00",
-      "score": 0.34,
-      "reach": 2.0,
-      "nonfollower_reach": 2.0,
+      "score": 0.38,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
@@ -163,9 +163,9 @@
     "1860983305139925": {
       "id": "kaizen",
       "at": "2026-12-13T15:05:00+00:00",
-      "score": 3.87,
-      "reach": 4.0,
-      "nonfollower_reach": 4.0,
+      "score": 3.91,
+      "reach": 5.0,
+      "nonfollower_reach": 5.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
@@ -185,7 +185,7 @@
       },
       "people": {
         "n": 2,
-        "avg": 5.27
+        "avg": 7.13
       },
       "business": {
         "n": 1,
@@ -193,7 +193,7 @@
       },
       "habits": {
         "n": 3,
-        "avg": 3.01
+        "avg": 5.74
       },
       "wellbeing": {
         "n": 1,
@@ -201,7 +201,7 @@
       },
       "money": {
         "n": 1,
-        "avg": 0.34
+        "avg": 0.38
       }
     },
     "hook": {
@@ -215,39 +215,39 @@
       },
       "क्या आप भी ऐसा करते हैं?": {
         "n": 2,
-        "avg": 2.33
+        "avg": 4.22
       },
       "एक सच्ची रिसर्च की कहानी": {
         "n": 2,
-        "avg": 3.96
+        "avg": 3.98
       },
       "यह वीडियो आपके लिए है": {
         "n": 1,
-        "avg": 1.12
+        "avg": 9.25
       }
     },
     "style": {
       "slides": {
         "n": 2,
-        "avg": 5.27
+        "avg": 7.13
       },
       "animation": {
         "n": 4,
-        "avg": 1.49
+        "avg": 3.53
       },
       "story": {
         "n": 4,
-        "avg": 4.41
+        "avg": 4.42
       }
     },
     "slot": {
       "evening": {
         "n": 5,
-        "avg": 4.65
+        "avg": 5.41
       },
       "afternoon": {
         "n": 3,
-        "avg": 2.56
+        "avg": 5.28
       },
       "morning": {
         "n": 3,
@@ -255,13 +255,10 @@
       }
     }
   },
-  "updated": "2026-12-14T06:29:32.690114+00:00",
+  "updated": "2026-12-14T09:21:26.115399+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
-    "post_impressions_unique:  (#100) The value must be a valid insights metric",
-    "post_video_avg_time_watched:  An unexpected error has occurred. Please retry your request later.",
-    "post_video_social_actions:  An unexpected error has occurred. Please retry your request later.",
-    "post_video_view_time:  An unexpected error has occurred. Please retry your request later."
+    "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 8,
   "followers_history": {
@@ -279,7 +276,8 @@
     "2026-12-09": 3,
     "2026-12-10": 2,
     "2026-12-11": 2,
-    "2026-12-12": 2
+    "2026-12-12": 2,
+    "2026-12-13": 2
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -288,6 +286,7 @@
     "2026-12-09": 0,
     "2026-12-10": 1,
     "2026-12-11": 0,
-    "2026-12-12": 0
+    "2026-12-12": 0,
+    "2026-12-13": 0
   }
 }

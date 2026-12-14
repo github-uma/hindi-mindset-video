@@ -147,14 +147,14 @@
     "1820555219271081": {
       "id": "anchoring-negotiation",
       "at": "2026-12-13T08:05:00+00:00",
-      "score": 0.38,
+      "score": 0.41,
       "reach": 3.0,
       "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 1.3,
+      "avg_watch_s": 1.5,
       "category": "money",
       "hook": "क्या आप भी ऐसा करते हैं?",
       "style": "animation",
@@ -163,14 +163,14 @@
     "1860983305139925": {
       "id": "kaizen",
       "at": "2026-12-13T15:05:00+00:00",
-      "score": 3.91,
+      "score": 3.28,
       "reach": 5.0,
       "nonfollower_reach": 5.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 18.5,
+      "avg_watch_s": 15.4,
       "category": "habits",
       "hook": "एक सच्ची रिसर्च की कहानी",
       "style": "story",
@@ -193,7 +193,7 @@
       },
       "habits": {
         "n": 3,
-        "avg": 5.74
+        "avg": 5.53
       },
       "wellbeing": {
         "n": 1,
@@ -201,7 +201,7 @@
       },
       "money": {
         "n": 1,
-        "avg": 0.38
+        "avg": 0.41
       }
     },
     "hook": {
@@ -215,11 +215,11 @@
       },
       "क्या आप भी ऐसा करते हैं?": {
         "n": 2,
-        "avg": 4.22
+        "avg": 4.24
       },
       "एक सच्ची रिसर्च की कहानी": {
         "n": 2,
-        "avg": 3.98
+        "avg": 3.67
       },
       "यह वीडियो आपके लिए है": {
         "n": 1,
@@ -233,21 +233,21 @@
       },
       "animation": {
         "n": 4,
-        "avg": 3.53
+        "avg": 3.54
       },
       "story": {
         "n": 4,
-        "avg": 4.42
+        "avg": 4.26
       }
     },
     "slot": {
       "evening": {
         "n": 5,
-        "avg": 5.41
+        "avg": 5.28
       },
       "afternoon": {
         "n": 3,
-        "avg": 5.28
+        "avg": 5.29
       },
       "morning": {
         "n": 3,
@@ -255,9 +255,10 @@
       }
     }
   },
-  "updated": "2026-12-14T09:21:26.115399+00:00",
+  "updated": "2026-12-14T17:57:39.105442+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 8,

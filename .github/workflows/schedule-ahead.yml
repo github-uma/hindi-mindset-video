@@ -1,7 +1,7 @@
 name: Prepare and schedule posts
 
 # Renders upcoming posts in advance and uploads them to Facebook as SCHEDULED,
-# so Facebook publishes each one at the exact minute (08:05, 09:05, 13:35, 20:35 IST).
+# so Facebook publishes each one at the exact minute (06:35 finance story, 09:05, 13:35, 20:35 IST).
 on:
   schedule:
     - cron: "20 16 * * *"   # 9:50 PM IST: prepares tomorrow

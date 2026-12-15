@@ -95,6 +95,32 @@ def theme_for(now=None):
     return {"morning": mor, "afternoon": aft}.get(slot(now), eve)
 
 
+# Daily finance story ("पैसे की समझ") in its own early-morning slot, IST.
+def finance_slots():
+    return [t.strip() for t in os.environ.get("FINANCE_SLOTS", "06:35").split(",") if t.strip()]
+
+
+def is_finance_slot(when):
+    return when.astimezone(IST).strftime("%H:%M") in finance_slots()
+
+
+def is_finance_story(topic):
+    return category(topic) == "money" and bool(topic.get("story"))
+
+
+def pick_finance(topics, posted):
+    """Next finance story: ones never posted first (in file order), then the
+    one posted longest ago, so the list repeats in a steady cycle."""
+    pool = [t for t in topics if is_finance_story(t)]
+    last = {}
+    for i, p in enumerate(posted):
+        last[p.get("id")] = i
+    # The newer finance stories first, then the older money topics.
+    older = set(CATEGORIES["money"].split())
+    fresh = sorted((t for t in pool if t["id"] not in last), key=lambda t: t["id"] in older)
+    return fresh[0] if fresh else min(pool, key=lambda t: last[t["id"]])
+
+
 MIN_LEARN = 6  # scored posts needed before learning takes over
 
 

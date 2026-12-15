@@ -18,8 +18,8 @@ from pathlib import Path
 import make_video as mv
 
 LIMIT = 58.5  # YouTube Shorts: the user wants 60 s or less
-SUBSCRIBE = "अच्छा लगा तो शेयर कीजिए, और रोज़ ऐसी सीख के लिए चैनल को सब्सक्राइब कीजिए"
-SUB_SPOKEN = "अच्छा लगा तो शेयर कीजिए, और रोज़ ऐसी सीख के लिए चैनल को सब्सक्राइब कीजिए।"
+SUBSCRIBE = "अच्छा लगा तो लाइक कीजिए, कमेंट में अपनी राय लिखिए, और रोज़ ऐसी सीख के लिए चैनल को सब्सक्राइब कीजिए"
+SUB_SPOKEN = SUBSCRIBE + "।"
 PSY_TITLE = "पीछे का मनोविज्ञान"
 PSY_SPOKEN = "अब समझिए, इसके पीछे का मनोविज्ञान।"
 
@@ -82,8 +82,9 @@ def description(topic):
     tags = " ".join(mv.growth.hashtags(topic))
     return (f"{topic['title']}\n\n{story[0]}\n\n🧠 पीछे का मनोविज्ञान: {' '.join(psy)}\n"
             f"✅ सीख: {lesson}\n\n{q}\n"
-            f"🙏 अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए।\n"
-            f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n\n"
+            f"👍 अच्छा लगा तो लाइक कीजिए, 💬 कमेंट में अपनी राय लिखिए।\n"
+            f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n"
+            f"🙏 दोस्तों और परिवार के साथ शेयर कीजिए।\n\n"
             f"स्रोत (Source): {topic['source']}\nVideo footage: Pixabay\n"
             f"{mv.AI_NOTE}\n\n{tags} #Shorts").replace("<", "").replace(">", "")
 

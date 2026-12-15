@@ -1,9 +1,10 @@
 name: Copy posts to Instagram and YouTube
 # Timers saved from the GitHub website (Dec 13) so the schedule runs.
 # Instagram's API can't schedule, so this copies each Facebook post a few
-# minutes after it goes live (09:05, 13:35, 20:35 IST), with a later catch-up.
+# minutes after it goes live (06:35, 09:05, 13:35, 20:35 IST), with a later catch-up.
 on:
   schedule:
+    - cron: "10 1 * * *"    # 6:40 AM IST (early-morning finance Reel)
     - cron: "40 3 * * *"    # 9:10 AM IST (card)
     - cron: "10 8 * * *"    # 1:40 PM IST (afternoon Reel)
     - cron: "10 15 * * *"   # 8:40 PM IST (evening Reel)

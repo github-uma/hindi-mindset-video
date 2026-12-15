@@ -334,6 +334,14 @@ def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PA
 
 
 AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
+MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखने के लिए है, किसी तरह की निवेश सलाह नहीं।"
+
+
+def outro_text(topic):
+    """Last slide on Facebook/Instagram: the comment question, then follow."""
+    q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
+    return (f"{q} कमेंट में ज़रूर बताइए। अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
+            "और अच्छा लगे तो शेयर भी कीजिए।")
 
 
 def build_description(topic):
@@ -344,11 +352,13 @@ def build_description(topic):
     credit = f"\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() and \
         os.environ.get("STYLE", "slides") != "animation" else ""
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
+    note = MONEY_NOTE + "\n" if growth.category(topic) == "money" else ""
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
+            f"💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
             f"अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n"
-            f"{AI_NOTE}\n\n" + " ".join(tags))
+            f"{note}{AI_NOTE}\n\n" + " ".join(tags))
 
 
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
@@ -425,10 +435,13 @@ HINDI_BLOCKED = ["सेक्स", "यौन", "नग्न", "अश्ल�
 
 def check_script_safe(topic):
     """Refuse to build a video whose script has adult or unsafe words."""
-    text = " ".join([topic["title"], *topic["lines"], " ".join(topic.get("video_queries", []))])
+    queries = topic.get("video_queries", []) + [q for q in topic.get("story_scenes", [])
+                                                 if not q.startswith("demo:")]
+    text = " ".join([topic["title"], *topic["lines"], *topic.get("story", []),
+                     " ".join(queries).replace("|", " ")])
     import safety
     hits = [w for w in HINDI_BLOCKED if w in text] + safety.problems(text + " " + topic.get("question", ""))
-    if hits or not backgrounds.is_safe(" ".join(topic.get("video_queries", []))):
+    if hits or not backgrounds.is_safe(" ".join(queries).replace("|", " ")):
         raise ValueError(f"Topic {topic['id']} failed the family-friendly check: {hits}")
 
 
@@ -440,6 +453,8 @@ def story_text(path, text, big=False):
     """Plain white words over the footage, no box: the 'phone story' look."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    # The Devanagari font has no emoji (👇 shows as an empty box): leave them out.
+    text = "".join(ch for ch in text if ord(ch) < 0x2190).replace("  ", " ").strip()
     size = 88 if big else 66
     f = font(size)
     lines = []
@@ -490,8 +505,7 @@ def make_story_video(topic, out_dir, engine, voice):
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
-    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अच्छा लगे तो शेयर कीजिए, और अगला भाग देखने के लिए हमें फ़ॉलो कीजिए।"
+    outro = outro_text(topic)
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
@@ -517,7 +531,7 @@ def make_story_video(topic, out_dir, engine, voice):
     segs, t, used_scenes = [], 0.0, set()
     # Same actor all through: pick the Pixabay creator with the most clips that
     # match this story's scenes, and use their clips first.
-    creator = backgrounds.best_creator([q for q in (topic.get("story_scenes") or
+    creator = backgrounds.best_creator([q.split("|")[0] for q in (topic.get("story_scenes") or
                                         topic.get("video_queries") or [])
                                         if not q.startswith("demo:")]) if bg else None
     print(f"Story creator: {creator}")
@@ -550,8 +564,12 @@ def make_story_video(topic, out_dir, engine, voice):
             continue
         if bg and want:
             os.environ["HQ_FOOTAGE"] = "1"
-            scene = backgrounds.fetch(want, used_scenes, min_seconds=4,
-                                      creator=creator)
+            # "coins stack|saving coins": try each search until one has a clip
+            for alt in [a.strip() for a in want.split("|") if a.strip()]:
+                scene = backgrounds.fetch(alt, used_scenes, min_seconds=4,
+                                          creator=creator)
+                if scene:
+                    break
         if scene:
             make_segment(img, audio, seg, scene, 0.0, enc=HQ_ENC, pad=pad)
         else:
@@ -611,8 +629,7 @@ def make_video(topic, out_dir, engine, voice):
     # Recap slide: repeats the key lesson so each Reel lands at about 50-75 seconds.
     recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
     slides.append((recap, recap, True))
-    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अपनों के साथ शेयर कीजिए, और रोज़ ऐसे वीडियो के लिए हमें फ़ॉलो कीजिए।"
+    outro = outro_text(topic)
     slides.append((outro, outro + "\n", False))
 
     segs = []

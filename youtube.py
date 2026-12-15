@@ -85,8 +85,9 @@ def metadata(tid, caption):
     first = next((l for l in caption.splitlines() if l.strip()), "")
     title = (tp.get("title") or first or "मन की बात").strip()
     title = _clean(title)[:90].rstrip() + " #Shorts"
-    desc = re.sub(r"(हमारे )?पेज को फ़ॉलो (करें|कीजिए)[^\n]*",
-                  "चैनल को सब्सक्राइब करें 🔔", _clean(caption))[:4900]
+    desc = re.sub(r"(रोज़ ऐसी काम की बातों के लिए )?(हमारे )?पेज को फ़ॉलो (करें|कीजिए)[^\n]*",
+                  "👍 लाइक करें, 💬 कमेंट में राय लिखें और 🔔 चैनल को सब्सक्राइब करें",
+                  _clean(caption))[:4900]
     if "#Shorts" not in desc:
         desc += "\n\n#Shorts"
     tags = [h.lstrip("#") for h in tp.get("hashtags", []) + re.findall(r"#(\w+)", caption)]

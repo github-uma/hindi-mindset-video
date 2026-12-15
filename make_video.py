@@ -337,6 +337,13 @@ AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडि�
 MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखने के लिए है, किसी तरह की निवेश सलाह नहीं।"
 
 
+def outro_text(topic):
+    """Last slide on Facebook/Instagram: the comment question, then follow."""
+    q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
+    return (f"{q} कमेंट में ज़रूर बताइए। अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
+            "और अच्छा लगे तो शेयर भी कीजिए।")
+
+
 def build_description(topic):
     """Caption: hook, short summary, comment question, follow CTA, 3-5 hashtags."""
     tags = growth.hashtags(topic)
@@ -347,6 +354,7 @@ def build_description(topic):
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
     note = MONEY_NOTE + "\n" if growth.category(topic) == "money" else ""
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
+            f"💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
             f"अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n"
@@ -497,8 +505,7 @@ def make_story_video(topic, out_dir, engine, voice):
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
-    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अच्छा लगे तो शेयर कीजिए, और अगला भाग देखने के लिए हमें फ़ॉलो कीजिए।"
+    outro = outro_text(topic)
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
@@ -622,8 +629,7 @@ def make_video(topic, out_dir, engine, voice):
     # Recap slide: repeats the key lesson so each Reel lands at about 50-75 seconds.
     recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
     slides.append((recap, recap, True))
-    outro = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में ज़रूर लिखिए।") + \
-        " अपनों के साथ शेयर कीजिए, और रोज़ ऐसे वीडियो के लिए हमें फ़ॉलो कीजिए।"
+    outro = outro_text(topic)
     slides.append((outro, outro + "\n", False))
 
     segs = []

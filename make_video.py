@@ -339,6 +339,8 @@ MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखन�
 
 def outro_text(topic):
     """Last slide on Facebook/Instagram: the comment question, then follow."""
+    if topic.get("outro"):  # e.g. the short ending of a daily Story
+        return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
     return (f"{q} कमेंट में ज़रूर बताइए। अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
             "और अच्छा लगे तो शेयर भी कीजिए।")
@@ -533,7 +535,8 @@ def make_story_video(topic, out_dir, engine, voice):
     # match this story's scenes, and use their clips first.
     creator = backgrounds.best_creator([q.split("|")[0] for q in (topic.get("story_scenes") or
                                         topic.get("video_queries") or [])
-                                        if not q.startswith("demo:")]) if bg else None
+                                        if not q.startswith("demo:")]) \
+        if bg and os.environ.get("SAME_CREATOR", "on") != "off" else None
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")

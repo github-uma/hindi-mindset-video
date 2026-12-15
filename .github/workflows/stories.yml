@@ -1,0 +1,78 @@
+name: Daily Story (Facebook + Instagram)
+
+# One strong story a day as a Facebook Page Story and an Instagram Story.
+# Stories can't be scheduled, so this posts at run time.
+on:
+  schedule:
+    - cron: "0 14 * * *"    # 7:30 PM IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "only make the video (save it to the samples-stories branch)"
+        type: boolean
+        default: false
+      story_id:
+        description: "story id from content/stories.json (empty = next one)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: state-commits
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core libraqm0 espeak-ng
+          pip install -q -r requirements.txt
+      - name: Make and post the Story
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TTS_ENGINE: edge
+          TTS_VOICE: hi-IN-MadhurNeural
+          VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
+          STORY_POST: ${{ vars.STORY_POST || 'on' }}
+          STORY_APPS: ${{ vars.STORY_APPS || 'fb,ig' }}
+          STORY_ID: ${{ github.event.inputs.story_id }}
+          DRY: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+        run: |
+          if [ -n "$DRY" ]; then
+            mkdir -p /tmp/samples
+            for id in ${STORY_ID:-kahani-elephant-rope kahani-cap-seller kahani-manjhi}; do
+              STORY_ID=$id python story_daily.py --dry-run
+              cp output/${id}*.mp4 /tmp/samples/ 2>/dev/null || true
+            done
+            ls -la /tmp/samples
+          else
+            python story_daily.py
+          fi
+      - name: Save samples
+        if: github.event.inputs.dry_run == 'true'
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git checkout --orphan samples-tmp
+          git rm -rq --cached . && rm -rf -- * .github 2>/dev/null || true
+          cp /tmp/samples/* .
+          git add -A && git commit -qm "Story samples $(date -u +%F)"
+          git push -f origin HEAD:samples-stories
+      - name: Save progress
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add story_state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Record daily Story" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)

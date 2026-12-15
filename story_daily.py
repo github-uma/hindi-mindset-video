@@ -77,6 +77,10 @@ def main():
                  outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए, रोज़ एक नई कहानी आएगी।"))
     os.environ["STYLE"] = "story"
     os.environ.setdefault("BACKGROUND", "video")
+    # Folk tales show animals and places, not one actor: match each line's
+    # subject (elephant, monkey, well...) instead of preferring people clips.
+    os.environ.setdefault("PEOPLE_FIRST", "off")
+    os.environ.setdefault("SAME_CREATOR", "off")
     print(f"Story: {story['id']} | {story['title']} | भाग {n}")
     mp4 = make_video(story, ROOT / "output",
                      os.environ.get("TTS_ENGINE", "edge"),

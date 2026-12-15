@@ -535,7 +535,8 @@ def make_story_video(topic, out_dir, engine, voice):
     # match this story's scenes, and use their clips first.
     creator = backgrounds.best_creator([q.split("|")[0] for q in (topic.get("story_scenes") or
                                         topic.get("video_queries") or [])
-                                        if not q.startswith("demo:")]) if bg else None
+                                        if not q.startswith("demo:")]) \
+        if bg and os.environ.get("SAME_CREATOR", "on") != "off" else None
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")

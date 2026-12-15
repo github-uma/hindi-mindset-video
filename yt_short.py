@@ -34,7 +34,9 @@ def check_clean(topic):
     words about communities, politics, violence and body-shaming."""
     mv.check_script_safe(topic)
     text = " ".join([topic["title"], *topic["lines"], *(topic.get("story") or [])])
-    hits = [w for w in SENSITIVE if w in text]
+    # Whole words only: "सिख" must not match "सिखाती" or "सीख"-like words.
+    words = set(re.findall(r"[\u0900-\u097F]+", text))
+    hits = [w for w in SENSITIVE if words & {w, w + "ों", w + "ो"}]
     if hits:
         raise ValueError(f"Topic {topic['id']} skipped for YouTube (sensitive words: {hits})")
 

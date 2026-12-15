@@ -8,7 +8,7 @@ minute, so a late GitHub run can't delay a post.
     python schedule_ahead.py            # prepare and schedule
     python schedule_ahead.py --plan     # only list the slots that need work
 
-Slots (IST): finance story 06:35 (FINANCE_SLOTS) · videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
+Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
 each post reached about 1 person, so volume was only diluting the Page). Change with
 VIDEO_SLOTS / POSTER_SLOTS (comma list of HH:MM). Stories can't be scheduled
 by Facebook, so this mode posts Reels and photos only.
@@ -29,7 +29,8 @@ def slots(kind, now, ahead_h):
     env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
     times = [t.strip() for t in os.environ.get(env[0], env[1]).split(",") if t.strip()]
     if kind == "video":
-        times += growth.finance_slots()
+        import bhajan
+        times += growth.finance_slots() + bhajan.slots()
     start, end = now + MIN_LEAD, now + timedelta(hours=ahead_h)
     day = start.astimezone(IST).date()
     out = []
@@ -64,6 +65,9 @@ def schedule_video(slot_time):
     from make_video import ROOT, load_topics, make_video, build_description
     from post_facebook import _rupload
     from run_daily import load_state, STATE
+    import bhajan
+    if bhajan.is_slot(slot_time):  # daily bhakti verse, its own video maker
+        return bhajan.schedule(slot_time)
     topics, state = load_topics(), load_state()
     done = {p["id"] for p in state["posted"] if p.get("published", True)}
     finance = growth.is_finance_slot(slot_time)
@@ -159,7 +163,9 @@ def fill_shorts(now):
 def _allowed_times():
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
-    return {t.strip() for t in (vs + "," + ps).split(",") if t.strip()} | set(growth.finance_slots())
+    import bhajan
+    return ({t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
+            | set(growth.finance_slots()) | set(bhajan.slots()))
 
 
 def prune_queue(now):

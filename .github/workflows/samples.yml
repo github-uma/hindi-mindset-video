@@ -11,6 +11,9 @@ on:
       cartoon_topic:
         description: "topic for the cartoon Reel"
         default: "marshmallow-test"
+      bhajan_id:
+        description: "bhakti verse id for a bhajan sample (leave empty to skip)"
+        default: ""
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
         default: ""
@@ -39,8 +42,14 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
+          PAGE_NAME: ${{ vars.PAGE_NAME }}
         run: |
           mkdir -p samples
+          if [ -n "${{ github.event.inputs.bhajan_id }}" ]; then
+            python bhajan.py --id "${{ github.event.inputs.bhajan_id }}" --out samples/bhajan
+            ls -la samples/bhajan
+            exit 0
+          fi
           if [ -n "${{ github.event.inputs.yt_topic }}" ]; then
             python yt_short.py --topic "${{ github.event.inputs.yt_topic }}" --out samples/youtube_short
             ls -la samples/youtube_short

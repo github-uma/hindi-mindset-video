@@ -101,6 +101,14 @@ def finance_slots():
     return [t.strip() for t in os.environ.get("FINANCE_SLOTS", "06:35").split(",") if t.strip()]
 
 
+def bhajan_slots():
+    """Bhakti verse times (bhajan.py). Kept here, stdlib only, so the quick
+    'what needs preparing?' step runs before numpy/Pillow are installed."""
+    if os.environ.get("BHAJAN", "on") == "off":
+        return []
+    return [t.strip() for t in os.environ.get("BHAJAN_SLOTS", "06:05").split(",") if t.strip()]
+
+
 def is_finance_slot(when):
     return when.astimezone(IST).strftime("%H:%M") in finance_slots()
 

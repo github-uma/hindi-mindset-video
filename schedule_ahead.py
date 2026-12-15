@@ -29,8 +29,8 @@ def slots(kind, now, ahead_h):
     env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
     times = [t.strip() for t in os.environ.get(env[0], env[1]).split(",") if t.strip()]
     if kind == "video":
-        import bhajan
-        times += growth.finance_slots() + bhajan.slots()
+        # growth only (stdlib): this also runs in the plan step, before numpy is installed
+        times += growth.finance_slots() + growth.bhajan_slots()
     start, end = now + MIN_LEAD, now + timedelta(hours=ahead_h)
     day = start.astimezone(IST).date()
     out = []
@@ -163,9 +163,8 @@ def fill_shorts(now):
 def _allowed_times():
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
-    import bhajan
     return ({t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
-            | set(growth.finance_slots()) | set(bhajan.slots()))
+            | set(growth.finance_slots()) | set(growth.bhajan_slots()))
 
 
 def prune_queue(now):

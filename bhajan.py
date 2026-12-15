@@ -57,9 +57,8 @@ def enabled():
 
 
 def slots():
-    if not enabled():
-        return []
-    return [t.strip() for t in os.environ.get("BHAJAN_SLOTS", "06:05").split(",") if t.strip()]
+    import growth
+    return growth.bhajan_slots()
 
 
 def is_slot(when):

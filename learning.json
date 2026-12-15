@@ -195,14 +195,14 @@
     "2657812381299429": {
       "id": "crow-and-pitcher",
       "at": "2026-12-14T15:05:00+00:00",
-      "score": 0.98,
+      "score": 1.12,
       "reach": 4.0,
       "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 4.1,
+      "avg_watch_s": 4.8,
       "category": "moral",
       "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
@@ -237,7 +237,7 @@
       },
       "moral": {
         "n": 1,
-        "avg": 0.98
+        "avg": 1.12
       }
     },
     "hook": {
@@ -263,7 +263,7 @@
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
         "n": 2,
-        "avg": 7.87
+        "avg": 7.94
       }
     },
     "style": {
@@ -277,13 +277,13 @@
       },
       "story": {
         "n": 6,
-        "avg": 5.46
+        "avg": 5.49
       }
     },
     "slot": {
       "evening": {
         "n": 6,
-        "avg": 4.57
+        "avg": 4.59
       },
       "afternoon": {
         "n": 4,
@@ -295,7 +295,7 @@
       }
     }
   },
-  "updated": "2026-12-15T05:14:19.025735+00:00",
+  "updated": "2026-12-15T07:08:03.670051+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",

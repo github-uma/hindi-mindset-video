@@ -27,13 +27,13 @@ Posts scored: 13 · reach 77 · non-follower reach 77 · follows gained 0 · sha
 - habits: avg 5.53 over 3 posts
 - wellbeing: avg 4.76 over 1 posts
 - business: avg 3.66 over 1 posts
-- moral: avg 0.98 over 1 posts
+- moral: avg 1.12 over 1 posts
 - money: avg 0.41 over 1 posts
 
 ## By hook
 
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
-- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 7.87 over 2 posts
+- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 7.94 over 2 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
@@ -42,13 +42,13 @@ Posts scored: 13 · reach 77 · non-follower reach 77 · follows gained 0 · sha
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- story: avg 5.46 over 6 posts
+- story: avg 5.49 over 6 posts
 - animation: avg 3.54 over 4 posts
 
 ## By slot
 
 - afternoon: avg 7.66 over 4 posts
-- evening: avg 4.57 over 6 posts
+- evening: avg 4.59 over 6 posts
 - morning: avg 3.28 over 3 posts
 
 ## What the pipeline does with this

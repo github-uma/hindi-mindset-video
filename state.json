@@ -267,7 +267,8 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1895277238167992"
+      "reel_id": "1895277238167992",
+      "yt_id": "WJd7u_b6_w0"
     },
     {
       "id": "bhajan:kabir-dheere-dheere",
@@ -281,15 +282,28 @@
       "manual": true,
       "ig_id": "18137794894704989",
       "yt_id": "F-28G2uio1A"
+    },
+    {
+      "id": "emergency-fund",
+      "at": "2026-12-15T13:50:00+00:00",
+      "slot_time": "2026-12-15T19:20:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2013330740074277",
+      "yt_id": "2cC0P_fLGg8"
     }
   ],
   "counts": {
-    "hook": 31,
+    "hook": 32,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
-    "money": 6,
+    "money": 7,
     "psychology": 3,
     "moral": 2,
     "maths": 1,

@@ -339,6 +339,8 @@ MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखन�
 
 def outro_text(topic):
     """Last slide on Facebook/Instagram: the comment question, then follow."""
+    if topic.get("outro"):  # e.g. the short ending of a daily Story
+        return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
     return (f"{q} कमेंट में ज़रूर बताइए। अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
             "और अच्छा लगे तो शेयर भी कीजिए।")

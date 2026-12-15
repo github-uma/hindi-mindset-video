@@ -1,0 +1,111 @@
+"""Daily Story: one strong moral / true-life story as a Facebook Page Story
+and an Instagram Story (vertical, under 60 s).
+
+Stories come from content/stories.json (30 hand-written stories: hook, twist,
+lesson). story_state.json remembers which ones went out; when all are used it
+starts again. Stories can't be scheduled on Facebook or Instagram, so this
+runs at the time the Story should go live (stories.yml).
+
+    python story_daily.py              # make + post to FB and IG Stories
+    python story_daily.py --dry-run    # make only, save to output/
+    STORY_ID=kahani-elephant-rope python story_daily.py --dry-run
+
+STORY_POST=off stops posting. STORY_APPS=fb,ig picks the apps.
+"""
+import argparse
+import json
+import os
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+from make_video import ROOT, load_env, make_video, story_version
+
+STATE = ROOT / "story_state.json"
+STORIES = ROOT / "content" / "stories.json"
+
+
+def load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def pick(stories, state):
+    forced = os.environ.get("STORY_ID")
+    if forced:
+        return next(s for s in stories if s["id"] == forced)
+    done = {p["id"] for p in state["posted"]}
+    left = [s for s in stories if s["id"] not in done]
+    if not left:  # all told: start a new round, oldest first
+        state["round"] = state.get("round", 1) + 1
+        state["posted"] = []
+        left = stories
+    return left[0]
+
+
+def post_fb(mp4):
+    from post_facebook import post_story
+    return post_story(str(mp4)).get("post_id")
+
+
+def post_ig(mp4):
+    """Instagram Story from a local file (resumable upload)."""
+    import instagram
+    ig = instagram.ig_user_id()
+    c = instagram._post(f"{ig}/media", media_type="STORIES", upload_type="resumable")
+    size = Path(mp4).stat().st_size
+    with open(mp4, "rb") as f:
+        up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
+                           headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
+                                    "offset": "0", "file_size": str(size)}, data=f, timeout=600)
+    if not up.ok:
+        raise RuntimeError(f"Instagram upload failed: {up.status_code} {up.text[:200]}")
+    instagram._wait_ready(c["id"], "reel")
+    return instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
+
+
+def main():
+    load_env()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    stories, state = load(STORIES, []), load(STATE, {"posted": [], "round": 1})
+    story = pick(stories, state)
+    n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)
+    story = dict(story, _series=f"सुनहरी कहानियाँ | भाग {n}",
+                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए, रोज़ एक नई कहानी आएगी।"))
+    os.environ["STYLE"] = "story"
+    os.environ.setdefault("BACKGROUND", "video")
+    print(f"Story: {story['id']} | {story['title']} | भाग {n}")
+    mp4 = make_video(story, ROOT / "output",
+                     os.environ.get("TTS_ENGINE", "edge"),
+                     os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural"))
+    mp4 = story_version(mp4)  # Stories: 60 s max
+    print(f"Video: {mp4}")
+    if a.dry_run or os.environ.get("STORY_POST", "on") == "off":
+        return
+    record = {"id": story["id"], "at": datetime.now(timezone.utc).isoformat()}
+    apps = os.environ.get("STORY_APPS", "fb,ig").split(",")
+    ok = False
+    for app, fn in (("fb", post_fb), ("ig", post_ig)):
+        if app not in apps:
+            continue
+        for attempt in range(2):
+            try:
+                record[f"{app}_id"] = fn(mp4)
+                print(f"{app} Story posted: {record[f'{app}_id']}")
+                ok = True
+                break
+            except Exception as exc:  # one app failing shouldn't stop the other
+                print(f"{app} Story failed (try {attempt + 1}): {exc}")
+                time.sleep(20)
+    if ok:
+        state["posted"].append(record)
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        raise SystemExit("No Story was posted")
+
+
+if __name__ == "__main__":
+    main()

@@ -268,6 +268,19 @@
       "slot": "morning",
       "published": true,
       "reel_id": "1895277238167992"
+    },
+    {
+      "id": "bhajan:kabir-dheere-dheere",
+      "at": "2026-12-15T07:05:30.661299+00:00",
+      "published": true,
+      "reel_id": "2709782046125424",
+      "style": "bhajan",
+      "category": "bhakti",
+      "hook": "bhajan",
+      "slot": "afternoon",
+      "manual": true,
+      "ig_id": "18137794894704989",
+      "yt_id": "F-28G2uio1A"
     }
   ],
   "counts": {

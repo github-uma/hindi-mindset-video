@@ -445,6 +445,8 @@ def story_text(path, text, big=False):
     """Plain white words over the footage, no box: the 'phone story' look."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    # The Devanagari font has no emoji (👇 shows as an empty box): leave them out.
+    text = "".join(ch for ch in text if ord(ch) < 0x2190).replace("  ", " ").strip()
     size = 88 if big else 66
     f = font(size)
     lines = []

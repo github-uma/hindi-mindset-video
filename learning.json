@@ -207,6 +207,38 @@
       "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
       "slot": "evening"
+    },
+    "2964908937241335": {
+      "id": "rule-of-72",
+      "at": "2026-12-15T08:05:00+00:00",
+      "score": 7.63,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 37.6,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "afternoon"
+    },
+    "2709782046125424": {
+      "id": "bhajan:kabir-dheere-dheere",
+      "at": "2026-12-15T07:05:30.661299+00:00",
+      "score": 0.5,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 1.9,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "afternoon"
     }
   },
   "stats": {
@@ -232,12 +264,16 @@
         "avg": 4.76
       },
       "money": {
-        "n": 1,
-        "avg": 0.41
+        "n": 2,
+        "avg": 4.02
       },
       "moral": {
         "n": 1,
         "avg": 1.12
+      },
+      "bhakti": {
+        "n": 1,
+        "avg": 0.5
       }
     },
     "hook": {
@@ -264,6 +300,14 @@
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
         "n": 2,
         "avg": 7.94
+      },
+      "सफल लोग यह बात जानते हैं": {
+        "n": 1,
+        "avg": 7.63
+      },
+      "bhajan": {
+        "n": 1,
+        "avg": 0.5
       }
     },
     "style": {
@@ -276,8 +320,12 @@
         "avg": 3.54
       },
       "story": {
-        "n": 6,
-        "avg": 5.49
+        "n": 7,
+        "avg": 5.79
+      },
+      "bhajan": {
+        "n": 1,
+        "avg": 0.5
       }
     },
     "slot": {
@@ -286,8 +334,8 @@
         "avg": 4.59
       },
       "afternoon": {
-        "n": 4,
-        "avg": 7.66
+        "n": 6,
+        "avg": 6.46
       },
       "morning": {
         "n": 3,
@@ -295,7 +343,7 @@
       }
     }
   },
-  "updated": "2026-12-15T16:11:38.390815+00:00",
+  "updated": "2026-12-15T22:04:55.752412+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",

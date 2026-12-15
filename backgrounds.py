@@ -42,6 +42,17 @@ def provider():
     return None
 
 
+def _words(text):
+    words = set("".join(c.lower() if c.isalnum() else " " for c in text).split())
+    # "coins" matches "coin", "bills" matches "bill"
+    return words | {w[:-1] for w in words if len(w) > 3 and w.endswith("s")}
+
+
+def relevance(query, hit):
+    """How many words of the search appear in the clip's own tags."""
+    return len(_words(query) & _words(hit.get("tags", "")))
+
+
 def enabled():
     return provider() is not None
 
@@ -97,18 +108,24 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
         r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
         r.raise_for_status()
         raw = r.json().get("hits", [])
+    best = max((relevance(query, h) for h in raw), default=0)
     if creator:  # that creator's clips first, keeping the same actor on screen
         try:
             more = _pixabay_hits(dict(params, category="people", per_page=50))
         except Exception:
             more = []
-        mine = [h for h in more + raw if h.get("user_id") == creator]
+        # ...but only when they match the scene as well as the best clip does,
+        # so the picture always fits the line being spoken.
+        mine = [h for h in more + raw if h.get("user_id") == creator
+                and relevance(query, h) >= best]
         if mine:
             raw = mine
     hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
             and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)
+    # Most relevant first: clips whose tags contain the most search words.
+    hits.sort(key=lambda h: relevance(query, h), reverse=True)
     for h in hits:
         v = h.get("videos", {})
         # medium is ~1920x1080 and always present; small as backup. Skip 4K "large".

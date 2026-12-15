@@ -53,9 +53,9 @@ WEEK = [
     ("living", "psychology", "visual"),
     ("moral", "money", "science"),
     ("habits", "psychology", "maths"),
-    ("living", "people", "visual"),
+    ("living", "money", "visual"),
     ("moral", "business", "science"),
-    ("wellbeing", "visual", "maths"),
+    ("wellbeing", "people", "maths"),
     ("moral", "habits", "psychology"),
 ]
 
@@ -115,6 +115,8 @@ def pick_topic(candidates, now=None):
     """Learned best category (bandit) 75% of the time once there is data;
     otherwise today's weekday theme; else the first unposted topic."""
     import random
+    # Full stories (a scene clip per spoken line) first, e.g. the finance stories.
+    candidates = sorted(candidates, key=lambda t: "story" not in t)
     stats = learned_stats("category")
     if stats and random.random() < 0.75:
         from analyze import ucb_pick

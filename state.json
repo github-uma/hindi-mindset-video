@@ -243,15 +243,40 @@
       "published": true,
       "reel_id": "1498598812214658",
       "yt_id": "TduYi9kB6II"
+    },
+    {
+      "id": "compound-interest-two-friends",
+      "at": "2026-12-16T01:05:00+00:00",
+      "slot_time": "2026-12-16T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1819879529268392",
+      "yt_id": "mu9RmsUvRG8"
+    },
+    {
+      "id": "pay-yourself-first",
+      "at": "2026-12-17T01:05:00+00:00",
+      "slot_time": "2026-12-17T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1895277238167992"
     }
   ],
   "counts": {
-    "hook": 29,
+    "hook": 31,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
-    "money": 4,
+    "money": 6,
     "psychology": 3,
     "moral": 2,
     "maths": 1,

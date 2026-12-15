@@ -1,4 +1,4 @@
-# Growth report — 2026-12-14
+# Growth report — 2026-12-15
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 
@@ -8,7 +8,7 @@
 
 12-07: 4 seen, +0 follows · 12-08: 4 seen, +1 follows · 12-09: 3 seen, +0 follows · 12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows
 
-Posts scored: 12 · reach 73 · non-follower reach 73 · follows gained 0 · shares 3
+Posts scored: 13 · reach 77 · non-follower reach 77 · follows gained 0 · shares 3
 
 ## Top posts
 
@@ -27,12 +27,13 @@ Posts scored: 12 · reach 73 · non-follower reach 73 · follows gained 0 · sha
 - habits: avg 5.53 over 3 posts
 - wellbeing: avg 4.76 over 1 posts
 - business: avg 3.66 over 1 posts
+- moral: avg 0.98 over 1 posts
 - money: avg 0.41 over 1 posts
 
 ## By hook
 
-- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 14.76 over 1 posts
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
+- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 7.87 over 2 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
@@ -41,13 +42,13 @@ Posts scored: 12 · reach 73 · non-follower reach 73 · follows gained 0 · sha
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- story: avg 6.36 over 5 posts
+- story: avg 5.46 over 6 posts
 - animation: avg 3.54 over 4 posts
 
 ## By slot
 
 - afternoon: avg 7.66 over 4 posts
-- evening: avg 5.28 over 5 posts
+- evening: avg 4.57 over 6 posts
 - morning: avg 3.28 over 3 posts
 
 ## What the pipeline does with this

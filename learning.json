@@ -191,6 +191,22 @@
       "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
       "slot": "afternoon"
+    },
+    "2657812381299429": {
+      "id": "crow-and-pitcher",
+      "at": "2026-12-14T15:05:00+00:00",
+      "score": 0.98,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 4.1,
+      "category": "moral",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -218,6 +234,10 @@
       "money": {
         "n": 1,
         "avg": 0.41
+      },
+      "moral": {
+        "n": 1,
+        "avg": 0.98
       }
     },
     "hook": {
@@ -242,8 +262,8 @@
         "avg": 9.25
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
-        "n": 1,
-        "avg": 14.76
+        "n": 2,
+        "avg": 7.87
       }
     },
     "style": {
@@ -256,14 +276,14 @@
         "avg": 3.54
       },
       "story": {
-        "n": 5,
-        "avg": 6.36
+        "n": 6,
+        "avg": 5.46
       }
     },
     "slot": {
       "evening": {
-        "n": 5,
-        "avg": 5.28
+        "n": 6,
+        "avg": 4.57
       },
       "afternoon": {
         "n": 4,
@@ -275,7 +295,7 @@
       }
     }
   },
-  "updated": "2026-12-14T20:57:43.864155+00:00",
+  "updated": "2026-12-15T05:14:19.025735+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -286,7 +306,8 @@
     "2026-12-11": 7,
     "2026-12-12": 7,
     "2026-12-13": 7,
-    "2026-12-14": 8
+    "2026-12-14": 8,
+    "2026-12-15": 8
   },
   "cards": {},
   "card_stats": {},

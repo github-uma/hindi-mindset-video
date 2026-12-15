@@ -14,9 +14,6 @@ on:
       story_id:
         description: "story id from content/stories.json (empty = next one)"
         default: ""
-  push:  # TEMP: render samples from the claude branch; removed before merge
-    branches: ["claude/project-thread-43kvdp"]
-    paths: [".github/workflows/stories.yml", "content/stories.json", "story_daily.py"]
 
 permissions:
   contents: write
@@ -50,7 +47,7 @@ jobs:
           STORY_POST: ${{ vars.STORY_POST || 'on' }}
           STORY_APPS: ${{ vars.STORY_APPS || 'fb,ig' }}
           STORY_ID: ${{ github.event.inputs.story_id }}
-          DRY: ${{ (github.event_name == 'push' || github.event.inputs.dry_run == 'true') && '1' || '' }}
+          DRY: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
         run: |
           if [ -n "$DRY" ]; then
             mkdir -p /tmp/samples
@@ -63,7 +60,7 @@ jobs:
             python story_daily.py
           fi
       - name: Save samples
-        if: (github.event_name == 'push' || github.event.inputs.dry_run == 'true')
+        if: github.event.inputs.dry_run == 'true'
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
@@ -73,7 +70,7 @@ jobs:
           git add -A && git commit -qm "Story samples $(date -u +%F)"
           git push -f origin HEAD:samples-stories
       - name: Save progress
-        if: github.event_name != 'push' && github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"

@@ -383,7 +383,7 @@
    "जब इरादा पक्का हो, तो पहाड़ भी रास्ता दे देता है।"
   ],
   "story_scenes": [
-   "indian village",
+   "rural village india|village farm",
    "rocky mountain",
    "sad man",
    "determined man",
@@ -1162,14 +1162,14 @@
    "पुरानी तरकीबें हमेशा काम नहीं करतीं, दुनिया भी सीखती है, आप भी सीखते रहिए।"
   ],
   "story_scenes": [
-   "man sleeping tree",
+   "man resting under tree|tree shade",
    "monkeys tree",
-   "monkey",
-   "hat",
-   "young man sleeping",
-   "throwing hat",
-   "monkey funny",
-   "learning"
+   "macaque",
+   "monkeys sitting|monkey",
+   "tree shade|forest path",
+   "macaque|monkey",
+   "monkey sitting|macaque",
+   "student learning|reading book"
   ],
   "recap": "पुराने तरीके हर बार काम नहीं आते, समय के साथ नया सीखते रहिए।",
   "lines": [

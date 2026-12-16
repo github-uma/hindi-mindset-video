@@ -410,7 +410,8 @@
       "style": "story",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "2423669371828514"
+      "reel_id": "2423669371828514",
+      "yt_id": "2xdfFN2L69g"
     },
     {
       "id": "birthday-paradox",
@@ -422,7 +423,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "29464939013175430"
+      "reel_id": "29464939013175430",
+      "yt_id": "Fv1PNlpStk0"
     }
   ],
   "counts": {

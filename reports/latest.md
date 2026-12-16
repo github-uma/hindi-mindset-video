@@ -1,4 +1,4 @@
-# Growth report — 2026-12-15
+# Growth report — 2026-12-16
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 

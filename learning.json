@@ -211,14 +211,14 @@
     "2964908937241335": {
       "id": "rule-of-72",
       "at": "2026-12-15T08:05:00+00:00",
-      "score": 7.63,
-      "reach": 3.0,
-      "nonfollower_reach": 3.0,
+      "score": 5.91,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 37.6,
+      "avg_watch_s": 28.8,
       "category": "money",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
@@ -239,6 +239,38 @@
       "hook": "bhajan",
       "style": "bhajan",
       "slot": "afternoon"
+    },
+    "1338565061734234": {
+      "id": "paper-fold-moon",
+      "at": "2026-12-15T15:05:00+00:00",
+      "score": 6.62,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 1.0,
+      "avg_watch_s": 27.7,
+      "category": "maths",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "evening"
+    },
+    "2013330740074277": {
+      "id": "emergency-fund",
+      "at": "2026-12-15T13:50:00+00:00",
+      "score": 0.2,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.6,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -264,8 +296,8 @@
         "avg": 4.76
       },
       "money": {
-        "n": 2,
-        "avg": 4.02
+        "n": 3,
+        "avg": 2.17
       },
       "moral": {
         "n": 1,
@@ -274,6 +306,10 @@
       "bhakti": {
         "n": 1,
         "avg": 0.5
+      },
+      "maths": {
+        "n": 1,
+        "avg": 6.62
       }
     },
     "hook": {
@@ -298,12 +334,12 @@
         "avg": 9.25
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
-        "n": 2,
-        "avg": 7.94
+        "n": 3,
+        "avg": 7.5
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 1,
-        "avg": 7.63
+        "n": 2,
+        "avg": 3.06
       },
       "bhajan": {
         "n": 1,
@@ -320,8 +356,8 @@
         "avg": 3.54
       },
       "story": {
-        "n": 7,
-        "avg": 5.79
+        "n": 9,
+        "avg": 5.07
       },
       "bhajan": {
         "n": 1,
@@ -330,12 +366,12 @@
     },
     "slot": {
       "evening": {
-        "n": 6,
-        "avg": 4.59
+        "n": 8,
+        "avg": 4.29
       },
       "afternoon": {
         "n": 6,
-        "avg": 6.46
+        "avg": 6.17
       },
       "morning": {
         "n": 3,
@@ -343,7 +379,7 @@
       }
     }
   },
-  "updated": "2026-12-16T00:26:16.916218+00:00",
+  "updated": "2026-12-16T07:43:10.348887+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",

@@ -8,7 +8,7 @@
 
 12-08: 4 seen, +1 follows · 12-09: 3 seen, +0 follows · 12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows
 
-Posts scored: 15 · reach 83 · non-follower reach 83 · follows gained 0 · shares 3
+Posts scored: 17 · reach 88 · non-follower reach 88 · follows gained 0 · shares 3
 
 ## Top posts
 
@@ -17,42 +17,43 @@ Posts scored: 15 · reach 83 · non-follower reach 83 · follows gained 0 · sha
 | 14.76 | pygmalion-effect | 3 | 3 | 0 | 1 |
 | 9.25 | growth-mindset | 3 | 3 | 0 | 0 |
 | 8.06 | active-listening | 8 | 8 | 0 | 1 |
-| 7.63 | rule-of-72 | 3 | 3 | 0 | 0 |
 | 6.65 | sunk-cost | 17 | 17 | 0 | 0 |
+| 6.62 | paper-fold-moon | 2 | 2 | 0 | 0 |
 
 ## By category
 
 - people: avg 7.13 over 2 posts
 - psychology: avg 6.8 over 4 posts
+- maths: avg 6.62 over 1 posts
 - habits: avg 5.53 over 3 posts
 - wellbeing: avg 4.76 over 1 posts
-- money: avg 4.02 over 2 posts
 - business: avg 3.66 over 1 posts
+- money: avg 2.17 over 3 posts
 - moral: avg 1.12 over 1 posts
 - bhakti: avg 0.5 over 1 posts
 
 ## By hook
 
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
-- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 7.94 over 2 posts
-- सफल लोग यह बात जानते हैं: avg 7.63 over 1 posts
+- सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 7.5 over 3 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
+- सफल लोग यह बात जानते हैं: avg 3.06 over 2 posts
 - bhajan: avg 0.5 over 1 posts
 
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- story: avg 5.79 over 7 posts
+- story: avg 5.07 over 9 posts
 - animation: avg 3.54 over 4 posts
 - bhajan: avg 0.5 over 1 posts
 
 ## By slot
 
-- afternoon: avg 6.46 over 6 posts
-- evening: avg 4.59 over 6 posts
+- afternoon: avg 6.17 over 6 posts
+- evening: avg 4.29 over 8 posts
 - morning: avg 3.28 over 3 posts
 
 ## What the pipeline does with this

@@ -303,6 +303,22 @@
       "hook": "bhajan",
       "style": "bhajan",
       "slot": "morning"
+    },
+    "1160738586811576": {
+      "id": "why-sky-blue",
+      "at": "2026-12-16T08:05:00+00:00",
+      "score": 3.9,
+      "reach": 7.0,
+      "nonfollower_reach": 7.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 18.1,
+      "category": "science",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "afternoon"
     }
   },
   "stats": {
@@ -342,6 +358,10 @@
       "maths": {
         "n": 1,
         "avg": 4.03
+      },
+      "science": {
+        "n": 1,
+        "avg": 3.9
       }
     },
     "hook": {
@@ -370,8 +390,8 @@
         "avg": 6.64
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 3,
-        "avg": 3.13
+        "n": 4,
+        "avg": 3.32
       },
       "bhajan": {
         "n": 2,
@@ -388,8 +408,8 @@
         "avg": 3.54
       },
       "story": {
-        "n": 10,
-        "avg": 4.63
+        "n": 11,
+        "avg": 4.57
       },
       "bhajan": {
         "n": 2,
@@ -402,8 +422,8 @@
         "avg": 4.05
       },
       "afternoon": {
-        "n": 6,
-        "avg": 5.98
+        "n": 7,
+        "avg": 5.69
       },
       "morning": {
         "n": 5,
@@ -411,11 +431,12 @@
       }
     }
   },
-  "updated": "2026-12-16T15:26:22.423638+00:00",
+  "updated": "2026-12-16T23:06:10.933171+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 9,

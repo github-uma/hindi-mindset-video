@@ -8,7 +8,7 @@
 
 12-09: 3 seen, +0 follows · 12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows · 12-15: 2 seen, +0 follows
 
-Posts scored: 19 · reach 100 · non-follower reach 100 · follows gained 0 · shares 3
+Posts scored: 20 · reach 107 · non-follower reach 107 · follows gained 0 · shares 3
 
 ## Top posts
 
@@ -27,6 +27,7 @@ Posts scored: 19 · reach 100 · non-follower reach 100 · follows gained 0 · s
 - habits: avg 5.53 over 3 posts
 - wellbeing: avg 4.76 over 1 posts
 - maths: avg 4.03 over 1 posts
+- science: avg 3.9 over 1 posts
 - business: avg 3.66 over 1 posts
 - bhakti: avg 3.52 over 2 posts
 - money: avg 2.45 over 4 posts
@@ -41,18 +42,18 @@ Posts scored: 19 · reach 100 · non-follower reach 100 · follows gained 0 · s
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
 - bhajan: avg 3.52 over 2 posts
-- सफल लोग यह बात जानते हैं: avg 3.13 over 3 posts
+- सफल लोग यह बात जानते हैं: avg 3.32 over 4 posts
 
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- story: avg 4.63 over 10 posts
+- story: avg 4.57 over 11 posts
 - animation: avg 3.54 over 4 posts
 - bhajan: avg 3.52 over 2 posts
 
 ## By slot
 
-- afternoon: avg 5.98 over 6 posts
+- afternoon: avg 5.69 over 7 posts
 - evening: avg 4.05 over 8 posts
 - morning: avg 4.03 over 5 posts
 

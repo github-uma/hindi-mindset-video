@@ -12,7 +12,7 @@ on:
         description: "topic for the cartoon Reel"
         default: "marshmallow-test"
       bhajan_id:
-        description: "bhakti verse id for a bhajan sample (leave empty to skip)"
+        description: "bhakti verse id(s), comma separated, for bhajan samples (leave empty to skip)"
         default: ""
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
@@ -46,7 +46,9 @@ jobs:
         run: |
           mkdir -p samples
           if [ -n "${{ github.event.inputs.bhajan_id }}" ]; then
-            python bhajan.py --id "${{ github.event.inputs.bhajan_id }}" --out samples/bhajan
+            for id in $(echo "${{ github.event.inputs.bhajan_id }}" | tr ',' ' '); do
+              python bhajan.py --id "$id" --cut fb --out samples/bhajan
+            done
             ls -la samples/bhajan
             exit 0
           fi

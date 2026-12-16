@@ -163,8 +163,10 @@ def _study_line(t):
 def pick_kind(state):
     """Which card to post. Once the analyser has scored 6+ photo cards, a bandit
     picks the best-performing type (still trying the others sometimes); before
-    that, the three types take turns. CARD_TYPE forces one."""
-    forced = os.environ.get("CARD_TYPE")
+    that, the three types take turns. CARD_TYPE forces one; it defaults to
+    "truth" (a life lesson every day, the user's choice Dec 17 2026).
+    CARD_TYPE=rotate brings back the rotation."""
+    forced = os.environ.get("CARD_TYPE") or "truth"
     if forced in CARD_TYPES:
         return forced
     learn = ROOT / "learning.json"

@@ -1,6 +1,7 @@
 """Daily "भक्ति वाणी" Reel: a public-domain bhakti verse (Kabir, Tulsidas,
 Meera, Surdas, Rahim, Raidas; all centuries old, so free to use) read slowly
-over our own tanpura drone and temple bell, with its simple meaning.
+over our own raga music matched to the verse's mood (music.py: flute,
+tanpura, harmonium, tabla, manjira) and a temple bell, with its meaning.
 
 Everything is made here, for free: verses from content/bhajans.json, voice
 from edge-tts, music synthesised with numpy (no copyright claims), visuals
@@ -175,33 +176,6 @@ def _trim_silence(a, thr=0.01):
     return a[max(idx[0] - int(0.05 * SR), 0): idx[-1] + int(0.15 * SR)]
 
 
-def tanpura(seconds, sa=110.0, seed=7):
-    """Our own tanpura drone: Pa, Sa', Sa', Sa plucked in a loop, each a
-    bright decaying string with a little 'jawari' shimmer."""
-    rng = np.random.default_rng(seed)
-    n = int(seconds * SR) + SR * 4
-    out = np.zeros(n, dtype=np.float32)
-    notes = [sa * 1.5, sa * 2, sa * 2, sa]  # Pa, Sa', Sa', Sa
-    gap = 0.95
-    t_len = int(4.5 * SR)
-    t = np.arange(t_len) / SR
-    pos, k = 0.0, 0
-    while int(pos * SR) < n - t_len:
-        f = notes[k % 4] * (1 + rng.normal(0, 0.0007))
-        tone = np.zeros(t_len, dtype=np.float32)
-        for h in range(1, 14):
-            shimmer = 1 + 0.35 * np.sin(2 * np.pi * (0.6 + 0.15 * h) * t + h)
-            amp = (1.0 / h ** 1.1) * (0.6 + 0.4 * (h > 3)) * shimmer
-            tone += (amp * np.sin(2 * np.pi * f * h * t)).astype(np.float32)
-        env = np.minimum(t / 0.02, 1) * np.exp(-t / 2.2)
-        s = int(pos * SR)
-        out[s:s + t_len] += tone * env
-        pos += gap if k % 4 != 3 else gap * 1.6
-        k += 1
-    out = out[: int(seconds * SR)]
-    return out / (np.max(np.abs(out)) + 1e-9)
-
-
 def bell(dur=4.0, f=620.0):
     """Small temple bell: inharmonic partials with long decays."""
     t = np.arange(int(dur * SR)) / SR
@@ -346,11 +320,14 @@ def _segments(slides, tmp):
     return np.concatenate(parts), times, bells
 
 
-def _mix(voice, bells):
+def _mix(voice, bells, b=None):
     total = len(voice) / SR
     peak = np.max(np.abs(voice)) + 1e-9
     voice = voice / peak * 0.85
-    drone = tanpura(total) * float(os.environ.get("TANPURA_VOLUME") or 0.11)
+    import music  # mood-matched raga music (flute, tanpura, harmonium, tabla, manjira)
+    mood = (b or {}).get("mood", "peaceful")
+    drone = music.score(total, mood, seed=(b or {}).get("id", "x"), voice=voice)
+    drone = drone[: len(voice)] * float(os.environ.get("MUSIC_VOLUME") or 0.24)
     b = bell() * float(os.environ.get("BELL_VOLUME") or 0.22)
     mix = voice + drone
     for bt in bells:
@@ -376,7 +353,7 @@ def render(b, out_dir, cut="fb"):
         voice, times, bells = _segments(slides, tmp)
         if len(voice) / SR <= limit:
             break
-    audio = _mix(voice, bells)
+    audio = _mix(voice, bells, b)
     wav = tmp / "audio.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(2)

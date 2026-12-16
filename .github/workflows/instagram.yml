@@ -5,6 +5,7 @@ name: Copy posts to Instagram and YouTube
 on:
   schedule:
     - cron: "10 1 * * *"    # 6:40 AM IST (early-morning finance Reel)
+    - cron: "10 2 * * *"    # 7:40 AM IST (business strategy Reel)
     - cron: "40 3 * * *"    # 9:10 AM IST (card)
     - cron: "10 8 * * *"    # 1:40 PM IST (afternoon Reel)
     - cron: "10 15 * * *"   # 8:40 PM IST (evening Reel)

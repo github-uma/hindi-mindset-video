@@ -14,3 +14,4 @@ for f in files:
     with open(f,"rb") as fh:
         r = requests.post(c["uri"], headers={"Authorization": f"OAuth {tok}","offset":"0","file_size":str(size)}, data=fh, timeout=600)
     print("RESULT", f, size, r.status_code, r.text[:200])
+# r2

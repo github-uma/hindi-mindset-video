@@ -49,9 +49,22 @@ def post_fb(mp4):
     return post_story(str(mp4)).get("post_id")
 
 
+def ig_copy(mp4):
+    """Instagram's video spec is stricter (AAC 128k max, modest bitrate), so send
+    it a re-encoded 1080x1920 copy."""
+    from make_video import run
+    out = Path(mp4).with_name(Path(mp4).stem + "_ig.mp4")
+    run(["ffmpeg", "-y", "-i", str(mp4), "-vf", "scale=1080:1920,fps=30,format=yuv420p",
+         "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "21",
+         "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+         "-ac", "2", "-movflags", "+faststart", str(out)])
+    return out
+
+
 def post_ig(mp4):
     """Instagram Story from a local file (resumable upload)."""
     import instagram
+    mp4 = ig_copy(mp4)
     ig = instagram.ig_user_id()
     c = instagram._post(f"{ig}/media", media_type="STORIES", upload_type="resumable")
     size = Path(mp4).stat().st_size

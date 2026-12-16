@@ -1,0 +1,14 @@
+name: igdiag (temp)
+on:
+  push:
+    branches: ["claude/project-thread-43kvdp"]
+    paths: ["igdiag.py"]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null && pip install -q requests && python igdiag.py
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

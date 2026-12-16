@@ -50,14 +50,18 @@ def post_fb(mp4):
 
 
 def ig_copy(mp4):
-    """Instagram's video spec is stricter (AAC 128k max, modest bitrate), so send
-    it a re-encoded 1080x1920 copy."""
-    from make_video import run
+    """Instagram's video spec is stricter (AAC 128k max), and its Story upload
+    rejects files over roughly 25 MB, so send it a 1080x1920 copy sized to
+    about IG_STORY_MB (default 22) MB."""
+    from make_video import run, duration
     out = Path(mp4).with_name(Path(mp4).stem + "_ig.mp4")
+    mb = float(os.environ.get("IG_STORY_MB", "22"))
+    kbps = int(min(6000, mb * 8000 / max(duration(str(mp4)), 1) - 140))
     run(["ffmpeg", "-y", "-i", str(mp4), "-vf", "scale=1080:1920,fps=30,format=yuv420p",
-         "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "21",
-         "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
-         "-ac", "2", "-movflags", "+faststart", str(out)])
+         "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-b:v", f"{kbps}k",
+         "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-c:a", "aac", "-b:a", "128k",
+         "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])
+    print(f"Instagram copy: {out.stat().st_size / 1e6:.1f} MB at {kbps} kbps")
     return out
 
 

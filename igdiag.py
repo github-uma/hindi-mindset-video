@@ -5,8 +5,9 @@ def mk(name, d):
       "-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-ar","48000","-shortest","-movflags","+faststart",name],check=True)
     return name
 subprocess.run("git fetch -q origin samples-stories && git show origin/samples-stories:kahani-manjhi.mp4 > real.mp4", shell=True, check=True)
-files = [mk("t30.mp4",30), mk("t56.mp4",56), str(story_daily.ig_copy("real.mp4"))]
-subprocess.run(["ffmpeg","-v","error","-y","-i","real.mp4","-t","20","-c","copy","real20.mp4"],check=True); files.append(str(story_daily.ig_copy("real20.mp4")))
+files = [str(story_daily.ig_copy("real.mp4"))]
+os.environ["IG_STORY_MB"]="40"; import shutil; shutil.copy("real.mp4","real40.mp4"); files.append(str(story_daily.ig_copy("real40.mp4")))
+
 ig = instagram.ig_user_id(); tok=os.environ["FB_PAGE_TOKEN"]
 for f in files:
     size=os.path.getsize(f)

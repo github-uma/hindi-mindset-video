@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - run: sudo apt-get install -y -q ffmpeg >/dev/null && pip install -q requests && python igdiag.py
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

@@ -211,14 +211,14 @@
     "2964908937241335": {
       "id": "rule-of-72",
       "at": "2026-12-15T08:05:00+00:00",
-      "score": 5.91,
-      "reach": 4.0,
-      "nonfollower_reach": 4.0,
+      "score": 4.8,
+      "reach": 5.0,
+      "nonfollower_reach": 5.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 28.8,
+      "avg_watch_s": 23.0,
       "category": "money",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
@@ -227,14 +227,14 @@
     "2709782046125424": {
       "id": "bhajan:kabir-dheere-dheere",
       "at": "2026-12-15T07:05:30.661299+00:00",
-      "score": 0.5,
-      "reach": 3.0,
-      "nonfollower_reach": 3.0,
+      "score": 0.47,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 1.9,
+      "avg_watch_s": 1.5,
       "category": "bhakti",
       "hook": "bhajan",
       "style": "bhajan",
@@ -243,14 +243,14 @@
     "1338565061734234": {
       "id": "paper-fold-moon",
       "at": "2026-12-15T15:05:00+00:00",
-      "score": 6.62,
-      "reach": 2.0,
-      "nonfollower_reach": 2.0,
+      "score": 4.03,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 1.0,
-      "avg_watch_s": 27.7,
+      "avg_watch_s": 14.3,
       "category": "maths",
       "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
@@ -259,18 +259,50 @@
     "2013330740074277": {
       "id": "emergency-fund",
       "at": "2026-12-15T13:50:00+00:00",
-      "score": 0.2,
+      "score": 0.83,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 3.6,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1819879529268392": {
+      "id": "compound-interest-two-friends",
+      "at": "2026-12-16T01:05:00+00:00",
+      "score": 3.75,
+      "reach": 5.0,
+      "nonfollower_reach": 5.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 17.8,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1921734622515998": {
+      "id": "bhajan:kabir-dukh-mein-sumiran",
+      "at": "2026-12-16T00:35:00+00:00",
+      "score": 6.57,
       "reach": 2.0,
       "nonfollower_reach": 2.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 0.6,
-      "category": "money",
-      "hook": "सफल लोग यह बात जानते हैं",
-      "style": "story",
-      "slot": "evening"
+      "avg_watch_s": 32.5,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
     }
   },
   "stats": {
@@ -296,20 +328,20 @@
         "avg": 4.76
       },
       "money": {
-        "n": 3,
-        "avg": 2.17
+        "n": 4,
+        "avg": 2.45
       },
       "moral": {
         "n": 1,
         "avg": 1.12
       },
       "bhakti": {
-        "n": 1,
-        "avg": 0.5
+        "n": 2,
+        "avg": 3.52
       },
       "maths": {
         "n": 1,
-        "avg": 6.62
+        "avg": 4.03
       }
     },
     "hook": {
@@ -335,15 +367,15 @@
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
         "n": 3,
-        "avg": 7.5
+        "avg": 6.64
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 2,
-        "avg": 3.06
+        "n": 3,
+        "avg": 3.13
       },
       "bhajan": {
-        "n": 1,
-        "avg": 0.5
+        "n": 2,
+        "avg": 3.52
       }
     },
     "style": {
@@ -356,44 +388,44 @@
         "avg": 3.54
       },
       "story": {
-        "n": 9,
-        "avg": 5.07
+        "n": 10,
+        "avg": 4.63
       },
       "bhajan": {
-        "n": 1,
-        "avg": 0.5
+        "n": 2,
+        "avg": 3.52
       }
     },
     "slot": {
       "evening": {
         "n": 8,
-        "avg": 4.29
+        "avg": 4.05
       },
       "afternoon": {
         "n": 6,
-        "avg": 6.17
+        "avg": 5.98
       },
       "morning": {
-        "n": 3,
-        "avg": 3.28
+        "n": 5,
+        "avg": 4.03
       }
     }
   },
-  "updated": "2026-12-16T07:43:10.348887+00:00",
+  "updated": "2026-12-16T13:43:06.145298+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
-  "followers": 8,
+  "followers": 9,
   "followers_history": {
     "2026-12-11": 7,
     "2026-12-12": 7,
     "2026-12-13": 7,
     "2026-12-14": 8,
     "2026-12-15": 8,
-    "2026-12-16": 8
+    "2026-12-16": 9
   },
   "cards": {},
   "card_stats": {},
@@ -406,7 +438,8 @@
     "2026-12-11": 2,
     "2026-12-12": 2,
     "2026-12-13": 2,
-    "2026-12-14": 3
+    "2026-12-14": 3,
+    "2026-12-15": 2
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -417,6 +450,7 @@
     "2026-12-11": 0,
     "2026-12-12": 0,
     "2026-12-13": 0,
-    "2026-12-14": 1
+    "2026-12-14": 1,
+    "2026-12-15": 0
   }
 }

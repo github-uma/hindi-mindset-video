@@ -333,6 +333,7 @@ def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PA
              "-map", "0:v", "-map", "1:a", *af, *enc, out])
 
 
+from links import follow_links  # noqa: E402
 AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
 MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखने के लिए है, किसी तरह की निवेश सलाह नहीं।"
 STRATEGY_NOTE = ("📌 उदाहरण के आँकड़े समझाने के लिए हैं। अपने बिज़नेस के असली आँकड़े देखकर ही फ़ैसला लें, "
@@ -363,7 +364,7 @@ def build_description(topic):
             f"दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n"
-            f"{note}{AI_NOTE}\n\n" + " ".join(tags))
+            f"{note}{AI_NOTE}\n\n{follow_links()}\n\n" + " ".join(tags))
 
 
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds

@@ -88,7 +88,7 @@ def description(topic):
             f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n"
             f"🙏 दोस्तों और परिवार के साथ शेयर कीजिए।\n\n"
             f"स्रोत (Source): {topic['source']}\nVideo footage: Pixabay\n"
-            f"{mv.AI_NOTE}\n\n{tags} #Shorts").replace("<", "").replace(">", "")
+            f"{mv.AI_NOTE}\n\n{mv.follow_links()}\n\n{tags} #Shorts").replace("<", "").replace(">", "")
 
 
 def _trim(mp4):

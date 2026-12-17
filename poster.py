@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw
 
 from make_video import HINDI_BLOCKED, ROOT, font, load_env, wrap
 from post_facebook import api_version, check
+from links import follow_links
 
 PW, PH = 1080, 1350
 STATE = ROOT / "poster_state.json"
@@ -210,9 +211,11 @@ def caption(q):
         src = f"\n\nस्रोत: {q['source']}" if q.get("source") else ""
         return (f"{body}{src}\n\n{q['question']}\n💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
                 f"दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
+                f"{follow_links()}\n\n"
                 "#मनोविज्ञान #सुविचार #बिज़नेस #हिंदी #Psychology")
     return (f"{q['text']}{by}\n\nक्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇\n"
             f"दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
+            f"{follow_links()}\n\n"
             "#सुविचार #मोटिवेशन #जीवन #हिंदी #Motivation")
 
 

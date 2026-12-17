@@ -1,0 +1,35 @@
+"""Links to all our accounts, added to every caption so people on one app can
+find the others. Override with repo variables FB_LINK / IG_LINK / YT_LINK."""
+import functools
+import json
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+@functools.lru_cache(maxsize=1)
+def youtube_link():
+    if os.environ.get("YT_LINK"):
+        return os.environ["YT_LINK"]
+    try:  # find the channel from any of our uploaded videos (public oEmbed, no key)
+        import requests
+        ids = list(json.loads((ROOT / "yt_state.json").read_text()).get("done", {}).values())
+        for vid in reversed(ids[-5:]):
+            r = requests.get("https://www.youtube.com/oembed",
+                             params={"url": f"https://www.youtube.com/watch?v={vid}", "format": "json"}, timeout=10)
+            if r.ok and r.json().get("author_url"):
+                return r.json()["author_url"]
+    except Exception:
+        pass
+    return ""
+
+
+def follow_links():
+    fb = os.environ.get("FB_LINK") or "https://www.facebook.com/parivartanshala"
+    ig = os.environ.get("IG_LINK") or "https://www.instagram.com/umashanker4340"
+    yt = youtube_link()
+    lines = ["📲 हमें हर जगह फ़ॉलो करें:", f"Facebook: {fb}", f"Instagram: {ig}"]
+    if yt:
+        lines.append(f"YouTube: {yt}")
+    return "\n".join(lines)

@@ -36,6 +36,7 @@ _BY_ID = {tid: cat for cat, ids in CATEGORIES.items() for tid in ids.split()}
 SERIES = {
     "psychology": "Psychology Facts",
     "money": "पैसे की समझ",
+    "strategy": "बिज़नेस की रणनीति",
     "habits": "आदतों का विज्ञान",
     "people": "लोगों को समझें",
     "business": "बिज़नेस माइंडसेट",
@@ -107,6 +108,30 @@ def bhajan_slots():
     if os.environ.get("BHAJAN", "on") == "off":
         return []
     return [t.strip() for t in os.environ.get("BHAJAN_SLOTS", "06:05").split(",") if t.strip()]
+
+
+# Daily business strategy case ("बिज़नेस की रणनीति"): one shop/business scenario
+# a day, worked out with a finance + a marketing idea. Its own slot, IST.
+def strategy_slots():
+    if os.environ.get("STRATEGY", "on") == "off":
+        return []
+    return [t.strip() for t in os.environ.get("STRATEGY_SLOTS", "07:35").split(",") if t.strip()]
+
+
+def is_strategy_slot(when):
+    return when.astimezone(IST).strftime("%H:%M") in strategy_slots()
+
+
+def is_strategy_story(topic):
+    return category(topic) == "strategy"
+
+
+def pick_strategy(topics, posted):
+    """Next business case: never-posted first (file order), then oldest."""
+    pool = [t for t in topics if is_strategy_story(t)]
+    last = {p.get("id"): i for i, p in enumerate(posted)}
+    fresh = [t for t in pool if t["id"] not in last]
+    return fresh[0] if fresh else min(pool, key=lambda t: last[t["id"]])
 
 
 def is_finance_slot(when):

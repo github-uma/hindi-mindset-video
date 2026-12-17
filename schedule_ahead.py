@@ -8,7 +8,7 @@ minute, so a late GitHub run can't delay a post.
     python schedule_ahead.py            # prepare and schedule
     python schedule_ahead.py --plan     # only list the slots that need work
 
-Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
+Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · business strategy case 07:35 (STRATEGY_SLOTS) · videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
 each post reached about 1 person, so volume was only diluting the Page). Change with
 VIDEO_SLOTS / POSTER_SLOTS (comma list of HH:MM). Stories can't be scheduled
 by Facebook, so this mode posts Reels and photos only.
@@ -30,7 +30,7 @@ def slots(kind, now, ahead_h):
     times = [t.strip() for t in os.environ.get(env[0], env[1]).split(",") if t.strip()]
     if kind == "video":
         # growth only (stdlib): this also runs in the plan step, before numpy is installed
-        times += growth.finance_slots() + growth.bhajan_slots()
+        times += growth.finance_slots() + growth.strategy_slots() + growth.bhajan_slots()
     start, end = now + MIN_LEAD, now + timedelta(hours=ahead_h)
     day = start.astimezone(IST).date()
     out = []
@@ -71,17 +71,25 @@ def schedule_video(slot_time):
     topics, state = load_topics(), load_state()
     done = {p["id"] for p in state["posted"] if p.get("published", True)}
     finance = growth.is_finance_slot(slot_time)
-    if finance:  # early-morning finance story, real footage matched to each line
+    strategy = growth.is_strategy_slot(slot_time)
+    if strategy:  # daily business case: finance + marketing logic, real footage
+        topic = growth.pick_strategy(topics, state["posted"])
+    elif finance:  # early-morning finance story, real footage matched to each line
         topic = growth.pick_finance(topics, state["posted"])
-    else:  # the finance stories are kept for their own slot
-        rest = [t for t in topics if not growth.is_finance_story(t)]
+    else:  # the finance stories and business cases are kept for their own slots
+        rest = [t for t in topics if not growth.is_finance_story(t)
+                and not growth.is_strategy_story(t)]
         left = [t for t in rest if t["id"] not in done] or rest
         topic = growth.pick_topic(left, now=slot_time)
     counts = state.setdefault("counts", {})
     cat = growth.category(topic)
     topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
                  _series=growth.series_title(topic, counts.get(cat, 0) + 1))
-    if finance:
+    # Business cases: numbers and terms must be heard clearly, so no 1.3x speed-up.
+    # The other slots keep the normal VOICE_SPEED (saved once, restored per video).
+    base = os.environ.setdefault("_VOICE_SPEED_ALL", os.environ.get("VOICE_SPEED", ""))
+    os.environ["VOICE_SPEED"] = (os.environ.get("STRATEGY_VOICE_SPEED") or "1.0") if strategy else base
+    if finance or strategy:
         os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
     elif os.environ.get("MIX", "on") != "off":
         os.environ["STYLE"], os.environ["BACKGROUND"] = growth.mix_for(slot_time)
@@ -164,7 +172,8 @@ def _allowed_times():
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
     return ({t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
-            | set(growth.finance_slots()) | set(growth.bhajan_slots()))
+            | set(growth.finance_slots()) | set(growth.strategy_slots())
+            | set(growth.bhajan_slots()))
 
 
 def prune_queue(now):

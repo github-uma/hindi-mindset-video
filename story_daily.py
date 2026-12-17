@@ -11,6 +11,11 @@ runs at the time the Story should go live (stories.yml).
     STORY_ID=kahani-elephant-rope python story_daily.py --dry-run
 
 STORY_POST=off stops posting. STORY_APPS=fb,ig picks the apps.
+
+Stories only reach people who already follow, so the same video is also
+posted as a Facebook Reel, an Instagram Reel and a YouTube Short, which
+strangers can find. STORY_REELS=off turns that off; STORY_REEL_APPS picks
+the apps (default fb,ig,yt).
 """
 import argparse
 import json
@@ -65,6 +70,56 @@ def post_ig(mp4):
     return instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
 
 
+def post_reels(story, mp4, record):
+    """Same video as public Reels / Short, so non-followers can see it too."""
+    import re
+    from make_video import build_description
+    import safety
+    desc = build_description(story)
+    if not safety.is_clean(desc):
+        print(f"Reel caption failed the family-safe check: {safety.problems(desc)}")
+        return
+    apps = os.environ.get("STORY_REEL_APPS", "fb,ig,yt").split(",")
+    if "fb" in apps:
+        try:
+            from post_facebook import post_reel, mark_ai
+            r = post_reel(str(mp4), desc)
+            record["fb_reel_id"] = r.get("video_id")
+            print(f"fb Reel posted: {record['fb_reel_id']}")
+            if record["fb_reel_id"]:
+                mark_ai(record["fb_reel_id"])
+        except Exception as exc:
+            print(f"fb Reel failed: {exc}")
+    if "ig" in apps:
+        try:
+            import instagram
+            ig = instagram.ig_user_id()
+            c = instagram._post(f"{ig}/media", media_type="REELS", upload_type="resumable",
+                                caption=instagram.ig_caption(desc)[:2200], share_to_feed="true")
+            size = Path(mp4).stat().st_size
+            with open(mp4, "rb") as f:
+                up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
+                                   headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
+                                            "offset": "0", "file_size": str(size)}, data=f, timeout=600)
+            if not up.ok:
+                raise RuntimeError(f"upload {up.status_code} {up.text[:200]}")
+            instagram._wait_ready(c["id"], "reel")
+            record["ig_reel_id"] = instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
+            print(f"ig Reel posted: {record['ig_reel_id']}")
+        except Exception as exc:
+            print(f"ig Reel failed: {exc}")
+    if "yt" in apps:
+        try:
+            import youtube
+            if youtube.enabled():
+                meta = youtube.metadata(story["id"], desc)
+                meta["snippet"]["title"] = re.sub(r"[<>]", "", story["title"])[:90].rstrip() + " #Shorts"
+                record["yt_id"], _ = youtube.upload(youtube.access_token(), Path(mp4), meta)
+                print(f"YouTube Short posted: {record['yt_id']}")
+        except Exception as exc:
+            print(f"YouTube Short failed: {exc}")
+
+
 def main():
     load_env()
     ap = argparse.ArgumentParser()
@@ -104,6 +159,9 @@ def main():
             except Exception as exc:  # one app failing shouldn't stop the other
                 print(f"{app} Story failed (try {attempt + 1}): {exc}")
                 time.sleep(20)
+    if os.environ.get("STORY_REELS", "on") != "off":
+        post_reels(story, mp4, record)
+        ok = ok or any(record.get(k) for k in ("fb_reel_id", "ig_reel_id", "yt_id"))
     if ok:
         state["posted"].append(record)
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")

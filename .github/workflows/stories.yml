@@ -1,4 +1,4 @@
-name: Daily Story (Facebook + Instagram)
+name: Daily Story (Facebook + Instagram, also as Reels + Short)
 
 # One strong story a day as a Facebook Page Story and an Instagram Story.
 # Stories can't be scheduled, so this posts at run time.
@@ -47,6 +47,10 @@ jobs:
           STORY_POST: ${{ vars.STORY_POST || 'on' }}
           STORY_APPS: ${{ vars.STORY_APPS || 'fb,ig' }}
           STORY_ID: ${{ github.event.inputs.story_id }}
+          STORY_REELS: ${{ vars.STORY_REELS || 'on' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
         run: |
           if [ -n "$DRY" ]; then

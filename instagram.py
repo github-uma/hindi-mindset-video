@@ -156,12 +156,28 @@ def ig_caption(caption):
     return FB_CTA.sub(r"हमें Instagram पर फ़ॉलो \2", caption)
 
 
+def already_on_ig(ig, caption):
+    """Guard against double posts (two runs copying the same post at once):
+    if one of the last few Instagram posts has the same caption start, return
+    its id instead of posting again."""
+    try:
+        recent = _get(f"{ig}/media", fields="id,caption", limit=8).get("data", [])
+    except Exception:
+        return None
+    head = caption[:80]
+    return next((m["id"] for m in recent if (m.get("caption") or "")[:80] == head), None)
+
+
 def post_one(ig, kind, fid):
     m = media_for(kind, fid)
     if not m:
         return None
     url, caption = m
     caption = ig_caption(caption)[:2200]
+    dup = already_on_ig(ig, caption)
+    if dup:
+        print(f"  {kind} {fid}: same caption already on Instagram ({dup}), not posting again")
+        return dup
     import safety
     if not safety.is_clean(caption):
         raise RuntimeError(f"caption failed the family-safe check: {safety.problems(caption)}")

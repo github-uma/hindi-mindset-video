@@ -90,7 +90,7 @@ def metadata(tid, caption):
                   _clean(caption))[:4900]
     if "#Shorts" not in desc:
         desc += "\n\n#Shorts"
-    tags = [h.lstrip("#") for h in tp.get("hashtags", []) + re.findall(r"#(\w+)", caption)]
+    tags = [h.lstrip("#") for h in tp.get("hashtags", []) + re.findall(r"#([^\s#]+)", caption)]
     tags = list(dict.fromkeys(t for t in tags if t))[:15]
     return {
         "snippet": {"title": title, "description": desc, "tags": tags,

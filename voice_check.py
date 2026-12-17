@@ -33,7 +33,11 @@ from faster_whisper import WhisperModel
 m = WhisperModel(os.environ.get("WMODEL", "medium"), device="cpu", compute_type="int8")
 rep = ["SCRIPT:\n" + "\n".join(lines) + "\n"]
 for name in ("old.wav", "new.wav", "new_joined.wav"):
-    segs, _ = m.transcribe(str(out / name), language="hi", beam_size=5)
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out / name), "-f", "s16le", "-ac", "1",
+                          "-ar", "16000", "-"], check=True, capture_output=True).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    segs, _ = m.transcribe(audio, language="hi", beam_size=5)
     txt = " ".join(s.text.strip() for s in segs)
     rep.append(f"{name} ({mv.duration(str(out / name)):.1f}s):\n{txt}\n")
 (out / "report.txt").write_text("\n".join(rep), encoding="utf-8")

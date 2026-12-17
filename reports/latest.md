@@ -6,7 +6,7 @@
 
 **Different people who saw the Page each day** (the number that must grow first):
 
-12-09: 3 seen, +0 follows · 12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows · 12-15: 2 seen, +0 follows
+12-10: 2 seen, +1 follows · 12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows · 12-15: 2 seen, +0 follows · 12-16: 2 seen, +0 follows
 
 Posts scored: 21 · reach 112 · non-follower reach 112 · follows gained 0 · shares 3
 

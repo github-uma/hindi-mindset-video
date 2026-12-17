@@ -307,18 +307,34 @@
     "1160738586811576": {
       "id": "why-sky-blue",
       "at": "2026-12-16T08:05:00+00:00",
-      "score": 3.9,
-      "reach": 7.0,
-      "nonfollower_reach": 7.0,
+      "score": 3.35,
+      "reach": 9.0,
+      "nonfollower_reach": 9.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 18.1,
+      "avg_watch_s": 14.9,
       "category": "science",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
       "slot": "afternoon"
+    },
+    "1890990231920886": {
+      "id": "muller-lyer-illusion",
+      "at": "2026-12-16T15:05:00+00:00",
+      "score": 4.78,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 23.3,
+      "category": "visual",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -361,7 +377,11 @@
       },
       "science": {
         "n": 1,
-        "avg": 3.9
+        "avg": 3.35
+      },
+      "visual": {
+        "n": 1,
+        "avg": 4.78
       }
     },
     "hook": {
@@ -390,8 +410,8 @@
         "avg": 6.64
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 4,
-        "avg": 3.32
+        "n": 5,
+        "avg": 3.5
       },
       "bhajan": {
         "n": 2,
@@ -408,8 +428,8 @@
         "avg": 3.54
       },
       "story": {
-        "n": 11,
-        "avg": 4.57
+        "n": 12,
+        "avg": 4.54
       },
       "bhajan": {
         "n": 2,
@@ -418,12 +438,12 @@
     },
     "slot": {
       "evening": {
-        "n": 8,
-        "avg": 4.05
+        "n": 9,
+        "avg": 4.13
       },
       "afternoon": {
         "n": 7,
-        "avg": 5.69
+        "avg": 5.61
       },
       "morning": {
         "n": 5,
@@ -431,7 +451,7 @@
       }
     }
   },
-  "updated": "2026-12-16T23:06:10.933171+00:00",
+  "updated": "2026-12-17T04:37:50.027704+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -446,7 +466,8 @@
     "2026-12-13": 7,
     "2026-12-14": 8,
     "2026-12-15": 8,
-    "2026-12-16": 9
+    "2026-12-16": 9,
+    "2026-12-17": 9
   },
   "cards": {},
   "card_stats": {},

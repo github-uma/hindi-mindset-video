@@ -425,20 +425,86 @@
       "published": true,
       "reel_id": "29464939013175430",
       "yt_id": "Fv1PNlpStk0"
+    },
+    {
+      "id": "contribution-margin-mix",
+      "at": "2026-12-18T02:05:00+00:00",
+      "slot_time": "2026-12-18T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1193033756531754",
+      "yt_id": "8KkumraRJms"
+    },
+    {
+      "id": "break-even-before-opening",
+      "at": "2026-12-19T02:05:00+00:00",
+      "slot_time": "2026-12-19T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2361552844384746",
+      "yt_id": "4ckNgPFiz4s"
+    },
+    {
+      "id": "bhajan:kabir-bura-jo-dekhan",
+      "at": "2026-12-20T00:35:00+00:00",
+      "slot_time": "2026-12-20T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1133840272799661",
+      "yt_id": "EwsOMQj8WbY"
+    },
+    {
+      "id": "debt-snowball",
+      "at": "2026-12-20T01:05:00+00:00",
+      "slot_time": "2026-12-20T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2551928321960629",
+      "yt_id": "qkmKnbFTSyo"
+    },
+    {
+      "id": "discount-trap",
+      "at": "2026-12-20T02:05:00+00:00",
+      "slot_time": "2026-12-20T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "4386289935001933",
+      "yt_id": "WcDQR53ILNA"
     }
   ],
   "counts": {
-    "hook": 38,
+    "hook": 42,
     "people": 2,
     "business": 1,
     "habits": 10,
     "wellbeing": 3,
-    "money": 9,
+    "money": 10,
     "psychology": 3,
     "moral": 2,
     "maths": 3,
     "science": 2,
     "visual": 2,
-    "living": 1
+    "living": 1,
+    "strategy": 3
   }
 }

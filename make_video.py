@@ -383,6 +383,8 @@ def make_segment(img, audio, out, bg_video=None, bg_offset=0.0, enc=None, pad=PA
 
 AI_NOTE = "ℹ️ AI द्वारा बनाया गया वीडियो (AI-generated content: AI आवाज़ और दृश्य)"
 MONEY_NOTE = "📌 यह जानकारी सिर्फ़ सीखने के लिए है, किसी तरह की निवेश सलाह नहीं।"
+STRATEGY_NOTE = ("📌 उदाहरण के आँकड़े समझाने के लिए हैं। अपने बिज़नेस के असली आँकड़े देखकर ही फ़ैसला लें, "
+                 "यह निवेश या कानूनी सलाह नहीं है।")
 
 
 def outro_text(topic):
@@ -402,7 +404,7 @@ def build_description(topic):
     credit = f"\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() and \
         os.environ.get("STYLE", "slides") != "animation" else ""
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
-    note = MONEY_NOTE + "\n" if growth.category(topic) == "money" else ""
+    note = {"money": MONEY_NOTE + "\n", "strategy": STRATEGY_NOTE + "\n"}.get(growth.category(topic), "")
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
             f"💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
             f"अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"

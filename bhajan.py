@@ -6,7 +6,7 @@ tanpura, harmonium, tabla, manjira) and a temple bell, with its meaning.
 Everything is made here, for free: verses from content/bhajans.json, voice
 from edge-tts, music synthesised with numpy (no copyright claims), visuals
 drawn with Pillow. Two cuts are made from the same verse:
-  * Facebook/Instagram: ends with "comment + follow"
+  * Facebook/Instagram: ends with "like + comment + follow"
   * YouTube Short:      ends with "like + comment + subscribe" (<= 58.5 s)
 
 Scheduled by schedule_ahead.py at BHAJAN_SLOTS (default 06:05 IST).
@@ -39,7 +39,7 @@ REEL_LIMIT = 89.0
 GOLD = (255, 214, 120)
 CREAM = (255, 246, 225)
 
-FB_CTA = "रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
+FB_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
 YT_CTA = "अच्छा लगा तो लाइक कीजिए, और रोज़ सुबह भक्ति वाणी के लिए चैनल को सब्सक्राइब कीजिए।"
 BLESSING = "प्रभु सबका भला करें।"
 TAGS = ["#भक्ति", "#भजन", "#दोहे", "#भक्तिवाणी", "#आध्यात्मिक"]
@@ -93,6 +93,7 @@ def caption(b):
     return (f"🙏 आज की भक्ति वाणी | {b['poet']}\n\n{verse}\n\n"
             f"अर्थ: {' '.join(b['meaning'])}\n\n"
             f"{b['question']} 👇\n"
+            f"👍 अच्छा लगा तो लाइक कीजिए\n"
             f"💬 कमेंट में ज़रूर लिखिए\n"
             f"🙏 अपने परिवार और दोस्तों के साथ शेयर कीजिए\n"
             f"रोज़ सुबह भक्ति वाणी के लिए पेज को फ़ॉलो करें ✅\n\n"
@@ -293,7 +294,7 @@ def plan(b, cut, refrain=True):
         s.append(("अर्थ", m, m, False, 0.6, i == 0))
     cta = YT_CTA if cut == "yt" else FB_CTA
     end_screen = ("अच्छा लगा तो लाइक, कमेंट\nऔर सब्सक्राइब कीजिए" if cut == "yt"
-                  else "कमेंट में लिखिए\nऔर फ़ॉलो कीजिए")
+                  else "लाइक, कमेंट\nऔर फ़ॉलो कीजिए")
     s.append(("आपकी बारी", f"{b['question']}\n\n{end_screen}", f"{b['question']} कमेंट में ज़रूर लिखिए। {cta} {BLESSING}",
               False, 1.0, False))
     return s

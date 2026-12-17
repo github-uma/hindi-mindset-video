@@ -340,16 +340,16 @@ STRATEGY_NOTE = ("📌 उदाहरण के आँकड़े समझा
 
 
 def outro_text(topic):
-    """Last slide on Facebook/Instagram: the comment question, then follow."""
+    """Last slide on Facebook/Instagram: the comment question, then like + follow."""
     if topic.get("outro"):  # e.g. the short ending of a daily Story
         return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
-    return (f"{q} कमेंट में ज़रूर बताइए। अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
-            "और अच्छा लगे तो शेयर भी कीजिए।")
+    return (f"{q} कमेंट में ज़रूर बताइए। अच्छा लगा तो लाइक कीजिए, अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
+            "और शेयर भी कीजिए।")
 
 
 def build_description(topic):
-    """Caption: hook, short summary, comment question, follow CTA, 3-5 hashtags."""
+    """Caption: hook, short summary, comment question, like + follow CTA, 3-5 hashtags."""
     tags = growth.hashtags(topic)
     question = topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में बताइए 👇"
     body = "\n".join(topic["lines"][:3])
@@ -358,8 +358,9 @@ def build_description(topic):
     series = f"{topic['_series']}\n" if topic.get("_series") else ""
     note = {"money": MONEY_NOTE + "\n", "strategy": STRATEGY_NOTE + "\n"}.get(growth.category(topic), "")
     return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
+            f"👍 अच्छा लगा तो लाइक कीजिए\n"
             f"💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
-            f"अच्छा लगा तो दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
+            f"दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
             f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत (Source): {topic['source']}{credit}\n"
             f"{note}{AI_NOTE}\n\n" + " ".join(tags))

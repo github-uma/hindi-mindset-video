@@ -240,9 +240,9 @@ def series_title(topic, part):
 
 
 def hashtags(topic):
-    niche = [t for t in topic.get("hashtags", []) if t.lower() not in BROAD_TAGS]
-    tags = BROAD_TAGS + NICHE_TAGS[:1] + niche[:2] + NICHE_TAGS[1:]
-    return list(dict.fromkeys(tags))[:5]
+    """5 tags: brand + category + audience + 2 topic tags (captions.py)."""
+    import captions
+    return captions.hashtags(topic)
 
 
 def share_text(topic, link):

@@ -89,7 +89,11 @@ def schedule_video(slot_time):
     # The other slots keep the normal VOICE_SPEED (saved once, restored per video).
     base = os.environ.setdefault("_VOICE_SPEED_ALL", os.environ.get("VOICE_SPEED", ""))
     os.environ["VOICE_SPEED"] = (os.environ.get("STRATEGY_VOICE_SPEED") or "1.0") if strategy else base
-    if finance or strategy:
+    if strategy and os.environ.get("STRATEGY_STYLE", "explainer") == "explainer":
+        # Business cases: flat-cartoon shop explainer (the user's Dec 17 sample look).
+        # STRATEGY_STYLE=story (env) brings back the real-footage version.
+        os.environ["STYLE"], os.environ["BACKGROUND"] = "explainer", "slides"
+    elif finance or strategy:
         os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
     elif os.environ.get("MIX", "on") != "off":
         os.environ["STYLE"], os.environ["BACKGROUND"] = growth.mix_for(slot_time)

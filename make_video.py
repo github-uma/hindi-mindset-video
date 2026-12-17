@@ -175,6 +175,59 @@ def spoken(text):
     return text
 
 
+_DEV = "[\u0900-\u0963\u0966-\u097F]"  # Devanagari letters, not the । ॥ stops
+_POSTPOS = ("में", "से", "को", "के", "की", "का", "पर", "तक", "ने")
+_HINGLISH_SKIP = {"id", "source", "hashtags", "video_queries", "story_scenes", "story_queries",
+                  "category", "scenes", "bubbles", "sources", "url"}
+
+
+def _load_hinglish():
+    try:
+        with open(ROOT / "content" / "hinglish.json", encoding="utf-8") as f:
+            m = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    except (OSError, ValueError):
+        return []
+    return sorted(((unicodedata.normalize("NFC", k), v) for k, v in m.items()),
+                  key=lambda kv: -len(kv[0]))
+
+
+def hinglish_text(text, table=None):
+    """Swap formal Hindi words for the everyday Hinglish ones people say
+    (प्रतिशत -> परसेंट, ग्राहक -> कस्टमर). Whole words only."""
+    table = _load_hinglish() if table is None else table
+    text = unicodedata.normalize("NFC", text)
+    for word, say in table:
+        plain, _, oblique = say.partition("|")
+
+        def sub(m, plain=plain, oblique=oblique):
+            nxt = m.group(1) or ""
+            return (oblique if oblique and nxt.strip() in _POSTPOS else plain) + nxt
+        text = re.sub(rf"(?<!{_DEV}){re.escape(word)}(?!{_DEV})(\s+{_DEV}+)?", sub, text)
+    return text
+
+
+def hinglish(topic):
+    """Copy of a topic with its spoken/on-screen text in everyday Hinglish.
+    HINGLISH=off keeps the script exactly as written."""
+    if os.environ.get("HINGLISH", "on") == "off" or topic.get("_hinglish"):
+        return topic
+    table = _load_hinglish()
+
+    def walk(x, key=None):
+        if key in _HINGLISH_SKIP:
+            return x
+        if isinstance(x, str):
+            return x if x.startswith("#") else hinglish_text(x, table)
+        if isinstance(x, list):
+            return [walk(y) for y in x]
+        if isinstance(x, tuple):
+            return tuple(walk(y) for y in x)
+        if isinstance(x, dict):
+            return {k: walk(v, k) for k, v in x.items()}
+        return x
+    return dict(walk(topic), _hinglish=True)
+
+
 async def _edge_tts(text, out, voice):
     import edge_tts
     await edge_tts.Communicate(spoken(text), voice, rate=voice_rate(), pitch=voice_pitch()).save(out)
@@ -560,6 +613,7 @@ def make_story_video(topic, out_dir, engine, voice):
     """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
     card, then the story told line by line in plain white text with voiceover.
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
+    topic = hinglish(topic)
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
@@ -662,6 +716,7 @@ def make_story_video(topic, out_dir, engine, voice):
 
 def make_video(topic, out_dir, engine, voice):
     check_script_safe(topic)
+    topic = hinglish(topic)
     if os.environ.get("STYLE") == "story":
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return make_story_video(topic, out_dir, engine, voice)

@@ -367,6 +367,22 @@
       "hook": "bhajan",
       "style": "bhajan",
       "slot": "morning"
+    },
+    "1556812146171813": {
+      "id": "newton-third-law",
+      "at": "2026-12-17T08:05:00+00:00",
+      "score": 19.08,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 1.0,
+      "avg_watch_s": 90.0,
+      "category": "science",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
+      "style": "story",
+      "slot": "afternoon"
     }
   },
   "stats": {
@@ -408,8 +424,8 @@
         "avg": 4.03
       },
       "science": {
-        "n": 1,
-        "avg": 3.35
+        "n": 2,
+        "avg": 11.21
       },
       "visual": {
         "n": 1,
@@ -438,8 +454,8 @@
         "avg": 9.25
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
-        "n": 3,
-        "avg": 6.64
+        "n": 4,
+        "avg": 9.75
       },
       "सफल लोग यह बात जानते हैं": {
         "n": 6,
@@ -460,8 +476,8 @@
         "avg": 3.54
       },
       "story": {
-        "n": 13,
-        "avg": 4.97
+        "n": 14,
+        "avg": 5.98
       },
       "bhajan": {
         "n": 3,
@@ -474,8 +490,8 @@
         "avg": 4.13
       },
       "afternoon": {
-        "n": 7,
-        "avg": 5.61
+        "n": 8,
+        "avg": 7.29
       },
       "morning": {
         "n": 7,
@@ -483,7 +499,7 @@
       }
     }
   },
-  "updated": "2026-12-17T16:11:42.482438+00:00",
+  "updated": "2026-12-17T20:36:33.279292+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",

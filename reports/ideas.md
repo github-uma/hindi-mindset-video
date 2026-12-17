@@ -6,14 +6,14 @@
 
 ## क्या काम कर रहा है
 
-- सबसे अच्छा विषय-वर्ग: **people**
+- सबसे अच्छा विषय-वर्ग: **science**
 - सबसे अच्छा वीडियो रूप: **slides**
 
 ## अगली पोस्ट के 3 आइडिया
 
-- **धन्यवाद कहने का असर हम कम क्यों आँकते हैं?** (people) — Kumar & Epley (2018), Psychological Science
-- **बातचीत के बाद लोग आपको जितना सोचते हैं, उससे ज़्यादा पसंद करते हैं** (people) — Boothby et al. (2018), Psychological Science
-- **मिलते-जुलते हाव-भाव से रिश्ता क्यों जुड़ता है?** (people) — Chartrand & Bargh (1999), JPSP
+- **आसान शब्दों में समझाना ही असली समझ है: फ़ाइनमैन तरीका** (education) — Richard Feynman's teaching practice
+- **जो बात जल्दी याद आए, वही सच क्यों लगती है?** (psychology) — Tversky & Kahneman (1973), Cognitive Psychology
+- **पसंद की चीज़ को मुश्किल काम के साथ जोड़ने की तरकीब** (habits) — Milkman, Minson & Volpp (2014), Management Science
 
 ## आज की एक टिप
 

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -167,7 +168,9 @@ def spoken(text):
     """Text as the voice should read it. Only the audio uses this; captions keep
     the original spelling. content/pronounce.json maps a word the voice gets wrong
     to a spelling it reads right."""
+    text = unicodedata.normalize("NFC", text)  # one form for dotted letters (फ़ = फ + ़)
     for word, say in _load_pronounce().items():
+        word, say = unicodedata.normalize("NFC", word), unicodedata.normalize("NFC", say)
         text = re.sub(rf"(?<![\u0900-\u097F]){re.escape(word)}(?![\u0900-\u097F])", say, text)
     return text
 

@@ -1,1 +1,5 @@
-{"_note": "Words the voice reads wrongly -> spelling it reads right. Audio only; captions keep the original."}
+{
+ "_note": "Words the voice reads wrongly -> spelling it reads right. Audio only; captions keep the original. Checked with Whisper Dec 17 2026: the dotted spelling of farq is garbled, the plain one is clear.",
+ "फ़र्क": "फर्क",
+ "फ़र्क़": "फर्क"
+}

@@ -335,6 +335,38 @@
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
       "slot": "evening"
+    },
+    "1895277238167992": {
+      "id": "pay-yourself-first",
+      "at": "2026-12-17T01:05:00+00:00",
+      "score": 10.12,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 50.4,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1842241733494886": {
+      "id": "bhajan:kabir-mala-pherat",
+      "at": "2026-12-17T00:35:00+00:00",
+      "score": 4.56,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 22.4,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
     }
   },
   "stats": {
@@ -360,16 +392,16 @@
         "avg": 4.76
       },
       "money": {
-        "n": 4,
-        "avg": 2.45
+        "n": 5,
+        "avg": 3.98
       },
       "moral": {
         "n": 1,
         "avg": 1.12
       },
       "bhakti": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       },
       "maths": {
         "n": 1,
@@ -410,12 +442,12 @@
         "avg": 6.64
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 5,
-        "avg": 3.5
+        "n": 6,
+        "avg": 4.6
       },
       "bhajan": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       }
     },
     "style": {
@@ -428,12 +460,12 @@
         "avg": 3.54
       },
       "story": {
-        "n": 12,
-        "avg": 4.54
+        "n": 13,
+        "avg": 4.97
       },
       "bhajan": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       }
     },
     "slot": {
@@ -446,17 +478,18 @@
         "avg": 5.61
       },
       "morning": {
-        "n": 5,
-        "avg": 4.03
+        "n": 7,
+        "avg": 4.98
       }
     }
   },
-  "updated": "2026-12-17T10:59:46.949342+00:00",
+  "updated": "2026-12-17T16:11:42.482438+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122100448239580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 9,

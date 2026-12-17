@@ -307,16 +307,80 @@
     "1160738586811576": {
       "id": "why-sky-blue",
       "at": "2026-12-16T08:05:00+00:00",
-      "score": 3.9,
-      "reach": 7.0,
-      "nonfollower_reach": 7.0,
+      "score": 3.35,
+      "reach": 9.0,
+      "nonfollower_reach": 9.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 18.1,
+      "avg_watch_s": 14.9,
       "category": "science",
       "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "afternoon"
+    },
+    "1890990231920886": {
+      "id": "muller-lyer-illusion",
+      "at": "2026-12-16T15:05:00+00:00",
+      "score": 4.78,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 23.3,
+      "category": "visual",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1895277238167992": {
+      "id": "pay-yourself-first",
+      "at": "2026-12-17T01:05:00+00:00",
+      "score": 10.12,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 50.4,
+      "category": "money",
+      "hook": "सफल लोग यह बात जानते हैं",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1842241733494886": {
+      "id": "bhajan:kabir-mala-pherat",
+      "at": "2026-12-17T00:35:00+00:00",
+      "score": 4.56,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 22.4,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1556812146171813": {
+      "id": "newton-third-law",
+      "at": "2026-12-17T08:05:00+00:00",
+      "score": 19.08,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 1.0,
+      "avg_watch_s": 90.0,
+      "category": "science",
+      "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
       "slot": "afternoon"
     }
@@ -344,24 +408,28 @@
         "avg": 4.76
       },
       "money": {
-        "n": 4,
-        "avg": 2.45
+        "n": 5,
+        "avg": 3.98
       },
       "moral": {
         "n": 1,
         "avg": 1.12
       },
       "bhakti": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       },
       "maths": {
         "n": 1,
         "avg": 4.03
       },
       "science": {
+        "n": 2,
+        "avg": 11.21
+      },
+      "visual": {
         "n": 1,
-        "avg": 3.9
+        "avg": 4.78
       }
     },
     "hook": {
@@ -386,16 +454,16 @@
         "avg": 9.25
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
-        "n": 3,
-        "avg": 6.64
+        "n": 4,
+        "avg": 9.75
       },
       "सफल लोग यह बात जानते हैं": {
-        "n": 4,
-        "avg": 3.32
+        "n": 6,
+        "avg": 4.6
       },
       "bhajan": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       }
     },
     "style": {
@@ -408,35 +476,36 @@
         "avg": 3.54
       },
       "story": {
-        "n": 11,
-        "avg": 4.57
+        "n": 14,
+        "avg": 5.98
       },
       "bhajan": {
-        "n": 2,
-        "avg": 3.52
+        "n": 3,
+        "avg": 3.87
       }
     },
     "slot": {
       "evening": {
-        "n": 8,
-        "avg": 4.05
+        "n": 9,
+        "avg": 4.13
       },
       "afternoon": {
-        "n": 7,
-        "avg": 5.69
+        "n": 8,
+        "avg": 7.29
       },
       "morning": {
-        "n": 5,
-        "avg": 4.03
+        "n": 7,
+        "avg": 4.98
       }
     }
   },
-  "updated": "2026-12-16T23:06:10.933171+00:00",
+  "updated": "2026-12-17T20:36:33.279292+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122100448239580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
   "followers": 9,
@@ -446,7 +515,8 @@
     "2026-12-13": 7,
     "2026-12-14": 8,
     "2026-12-15": 8,
-    "2026-12-16": 9
+    "2026-12-16": 9,
+    "2026-12-17": 9
   },
   "cards": {},
   "card_stats": {},
@@ -460,7 +530,8 @@
     "2026-12-12": 2,
     "2026-12-13": 2,
     "2026-12-14": 3,
-    "2026-12-15": 2
+    "2026-12-15": 2,
+    "2026-12-16": 2
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -472,6 +543,7 @@
     "2026-12-12": 0,
     "2026-12-13": 0,
     "2026-12-14": 1,
-    "2026-12-15": 0
+    "2026-12-15": 0,
+    "2026-12-16": 0
   }
 }

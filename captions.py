@@ -169,7 +169,7 @@ def build(topic, links="", notes=()):
     if ex:
         parts.append(ex)
     parts += ["", f"💬 {question}", SHARE_LINE.get(cat, DEFAULT_SHARE),
-              "👍 लाइक करो, और रोज़ नई सीख के लिए पेज को फ़ॉलो करें ✅", ""]
+              "रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅ 👍 लाइक और 💬 कमेंट ज़रूर करें", ""]
     if cat in ("strategy", "money", "kahani", "moral") or topic.get("story"):
         parts.append(FICTION_NOTE)
     parts += [n for n in notes if n]

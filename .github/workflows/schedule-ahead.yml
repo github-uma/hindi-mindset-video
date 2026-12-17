@@ -95,6 +95,7 @@ jobs:
           FINANCE_SLOTS: ${{ github.event.inputs.finance_slots || vars.FINANCE_SLOTS || '06:35' }}
           STRATEGY_SLOTS: ${{ vars.STRATEGY_SLOTS || '07:35' }}
           STRATEGY: ${{ vars.STRATEGY || 'on' }}
+          STRATEGY_VOICE_SPEED: ${{ vars.STRATEGY_VOICE_SPEED || '1.0' }}
           VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

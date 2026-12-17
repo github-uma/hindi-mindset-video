@@ -11,6 +11,9 @@ on:
       cartoon_topic:
         description: "topic for the cartoon Reel (none = only render the real-footage Reel)"
         default: "marshmallow-test"
+      voice_speed:
+        description: "narration speed for these samples (empty = repo setting, 1.3)"
+        default: ""
       bhajan_id:
         description: "bhakti verse id(s), comma separated, for bhajan samples (leave empty to skip)"
         default: ""
@@ -41,7 +44,7 @@ jobs:
           TTS_VOICE: hi-IN-MadhurNeural
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
+          VOICE_SPEED: ${{ github.event.inputs.voice_speed || vars.VOICE_SPEED || '1.3' }}
           PAGE_NAME: ${{ vars.PAGE_NAME }}
         run: |
           mkdir -p samples

@@ -85,6 +85,10 @@ def schedule_video(slot_time):
     cat = growth.category(topic)
     topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
                  _series=growth.series_title(topic, counts.get(cat, 0) + 1))
+    # Business cases: numbers and terms must be heard clearly, so no 1.3x speed-up.
+    # The other slots keep the normal VOICE_SPEED (saved once, restored per video).
+    base = os.environ.setdefault("_VOICE_SPEED_ALL", os.environ.get("VOICE_SPEED", ""))
+    os.environ["VOICE_SPEED"] = (os.environ.get("STRATEGY_VOICE_SPEED") or "1.0") if strategy else base
     if finance or strategy:
         os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
     elif os.environ.get("MIX", "on") != "off":

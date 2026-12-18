@@ -275,14 +275,14 @@
     "1819879529268392": {
       "id": "compound-interest-two-friends",
       "at": "2026-12-16T01:05:00+00:00",
-      "score": 3.75,
-      "reach": 5.0,
-      "nonfollower_reach": 5.0,
+      "score": 3.38,
+      "reach": 6.0,
+      "nonfollower_reach": 6.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 17.8,
+      "avg_watch_s": 15.7,
       "category": "money",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
@@ -307,14 +307,14 @@
     "1160738586811576": {
       "id": "why-sky-blue",
       "at": "2026-12-16T08:05:00+00:00",
-      "score": 3.35,
-      "reach": 9.0,
-      "nonfollower_reach": 9.0,
+      "score": 3.09,
+      "reach": 10.0,
+      "nonfollower_reach": 10.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 14.9,
+      "avg_watch_s": 13.5,
       "category": "science",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
@@ -339,14 +339,14 @@
     "1895277238167992": {
       "id": "pay-yourself-first",
       "at": "2026-12-17T01:05:00+00:00",
-      "score": 10.12,
-      "reach": 1.0,
-      "nonfollower_reach": 1.0,
+      "score": 5.13,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 50.4,
+      "avg_watch_s": 25.2,
       "category": "money",
       "hook": "सफल लोग यह बात जानते हैं",
       "style": "story",
@@ -355,14 +355,14 @@
     "1842241733494886": {
       "id": "bhajan:kabir-mala-pherat",
       "at": "2026-12-17T00:35:00+00:00",
-      "score": 4.56,
-      "reach": 2.0,
-      "nonfollower_reach": 2.0,
+      "score": 3.14,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 22.4,
+      "avg_watch_s": 15.1,
       "category": "bhakti",
       "hook": "bhajan",
       "style": "bhajan",
@@ -371,18 +371,34 @@
     "1556812146171813": {
       "id": "newton-third-law",
       "at": "2026-12-17T08:05:00+00:00",
-      "score": 19.08,
-      "reach": 2.0,
-      "nonfollower_reach": 2.0,
+      "score": 13.12,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 1.0,
-      "avg_watch_s": 90.0,
+      "avg_watch_s": 60.0,
       "category": "science",
       "hook": "सिर्फ़ 1 मिनट में एक बड़ी सीख",
       "style": "story",
       "slot": "afternoon"
+    },
+    "1498598812214658": {
+      "id": "starfish-story",
+      "at": "2026-12-17T15:05:00+00:00",
+      "score": 16.1,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 1.0,
+      "avg_watch_s": 74.7,
+      "category": "moral",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -409,15 +425,15 @@
       },
       "money": {
         "n": 5,
-        "avg": 3.98
+        "avg": 2.91
       },
       "moral": {
-        "n": 1,
-        "avg": 1.12
+        "n": 2,
+        "avg": 8.61
       },
       "bhakti": {
         "n": 3,
-        "avg": 3.87
+        "avg": 3.39
       },
       "maths": {
         "n": 1,
@@ -425,7 +441,7 @@
       },
       "science": {
         "n": 2,
-        "avg": 11.21
+        "avg": 8.11
       },
       "visual": {
         "n": 1,
@@ -455,15 +471,19 @@
       },
       "सिर्फ़ 1 मिनट में एक बड़ी सीख": {
         "n": 4,
-        "avg": 9.75
+        "avg": 8.26
       },
       "सफल लोग यह बात जानते हैं": {
         "n": 6,
-        "avg": 4.6
+        "avg": 3.67
       },
       "bhajan": {
         "n": 3,
-        "avg": 3.87
+        "avg": 3.39
+      },
+      "रुकिए! यह आपके काम की बात है": {
+        "n": 1,
+        "avg": 16.1
       }
     },
     "style": {
@@ -476,30 +496,30 @@
         "avg": 3.54
       },
       "story": {
-        "n": 14,
-        "avg": 5.98
+        "n": 15,
+        "avg": 5.88
       },
       "bhajan": {
         "n": 3,
-        "avg": 3.87
+        "avg": 3.39
       }
     },
     "slot": {
       "evening": {
-        "n": 9,
-        "avg": 4.13
+        "n": 10,
+        "avg": 5.33
       },
       "afternoon": {
         "n": 8,
-        "avg": 7.29
+        "avg": 6.51
       },
       "morning": {
         "n": 7,
-        "avg": 4.98
+        "avg": 4.01
       }
     }
   },
-  "updated": "2026-12-18T02:35:34.789505+00:00",
+  "updated": "2026-12-18T10:36:25.388943+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -532,7 +552,8 @@
     "2026-12-13": 2,
     "2026-12-14": 3,
     "2026-12-15": 2,
-    "2026-12-16": 2
+    "2026-12-16": 2,
+    "2026-12-17": 3
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -545,6 +566,7 @@
     "2026-12-13": 0,
     "2026-12-14": 1,
     "2026-12-15": 0,
-    "2026-12-16": 0
+    "2026-12-16": 0,
+    "2026-12-17": 1
   }
 }

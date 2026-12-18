@@ -60,7 +60,7 @@ def main():
     # Growth plan: rotate hooks, number each series, story style on story slots.
     counts = state.setdefault("counts", {})
     cat = growth.category(topic)
-    topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
+    topic = dict(growth.with_hook(topic, counts.get("hook", 0)),
                  _series=growth.series_title(topic, counts.get(cat, 0) + 1))
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and os.environ.get("MIX", "on") != "off":
         # Real footage in the afternoon, cartoon in the evening (set MIX=off to stop).
@@ -77,7 +77,7 @@ def main():
         return
     desc = build_description(topic)
     record = {"id": topic["id"], "at": datetime.now(timezone.utc).isoformat(),
-              "category": cat, "hook": topic["_hook"], "style": os.environ.get("STYLE", "slides"),
+              "category": cat, "hook": topic.get("_hook_kind") or topic["_hook"], "style": os.environ.get("STYLE", "slides"),
               "slot": growth.slot(),
               "published": not a.unpublished}
     if a.unpublished:

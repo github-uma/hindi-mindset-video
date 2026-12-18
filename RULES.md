@@ -20,6 +20,7 @@ Most are enforced by code, so they hold without anyone checking by hand:
 | 8 | **Backed by research or proven practice.** | Every topic needs a `source`; captions show it. Money and business posts carry a "not investment advice" note. |
 | 9 | **Reels fit the limits.** 45-89 s Reels, Stories 60 s. | Strategy stories stay under 600 characters (`rules.py`); `make_video.py` caps Reels at 89 s. |
 | 10 | **Honest AI label.** | Every video caption carries the AI note and Facebook's AI flag is set. |
+| 11 | **Stop the scroll in 2 seconds.** Every video, Reel, Short, Story, bhakti post and card opens with a strong title and first line: a myth to bust, a surprising number, a direct question, a warning, or a story cut at the exciting moment. No greeting or "आज की वीडियो में" first. The hook must be true to what the video says. | `content/hooks.json` has a title (`t`) and opening line (`o`) for every topic, story and verse; `hooks.py` puts them on the first screen, first spoken words, post title, first caption line and YouTube title. `rules.py` fails if an item has no hook, or a hook is too long or starts slow. |
 
 ## Working rules (keep effort low)
 
@@ -31,7 +32,8 @@ Most are enforced by code, so they hold without anyone checking by hand:
   Instagram and YouTube**, **Daily Story**, and **Make samples** (preview only,
   never posts). **Rules check** only runs on pull requests.
 * New scripts: write them in everyday Hinglish, in third person for business
-  and money, with a source and story-matched clip searches. Run
+  and money, with a source and story-matched clip searches, and add a hook
+  for each one in `content/hooks.json`. Run
   `python rules.py` (or open a PR) and fix anything it reports.
 * Batch changes: one pull request per request, checked by Rules check, with
   one sample from **Make samples** when the look or sound changes.

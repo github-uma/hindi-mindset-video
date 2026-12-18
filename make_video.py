@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 import animate
 import backgrounds
 import growth
+import hooks
 
 ROOT = Path(__file__).resolve().parent
 W, H = 1080, 1920
@@ -612,7 +613,12 @@ def make_story_video(topic, out_dir, engine, voice):
     lines = topic.get("story") or topic["lines"]
     outro = outro_text(topic)
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
-    slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
+    hook = topic.get("_hook")
+    if hook:  # open on the hook line; kahani titles already are the question, so say it once
+        said = hook if growth.category(topic) == "kahani" else hooks.spoken_open(topic)
+        slides = [(f"{hook}\n{part}", said, True)]
+    else:
+        slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
     slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
     if topic.get("_slides"):  # a custom cut (e.g. the YouTube Short)
         slides = topic["_slides"]
@@ -735,7 +741,9 @@ def make_video(topic, out_dir, engine, voice):
     source_line = "स्रोत: " + topic["source"]
 
     hook_line = topic.get("_hook") or "क्या आप जानते हैं?"
-    slides = [(topic["title"], f"{hook_line}। {topic['title']}" if topic.get("_hook") else topic["title"], True)]
+    # First screen: the hook line big (it is also the first thing spoken), the
+    # scroll title on top. People decide in 1-2 seconds whether to stop.
+    slides = [(hook_line, hooks.spoken_open(topic), True)]
     slides += [(line, line, False) for line in topic["lines"]]
     # Recap slide: repeats the key lesson so each Reel lands at about 50-75 seconds.
     recap = "याद रखिए: " + (topic.get("recap") or topic["lines"][-1])
@@ -756,7 +764,7 @@ def make_video(topic, out_dir, engine, voice):
             word = words[i % len(words)] if words else "?"
             bfont = font(70)
             bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
-            cap = caption_overlay(topic["title"] if i else hook_line, caption, footer)
+            cap = caption_overlay(topic["title"], caption, footer)
             animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
             segs.append(seg)
             if i == 1:
@@ -765,7 +773,7 @@ def make_video(topic, out_dir, engine, voice):
                 preview_done = True
             continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
-        render_slide(img, tint if bg else theme, topic["title"] if i else hook_line, caption,
+        render_slide(img, tint if bg else theme, topic["title"], caption,
                      footer, step, total, big=big)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
@@ -808,6 +816,7 @@ def main():
     topic = next((t for t in topics if t["id"] == a.topic), None) if a.topic else topics[a.index]
     if not topic:
         sys.exit(f"Topic {a.topic} not found")
+    topic = growth.with_hook(topic, 0)  # same hook title + opening line as real posts
     print(make_video(topic, a.out, a.tts, a.voice))
 
 

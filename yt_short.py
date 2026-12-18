@@ -65,7 +65,7 @@ def slides(topic, drop=0):
         keep = max(2, len(story) - drop)
         story = story[:keep - 1] + story[-1:]  # keep the opening and the ending
     hook = topic.get("_hook")
-    s = [(topic["title"], f"{hook}। {topic['title']}" if hook else topic["title"], True)]
+    s = [(hook or topic["title"], __import__("hooks").spoken_open(topic), True)]
     s += [(ln, ln, False) for ln in story]
     s += [(PSY_TITLE, PSY_SPOKEN, True)]
     s += [(ln, ln, False) for ln in psy]
@@ -140,7 +140,7 @@ def main():
     ap.add_argument("--out", default=str(mv.ROOT / "output" / "yt"))
     a = ap.parse_args()
     topic = next(t for t in mv.load_topics() if t["id"] == a.topic)
-    print(make_short(topic, a.out))
+    print(make_short(mv.growth.with_hook(topic, 0), a.out))
 
 
 if __name__ == "__main__":

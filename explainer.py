@@ -566,7 +566,7 @@ def make(topic, out_dir, engine, voice):
     lines = topic.get("story") or topic["lines"]
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
     hook = topic.get("_hook")
-    slides = [("hook", topic["title"], f"{hook}। {topic['title']}" if hook else topic["title"])]
+    slides = [("hook", hook or topic["title"], __import__("hooks").spoken_open(topic))]
     slides += [("line", ln, ln) for ln in lines]
     slides += [("recap", recap, recap), ("outro", m.outro_text(topic), m.outro_text(topic))]
     parts = m.narrate([sp for _, _, sp in slides], tmp, voice) if engine == "edge" else None

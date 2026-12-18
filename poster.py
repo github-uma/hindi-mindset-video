@@ -74,8 +74,9 @@ def make_poster(q, idx, out, ph=None):
     img = Image.alpha_composite(img.convert("RGBA"), deco)
     d = ImageDraw.Draw(img)
     kind = q.get("kind", "truth")
-    label = {"rule": "आज का नियम", "explainer": "मन का विज्ञान"}.get(
-        kind, "जीवन का सच" if idx % 2 else "आज की प्रेरणा")
+    import hooks  # a line that makes people stop and read, not "आज की प्रेरणा"
+    label = q.get("label") or {"rule": "आज का नियम", "explainer": "मन का विज्ञान"}.get(
+        kind, hooks.card_label(idx))
     d.text((PW // 2, 105), label, font=font(54), fill=(255, 255, 255), anchor="mm",
            stroke_width=3, stroke_fill=(0, 0, 0))
     y = 230
@@ -180,12 +181,13 @@ def pick_kind(state):
 
 def next_card(state):
     """Return (card, colour index). Updates the counters in state."""
+    import hooks
     kind = pick_kind(state)
     if kind == "truth":
         quotes = json.loads((ROOT / "content" / "quotes.json").read_text(encoding="utf-8"))
         idx = state.get("next", 0) % len(quotes)
         state["next"] = idx + 1
-        card = dict(quotes[idx], kind="truth")
+        card = dict(quotes[idx], kind="truth", label=hooks.card_label(idx))
     else:
         topics = _topics_for_cards()
         idx = state.get("topic_card_next", 0) % len(topics)
@@ -193,9 +195,9 @@ def next_card(state):
         t = topics[idx]
         if kind == "rule":
             tip = clean_tip(t["lines"][-1])
-            card = {"heading": t["title"], "text": tip}
+            card = {"heading": hooks.title(t), "text": tip}
         else:
-            card = {"heading": t["title"], "text": _study_line(t), "sub": t["lines"][-2]}
+            card = {"heading": hooks.title(t), "text": _study_line(t), "sub": t["lines"][-2]}
         card.update(kind=kind, source=t.get("source", ""), question=QUESTION[kind], topic=t["id"])
         idx += 3
     state["cards_made"] = state.get("cards_made", 0) + 1
@@ -213,7 +215,8 @@ def caption(q):
                 f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
                 f"{follow_links()}\n\n"
                 "#मनोविज्ञान #सुविचार #बिज़नेस #हिंदी #Psychology")
-    return (f"{q['text']}{by}\n\nक्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇\n"
+    head = f"{q['label']} 👇\n\n" if q.get("label") else ""
+    return (f"{head}{q['text']}{by}\n\nक्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"{follow_links()}\n\n"
             "#सुविचार #मोटिवेशन #जीवन #हिंदी #Motivation")

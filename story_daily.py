@@ -128,7 +128,8 @@ def main():
     stories, state = load(STORIES, []), load(STATE, {"posted": [], "round": 1})
     story = pick(stories, state)
     n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)
-    story = dict(story, _series=f"सुनहरी कहानियाँ | भाग {n}",
+    import hooks  # punchy first line before the story starts
+    story = dict(hooks.apply(story, "kahani"), _series=f"सुनहरी कहानियाँ | भाग {n}",
                  outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए, रोज़ एक नई कहानी आएगी।"))
     os.environ["STYLE"] = "story"
     os.environ.setdefault("BACKGROUND", "video")

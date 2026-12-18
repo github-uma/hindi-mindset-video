@@ -144,7 +144,7 @@ def build(topic, links="", notes=()):
     cat = _category(topic)
     emoji = EMOJI.get(cat, "💡")
     story = topic.get("story") or topic["lines"]
-    hook = topic.get("cap_hook") or f"{topic['title']} {emoji}"
+    hook = (f"{topic['title']} {emoji}" if topic.get("_hooked") else None) or topic.get("cap_hook") or f"{topic['title']} {emoji}"
     intro = " ".join(_sentence(x) for x in story[:2])
     steps = _steps(topic)
     nums = ["1️⃣", "2️⃣", "3️⃣"]
@@ -152,10 +152,12 @@ def build(topic, links="", notes=()):
     question = (topic.get("question") or "आप इस बारे में क्या सोचते हैं? 👇").strip()
     if "👇" not in question:
         question += " 👇"
-    parts = []
+    # First caption line = the scroll-stopping hook (it is all people see
+    # before "...more"), then the series number.
+    parts = [hook]
     if topic.get("_series"):
         parts.append(topic["_series"])
-    parts += [hook, "", intro, ""]
+    parts += ["", intro, ""]
     if topic.get("source"):
         parts.append(f"📚 रिसर्च: {topic['source']}")
     label = "✅ 3 स्टेप में समझिए:" if cat in ("strategy", "money") else "✅ याद रखने वाली 3 बातें:"

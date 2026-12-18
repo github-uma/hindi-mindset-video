@@ -83,7 +83,7 @@ def schedule_video(slot_time):
         topic = growth.pick_topic(left, now=slot_time)
     counts = state.setdefault("counts", {})
     cat = growth.category(topic)
-    topic = dict(topic, _hook=growth.hook(topic, counts.get("hook", 0)),
+    topic = dict(growth.with_hook(topic, counts.get("hook", 0)),
                  _series=growth.series_title(topic, counts.get(cat, 0) + 1))
     # Business cases: numbers and terms must be heard clearly, so no 1.3x speed-up.
     # The other slots keep the normal VOICE_SPEED (saved once, restored per video).
@@ -115,7 +115,7 @@ def schedule_video(slot_time):
         print(f"  AI label skipped: {exc}")
     record = {"id": topic["id"], "at": slot_time.astimezone(timezone.utc).isoformat(),
               "slot_time": slot_time.isoformat(), "scheduled": True,
-              "category": cat, "hook": topic["_hook"], "style": os.environ.get("STYLE", "slides"),
+              "category": cat, "hook": topic.get("_hook_kind") or topic["_hook"], "style": os.environ.get("STYLE", "slides"),
               "slot": growth.slot(slot_time), "published": True, "reel_id": r.get("video_id")}
     if os.environ.get("YT_CUSTOM", "off") == "on":
         try:
@@ -163,8 +163,9 @@ def fill_shorts(now):
         if p not in missing_shorts(now) or p.get("id") not in topics:
             continue
         try:
-            short = yt_short.make_short(topics[p["id"]], ROOT / "output" / "yt")
-            p["yt_id"] = youtube.schedule_short(short, topics[p["id"]],
+            t = growth.with_hook(topics[p["id"]], 0)
+            short = yt_short.make_short(t, ROOT / "output" / "yt")
+            p["yt_id"] = youtube.schedule_short(short, t,
                                                 datetime.fromisoformat(p["slot_time"]))
             print(f"  YouTube Short for {p['id']}: {p['yt_id']}", flush=True)
             STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -71,9 +71,11 @@ def due(now, st):
 
 
 def topic(tid):
+    import hooks
     data = instagram._read("content/topics.json")
     items = data if isinstance(data, list) else data.get("topics", [])
-    return next((x for x in items if x.get("id") == tid), {})
+    t = next((x for x in items if x.get("id") == tid), {})
+    return hooks.apply(t) if t else t
 
 
 def _clean(s):

@@ -341,38 +341,50 @@
       "slot_time": "2026-12-18T06:35:00+05:30",
       "scheduled": true,
       "category": "money",
-      "hook": "सफल लोग यह बात जानते हैं",
+      "hook": "रुकिए! यह आपके काम की बात है",
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1657996225807766",
-      "yt_id": "YO0htKhF-ps"
+      "reel_id": "1180023104476376",
+      "yt_id": "BKTFCDE53QM"
     },
     {
-      "id": "two-minute-rule",
+      "id": "contribution-margin-mix",
+      "at": "2026-12-18T02:05:00+00:00",
+      "slot_time": "2026-12-18T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1856875108970847",
+      "yt_id": "n5ga73zQtZw"
+    },
+    {
+      "id": "self-determination",
       "at": "2026-12-18T08:05:00+00:00",
       "slot_time": "2026-12-18T13:35:00+05:30",
       "scheduled": true,
-      "category": "living",
+      "category": "business",
       "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
+      "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1143706701837812",
-      "yt_id": "Ex-DPxwr-b4"
+      "reel_id": "1708555087720813",
+      "yt_id": "0eq19wXMwxQ"
     },
     {
-      "id": "one-percent-better",
+      "id": "two-minute-rule",
       "at": "2026-12-18T15:05:00+00:00",
       "slot_time": "2026-12-18T20:35:00+05:30",
       "scheduled": true,
-      "category": "maths",
+      "category": "living",
       "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
+      "style": "animation",
       "slot": "evening",
       "published": true,
-      "reel_id": "1506544128080426",
-      "yt_id": "lpMGsDrIspY"
+      "reel_id": "1181955457716911"
     },
     {
       "id": "bhajan:kabir-kasturi-kundal",
@@ -384,8 +396,7 @@
       "style": "bhajan",
       "slot": "morning",
       "published": true,
-      "reel_id": "2259422264960283",
-      "yt_id": "vFKn-eE-zOo"
+      "reel_id": "2357835924975057"
     },
     {
       "id": "credit-card-minimum",
@@ -393,51 +404,11 @@
       "slot_time": "2026-12-19T06:35:00+05:30",
       "scheduled": true,
       "category": "money",
-      "hook": "सफल लोग यह बात जानते हैं",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1496731965768170",
-      "yt_id": "n4f9HwK7qGc"
-    },
-    {
-      "id": "stroop-effect",
-      "at": "2026-12-19T08:05:00+00:00",
-      "slot_time": "2026-12-19T13:35:00+05:30",
-      "scheduled": true,
-      "category": "visual",
-      "hook": "सफल लोग यह बात जानते हैं",
-      "style": "story",
-      "slot": "afternoon",
-      "published": true,
-      "reel_id": "2423669371828514",
-      "yt_id": "2xdfFN2L69g"
-    },
-    {
-      "id": "birthday-paradox",
-      "at": "2026-12-19T15:05:00+00:00",
-      "slot_time": "2026-12-19T20:35:00+05:30",
-      "scheduled": true,
-      "category": "maths",
-      "hook": "सफल लोग यह बात जानते हैं",
-      "style": "story",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "29464939013175430",
-      "yt_id": "Fv1PNlpStk0"
-    },
-    {
-      "id": "contribution-margin-mix",
-      "at": "2026-12-18T02:05:00+00:00",
-      "slot_time": "2026-12-18T07:35:00+05:30",
-      "scheduled": true,
-      "category": "strategy",
       "hook": "रुकिए! यह आपके काम की बात है",
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1193033756531754",
-      "yt_id": "8KkumraRJms"
+      "reel_id": "1747176887124109"
     },
     {
       "id": "break-even-before-opening",
@@ -446,11 +417,34 @@
       "scheduled": true,
       "category": "strategy",
       "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
+      "style": "explainer",
       "slot": "morning",
       "published": true,
-      "reel_id": "2361552844384746",
-      "yt_id": "4ckNgPFiz4s"
+      "reel_id": "1193691193109618"
+    },
+    {
+      "id": "20-20-20-eyes",
+      "at": "2026-12-19T08:05:00+00:00",
+      "slot_time": "2026-12-19T13:35:00+05:30",
+      "scheduled": true,
+      "category": "living",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1322929550013646"
+    },
+    {
+      "id": "one-percent-better",
+      "at": "2026-12-19T15:05:00+00:00",
+      "slot_time": "2026-12-19T20:35:00+05:30",
+      "scheduled": true,
+      "category": "maths",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1486918579665103"
     },
     {
       "id": "bhajan:kabir-bura-jo-dekhan",
@@ -462,8 +456,7 @@
       "style": "bhajan",
       "slot": "morning",
       "published": true,
-      "reel_id": "1133840272799661",
-      "yt_id": "EwsOMQj8WbY"
+      "reel_id": "1724241232588727"
     },
     {
       "id": "debt-snowball",
@@ -475,8 +468,7 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "2551928321960629",
-      "yt_id": "qkmKnbFTSyo"
+      "reel_id": "1896383434881304"
     },
     {
       "id": "discount-trap",
@@ -485,117 +477,25 @@
       "scheduled": true,
       "category": "strategy",
       "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
+      "style": "explainer",
       "slot": "morning",
       "published": true,
-      "reel_id": "4386289935001933",
-      "yt_id": "WcDQR53ILNA"
-    },
-    {
-      "id": "20-20-20-eyes",
-      "at": "2026-12-20T08:05:00+00:00",
-      "slot_time": "2026-12-20T13:35:00+05:30",
-      "scheduled": true,
-      "category": "living",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "animation",
-      "slot": "afternoon",
-      "published": true,
-      "reel_id": "2306656203400672",
-      "yt_id": "69E-wTaQ8lo"
-    },
-    {
-      "id": "invisible-gorilla",
-      "at": "2026-12-20T15:05:00+00:00",
-      "slot_time": "2026-12-20T20:35:00+05:30",
-      "scheduled": true,
-      "category": "visual",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "animation",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "2652624981873148",
-      "yt_id": "RDgy4GJfq9Q"
-    },
-    {
-      "id": "bhajan:kabir-sai-itna-dijiye",
-      "at": "2026-12-21T00:35:00+00:00",
-      "slot_time": "2026-12-21T06:05:00+05:30",
-      "scheduled": true,
-      "category": "bhakti",
-      "hook": "bhajan",
-      "style": "bhajan",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1476970581189052",
-      "yt_id": "0EU2yBImWXs"
-    },
-    {
-      "id": "inflation-silent-thief",
-      "at": "2026-12-21T01:05:00+00:00",
-      "slot_time": "2026-12-21T06:35:00+05:30",
-      "scheduled": true,
-      "category": "money",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "1441002061446417",
-      "yt_id": "VI3o0EKTprQ"
-    },
-    {
-      "id": "value-based-pricing",
-      "at": "2026-12-21T02:05:00+00:00",
-      "slot_time": "2026-12-21T07:35:00+05:30",
-      "scheduled": true,
-      "category": "strategy",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
-      "slot": "morning",
-      "published": true,
-      "reel_id": "2266394904291364",
-      "yt_id": "VWCnq-yTqWM"
-    },
-    {
-      "id": "sleep-performance",
-      "at": "2026-12-21T08:05:00+00:00",
-      "slot_time": "2026-12-21T13:35:00+05:30",
-      "scheduled": true,
-      "category": "wellbeing",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "story",
-      "slot": "afternoon",
-      "published": true,
-      "reel_id": "1700065385143750",
-      "yt_id": "2-kuZ-JgYXE"
-    },
-    {
-      "id": "deliberate-practice",
-      "at": "2026-12-21T15:05:00+00:00",
-      "slot_time": "2026-12-21T20:35:00+05:30",
-      "scheduled": true,
-      "category": "habits",
-      "hook": "रुकिए! यह आपके काम की बात है",
-      "style": "animation",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "1583531326918765",
-      "yt_id": "NdEpTWVKqZc"
+      "reel_id": "2138052420160981"
     }
   ],
   "counts": {
-    "hook": 48,
+    "hook": 58,
     "people": 2,
-    "business": 1,
+    "business": 2,
     "habits": 11,
     "wellbeing": 4,
-    "money": 11,
+    "money": 14,
     "psychology": 3,
     "moral": 2,
-    "maths": 3,
+    "maths": 4,
     "science": 2,
     "visual": 3,
-    "living": 2,
-    "strategy": 4
+    "living": 4,
+    "strategy": 7
   }
 }

@@ -499,14 +499,15 @@
       }
     }
   },
-  "updated": "2026-12-17T20:36:33.279292+00:00",
+  "updated": "2026-12-18T00:01:55.169624+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448239580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
-    "post_impressions_unique:  (#100) The value must be a valid insights metric"
+    "post_impressions_unique:  (#100) The value must be a valid insights metric",
+    "post_video_followers:  Page Insights is temporarily rate limited. Please try again later."
   ],
   "followers": 9,
   "followers_history": {
@@ -516,7 +517,8 @@
     "2026-12-14": 8,
     "2026-12-15": 8,
     "2026-12-16": 9,
-    "2026-12-17": 9
+    "2026-12-17": 9,
+    "2026-12-18": 9
   },
   "cards": {},
   "card_stats": {},

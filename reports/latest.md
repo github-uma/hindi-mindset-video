@@ -1,8 +1,8 @@
-# Growth report — 2026-12-17
+# Growth report — 2026-12-18
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 
-**Page followers: 9**
+**Page followers: 9** (+2 in 7 days)
 
 **Different people who saw the Page each day** (the number that must grow first):
 

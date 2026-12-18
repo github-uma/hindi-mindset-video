@@ -66,6 +66,9 @@ def post_resumable(page_id, page_token, app_id, user_token, video, title, descri
 
 def _rupload(page_id, token, edge, video, finish_params):
     """Reels/Stories 3-step flow: start -> binary upload -> finish."""
+    if finish_params.get("description"):
+        import rules  # family-safe, all-account links, like + comment + follow
+        finish_params = {**finish_params, "description": rules.finalize(finish_params["description"], "facebook")}
     v = api_version()
     base = f"https://graph.facebook.com/{v}/{page_id}/{edge}"
     start = check(requests.post(base, data={"upload_phase": "start", "access_token": token}, timeout=60))
@@ -108,6 +111,8 @@ def schedule_photo(path, message, when_ts):
     hidden photo forever, so: upload it as a temporary unpublished photo, then
     create a scheduled feed post that attaches it."""
     import json as _json
+    import rules  # family-safe, all-account links, like + comment + follow
+    message = rules.finalize(message, "facebook")
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     base = f"https://graph.facebook.com/{api_version()}/{page}"
     with open(path, "rb") as f:
@@ -126,6 +131,8 @@ def post_story(video):
 
 
 def publish(video, title, description, published=True):
+    import rules
+    description = rules.finalize(description, "facebook")
     page_id = os.environ.get("FB_PAGE_ID")
     token = os.environ.get("FB_PAGE_TOKEN")
     if not page_id or not token:

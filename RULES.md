@@ -1,0 +1,37 @@
+# Standing rules
+
+These rules apply to every video, card and caption, now and in future.
+Most are enforced by code, so they hold without anyone checking by hand:
+
+* `rules.finalize()` runs on every caption right before it goes to Facebook,
+  Instagram or YouTube.
+* `python rules.py` checks every script in `content/`. It runs on every pull
+  request (Rules check) and before each scheduling run.
+
+| # | Rule | How it is enforced |
+|---|---|---|
+| 1 | **Free forever.** No paid services, plans, trials or APIs. | Only free tools are used: GitHub Actions (free minutes), edge-tts, Pixabay, Graph API, YouTube Data API, ffmpeg. Never add a paid key. |
+| 2 | **Family-safe.** No adult, violent or intoxicant content in scripts, captions or footage. | `safety.py` word check in `rules.finalize()` (post is stopped) and `rules.py`; footage tag filter + safe-search in `backgrounds.py`. |
+| 3 | **Best clear voice.** Real-sounding neural voice, never robotic. | edge-tts `hi-IN-MadhurNeural` at native `VOICE_RATE` (+10%), no time-stretching, no gTTS/espeak fallback in posts; `content/pronounce.json` fixes words that sound wrong; everyday Hinglish via `content/hinglish.json`. |
+| 4 | **Footage matches the story.** | Each story line has its own clip search (`story_scenes`), clips ranked by tag match, one main creator per video for a consistent look. |
+| 5 | **Links to all accounts in every post.** Facebook, Instagram, YouTube. | `rules.finalize()` adds the links block if it is missing (`links.py`). |
+| 6 | **Call to action that fits the app.** Facebook + Instagram: like, comment, follow. YouTube: like, comment, subscribe. | `rules.finalize()` checks the words and adds the right line if one is missing; Instagram/YouTube never ask to follow the Facebook Page. |
+| 7 | **Business and money stories in third person** about a named person, owner or shop, never "मैं / मेरा". | `rules.py` fails the check on first-person words in `strategy` and `money` scripts. |
+| 8 | **Backed by research or proven practice.** | Every topic needs a `source`; captions show it. Money and business posts carry a "not investment advice" note. |
+| 9 | **Reels fit the limits.** 45-89 s Reels, Stories 60 s. | Strategy stories stay under 600 characters (`rules.py`); `make_video.py` caps Reels at 89 s. |
+| 10 | **Honest AI label.** | Every video caption carries the AI note and Facebook's AI flag is set. |
+
+## Working rules (keep effort low)
+
+* Posting is fully automatic. Facebook gets posts uploaded ahead as
+  *scheduled* posts (72 hours ahead, topped up twice a day), Instagram and
+  YouTube copies follow a few minutes after each Facebook post, and missed ones
+  are caught up later the same day.
+* Only four workflows exist: **Prepare and schedule posts**, **Copy posts to
+  Instagram and YouTube**, **Daily Story**, and **Make samples** (preview only,
+  never posts). **Rules check** only runs on pull requests.
+* New scripts: write them in everyday Hinglish, in third person for business
+  and money, with a source and story-matched clip searches. Run
+  `python rules.py` (or open a PR) and fix anything it reports.
+* Batch changes: one pull request per request, checked by Rules check, with
+  one sample from **Make samples** when the look or sound changes.

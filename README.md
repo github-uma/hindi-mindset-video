@@ -1,25 +1,36 @@
-# Daily Hindi mindset video → Facebook Page
+# Daily Hindi videos → Facebook, Instagram, YouTube
 
-Every day this pipeline picks the next research-backed topic, makes a vertical
-1080×1920 MP4 with a Hindi voiceover and Hindi captions, and posts it to your
-Facebook Page through Meta's official Graph API.
+Fully automatic and free. **Read [RULES.md](RULES.md) first**: the standing
+rules every post follows, and how the code enforces them.
 
-## What's inside
+## How it runs (all times IST)
 
-| File | What it does |
+| When | What | Where |
+|---|---|---|
+| 6:05 AM | Bhakti verse Reel | FB, IG, YT |
+| 6:35 AM | पैसे की समझ (money story) Reel | FB, IG, YT |
+| 7:35 AM | बिज़नेस की रणनीति (business case) Reel | FB, IG, YT |
+| 9:05 AM | Life-lesson card | FB, IG |
+| 1:35 PM | Mindset Reel (real footage) | FB, IG, YT |
+| 7:30 PM | Daily kahani Story + Reel | FB, IG, YT |
+| 8:35 PM | Mindset Reel | FB, IG, YT |
+
+Only four workflows, nothing to do by hand:
+
+| Workflow | Job |
 |---|---|
-| `content/topics.json` | Hindi scripts. Each has a title, 6–7 lines, a research source and hashtags. Add more here. |
-| `make_video.py` | Script → MP4 (Hindi TTS voice + caption slides + progress bar + source on the last slide). |
-| `post_facebook.py` | Uploads an MP4 to your Page (`/{page-id}/videos`). |
-| `run_daily.py` | Picks the next unposted topic, makes it, posts it, records it in `state.json`. |
-| `get_page_token.py` | One-time helper to get a long-lived Page token. |
-| `.github/workflows/daily.yml` | Runs it twice a day, 1:30 PM and 8:30 PM India time, on GitHub (free). |
+| **Prepare and schedule posts** (`schedule-ahead.yml`) | Twice a day: learns from results (`analyze.py`), checks the rules, renders the next 72 hours of posts and uploads them to Facebook as scheduled posts (they go live on the minute). |
+| **Copy posts to Instagram and YouTube** (`instagram.yml`) | A few minutes after each Facebook post, copies it to Instagram and YouTube Shorts; 11:10 PM catch-up. |
+| **Daily Story** (`stories.yml`) | 7:30 PM kahani as FB + IG Story (Stories can't be scheduled), also as Reels + Short. |
+| **Make samples** (`samples.yml`) | Preview any content type on the `samples` branch. Never posts. |
+| Rules check (`rules-check.yml`) | Runs on pull requests only: `python rules.py`. |
 
-Content rules: every script names a real study or a proven business practice in
-its source line, and the topics are family-friendly (habits, decisions, teams,
-negotiation, learning).
+Settings are repo variables (all optional): `IG_POST`, `YT_POST`, `STORY_POST`,
+`STRATEGY`, `FINANCE_SLOTS`, `VOICE_RATE`, `HINGLISH`, `FB_LINK`, `IG_LINK`, `YT_LINK`
+(`off` turns a feature off). Secrets: `FB_PAGE_ID`, `FB_PAGE_TOKEN`,
+`PIXABAY_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 
-## 1. One-time Facebook setup (about 15 minutes)
+## One-time Facebook setup (already done; kept for reference)
 
 You need to be an admin of the Page. Never paste tokens or passwords into chat.
 
@@ -45,32 +56,6 @@ You need to be an admin of the Page. Never paste tokens or passwords into chat.
    this before going public. As the Page admin posting to your own Page, you
    should not need Meta's App Review (verify on the first test).
 
-## 2. Run it on your own computer (Windows / Mac / Linux)
-
-Install Python 3.10+, FFmpeg, then:
-```
-pip install -r requirements.txt
-copy .env.example .env      (Mac/Linux: cp .env.example .env)
-```
-Fill `FB_PAGE_ID` and `FB_PAGE_TOKEN` in `.env`.
-
-```
-python run_daily.py --dry-run        # only makes output/<topic>.mp4, check it
-python run_daily.py --unpublished    # uploads hidden to the Page, safe test
-python run_daily.py                  # real public post
-```
-Daily on Windows: Task Scheduler → Create Basic Task → Daily 20:00 →
-Program `python`, arguments `run_daily.py`, "Start in" = this folder.
-Daily on Mac/Linux: `crontab -e` → `0 20 * * * cd /path/to/pipeline && python3 run_daily.py`.
-
-## 3. Or run it on GitHub automatically (no computer needed)
-
-1. Put this folder in a **private** GitHub repository.
-2. Repo **Settings → Secrets and variables → Actions**: add secrets
-   `FB_PAGE_ID` and `FB_PAGE_TOKEN`. Optional variable `PAGE_NAME`
-   (shown on each slide).
-3. **Actions → Daily Hindi video → Run workflow** with mode `unpublished` to
-   test. After that it posts every day at 1:30 PM and 8:30 PM IST.
 
 ## Video footage backgrounds (optional)
 

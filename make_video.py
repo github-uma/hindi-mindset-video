@@ -10,11 +10,13 @@ import asyncio
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -138,9 +140,97 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     img.save(path)
 
 
+def voice_rate():
+    """Speaking speed for edge-tts, done by the voice itself (e.g. "+10%").
+    The voice then stays clear: short words like "फ़र्क" are not swallowed, as
+    happened when the audio was stretched to 1.3x afterwards."""
+    r = (os.environ.get("VOICE_RATE") or "+10%").strip()
+    try:
+        v = max(-30, min(25, int(r.rstrip("%"))))  # above +25% words start to blur
+    except ValueError:
+        v = 10
+    return f"{v:+d}%"
+
+
+def voice_pitch():
+    return (os.environ.get("VOICE_PITCH") or "-2Hz").strip()
+
+
+def _load_pronounce():
+    try:
+        with open(ROOT / "content" / "pronounce.json", encoding="utf-8") as f:
+            return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    except (OSError, ValueError):
+        return {}
+
+
+def spoken(text):
+    """Text as the voice should read it. Only the audio uses this; captions keep
+    the original spelling. content/pronounce.json maps a word the voice gets wrong
+    to a spelling it reads right."""
+    text = unicodedata.normalize("NFC", text)  # one form for dotted letters (फ़ = फ + ़)
+    for word, say in _load_pronounce().items():
+        word, say = unicodedata.normalize("NFC", word), unicodedata.normalize("NFC", say)
+        text = re.sub(rf"(?<![\u0900-\u097F]){re.escape(word)}(?![\u0900-\u097F])", say, text)
+    return text
+
+
+_DEV = "[\u0900-\u0963\u0966-\u097F]"  # Devanagari letters, not the । ॥ stops
+_POSTPOS = ("में", "से", "को", "के", "की", "का", "पर", "तक", "ने")
+_HINGLISH_SKIP = {"id", "source", "hashtags", "video_queries", "story_scenes", "story_queries",
+                  "category", "scenes", "bubbles", "sources", "url"}
+
+
+def _load_hinglish():
+    try:
+        with open(ROOT / "content" / "hinglish.json", encoding="utf-8") as f:
+            m = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    except (OSError, ValueError):
+        return []
+    return sorted(((unicodedata.normalize("NFC", k), v) for k, v in m.items()),
+                  key=lambda kv: -len(kv[0]))
+
+
+def hinglish_text(text, table=None):
+    """Swap formal Hindi words for the everyday Hinglish ones people say
+    (प्रतिशत -> परसेंट, ग्राहक -> कस्टमर). Whole words only."""
+    table = _load_hinglish() if table is None else table
+    text = unicodedata.normalize("NFC", text)
+    for word, say in table:
+        plain, _, oblique = say.partition("|")
+
+        def sub(m, plain=plain, oblique=oblique):
+            nxt = m.group(1) or ""
+            return (oblique if oblique and nxt.strip() in _POSTPOS else plain) + nxt
+        text = re.sub(rf"(?<!{_DEV}){re.escape(word)}(?!{_DEV})(\s+{_DEV}+)?", sub, text)
+    return text
+
+
+def hinglish(topic):
+    """Copy of a topic with its spoken/on-screen text in everyday Hinglish.
+    HINGLISH=off keeps the script exactly as written."""
+    if os.environ.get("HINGLISH", "on") == "off" or topic.get("_hinglish"):
+        return topic
+    table = _load_hinglish()
+
+    def walk(x, key=None):
+        if key in _HINGLISH_SKIP:
+            return x
+        if isinstance(x, str):
+            return x if x.startswith("#") else hinglish_text(x, table)
+        if isinstance(x, list):
+            return [walk(y) for y in x]
+        if isinstance(x, tuple):
+            return tuple(walk(y) for y in x)
+        if isinstance(x, dict):
+            return {k: walk(v, k) for k, v in x.items()}
+        return x
+    return dict(walk(topic), _hinglish=True)
+
+
 async def _edge_tts(text, out, voice):
     import edge_tts
-    await edge_tts.Communicate(text, voice, rate="-5%").save(out)
+    await edge_tts.Communicate(spoken(text), voice, rate=voice_rate(), pitch=voice_pitch()).save(out)
 
 
 def _tts_one(text, out_base, engine, voice):
@@ -172,7 +262,9 @@ def voice_speed():
         return 1.3
 
 
-def _speed_up(path):
+def _speed_up(path, engine=None):
+    if engine == "edge":
+        return path  # edge already speaks at VOICE_RATE; stretching blurs words
     sp = voice_speed()
     if abs(sp - 1) < 0.01:
         return path
@@ -184,23 +276,24 @@ def _speed_up(path):
 def tts(text, out_base, engine, voice):
     """Write speech for text and return the audio path.
 
-    Tries the chosen engine first (with retries), then falls back:
-    edge -> gtts (-> espeak if TTS_OFFLINE_FALLBACK=1). An engine that fails 3 times is skipped for
-    the rest of the video so all slides use the same voice where possible.
+    Same voice in every video: the chosen engine is retried patiently and there is
+    NO switch to a different-sounding voice (gTTS is a woman's voice) unless
+    TTS_FALLBACK=gtts. If the voice service stays down, the run fails and the next
+    scheduled run makes the post instead. espeak only with TTS_OFFLINE_FALLBACK=1.
     """
-    fallbacks = ["edge", "gtts"]
+    fallbacks = [e for e in (os.environ.get("TTS_FALLBACK") or "").split(",") if e.strip()]
     if os.environ.get("TTS_OFFLINE_FALLBACK") == "1":
         fallbacks.append("espeak")  # robotic; off by default so it never posts publicly
     chain = [engine] + [e for e in fallbacks if e != engine]
     for eng in chain:
         if eng in _dead_engines:
             continue
-        for attempt in range(3):
+        for attempt in range(6 if eng == engine else 3):
             try:
-                return _speed_up(_tts_one(text, out_base, eng, voice))
+                return _speed_up(_tts_one(text, out_base, eng, voice), eng)
             except Exception as exc:  # network/voice service hiccups
                 print(f"TTS {eng} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
-                time.sleep(2 * (attempt + 1))
+                time.sleep(min(30, 3 * (attempt + 1) ** 2))
         _dead_engines.add(eng)
     raise RuntimeError("All TTS engines failed")
 
@@ -213,14 +306,16 @@ def _norm_len(text):
 
 async def _edge_narration(text, out, voice, rate, pitch):
     import edge_tts
-    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="SentenceBoundary")
+    comm = edge_tts.Communicate(spoken(text), voice, rate=rate, pitch=pitch,
+                                boundary="SentenceBoundary")
     marks = []
     with open(out, "wb") as f:
         async for chunk in comm.stream():
             if chunk["type"] == "audio":
                 f.write(chunk["data"])
             elif chunk["type"] == "SentenceBoundary":
-                marks.append((chunk["offset"] / 1e7, chunk["text"]))
+                marks.append((chunk["offset"] / 1e7, chunk["text"],
+                              (chunk["offset"] + chunk.get("duration", 0)) / 1e7))
     return marks
 
 
@@ -230,21 +325,30 @@ def narrate(lines, tmp, voice):
     list of audio files, one per line, or None if it can't be done."""
     texts = [ln.strip().rstrip("।.!?") + "।" for ln in lines]
     full = str(tmp / "narration.mp3")
-    rate = os.environ.get("STORY_RATE", "-8%")
-    pitch = os.environ.get("STORY_PITCH", "-2Hz")
-    try:
-        marks = asyncio.run(_edge_narration(" ".join(texts), full, voice, rate, pitch))
-    except Exception as exc:
-        print(f"Narration failed, using line-by-line voice: {exc}", file=sys.stderr)
-        return None
+    rate, pitch = voice_rate(), voice_pitch()
+    marks = None
+    for attempt in range(4):  # keep the one-take voice; retry before giving up
+        try:
+            marks = asyncio.run(_edge_narration(" ".join(texts), full, voice, rate, pitch))
+            break
+        except Exception as exc:
+            print(f"Narration attempt {attempt + 1} failed: {exc}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
     if not marks:
+        print("Narration failed, using line-by-line voice (same voice settings)", file=sys.stderr)
         return None
     total = duration(full)
     starts, si, acc = [], 0, 0
     for t in texts:  # first sentence mark of each line = its start time
         if si >= len(marks):
             return None
-        starts.append(marks[si][0] if starts else 0.0)
+        if not starts:
+            starts.append(0.0)
+        else:
+            # Cut in the silence between sentences, never on the first sound of
+            # a word (that used to clip words at the start of a line).
+            a, prev_end = marks[si][0], marks[si - 1][2]
+            starts.append((prev_end + a) / 2 if prev_end and prev_end < a else max(0.0, a - 0.12))
         need = _norm_len(t)
         while si < len(marks) and acc < need * 0.9:
             acc += _norm_len(marks[si][1])
@@ -256,7 +360,7 @@ def narrate(lines, tmp, voice):
         o = str(tmp / f"n{i:02d}.wav")
         # Seek on the INPUT side: atempo changes output timestamps.
         run(["ffmpeg", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", full,
-             "-af", f"atempo={voice_speed():.3f}", "-ar", "48000", o])
+             "-ar", "48000", o])  # no stretching: edge already speaks at VOICE_RATE
         outs.append(o)
     print(f"Narration: one take, {total:.1f}s, line starts {[round(x, 1) for x in starts]}")
     return outs
@@ -403,11 +507,13 @@ def fit_reel(mp4):
     print(f"Video length: {dur:.1f}s")
     if dur <= REEL_MAX:
         return
-    r = dur / REEL_MAX
+    r = min(dur / REEL_MAX, 1.06)  # more speed-up blurs the voice
     tmp = Path(mp4).with_name(Path(mp4).stem + "_fit.mp4")
+    fade = REEL_MAX - 1.0
     run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",
-         f"[0:v]setpts=PTS/{r:.4f}[v];[0:a]atempo={r:.4f}[a]", "-map", "[v]", "-map", "[a]",
-         *ENC, "-movflags", "+faststart", str(tmp)])
+         f"[0:v]setpts=PTS/{r:.4f},fade=t=out:st={fade}:d=1[v];"
+         f"[0:a]atempo={r:.4f},afade=t=out:st={fade}:d=1[a]", "-map", "[v]", "-map", "[a]",
+         "-t", str(REEL_MAX), *ENC, "-movflags", "+faststart", str(tmp)])
     tmp.replace(mp4)
 
 
@@ -417,7 +523,7 @@ def story_version(mp4, limit=59.5):
     dur = duration(str(mp4))
     if dur <= limit:
         return mp4
-    r = min(dur / limit, 1.15)
+    r = min(dur / limit, 1.06)  # more speed-up blurs the voice; trim the end instead
     out = Path(mp4).with_name(Path(mp4).stem + "_story.mp4")
     fade = limit - 1.0
     run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",
@@ -500,6 +606,7 @@ def make_story_video(topic, out_dir, engine, voice):
     """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
     card, then the story told line by line in plain white text with voiceover.
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
+    topic = hinglish(topic)
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
     part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
@@ -602,6 +709,7 @@ def make_story_video(topic, out_dir, engine, voice):
 
 def make_video(topic, out_dir, engine, voice):
     check_script_safe(topic)
+    topic = hinglish(topic)
     if os.environ.get("STYLE") == "story":
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return make_story_video(topic, out_dir, engine, voice)

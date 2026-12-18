@@ -139,3 +139,8 @@ Secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (scope
 or the refresh token dies after 7 days). Until Google's free API audit is
 approved, YouTube keeps API uploads private. Repo variables: `YT_POST=off`
 stops it, `YT_PRIVACY` (public/unlisted/private).
+
+## Voice: clear, steady, everyday Hinglish
+- The edge voice speaks at `VOICE_RATE` (default `+10%`) by itself; the audio is not stretched afterwards.
+- `content/hinglish.json`: formal words are swapped for the everyday words people in India use (प्रतिशत → परसेंट, ग्राहक → कस्टमर, निर्णय → फैसला) in the audio and on-screen text of every video, at render time. Scripts stay as written. `HINGLISH=off` turns it off. Add a word there when you write new scripts.
+- `content/pronounce.json`: words the voice says wrongly, mapped to a spelling it says right (audio only).

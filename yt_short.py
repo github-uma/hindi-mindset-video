@@ -92,9 +92,9 @@ def description(topic):
 
 
 def _trim(mp4):
-    """Last resort: speed up at most 1.12x, then cut at the limit with a fade."""
+    """Last resort: speed up at most 1.06x, then cut at the limit with a fade."""
     dur = mv.duration(str(mp4))
-    r = min(dur / LIMIT, 1.12)
+    r = min(dur / LIMIT, 1.06)
     out = Path(mp4).with_name(Path(mp4).stem + "_60.mp4")
     fade = LIMIT - 1.0
     mv.run(["ffmpeg", "-y", "-i", str(mp4), "-filter_complex",

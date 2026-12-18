@@ -20,6 +20,12 @@ on:
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
         default: ""
+      explainer_topic:
+        description: "business case topic for the cartoon explainer sample (leave empty to skip)"
+        default: ""
+      merge_branch:
+        description: "also try another open PR branch in this sample run only (nothing is pushed)"
+        default: ""
 
 permissions:
   contents: write
@@ -48,6 +54,18 @@ jobs:
           PAGE_NAME: ${{ vars.PAGE_NAME }}
         run: |
           mkdir -p samples
+          if [ -n "${{ github.event.inputs.merge_branch }}" ]; then
+            git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+            git fetch -q --unshallow origin || true
+            git fetch -q origin "${{ github.event.inputs.merge_branch }}"
+            git merge -q --no-edit FETCH_HEAD
+          fi
+          if [ -n "${{ github.event.inputs.explainer_topic }}" ]; then
+            STYLE=explainer BACKGROUND=slides VOICE_SPEED="${{ github.event.inputs.voice_speed || vars.STRATEGY_VOICE_SPEED || '1.0' }}" \
+              python make_video.py --topic "${{ github.event.inputs.explainer_topic }}" --out samples/explainer
+            ls -la samples/explainer
+            exit 0
+          fi
           if [ -n "${{ github.event.inputs.bhajan_id }}" ]; then
             for id in $(echo "${{ github.event.inputs.bhajan_id }}" | tr ',' ' '); do
               python bhajan.py --id "$id" --cut fb --out samples/bhajan

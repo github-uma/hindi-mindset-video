@@ -454,21 +454,13 @@ def outro_text(topic):
 
 
 def build_description(topic):
-    """Caption: hook, short summary, comment question, like + follow CTA, 3-5 hashtags."""
-    tags = growth.hashtags(topic)
-    question = topic.get("question") or "आप इस बारे में क्या सोचते हैं? कमेंट में बताइए 👇"
-    body = "\n".join(topic["lines"][:3])
-    credit = f"\nVideo footage: {backgrounds.provider()}" if backgrounds.enabled() and \
-        os.environ.get("STYLE", "slides") != "animation" else ""
-    series = f"{topic['_series']}\n" if topic.get("_series") else ""
-    note = {"money": MONEY_NOTE + "\n", "strategy": STRATEGY_NOTE + "\n"}.get(growth.category(topic), "")
-    return (f"{series}{topic['title']}\n\n{body}...\n\n{question}\n"
-            f"👍 अच्छा लगा तो लाइक कीजिए\n"
-            f"💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
-            f"दोस्तों और परिवार के साथ शेयर कीजिए 🙏\n"
-            f"रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत (Source): {topic['source']}{credit}\n"
-            f"{note}{AI_NOTE}\n\n{follow_links()}\n\n" + " ".join(tags))
+    """Caption in the sample "mini case study" format (captions.py): hook, story,
+    research, 3 steps, lesson, question, save + share, like + follow, links, 5 tags."""
+    import captions
+    credit = f"Video footage: {backgrounds.provider()}" if backgrounds.enabled() and \
+        os.environ.get("STYLE", "slides") not in ("animation", "explainer") else ""
+    note = {"money": MONEY_NOTE, "strategy": STRATEGY_NOTE}.get(growth.category(topic), "")
+    return captions.build(topic, follow_links(), (note, AI_NOTE, credit))
 
 
 REEL_MAX = 89.0  # Facebook Reels via the API: 3 to 90 seconds
@@ -721,6 +713,10 @@ def make_video(topic, out_dir, engine, voice):
     if os.environ.get("STYLE") == "story":
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return make_story_video(topic, out_dir, engine, voice)
+    if os.environ.get("STYLE") == "explainer":  # flat-cartoon shop case study (explainer.py)
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        import explainer
+        return explainer.make(topic, out_dir, engine, voice)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="hv_"))

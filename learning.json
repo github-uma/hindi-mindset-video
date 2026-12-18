@@ -399,6 +399,70 @@
       "hook": "रुकिए! यह आपके काम की बात है",
       "style": "story",
       "slot": "evening"
+    },
+    "2064291000922081": {
+      "id": "bhajan:kabir-dhai-aakhar",
+      "at": "2026-12-18T00:35:00+00:00",
+      "score": 7.03,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 34.7,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1180023104476376": {
+      "id": "lifestyle-inflation",
+      "at": "2026-12-18T01:05:00+00:00",
+      "score": 1.15,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 5.5,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1856875108970847": {
+      "id": "contribution-margin-mix",
+      "at": "2026-12-18T02:05:00+00:00",
+      "score": 20.48,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 102.2,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "1708555087720813": {
+      "id": "self-determination",
+      "at": "2026-12-18T08:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "business",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "afternoon"
     }
   },
   "stats": {
@@ -412,8 +476,8 @@
         "avg": 7.13
       },
       "business": {
-        "n": 1,
-        "avg": 3.66
+        "n": 2,
+        "avg": 1.83
       },
       "habits": {
         "n": 3,
@@ -424,16 +488,16 @@
         "avg": 4.76
       },
       "money": {
-        "n": 5,
-        "avg": 2.91
+        "n": 6,
+        "avg": 2.62
       },
       "moral": {
         "n": 2,
         "avg": 8.61
       },
       "bhakti": {
-        "n": 3,
-        "avg": 3.39
+        "n": 4,
+        "avg": 4.3
       },
       "maths": {
         "n": 1,
@@ -446,6 +510,10 @@
       "visual": {
         "n": 1,
         "avg": 4.78
+      },
+      "strategy": {
+        "n": 1,
+        "avg": 20.48
       }
     },
     "hook": {
@@ -478,12 +546,12 @@
         "avg": 3.67
       },
       "bhajan": {
-        "n": 3,
-        "avg": 3.39
+        "n": 4,
+        "avg": 4.3
       },
       "रुकिए! यह आपके काम की बात है": {
-        "n": 1,
-        "avg": 16.1
+        "n": 4,
+        "avg": 9.43
       }
     },
     "style": {
@@ -492,16 +560,20 @@
         "avg": 7.13
       },
       "animation": {
-        "n": 4,
-        "avg": 3.54
+        "n": 5,
+        "avg": 2.83
       },
       "story": {
-        "n": 15,
-        "avg": 5.88
+        "n": 16,
+        "avg": 5.58
       },
       "bhajan": {
-        "n": 3,
-        "avg": 3.39
+        "n": 4,
+        "avg": 4.3
+      },
+      "explainer": {
+        "n": 1,
+        "avg": 20.48
       }
     },
     "slot": {
@@ -510,25 +582,26 @@
         "avg": 5.33
       },
       "afternoon": {
-        "n": 8,
-        "avg": 6.51
+        "n": 9,
+        "avg": 5.79
       },
       "morning": {
-        "n": 7,
-        "avg": 4.01
+        "n": 10,
+        "avg": 5.67
       }
     }
   },
-  "updated": "2026-12-18T10:36:25.388943+00:00",
+  "updated": "2026-12-18T20:34:37.547901+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448239580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122102613129580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
-  "followers": 9,
+  "followers": 10,
   "followers_history": {
     "2026-12-11": 7,
     "2026-12-12": 7,
@@ -537,7 +610,7 @@
     "2026-12-15": 8,
     "2026-12-16": 9,
     "2026-12-17": 9,
-    "2026-12-18": 9
+    "2026-12-18": 10
   },
   "cards": {},
   "card_stats": {},

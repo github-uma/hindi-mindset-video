@@ -225,6 +225,15 @@ def mix_for(now=None):
     return ("animation", "slides") if slot(now) == "evening" else ("slides", "video")
 
 
+def with_hook(topic, n):
+    """Scroll-stopping title + opening line from content/hooks.json (hooks.py);
+    falls back to the old rotating openers for a topic without its own hook."""
+    import hooks
+    if hooks.get(topic):
+        return hooks.apply(topic, category(topic))
+    return dict(topic, _hook=hook(topic, n), _hook_kind=None)
+
+
 def hook(topic, n):
     if topic.get("hook"):
         return topic["hook"]

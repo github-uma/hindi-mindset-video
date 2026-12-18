@@ -90,7 +90,8 @@ def caption(b):
     """Facebook caption (instagram.py swaps the follow line for Instagram)."""
     verse = "\n".join(b["verse"])
     tags = TAGS[:4] + [POET_TAG.get(b["poet"], "#संतवाणी")]
-    return (f"🙏 आज की भक्ति वाणी | {b['poet']}\n\n{verse}\n\n"
+    import hooks  # first line = scroll-stopping hook title
+    return (f"🙏 {hooks.title(b)}\n{b['title']} | {b['poet']} | आज की भक्ति वाणी\n\n{verse}\n\n"
             f"अर्थ: {' '.join(b['meaning'])}\n\n"
             f"{b['question']} 👇\n"
             f"👍 अच्छा लगा तो लाइक कीजिए\n"
@@ -101,13 +102,18 @@ def caption(b):
 
 
 def yt_title(b):
-    return f"{b['title']} | {b['poet']} | भक्ति वाणी #Shorts"[:100]
+    import hooks
+    head = hooks.title(b)
+    if head == b["title"]:
+        return f"{b['title']} | {b['poet']} | भक्ति वाणी #Shorts"[:100]
+    return f"{head[:100 - len(' #Shorts')].rstrip()} #Shorts"
 
 
 def yt_description(b):
     verse = "\n".join(b["verse"])
     tags = TAGS + [POET_TAG.get(b["poet"], "#संतवाणी"), "#Shorts"]
-    return (f"🙏 आज की भक्ति वाणी | {b['poet']}\n\n{verse}\n\n"
+    import hooks  # first line = scroll-stopping hook title
+    return (f"🙏 {hooks.title(b)}\n{b['title']} | {b['poet']} | आज की भक्ति वाणी\n\n{verse}\n\n"
             f"अर्थ: {' '.join(b['meaning'])}\n\n"
             f"{b['question']} 👇\n"
             f"👍 अच्छा लगा तो लाइक कीजिए\n"
@@ -283,7 +289,9 @@ def text_layer(path, header, body, footer="", big=True, body_color=GOLD):
 def plan(b, cut, refrain=True):
     """[(header, on-screen text, spoken text, slow?, pause_after, bell?)]"""
     poet = b["poet"]
-    s = [("आज की भक्ति वाणी", f"{b['title']}\n— {poet} —", f"आज की भक्ति वाणी, {poet} जी की।", False, 0.8, True)]
+    import hooks  # open on the hook line, not a slow "आज की भक्ति वाणी"
+    hook = hooks.opener(b, "bhakti")
+    s = [(b["title"], f"{hook}\n— {poet} —", f"{hook} सुनिए, {poet} जी की वाणी।", False, 0.8, True)]
     for ln in b["verse"]:
         s.append((poet, ln, ln, True, 1.1, False))
     if refrain and len(b["verse"]) > 1:

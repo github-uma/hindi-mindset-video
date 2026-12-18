@@ -481,21 +481,81 @@
       "slot": "morning",
       "published": true,
       "reel_id": "2138052420160981"
+    },
+    {
+      "id": "stroop-effect",
+      "at": "2026-12-20T08:05:00+00:00",
+      "slot_time": "2026-12-20T13:35:00+05:30",
+      "scheduled": true,
+      "category": "visual",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1660255325783104"
+    },
+    {
+      "id": "zeigarnik-effect",
+      "at": "2026-12-20T15:05:00+00:00",
+      "slot_time": "2026-12-20T20:35:00+05:30",
+      "scheduled": true,
+      "category": "psychology",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1428908782648965"
+    },
+    {
+      "id": "bhajan:kabir-sai-itna-dijiye",
+      "at": "2026-12-21T00:35:00+00:00",
+      "slot_time": "2026-12-21T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1175879131700449"
+    },
+    {
+      "id": "inflation-silent-thief",
+      "at": "2026-12-21T01:05:00+00:00",
+      "slot_time": "2026-12-21T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "30235321476074532"
+    },
+    {
+      "id": "value-based-pricing",
+      "at": "2026-12-21T02:05:00+00:00",
+      "slot_time": "2026-12-21T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1919505879190977"
     }
   ],
   "counts": {
-    "hook": 58,
+    "hook": 62,
     "people": 2,
     "business": 2,
     "habits": 11,
     "wellbeing": 4,
-    "money": 14,
-    "psychology": 3,
+    "money": 15,
+    "psychology": 4,
     "moral": 2,
     "maths": 4,
     "science": 2,
-    "visual": 3,
+    "visual": 4,
     "living": 4,
-    "strategy": 7
+    "strategy": 8
   }
 }

@@ -104,6 +104,11 @@ def metadata(tid, caption):
 
 
 def upload(token, path, meta):
+    import rules, safety  # family-safe, all-account links, like + comment + subscribe
+    sn = meta["snippet"]
+    if safety.problems(sn["title"]):
+        raise rules.RuleBroken(f"YouTube title failed the family-safe check: {safety.problems(sn['title'])}")
+    sn["description"] = _clean(rules.finalize(sn["description"], "youtube"))
     size = path.stat().st_size
     start = requests.post(
         UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"},

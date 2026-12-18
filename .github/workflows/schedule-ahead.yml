@@ -10,7 +10,7 @@ on:
     inputs:
       ahead_hours:
         description: "prepare posts for the next N hours (max ~168)"
-        default: "48"
+        default: "72"
       redo:
         description: "re-make already scheduled videos (e.g. after a voice change)"
         type: boolean
@@ -61,10 +61,13 @@ jobs:
           YT_POST: ${{ vars.YT_POST || 'on' }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
         run: python youtube.py
+      - name: Check the standing rules (RULES.md)
+        continue-on-error: true
+        run: python rules.py
       - name: What needs preparing?
         id: plan
         env:
-          AHEAD_HOURS: ${{ github.event.inputs.ahead_hours || '48' }}
+          AHEAD_HOURS: ${{ github.event.inputs.ahead_hours || '72' }}
           REDO_VIDEOS: ${{ github.event.inputs.redo == 'true' && '1' || '0' }}
           FINANCE_SLOTS: ${{ github.event.inputs.finance_slots || vars.FINANCE_SLOTS || '06:35' }}
           STRATEGY_SLOTS: ${{ vars.STRATEGY_SLOTS || '07:35' }}
@@ -90,7 +93,7 @@ jobs:
           STYLE: ${{ vars.STYLE || 'slides' }}
           STORY_STYLE: ${{ vars.STORY_STYLE }}
           BACKGROUND: ${{ vars.BACKGROUND || 'slides' }}
-          AHEAD_HOURS: ${{ github.event.inputs.ahead_hours || '48' }}
+          AHEAD_HOURS: ${{ github.event.inputs.ahead_hours || '72' }}
           REDO_VIDEOS: ${{ github.event.inputs.redo == 'true' && '1' || '0' }}
           FINANCE_SLOTS: ${{ github.event.inputs.finance_slots || vars.FINANCE_SLOTS || '06:35' }}
           STRATEGY_SLOTS: ${{ vars.STRATEGY_SLOTS || '07:35' }}

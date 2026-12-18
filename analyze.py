@@ -1,6 +1,6 @@
 """Daily analyser: pull Reel insights, score posts, learn what works.
 
-Runs free on GitHub Actions (analyze.yml), no Claude needed.
+Runs free on GitHub Actions (inside schedule-ahead.yml, twice a day), no Claude needed.
 
 Score weights favour growth from NON-followers:
     follows gained x5, non-follower reach x3 (per 100), shares x4,

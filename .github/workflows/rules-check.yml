@@ -1,0 +1,24 @@
+name: Rules check
+
+# Runs on every pull request: every script must follow RULES.md
+# (family-safe, third-person business/money stories, short strategy scripts,
+# research source) and every caption must carry all account links + the
+# right call to action for each app. A red check = fix before merging.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Check every script and caption against RULES.md
+        env:
+          YT_LINK: ${{ vars.YT_LINK }}
+        run: python rules.py

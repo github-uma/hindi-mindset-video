@@ -173,14 +173,12 @@ def post_one(ig, kind, fid):
     if not m:
         return None
     url, caption = m
-    caption = ig_caption(caption)[:2200]
+    import rules  # family-safe, all-account links, like + comment + follow, 2,200 chars
+    caption = rules.finalize(ig_caption(caption), "instagram")
     dup = already_on_ig(ig, caption)
     if dup:
         print(f"  {kind} {fid}: same caption already on Instagram ({dup}), not posting again")
         return dup
-    import safety
-    if not safety.is_clean(caption):
-        raise RuntimeError(f"caption failed the family-safe check: {safety.problems(caption)}")
     if kind == "reel":
         c = upload_reel(ig, url, caption)
     else:

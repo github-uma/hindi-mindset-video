@@ -441,6 +441,7 @@ def schedule(slot_time):
             meta["snippet"].update(title=yt_title(b), description=yt_description(b)[:4900],
                                    tags=[t.lstrip("#") for t in TAGS] + ["bhakti", "bhajan", "Shorts"],
                                    categoryId="10")
+            youtube.trendify(meta, {"id": rec["id"], "group": "bhakti"})
             meta["status"]["privacyStatus"] = "private"
             meta["status"]["publishAt"] = slot_time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
             rec["yt_id"], _ = youtube.upload(youtube.access_token(), yt, meta)

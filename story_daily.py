@@ -114,6 +114,7 @@ def post_reels(story, mp4, record):
             if youtube.enabled():
                 meta = youtube.metadata(story["id"], desc)
                 meta["snippet"]["title"] = re.sub(r"[<>]", "", story["title"])[:90].rstrip() + " #Shorts"
+                youtube.trendify(meta, {"id": story["id"], "group": "kahani"})
                 record["yt_id"], _ = youtube.upload(youtube.access_token(), Path(mp4), meta)
                 print(f"YouTube Short posted: {record['yt_id']}")
         except Exception as exc:

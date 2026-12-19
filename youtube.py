@@ -105,6 +105,30 @@ def metadata(tid, caption):
     }
 
 
+def trendify(meta, topic):
+    """Copy what works in this group's trending Shorts (yt_trends.py): up to 2
+    of its shared hashtags in the title and its shared tags in the hidden tags.
+    Only the same group's trends are used, so the words still fit the video."""
+    try:
+        import yt_trends
+        sn = meta["snippet"]
+        title = sn["title"]
+        for h in yt_trends.title_tags(topic):
+            if h.lower() in title.lower():
+                continue
+            new = title.replace(" #Shorts", f" {h} #Shorts") if " #Shorts" in title else f"{title} {h}"
+            if len(new) <= 100:
+                title = new
+        sn["title"] = title
+        tags = list(dict.fromkeys((sn.get("tags") or []) + yt_trends.extra_tags(topic)))
+        while tags and sum(len(t) + 3 for t in tags) > 450:  # YouTube's 500-character tag limit
+            tags.pop()
+        sn["tags"] = tags
+    except Exception as exc:  # never block an upload over trends
+        print(f"  trend tags skipped: {exc}")
+    return meta
+
+
 def upload(token, path, meta):
     import rules, safety  # family-safe, all-account links, like + comment + subscribe
     sn = meta["snippet"]
@@ -143,6 +167,7 @@ def schedule_short(path, topic, publish_at):
     meta = metadata(topic["id"], "")
     meta["snippet"]["title"] = yt_short.title(topic)
     meta["snippet"]["description"] = yt_short.description(topic)[:4900]
+    trendify(meta, topic)
     meta["status"]["privacyStatus"] = "private"
     meta["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     import safety
@@ -173,7 +198,7 @@ def post_one(token, fid, tid):
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
-    return upload(token, tmp, metadata(tid, caption))
+    return upload(token, tmp, trendify(metadata(tid, caption), topic(tid) or {"id": tid}))
 
 
 def sync(now=None, check=False):

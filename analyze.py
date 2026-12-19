@@ -208,6 +208,11 @@ def main():
             learn[key] = dict(sorted(hist.items())[-30:])
     except Exception as exc:
         notes_all.add(f"page reach: {str(exc)[:90]}")
+    try:  # Instagram + YouTube followers / views (platform_stats.py)
+        import platform_stats
+        notes_all.update(platform_stats.collect(learn, now))
+    except Exception as exc:
+        notes_all.add(f"platform stats: {str(exc)[:90]}")
     learn["updated"] = now.isoformat()
     learn["warnings"] = sorted(notes_all)
     LEARN.write_text(json.dumps(learn, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -219,7 +224,8 @@ def write_report(learn):
     REPORT.parent.mkdir(exist_ok=True)
     posts = sorted(learn["posts"].values(), key=lambda p: -p["score"])
     out = [f"# Growth report — {learn['updated'][:10]}", ""]
-    if any("read_insights" in w or "permission" in w.lower() for w in learn.get("warnings", [])):
+    fb_warn = [w for w in learn.get("warnings", []) if not w.startswith(("instagram", "youtube"))]
+    if any("read_insights" in w or "permission" in w.lower() for w in fb_warn):
         out += ["> ⚠️ Full insights need the **read_insights** permission on the Page token. "
                 "Only comments and reactions were counted.", ""]
     tot = lambda k: int(sum(p.get(k, 0) for p in posts))
@@ -227,13 +233,21 @@ def write_report(learn):
         hist = sorted(learn.get("followers_history", {}).items())
         week_ago = [v for d, v in hist if d <= (datetime.fromisoformat(learn["updated"]) - timedelta(days=7)).date().isoformat()]
         change = f" ({learn['followers'] - week_ago[-1]:+d} in 7 days)" if week_ago else ""
-        out += [f"**Page followers: {learn['followers']}**{change}", ""]
+        out += [f"**Facebook Page followers: {learn['followers']}**{change}", ""]
     if learn.get("daily_unique_viewers"):
         last7 = sorted(learn["daily_unique_viewers"].items())[-7:]
         fol = learn.get("daily_new_follows", {})
         out += ["**Different people who saw the Page each day** (the number that must grow first):", "",
                 " · ".join(f"{d[5:]}: {v} seen, +{fol.get(d, 0)} follows" for d, v in last7), ""]
-    out += [f"Posts scored: {len(posts)} · reach {tot('reach')} · non-follower reach "
+    try:
+        import platform_stats
+        out += platform_stats.report_lines(learn)
+    except Exception:
+        pass
+    ig_yt = [w for w in learn.get("warnings", []) if w.startswith(("instagram", "youtube"))]
+    if ig_yt:
+        out += ["> Instagram / YouTube notes: " + " · ".join(ig_yt[:4]), ""]
+    out += ["## Facebook posts", "", f"Posts scored: {len(posts)} · reach {tot('reach')} · non-follower reach "
             f"{tot('nonfollower_reach')} · follows gained {tot('follows')} · shares {tot('shares')}", ""]
     out += ["## Top posts", "", "| Score | Topic | Reach | Non-followers | Follows | Shares |", "|---|---|---|---|---|---|"]
     for p in posts[:5]:

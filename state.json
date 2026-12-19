@@ -561,21 +561,81 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1555442919973858"
+    },
+    {
+      "id": "sleep-performance",
+      "at": "2026-12-21T15:05:00+00:00",
+      "slot_time": "2026-12-21T20:35:00+05:30",
+      "scheduled": true,
+      "category": "wellbeing",
+      "hook": "warning",
+      "style": "animation",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1690592049176890"
+    },
+    {
+      "id": "bhajan:kabir-kaal-kare-so-aaj",
+      "at": "2026-12-22T00:35:00+00:00",
+      "slot_time": "2026-12-22T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "29919812407648475"
+    },
+    {
+      "id": "mental-accounting",
+      "at": "2026-12-22T01:05:00+00:00",
+      "slot_time": "2026-12-22T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "question",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2089396345106492"
+    },
+    {
+      "id": "customer-lifetime-value",
+      "at": "2026-12-22T02:05:00+00:00",
+      "slot_time": "2026-12-22T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1690690482594128"
+    },
+    {
+      "id": "learned-optimism",
+      "at": "2026-12-22T08:05:00+00:00",
+      "slot_time": "2026-12-22T13:35:00+05:30",
+      "scheduled": true,
+      "category": "wellbeing",
+      "hook": "story",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "2629311494269677"
     }
   ],
   "counts": {
-    "hook": 63,
+    "hook": 67,
     "people": 2,
     "business": 2,
     "habits": 11,
-    "wellbeing": 4,
-    "money": 15,
+    "wellbeing": 6,
+    "money": 16,
     "psychology": 4,
     "moral": 2,
     "maths": 4,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 8
+    "strategy": 9
   }
 }

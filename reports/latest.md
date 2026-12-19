@@ -1,4 +1,4 @@
-# Growth report — 2026-12-18
+# Growth report — 2026-12-19
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 
@@ -6,9 +6,9 @@
 
 **Different people who saw the Page each day** (the number that must grow first):
 
-12-11: 2 seen, +0 follows · 12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows · 12-15: 2 seen, +0 follows · 12-16: 2 seen, +0 follows · 12-17: 3 seen, +1 follows
+12-12: 2 seen, +0 follows · 12-13: 2 seen, +0 follows · 12-14: 3 seen, +1 follows · 12-15: 2 seen, +0 follows · 12-16: 2 seen, +0 follows · 12-17: 3 seen, +1 follows · 12-18: 3 seen, +0 follows
 
-Posts scored: 29 · reach 130 · non-follower reach 130 · follows gained 0 · shares 3
+Posts scored: 30 · reach 130 · non-follower reach 130 · follows gained 0 · shares 3
 
 ## Top posts
 
@@ -34,12 +34,13 @@ Posts scored: 29 · reach 130 · non-follower reach 130 · follows gained 0 · s
 - maths: avg 4.03 over 1 posts
 - money: avg 2.62 over 6 posts
 - business: avg 1.83 over 2 posts
+- living: avg 0.0 over 1 posts
 
 ## By hook
 
-- रुकिए! यह आपके काम की बात है: avg 9.43 over 4 posts
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
 - सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 8.26 over 4 posts
+- रुकिए! यह आपके काम की बात है: avg 7.55 over 5 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
 - bhajan: avg 4.3 over 4 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
@@ -53,13 +54,13 @@ Posts scored: 29 · reach 130 · non-follower reach 130 · follows gained 0 · s
 - slides: avg 7.13 over 2 posts
 - story: avg 5.58 over 16 posts
 - bhajan: avg 4.3 over 4 posts
-- animation: avg 2.83 over 5 posts
+- animation: avg 2.36 over 6 posts
 
 ## By slot
 
 - afternoon: avg 5.79 over 9 posts
 - morning: avg 5.67 over 10 posts
-- evening: avg 5.33 over 10 posts
+- evening: avg 4.84 over 11 posts
 
 ## What the pipeline does with this
 

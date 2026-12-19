@@ -604,6 +604,24 @@ def join_smooth(segs, out, tmp, fade=0.4):
 
 
 def make_story_video(topic, out_dir, engine, voice):
+    """History episodes ("बदलता समाज") need places and objects on screen (ruins,
+    bricks, trains), not a person: so no people-first search and no one-creator
+    lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
+    if growth.category(topic) != "samaj":
+        return _make_story_video(topic, out_dir, engine, voice)
+    saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR")}
+    os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
+    try:
+        return _make_story_video(topic, out_dir, engine, voice)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def _make_story_video(topic, out_dir, engine, voice):
     """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
     card, then the story told line by line in plain white text with voiceover.
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""

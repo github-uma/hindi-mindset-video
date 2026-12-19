@@ -12,6 +12,7 @@ rules every post follows, and how the code enforces them.
 | 7:35 AM | बिज़नेस की रणनीति (business case) Reel | FB, IG, YT |
 | 9:05 AM | Life-lesson card | FB, IG |
 | 1:35 PM | Mindset Reel (real footage) | FB, IG, YT |
+| 6:35 PM | बदलता समाज (how society changed, why and how: 30 real-history episodes, fire to UPI) Reel | FB, IG, YT |
 | 7:30 PM | Daily kahani Story + Reel | FB, IG, YT |
 | 8:35 PM | Mindset Reel | FB, IG, YT |
 
@@ -26,7 +27,7 @@ Only four workflows, nothing to do by hand:
 | Rules check (`rules-check.yml`) | Runs on pull requests only: `python rules.py`. |
 
 Settings are repo variables (all optional): `IG_POST`, `YT_POST`, `STORY_POST`,
-`STRATEGY`, `FINANCE_SLOTS`, `VOICE_RATE`, `HINGLISH`, `FB_LINK`, `IG_LINK`, `YT_LINK`
+`STRATEGY`, `FINANCE_SLOTS`, `SAMAJ`, `SAMAJ_SLOTS`, `VOICE_RATE`, `HINGLISH`, `FB_LINK`, `IG_LINK`, `YT_LINK`
 (`off` turns a feature off). Secrets: `FB_PAGE_ID`, `FB_PAGE_TOKEN`,
 `PIXABAY_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 

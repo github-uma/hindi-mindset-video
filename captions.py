@@ -19,23 +19,24 @@ BRAND_TAG = os.environ.get("BRAND_TAG") or "#Parivartanshala"
 
 EMOJI = {"strategy": "🏪", "money": "💰", "psychology": "🧠", "habits": "⏳", "people": "🤝",
          "business": "📈", "wellbeing": "🌿", "visual": "👀", "maths": "🔢", "science": "🔬",
-         "moral": "📖", "kahani": "📖", "living": "🌱"}
+         "moral": "📖", "kahani": "📖", "living": "🌱", "samaj": "🌍"}
 
 CATEGORY_TAG = {"strategy": "#MarketingTips", "money": "#MoneyTips", "psychology": "#PsychologyFacts",
                 "habits": "#HabitScience", "people": "#PeopleSkills", "business": "#BusinessMindset",
                 "wellbeing": "#MentalStrength", "visual": "#BrainFacts", "maths": "#MathsMagic",
                 "science": "#ScienceFacts", "moral": "#MoralStory", "kahani": "#HindiKahani",
-                "living": "#LifeLessons"}
+                "living": "#LifeLessons", "samaj": "#BadaltaSamaj"}
 
 AUDIENCE_TAG = {"strategy": "#SmallBusinessIndia", "money": "#FinanceHindi",
-                "business": "#SmallBusinessIndia"}
+                "business": "#SmallBusinessIndia", "samaj": "#HistoryInHindi"}
 DEFAULT_AUDIENCE = "#HindiMotivation"
 
 # Topic tags used when a script only has broad ones.
 FALLBACK_TOPIC_TAGS = {"strategy": ["#BusinessIdeas", "#ShopOwner"], "money": ["#Savings", "#PaisaBachao"],
                        "psychology": ["#Mindset", "#SelfImprovement"], "habits": ["#Habits", "#Discipline"],
                        "people": ["#Communication", "#Relationships"], "business": ["#Entrepreneur", "#Success"],
-                       "kahani": ["#MotivationalStory", "#Kahani"], "moral": ["#Kahani", "#Seekh"]}
+                       "kahani": ["#MotivationalStory", "#Kahani"], "moral": ["#Kahani", "#Seekh"],
+                       "samaj": ["#IndianHistory", "#GKInHindi"]}
 
 # Too broad to help anyone find the post; also anything the other slots already cover.
 BROAD = {"#बिज़नेस", "#business", "#motivation", "#psychology", "#marketing", "#smallbusiness",
@@ -43,7 +44,8 @@ BROAD = {"#बिज़नेस", "#business", "#motivation", "#psychology", "#
 
 SHARE_LINE = {"strategy": "📌 Save कर लो, और बिज़नेस वाले दोस्त को भेजो 📤",
               "business": "📌 Save कर लो, और बिज़नेस वाले दोस्त को भेजो 📤",
-              "money": "📌 Save कर लो, और जिसे पैसे की चिंता है उस दोस्त को भेजो 📤"}
+              "money": "📌 Save कर लो, और जिसे पैसे की चिंता है उस दोस्त को भेजो 📤",
+              "samaj": "📌 Save कर लो, और इतिहास पसंद करने वाले दोस्त को भेजो 📤"}
 DEFAULT_SHARE = "📌 Save कर लो, और जिसे इसकी ज़रूरत है उस दोस्त को भेजो 📤"
 
 # One line on how to use the idea in other kinds of shops (sample: salon / repair / clinic).
@@ -79,6 +81,8 @@ TOPIC_TAG = {
 }
 
 FICTION_NOTE = "📝 कहानी काल्पनिक है, concept रिसर्च पर based है।"
+# "बदलता समाज" episodes are real history, not made-up stories.
+HISTORY_NOTE = "📝 असली इतिहास, आसान भाषा में। साल और आँकड़े ऊपर दिए स्रोत से हैं।"
 
 
 def _category(topic):
@@ -159,11 +163,12 @@ def build(topic, links="", notes=()):
         parts.append(topic["_series"])
     parts += ["", intro, ""]
     if topic.get("source"):
-        parts.append(f"📚 रिसर्च: {topic['source']}")
-    label = "✅ 3 स्टेप में समझिए:" if cat in ("strategy", "money") else "✅ याद रखने वाली 3 बातें:"
+        parts.append(f"📚 {'स्रोत' if cat == 'samaj' else 'रिसर्च'}: {topic['source']}")
+    label = ("✅ 3 स्टेप में समझिए:" if cat in ("strategy", "money")
+             else "✅ बदलाव कैसे आया:" if cat == "samaj" else "✅ याद रखने वाली 3 बातें:")
     parts.append(label)
     parts += [f"{nums[i]} {s}" for i, s in enumerate(steps)]
-    outcome = _result(topic, steps) if cat in ("strategy", "money") else ""
+    outcome = _result(topic, steps) if cat in ("strategy", "money", "samaj") else ""
     if outcome:
         parts.append(f"📊 नतीजा: {outcome} 🤯")
     parts += ["", f"🎯 सीख: {result} 😎"]
@@ -172,7 +177,11 @@ def build(topic, links="", notes=()):
         parts.append(ex)
     parts += ["", f"💬 {question}", SHARE_LINE.get(cat, DEFAULT_SHARE),
               "रोज़ ऐसी काम की बातों के लिए पेज को फ़ॉलो करें ✅ 👍 लाइक और 💬 कमेंट ज़रूर करें", ""]
-    if cat in ("strategy", "money", "kahani", "moral") or topic.get("story"):
+    if cat == "samaj":
+        if topic.get("why"):
+            parts.insert(parts.index(label), "🔍 बदलाव क्यों आया: " + " ".join(topic["why"]))
+        parts.append(HISTORY_NOTE)
+    elif cat in ("strategy", "money", "kahani", "moral") or topic.get("story"):
         parts.append(FICTION_NOTE)
     parts += [n for n in notes if n]
     if links:

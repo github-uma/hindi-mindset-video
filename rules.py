@@ -114,8 +114,13 @@ def check_content():
         if cat in THIRD_PERSON_CATEGORIES and FIRST_PERSON.search(spoken):
             errors.append(f"topics/{tid}: {cat} story must be third person "
                           f"(found '{FIRST_PERSON.search(spoken).group(0)}')")
-        if cat == "strategy" and len("".join(t.get("story") or [])) > STRATEGY_MAX_CHARS:
-            errors.append(f"topics/{tid}: strategy story is over {STRATEGY_MAX_CHARS} characters")
+        spoken_len = len("".join((t.get("story") or []) + (t.get("why") or [])))
+        if cat in ("strategy", "samaj") and spoken_len > STRATEGY_MAX_CHARS:
+            errors.append(f"topics/{tid}: {cat} story is over {STRATEGY_MAX_CHARS} characters")
+        if cat == "samaj":  # history stays neutral: nothing that could hurt any community
+            hits = safety.sensitive(" ".join([t["title"], *t["lines"], *(t.get("story") or [])]))
+            if hits:
+                errors.append(f"topics/{tid}: history script uses sensitive words {hits}")
         if not t.get("source"):
             errors.append(f"topics/{tid}: no research source")
     for name in ("stories.json", "bhajans.json", "quotes.json"):

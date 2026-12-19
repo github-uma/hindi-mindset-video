@@ -619,7 +619,11 @@ def make_story_video(topic, out_dir, engine, voice):
         slides = [(f"{hook}\n{part}", said, True)]
     else:
         slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
-    slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
+    slides += [(ln, ln, False) for ln in lines]
+    if topic.get("why"):  # "बदलता समाज" history: say why the change came, then the lesson
+        slides += [("यह बदलाव क्यों आया?", "अब समझिए, यह बदलाव क्यों आया।", True)]
+        slides += [(ln, ln, False) for ln in topic["why"]]
+    slides += [(recap, recap, False), (outro, outro, False)]
     if topic.get("_slides"):  # a custom cut (e.g. the YouTube Short)
         slides = topic["_slides"]
     bg = None

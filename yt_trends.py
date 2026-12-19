@@ -205,15 +205,42 @@ def overlap(topic, keywords):
     return len(set(_tokens(text)) & set(keywords))
 
 
+# A copied hashtag/tag must name the kind of video (genre), not a person,
+# a god, a song or a different subject, so it stays true to our Short.
+GENRE = ("kahani", "kahaniya", "story", "stories", "fact", "psycholog", "motivat", "mindset",
+         "lesson", "habit", "money", "saving", "finance", "business", "startup", "bhakti",
+         "bhajan", "math", "science", "history", "itihas", "illusion", "confidence", "stress",
+         "selfimprovement", "success", "seekh", "gyan", "knowledge", "brain", "dimag")
+NOT_OURS = ("dark", "horror", "song", "viral", "english", "mytholog", "prank", "funny", "comedy",
+            "love", "status")
+# Names of gods and saints: only copied when our own script names them too.
+NAMES = ("krishna", "radha", "radhe", "ram", "shiv", "shiva", "mahadev", "hanuman", "ganesh",
+         "durga", "mata", "sai", "kabir", "tulsi", "meera", "surdas", "ravan", "bajrang")
+
+
+def _fits(tag, topic):
+    t = tag.lower().replace(" ", "")
+    if any(b in t for b in NOT_OURS):
+        return False
+    text = " ".join([topic.get("id", ""), topic.get("title", ""), *topic.get("lines", []),
+                     *topic.get("story", [])]).lower()
+    if any(n in t for n in NAMES) and not any(n in t and n in text for n in NAMES):
+        return False
+    return any(g in t for g in GENRE) or bool(set(_tokens(tag)) & set(_tokens(text)))
+
+
 def title_tags(topic, n=2):
-    """Up to n trending hashtags for the YouTube title (group's own, safe)."""
-    return ["#" + h for h in for_topic(topic).get("hashtags", [])
-            if h not in {"shorts", "short", "ytshorts", "viral", "trending"}][:n]
+    """Up to n trending hashtags of the topic's group for the YouTube title."""
+    return ["#" + h for h in for_topic(topic).get("hashtags", []) if _fits(h, topic)][:n]
 
 
 def extra_tags(topic, n=8):
+    """Hidden YouTube tags: the group's shared tags that fit, plus trending
+    title words that our own script also uses."""
     t = for_topic(topic)
-    return list(dict.fromkeys(t.get("tags", []) + t.get("keywords", [])[:4]))[:n]
+    tags = [x for x in t.get("tags", []) if _fits(x, topic)]
+    words = [k for k in t.get("keywords", []) if overlap(topic, [k])]
+    return list(dict.fromkeys(tags + words))[:n]
 
 
 def write_report(data, our):

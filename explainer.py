@@ -494,6 +494,10 @@ def follow_card(brand, t):
         d.text((cx - 255, 1180), "लाइक", font=f, fill="white", anchor="lm")
         d.text((cx - 15, 1180), "कमेंट", font=f, fill="white", anchor="lm")
         d.text((cx + 225, 1180), "शेयर", font=f, fill="white", anchor="lm")
+    if t > 2.6:  # followers only get every post if they turn the bell on
+        d.rounded_rectangle((cx - 360, 1260, cx + 360, 1360), 30, fill=YELLOW + (255,))
+        paste_emoji(img, "🔔", cx - 290, 1310, 60)
+        d.text((cx - 230, 1310), "नोटिफ़िकेशन ऑन कीजिए", font=font(44), fill=NAVY, anchor="lm")
     return img
 
 

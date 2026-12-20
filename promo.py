@@ -224,9 +224,9 @@ def main():
            "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     m.add_music(mp4)
     import rules
-    cap = ("🔔 परिवर्तनशाला में आपका स्वागत है!\n\n"
+    cap = ("🔔 Parivartanshala में आपका स्वागत है!\n\n"
            "हर दिन: मन का विज्ञान, पैसे की समझ, बिज़नेस की कहानियाँ और भक्ति वाणी, सरल हिंदी में।\n\n"
-           f"{m.AI_NOTE}\n\n#परिवर्तनशाला #हिंदी #मोटिवेशन #सीख #Parivartanshala")
+           f"{m.AI_NOTE}\n\n#हिंदी #मोटिवेशन #सीख #Parivartanshala")
     (out / "caption_facebook.txt").write_text(rules.finalize(cap, "facebook"), encoding="utf-8")
     shutil.rmtree(tmp, ignore_errors=True)
     print(mp4, m.duration(str(mp4)))

@@ -1,0 +1,37 @@
+name: promo video
+on:
+  push:
+    branches: [claude/project-thread-b189d7]
+    paths: [promo.py, .github/workflows/promo.yml]
+permissions:
+  contents: write
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 espeak-ng
+          pip install -r requirements.txt
+      - name: Render promo
+        env:
+          TTS_ENGINE: edge
+          TTS_VOICE: hi-IN-MadhurNeural
+          VOICE_SPEED: "1.1"
+        run: python promo.py --out out
+      - name: Save to the promo-video branch
+        run: |
+          cp -r out /tmp/out
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git checkout --orphan promo-tmp
+          git rm -rq --cached . && rm -rf -- * .github 2>/dev/null || true
+          cp -r /tmp/out/* .
+          git add -A && git commit -qm "Promo video $(date -u +%F)"
+          git push -f origin HEAD:promo-video

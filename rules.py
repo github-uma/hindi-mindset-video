@@ -34,6 +34,14 @@ NEEDS = {
     "instagram": ("लाइक", "कमेंट", "फ़ॉलो"),
     "youtube": ("लाइक", "कमेंट", "सब्सक्राइब"),
 }
+# Followers only get a ping for every post if they switch it on themselves
+# (no app lets a Page force it), and shares by viewers are the biggest free
+# reach lever, so every caption asks for both in the way that app works.
+SHARE = {
+    "facebook": "🔁 अपनों को शेयर करें और 🔔 पेज पर फ़ॉलो के बाद 'सभी पोस्ट' नोटिफ़िकेशन ऑन करें, ताकि कोई वीडियो न छूटे",
+    "instagram": "🔁 Story में शेयर करें या दोस्तों को भेजें, और 🔔 प्रोफ़ाइल पर घंटी दबाकर पोस्ट/रील नोटिफ़िकेशन ऑन करें",
+    "youtube": "🔁 दोस्तों को शेयर करें और 🔔 घंटी दबाकर 'सभी' चुनें, ताकि हर नया वीडियो आपको मिले",
+}
 LINKS_HEAD = "📲 हमें हर जगह फ़ॉलो करें:"
 
 # Business and money stories are told about a named owner or shop, never "I".
@@ -78,13 +86,18 @@ def finalize(text, app):
     body, links, tags = _split(text)
     if not all(w in body for w in NEEDS[app]):
         body = (body + "\n\n" + CTA[app]).strip()
+    if "शेयर" not in body or "नोटिफ़िकेशन" not in body and "घंटी" not in body:
+        body = (body + "\n" + SHARE[app]).strip()
     if not _has_links(links or body):
         links = follow_links()
     tail = "\n\n".join(x for x in (links, tags) if x)
     out = "\n\n".join(x for x in (body, tail) if x)
     limit = LIMIT[app]
     if len(out) > limit:  # shorten the story part, never the CTA, links or hashtags
-        cta = CTA[app] if body.endswith(CTA[app]) else ""
+        cta = ""
+        for ask in (SHARE[app], CTA[app]):  # keep whichever asks end the body
+            if body.endswith(ask):
+                body, cta = body[:-len(ask)].rstrip(), (ask + "\n" + cta).strip()
         keep = "\n\n".join(x for x in (cta, tail) if x)
         room = limit - len(keep) - 3
         out = (body[:room].rstrip() + "…\n\n" + keep) if room > 0 else keep[:limit]

@@ -1,0 +1,30 @@
+name: post promo video
+on:
+  push:
+    branches: [claude/project-thread-b189d7]
+    paths: [.github/workflows/promo-post.yml]
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Post the reviewed promo as a Facebook Reel
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          git fetch -q origin promo-video
+          git show FETCH_HEAD:follow_and_bell_promo.mp4 > /tmp/promo.mp4
+          git show FETCH_HEAD:caption_facebook.txt > /tmp/caption.txt
+          python - <<'PY'
+          import post_facebook as pf
+          r = pf.post_reel("/tmp/promo.mp4", open("/tmp/caption.txt", encoding="utf-8").read())
+          print("REEL", r)
+          pf.mark_ai(r["video_id"])
+          PY
+# v2

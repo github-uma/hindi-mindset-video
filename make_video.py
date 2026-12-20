@@ -451,7 +451,7 @@ def outro_text(topic):
         return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
     return (f"{q} कमेंट में ज़रूर बताइए। अच्छा लगा तो लाइक कीजिए, अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
-            "और शेयर भी कीजिए।")
+            "घंटी वाला नोटिफ़िकेशन ऑन कीजिए, और शेयर भी कीजिए।")
 
 
 def build_description(topic):

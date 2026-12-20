@@ -131,7 +131,7 @@ def main():
     n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)
     import hooks  # punchy first line before the story starts
     story = dict(hooks.apply(story, "kahani"), _series=f"सुनहरी कहानियाँ | भाग {n}",
-                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए, रोज़ एक नई कहानी आएगी।"))
+                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए और नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"))
     os.environ["STYLE"] = "story"
     os.environ.setdefault("BACKGROUND", "video")
     # Folk tales show animals and places, not one actor: match each line's

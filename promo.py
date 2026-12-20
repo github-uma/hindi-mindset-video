@@ -17,11 +17,11 @@ from PIL import Image, ImageDraw
 import explainer as ex
 from explainer import W, H, FPS, NAVY, YELLOW, GREEN, INK, font, latin, put, paste_emoji, pop, karaoke, text_w
 
-BRAND = os.environ.get("BRAND_NAME") or "Parivartanshala"
+BRAND = os.environ.get("BRAND_NAME") or "महान लोगों की सीख"  # the Page's name on Facebook
 FB = os.environ.get("FB_LINK") or "facebook.com/parivartanshala"
 
 SCENES = [  # (kind, spoken line)
-    ("intro", "नमस्ते! परिवर्तनशाला में आपका स्वागत है।"),
+    ("intro", "नमस्ते! महान लोगों की सीख में आपका स्वागत है।"),
     ("topics", "यहाँ हर दिन आपको मिलेगी मन का विज्ञान, पैसे की समझ, बिज़नेस की कहानियाँ और भक्ति वाणी, वो भी सरल हिंदी में।"),
     ("proof", "हर बात रिसर्च और असली अनुभव पर आधारित होती है, ताकि आपकी सोच और ज़िंदगी, दोनों बेहतर बनें।"),
     ("follow", "तो अभी हमारे फ़ेसबुक पेज को फ़ॉलो कीजिए।"),
@@ -45,7 +45,7 @@ def bg():
 
 def logo(d, cx, cy, r):
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YELLOW, outline=(240, 150, 30), width=max(4, r // 12))
-    d.text((cx, cy), BRAND[:1].upper(), font=latin(int(r * 1.1)), fill=INK, anchor="mm")
+    d.text((cx, cy), "म", font=font(int(r * 1.1)), fill=INK, anchor="mm")
 
 
 def title(d, text, y=260, size=70, col=YELLOW):
@@ -59,8 +59,8 @@ def intro(t):
     if k:
         logo(d, W // 2, 640, int(170 * k))
     if t > 0.6:
-        put(d, (W / 2, 900), BRAND, 92, fill="white", anchor="mm")
-        put(d, (W / 2, 1010), "परिवर्तनशाला", 70, fill=YELLOW, anchor="mm")
+        put(d, (W / 2, 900), BRAND, 96, fill=YELLOW, anchor="mm")
+        put(d, (W / 2, 1010), "Facebook पेज", 56, fill="white", anchor="mm")
     if t > 1.2:
         put(d, (W / 2, 1120), "रोज़ एक नई सीख, सरल हिंदी में", 50, fill=(220, 225, 240), anchor="mm")
     return img
@@ -101,9 +101,26 @@ def proof(t):
 
 
 def follow(t):
-    img = ex.follow_card(BRAND, t)
+    """Page card: a finger taps Follow, it turns to Following."""
+    img = bg()
     d = ImageDraw.Draw(img)
     title(d, "अभी फ़ॉलो कीजिए", 300, 80)
+    k = pop(t, 0.1, 0.45)
+    cx, cy = W // 2, 760
+    d.rounded_rectangle((cx - 430 * k, cy - 210 * k, cx + 430 * k, cy + 210 * k), 46, fill=(255, 255, 255, 255))
+    if k > 0.9:
+        logo(d, cx - 320, cy - 95, 72)
+        put(d, (cx - 220, cy - 120), BRAND, 56, fill=INK, anchor="lm")
+        put(d, (cx - 220, cy - 55), "रोज़ एक नई सीख", 38, fill=(90, 90, 110), anchor="lm")
+        tapped = t > 1.6
+        by0, by1 = cy + 30, cy + 150
+        d.rounded_rectangle((cx - 380, by0, cx + 380, by1), 26, fill=(225, 230, 240) if tapped else (24, 119, 242))
+        if tapped:
+            put(d, (cx - 30, (by0 + by1) / 2), "Following", 58, fill=INK, anchor="mm")
+            d.line([(cx + 175, 840), (cx + 197, 862), (cx + 235, 815)], fill=GREEN, width=10)
+        else:
+            put(d, (cx, (by0 + by1) / 2), "Follow करें", 58, fill="white", anchor="mm")
+            paste_emoji(img, "👆", cx + 120, by1 + 40 + int(60 * max(0.0, 1 - t / 1.6)), 120)
     put(d, (W / 2, 1420), FB, 46, fill="white", anchor="mm")
     return img
 
@@ -116,7 +133,7 @@ def bell(t):
     cx, cy = W // 2, 640
     d.rounded_rectangle((cx - 430, cy - 220, cx + 430, cy + 220), 46, fill=(255, 255, 255, 255))
     logo(d, cx - 320, cy - 110, 70)
-    put(d, (cx - 220, cy - 110), BRAND, 54, fill=INK, anchor="lm")
+    put(d, (cx - 220, cy - 110), BRAND, 56, fill=INK, anchor="lm")
     d.rounded_rectangle((cx - 380, cy + 20, cx + 160, cy + 150), 26, fill=(225, 230, 240))
     put(d, (cx - 140, cy + 85), "Following", 52, fill=INK, anchor="mm")
     d.line([(cx + 40, cy + 85), (cx + 62, cy + 107), (cx + 100, cy + 60)], fill=GREEN, width=10)
@@ -224,9 +241,9 @@ def main():
            "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
     m.add_music(mp4)
     import rules
-    cap = ("🔔 Parivartanshala में आपका स्वागत है!\n\n"
+    cap = ("🔔 महान लोगों की सीख में आपका स्वागत है!\n\n"
            "हर दिन: मन का विज्ञान, पैसे की समझ, बिज़नेस की कहानियाँ और भक्ति वाणी, सरल हिंदी में।\n\n"
-           f"{m.AI_NOTE}\n\n#हिंदी #मोटिवेशन #सीख #Parivartanshala")
+           f"{m.AI_NOTE}\n\n#हिंदी #मोटिवेशन #सीख #महानलोगोंकीसीख")
     (out / "caption_facebook.txt").write_text(rules.finalize(cap, "facebook"), encoding="utf-8")
     shutil.rmtree(tmp, ignore_errors=True)
     print(mp4, m.duration(str(mp4)))

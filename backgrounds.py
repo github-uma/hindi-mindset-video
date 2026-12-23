@@ -38,6 +38,9 @@ FAMOUS_PLACES = {
     "kyoto", "spain", "barcelona", "germany", "berlin", "france", "turkey", "istanbul", "russia", "moscow",
     "usa", "america", "american", "europe", "european", "castle", "church", "cathedral", "mosque",
     "temple", "monastery", "chapel", "basilica", "pagoda", "shrine", "stonehenge", "vatican", "taj", "mahal",
+    # not places, but wrong for a calm history episode (a wheat field clip once had a tornado)
+    "tornado", "storm", "hurricane", "cyclone", "lightning", "disaster", "explosion", "mask", "masked",
+    "horror", "zombie", "halloween", "graffiti", "apocalypse",
 }
 
 
@@ -202,9 +205,7 @@ def fetch_commons(query, used_ids, min_seconds=5):
         img = CACHE / ("commons_" + "".join(c if c.isalnum() else "_" for c in title)[:80] + ".jpg")
         CACHE.mkdir(parents=True, exist_ok=True)
         if not img.exists():
-            with requests.get(url, timeout=60, headers={"User-Agent": COMMONS_UA}) as dl:
-                dl.raise_for_status()
-                img.write_bytes(dl.content)
+            img.write_bytes(_commons_get(url))
         clip = img.with_suffix(".mp4")
         if not clip.exists():
             _ken_burns(str(img), str(clip), max(20, min_seconds + 2))
@@ -214,6 +215,23 @@ def fetch_commons(query, used_ids, min_seconds=5):
         print(f"Commons photo for '{query}': {title} [{lic}]")
         return str(clip)
     return None
+
+
+def _commons_get(url):
+    """Wikimedia's image server answers 429 when asked too fast: go slowly and
+    wait as it asks (Retry-After), up to about a minute in all."""
+    import time
+    for wait in (2, 8, 20, 40):
+        time.sleep(wait)
+        dl = requests.get(url, timeout=60, headers={"User-Agent": COMMONS_UA})
+        if dl.status_code != 429:
+            dl.raise_for_status()
+            return dl.content
+        try:
+            time.sleep(min(int(dl.headers.get("Retry-After", "0")), 30))
+        except ValueError:
+            pass
+    dl.raise_for_status()
 
 
 def _ken_burns(img, out, seconds):

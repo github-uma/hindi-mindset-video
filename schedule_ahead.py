@@ -347,6 +347,33 @@ def queued_times():
     return times
 
 
+def adopt_cards(slots_):
+    """Record cards that are queued on Facebook but missing from
+    poster_state.json (their run's save failed), so they are copied to
+    Instagram and their quotes don't repeat."""
+    import requests
+    import poster
+    from post_facebook import api_version
+    tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
+    r = requests.get(f"https://graph.facebook.com/{v}/{page}/scheduled_posts",
+                     params={"access_token": tok, "fields": "id,message,scheduled_publish_time", "limit": 100},
+                     timeout=60).json()
+    by_time = {int(i.get("scheduled_publish_time") or 0): i for i in r.get("data", [])}
+    quotes = _read("content/quotes.json", [])
+    st = _read("poster_state.json", {"next": 0})
+    for slot_time in sorted(slots_):
+        item = by_time.get(int(slot_time.timestamp()))
+        idx = next((i for i, q in enumerate(quotes) if item and q["text"] in (item.get("message") or "")), None)
+        if idx is None:
+            continue
+        st["next"] = max(st.get("next", 0), idx + 1)
+        st["cards_made"] = st.get("cards_made", 0) + 1
+        poster.record_card(st, {"kind": "truth"}, item["id"], slot_time.isoformat())
+        st["scheduled"] = (st.get("scheduled", []) + [slot_time.isoformat()])[-60:]
+        print(f"  {slot_time:%a %d %b %H:%M} IST card recorded from Facebook's queue: {item['id']}")
+    poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
@@ -376,6 +403,7 @@ def main():
         skip = [x for x in vids + posters if int(x.timestamp()) in queued]
         for x in skip:
             print(f"  {x:%a %d %b %H:%M} IST is already queued on Facebook, skipping")
+        adopt_cards([x for x in posters if x in skip])
         vids = [x for x in vids if x not in skip]
         posters = [x for x in posters if x not in skip]
     except Exception as exc:

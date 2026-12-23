@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 31** · views in last 7 days: 1164
+**Instagram followers: 31** · views in last 7 days: 1207
 
-12-17: reach 122, +0 followers · 12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 140, +0 followers
+12-17: reach 122, +0 followers · 12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 147, +0 followers
 
 Top recent Instagram posts:
 
@@ -26,17 +26,17 @@ Top recent Instagram posts:
 
 ## YouTube (#It's KASHVI )
 
-**YouTube subscribers: 43** · total views 14698 · videos 376
+**YouTube subscribers: 43** · total views 14698 · videos 377
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
+| 9 | 2 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
 | 2 | 0 | 0 | public | कम सोकर ज़्यादा काम? आप नुकसान कर रहे हैं | पीछे का मनोविज्ञ |
-| 1 | 1 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
-| 1 | 0 | 0 | public | बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? | पीछे का मनोविज् |
-| 1 | 0 | 0 | public | नींद कम, काम खराब | पीछे का मनोविज्ञान #Shorts |
-| 1 | 0 | 0 | public | आपकी जेब से रोज़ पैसा चोरी हो रहा है, बिना आवाज़ | पीछे का म |
+| 1 | 1 | 0 | public | एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन |
+| 1 | 1 | 0 | public | आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts |
+| 1 | 0 | 0 | public | महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor |
 
 ## Facebook posts
 

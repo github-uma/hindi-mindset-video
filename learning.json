@@ -931,7 +931,7 @@
       }
     }
   },
-  "updated": "2026-12-23T12:29:18.431753+00:00",
+  "updated": "2026-12-23T17:37:38.245800+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -1002,7 +1002,7 @@
     "username": "umashanker4340",
     "followers": 31,
     "media_count": 55,
-    "views_7d": 1164,
+    "views_7d": 1207,
     "daily": {
       "2026-12-16": {
         "reach": 61
@@ -1026,7 +1026,7 @@
         "reach": 4
       },
       "2026-12-23": {
-        "reach": 140
+        "reach": 147
       }
     },
     "posts": [
@@ -1038,8 +1038,8 @@
         "link": "https://www.instagram.com/reel/DhSbLeis_mS/",
         "likes": 0,
         "comments": 0,
-        "views": 1,
-        "reach": 2,
+        "views": 14,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1051,8 +1051,8 @@
         "link": "https://www.instagram.com/reel/DhSWXbXNkOE/",
         "likes": 1,
         "comments": 0,
-        "views": 35,
-        "reach": 31,
+        "views": 36,
+        "reach": 34,
         "shares": 0,
         "saved": 0
       },
@@ -1064,8 +1064,8 @@
         "link": "https://www.instagram.com/p/DhSWWHbFLmf/",
         "likes": 0,
         "comments": 0,
-        "views": 5,
-        "reach": 3,
+        "views": 17,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1077,8 +1077,8 @@
         "link": "https://www.instagram.com/reel/DhSWSeLtnf0/",
         "likes": 0,
         "comments": 0,
-        "views": 116,
-        "reach": 110,
+        "views": 122,
+        "reach": 115,
         "shares": 0,
         "saved": 0
       },
@@ -1090,8 +1090,8 @@
         "link": "https://www.instagram.com/reel/DhSWOrRtZT5/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 3,
+        "views": 10,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1103,8 +1103,8 @@
         "link": "https://www.instagram.com/reel/DhSWKsXN3vM/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 2,
+        "views": 7,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1337,8 +1337,8 @@
         "link": "https://www.instagram.com/reel/DhDeEenz9O2/",
         "likes": 0,
         "comments": 0,
-        "views": 28,
-        "reach": 9,
+        "views": 30,
+        "reach": 10,
         "shares": 0,
         "saved": 0
       },
@@ -1402,8 +1402,8 @@
         "link": "https://www.instagram.com/reel/DhA7F0HJ0_R/",
         "likes": 2,
         "comments": 0,
-        "views": 46,
-        "reach": 35,
+        "views": 47,
+        "reach": 36,
         "shares": 1,
         "saved": 0
       },
@@ -1424,17 +1424,26 @@
     "history": {
       "2026-12-23": {
         "followers": 31,
-        "views_7d": 1164
+        "views_7d": 1207
       }
     },
-    "updated": "2026-12-23T12:29:18.431753+00:00"
+    "updated": "2026-12-23T17:37:38.245800+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
     "subscribers": 43,
     "views": 14698,
-    "videos": 376,
+    "videos": 377,
     "videos_recent": [
+      {
+        "id": "hTIlpPe3f_E",
+        "title": "एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन",
+        "at": "2026-12-23T15:05:35Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 1,
+        "comments": 0
+      },
       {
         "id": "Y3UeKfVczqQ",
         "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे ",
@@ -1449,7 +1458,7 @@
         "title": "महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor",
         "at": "2026-12-23T10:35:40Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1481,20 +1490,11 @@
         "comments": 0
       },
       {
-        "id": "hTIlpPe3f_E",
-        "title": "एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन",
-        "at": "2026-12-23T09:59:11Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "WQo4eIG13ic",
         "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा #Shorts",
         "at": "2026-12-23T09:53:25Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1503,8 +1503,8 @@
         "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts",
         "at": "2026-12-23T09:53:25Z",
         "privacy": "public",
-        "views": 0,
-        "likes": 0,
+        "views": 1,
+        "likes": 1,
         "comments": 0
       },
       {
@@ -1512,7 +1512,7 @@
         "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? #Shorts",
         "at": "2026-12-23T09:53:20Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1521,8 +1521,8 @@
         "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
         "at": "2026-12-23T09:53:16Z",
         "privacy": "public",
-        "views": 1,
-        "likes": 1,
+        "views": 9,
+        "likes": 2,
         "comments": 0
       },
       {
@@ -1712,6 +1712,6 @@
         "views": 14698
       }
     },
-    "updated": "2026-12-23T12:29:18.431753+00:00"
+    "updated": "2026-12-23T17:37:38.245800+00:00"
   }
 }

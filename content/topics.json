@@ -4941,9 +4941,9 @@
   ],
   "video_queries": [
    "campfire night",
-   "forest",
-   "fire flames",
-   "cooking fire"
+   "wild nature",
+   "bonfire",
+   "roasting"
   ],
   "question": "आपके हिसाब से इंसान की सबसे बड़ी खोज कौन सी है? 👇",
   "category": "samaj",
@@ -4975,7 +4975,7 @@
    "earth from space|planet earth",
    "river|waterfall",
    "friends talking|community",
-   "storyteller|old man telling",
+   "wiki:Bhimbetka rock painting|storyteller",
    "village|town aerial"
   ],
   "why": [
@@ -4989,10 +4989,10 @@
    "#HumanHistory"
   ],
   "video_queries": [
-   "group of people talking",
-   "earth from space",
-   "river",
-   "friends talking"
+   "people talking",
+   "planet earth",
+   "waterfall",
+   "community"
   ],
   "question": "आपके हिसाब से टीम को सबसे ज़्यादा क्या जोड़ता है? 👇",
   "category": "samaj",
@@ -5024,7 +5024,7 @@
    "forest hunter|wild forest",
    "walking people|nomad",
    "sowing seeds|planting seeds",
-   "wheat field",
+   "wiki:Mehrgarh|wheat field",
    "village|indian village",
    "grain storage|grain sack",
    "farmer working|farmer field"
@@ -5040,9 +5040,9 @@
    "#Kheti"
   ],
   "video_queries": [
-   "forest hunter",
-   "walking people",
-   "sowing seeds",
+   "wild forest",
+   "nomad",
+   "planting seeds",
    "wheat field"
   ],
   "question": "आपके दादा-परदादा क्या काम करते थे? कमेंट में लिखिए। 👇",
@@ -5072,13 +5072,13 @@
    "मतलब, नियम और भरोसा ही किसी शहर को बड़ा बनाते हैं।"
   ],
   "story_scenes": [
-   "old bricks|brick ruins",
-   "brick wall|old bricks",
-   "bricks|brick",
-   "balance scale|weighing scale",
+   "wiki:Mohenjo-daro|old bricks",
+   "wiki:Mohenjo-daro drainage|wiki:Mohenjo-daro street",
+   "wiki:Harappa brick|wiki:Harappa archaeological site",
+   "wiki:Harappan weights|wiki:Indus Valley weights",
    "wheat field|grain",
-   "beads|necklace beads",
-   "clay pots|pottery"
+   "wiki:Indus Valley beads|wiki:Harappan carnelian beads",
+   "wiki:Mohenjo-daro ruins|clay pots"
   ],
   "why": [
    "अनाज की बचत और व्यापार से शहर बसाने लायक पैसा और लोग मिले।",
@@ -5092,14 +5092,14 @@
   ],
   "video_queries": [
    "old bricks",
-   "brick wall",
-   "bricks",
-   "balance scale"
+   "wiki:Mohenjo-daro street",
+   "wiki:Harappa archaeological site",
+   "wiki:Indus Valley weights"
   ],
   "question": "क्या आपने हड़प्पा के बारे में स्कूल में पढ़ा था? क्या याद है? 👇",
   "category": "samaj",
   "story_queries": [
-   "old bricks",
+   "wiki:Mohenjo-daro",
    "time lapse clouds"
   ]
  },
@@ -5122,11 +5122,11 @@
    "लिखाई से ज्ञान एक पीढ़ी से दूसरी पीढ़ी तक बिना भूले पहुँचने लगा।"
   ],
   "story_scenes": [
-   "clay tablet|wet clay",
-   "grain sack|sheep flock",
+   "wiki:proto-cuneiform tablet|clay tablet",
+   "wiki:Kushim tablet|wiki:cuneiform administrative tablet",
    "warehouse|storage",
-   "clay|pottery clay",
-   "old book|ancient manuscript",
+   "wiki:cuneiform clay tablet|wet clay",
+   "wiki:Code of Hammurabi|old book",
    "library|books shelf"
   ],
   "why": [
@@ -5141,14 +5141,14 @@
   ],
   "video_queries": [
    "clay tablet",
-   "grain sack",
-   "warehouse",
-   "clay"
+   "wiki:cuneiform administrative tablet",
+   "storage",
+   "wet clay"
   ],
   "question": "आप अपना हिसाब डायरी में लिखते हैं या फोन में? 👇",
   "category": "samaj",
   "story_queries": [
-   "clay tablet",
+   "wiki:proto-cuneiform tablet",
    "time lapse clouds"
   ]
  },
@@ -5173,9 +5173,9 @@
   "story_scenes": [
    "market|village market",
    "grain|vegetables market",
-   "silver coins|old coins",
-   "coins|ancient coins",
-   "coin closeup|money coins",
+   "wiki:punch-marked coin|silver coins",
+   "wiki:Lydian electrum coin|coins",
+   "wiki:Mauryan punch-marked coins|coin closeup",
    "market street|trade"
   ],
   "why": [
@@ -5189,8 +5189,8 @@
    "#Coins"
   ],
   "video_queries": [
-   "market",
-   "grain",
+   "village market",
+   "vegetables market",
    "silver coins",
    "coins"
   ],
@@ -5220,10 +5220,10 @@
    "आगे चलकर यही पहिया चक्की, कुम्हार के चाक और आज के इंजन तक पहुँचा।"
   ],
   "story_scenes": [
-   "carrying load|porter",
+   "wiki:Standard of Ur war side wagon|wiki:Standard of Ur|carrying load",
    "walking village|village path",
    "bullock cart|ox cart",
-   "clay toy|terracotta",
+   "wiki:Indus Valley toy cart|wiki:Harappan terracotta cart|clay toy",
    "village road|truck road",
    "potter wheel|pottery"
   ],
@@ -5239,14 +5239,14 @@
   ],
   "video_queries": [
    "carrying load",
-   "walking village",
-   "bullock cart",
+   "village path",
+   "ox cart",
    "clay toy"
   ],
   "question": "आपके हिसाब से पहिये के बाद सबसे बड़ी खोज क्या है? 👇",
   "category": "samaj",
   "story_queries": [
-   "carrying load",
+   "wiki:Standard of Ur war side wagon",
    "time lapse clouds"
   ]
  },
@@ -5273,7 +5273,7 @@
    "dense forest|jungle",
    "plough field|farmer ox",
    "harvest|crop field",
-   "village market|town market",
+   "wiki:Mahajanapadas map|village market",
    "river ganga|ganges"
   ],
   "why": [
@@ -5287,10 +5287,10 @@
    "#IndianHistory"
   ],
   "video_queries": [
-   "blacksmith",
-   "dense forest",
-   "plough field",
-   "harvest"
+   "iron forge",
+   "jungle",
+   "farmer ox",
+   "crop field"
   ],
   "question": "आपके इलाके में आज भी लोहार का काम होता है? 👇",
   "category": "samaj",
@@ -5318,11 +5318,11 @@
    "जब लिखने का सामान सस्ता हुआ, तो ज्ञान भी ज़्यादा लोगों तक पहुँचा।"
   ],
   "story_scenes": [
-   "palm leaf|old manuscript",
+   "wiki:palm leaf manuscript|palm leaf",
    "old book|ancient book",
-   "paper making|paper",
+   "wiki:Cai Lun|paper making",
    "letters|writing letter",
-   "old map|map",
+   "wiki:Tiangong Kaiwu paper making|old map",
    "students reading|library"
   ],
   "why": [
@@ -5337,14 +5337,14 @@
   ],
   "video_queries": [
    "palm leaf",
-   "old book",
+   "ancient book",
    "paper making",
-   "letters"
+   "writing letter"
   ],
   "question": "आपने आखिरी बार हाथ से चिट्ठी कब लिखी थी? 👇",
   "category": "samaj",
   "story_queries": [
-   "palm leaf",
+   "wiki:palm leaf manuscript",
    "time lapse clouds"
   ]
  },
@@ -5368,10 +5368,10 @@
   ],
   "story_scenes": [
    "roman numerals|old clock",
-   "numbers|mathematics",
-   "old manuscript|ancient book",
-   "old map|world map",
-   "accounting|ledger",
+   "wiki:Bakhshali manuscript|numbers",
+   "wiki:Brahmagupta|old manuscript",
+   "wiki:Muhammad ibn Musa al-Khwarizmi|old map",
+   "wiki:Liber Abaci|accounting",
    "computer code|computer"
   ],
   "why": [
@@ -5385,7 +5385,7 @@
    "#IndianMaths"
   ],
   "video_queries": [
-   "roman numerals",
+   "old clock",
    "numbers",
    "old manuscript",
    "old map"
@@ -5418,8 +5418,8 @@
   "story_scenes": [
    "old manuscript|calligraphy",
    "old book|library old",
-   "printing press|printing",
-   "books stack|many books",
+   "wiki:Gutenberg printing press replica|printing press",
+   "wiki:Gutenberg Bible|books stack",
    "old map|map india",
    "people reading|reading book"
   ],
@@ -5434,8 +5434,8 @@
    "#Books"
   ],
   "video_queries": [
-   "old manuscript",
-   "old book",
+   "calligraphy",
+   "library old",
    "printing press",
    "books stack"
   ],
@@ -5466,9 +5466,9 @@
   ],
   "story_scenes": [
    "old book|old library",
-   "telescope|night sky",
-   "experiment|laboratory",
-   "apple tree|falling apple",
+   "wiki:Galileo Galilei portrait Sustermans|telescope",
+   "wiki:Galileo telescopes Museo Galileo|telescope",
+   "wiki:Principia Mathematica title page|wiki:Isaac Newton Kneller|apple tree",
    "scientist|science lab",
    "technology|modern city"
   ],
@@ -5483,9 +5483,9 @@
    "#Galileo"
   ],
   "video_queries": [
-   "old book",
+   "old library",
    "telescope",
-   "experiment",
+   "telescope",
    "apple tree"
   ],
   "question": "आप कोई नई बात आँख बंद करके मानते हैं या जाँचते हैं? 👇",
@@ -5515,8 +5515,8 @@
   ],
   "story_scenes": [
    "handloom|weaving",
-   "steam engine|steam train",
-   "factory machine|textile factory",
+   "wiki:Watt steam engine|steam engine",
+   "wiki:power loom weaving 1835|textile factory",
    "crowded street|crowd walking",
    "factory workers|workers",
    "school children|children school"
@@ -5532,10 +5532,10 @@
    "#SteamEngine"
   ],
   "video_queries": [
-   "handloom",
+   "weaving",
    "steam engine",
-   "factory machine",
-   "crowded street"
+   "textile factory",
+   "crowd walking"
   ],
   "question": "आपके परिवार में गाँव से शहर सबसे पहले कौन आया था? 👇",
   "category": "samaj",
@@ -5564,8 +5564,8 @@
   ],
   "story_scenes": [
    "bullock cart|ox cart",
-   "steam train|old train",
-   "train journey|railway",
+   "wiki:first train India 1853|wiki:Bori Bunder|steam train",
+   "wiki:Great Indian Peninsula Railway locomotive|old train",
    "freight train|cargo train",
    "railway station india|train station",
    "indian railway|train india"
@@ -5581,10 +5581,10 @@
    "#IndianHistory"
   ],
   "video_queries": [
-   "bullock cart",
+   "ox cart",
    "steam train",
-   "train journey",
-   "freight train"
+   "old train",
+   "cargo train"
   ],
   "question": "आपका सबसे यादगार रेल सफर कौन सा था? 👇",
   "category": "samaj",
@@ -5614,7 +5614,7 @@
   "story_scenes": [
    "sunset village|dusk village",
    "oil lamp|lantern",
-   "light bulb|bulb",
+   "wiki:Edison incandescent lamp 1879|wiki:Thomas Edison|light bulb",
    "city night|night shop",
    "electric fan|water pump",
    "village electricity|power lines"
@@ -5630,10 +5630,10 @@
    "#Bijli"
   ],
   "video_queries": [
-   "sunset village",
-   "oil lamp",
+   "dusk village",
+   "lantern",
    "light bulb",
-   "city night"
+   "night shop"
   ],
   "question": "आपके गाँव या मोहल्ले में बिजली पहली बार कब आई थी? 👇",
   "category": "samaj",
@@ -5662,11 +5662,11 @@
   ],
   "story_scenes": [
    "old village|old people village",
-   "hospital|sick bed",
-   "vaccine|syringe",
-   "vaccination|doctor child",
+   "hospital|doctor",
+   "wiki:Edward Jenner portrait|vaccine",
+   "wiki:smallpox eradication|vaccination",
    "clean water|drinking water",
-   "old couple|grandparents"
+   "grandparents|old man smiling"
   ],
   "why": [
    "टीके और साफ पानी से जानलेवा बीमारियाँ रुकीं।",
@@ -5679,8 +5679,8 @@
    "#HealthHistory"
   ],
   "video_queries": [
-   "old village",
-   "hospital",
+   "old people village",
+   "doctor",
    "vaccine",
    "vaccination"
   ],
@@ -5712,8 +5712,8 @@
   "story_scenes": [
    "dirty water|polluted water",
    "fog road|foggy morning",
-   "old map|map",
-   "water pump|hand pump",
+   "wiki:Snow cholera map 1854|old map",
+   "wiki:John Snow memorial pump Broadwick Street|water pump",
    "water tap|tap water",
    "sewer|drainage"
   ],
@@ -5728,8 +5728,8 @@
    "#CleanWater"
   ],
   "video_queries": [
-   "dirty water",
-   "fog road",
+   "polluted water",
+   "foggy morning",
    "old map",
    "water pump"
   ],
@@ -5760,9 +5760,9 @@
   ],
   "story_scenes": [
    "old letter|writing letter",
-   "telegraph|morse code",
-   "telegraph pole|electric poles",
-   "old telephone|vintage phone",
+   "wiki:Morse telegraph key|telegraph",
+   "telegraph wires|electric wires",
+   "wiki:Alexander Graham Bell telephone 1876|old telephone",
    "post office|postman",
    "smartphone message|mobile phone"
   ],
@@ -5777,9 +5777,9 @@
    "#Communication"
   ],
   "video_queries": [
-   "old letter",
+   "writing letter",
    "telegraph",
-   "telegraph pole",
+   "electric wires",
    "old telephone"
   ],
   "question": "क्या आपके घर कभी तार आया था? किस बारे में? 👇",
@@ -5808,9 +5808,9 @@
    "रिसर्च बताती है, पढ़ी-लिखी माँ के बच्चे ज़्यादा स्वस्थ और ज़्यादा पढ़े-लिखे होते हैं।"
   ],
   "story_scenes": [
-   "girls school|school girls",
+   "wiki:Savitribai Phule|girls school",
    "old village|village women",
-   "woman walking|teacher walking",
+   "wiki:Savitribai Phule stamp|teacher walking",
    "village school|classroom",
    "girl student|students india",
    "mother child|mother teaching"
@@ -5827,14 +5827,14 @@
   ],
   "video_queries": [
    "girls school",
-   "old village",
-   "woman walking",
-   "village school"
+   "village women",
+   "teacher walking",
+   "classroom"
   ],
   "question": "आपके परिवार में पहली पढ़ी-लिखी महिला कौन थीं? 👇",
   "category": "samaj",
   "story_queries": [
-   "girls school",
+   "wiki:Savitribai Phule",
    "time lapse clouds"
   ]
  },
@@ -5858,7 +5858,7 @@
   ],
   "story_scenes": [
    "indian village|village family",
-   "old documents|law book",
+   "wiki:Har Bilas Sarda|old documents",
    "court|law",
    "girls school|school girls",
    "young women india|college girls",
@@ -5875,10 +5875,10 @@
    "#SocialChange"
   ],
   "video_queries": [
-   "indian village",
+   "village family",
    "old documents",
-   "court",
-   "girls school"
+   "law",
+   "school girls"
   ],
   "question": "आपके हिसाब से बेटियों के लिए सबसे ज़रूरी क्या है? 👇",
   "category": "samaj",
@@ -5906,11 +5906,11 @@
    "2024 तक यह संख्या करीब 97 करोड़ हो गई, दुनिया में सबसे ज़्यादा।"
   ],
   "story_scenes": [
-   "indian flag|tricolor",
+   "tricolor|republic day india",
    "women crowd|women queue",
-   "old documents|signing document",
+   "wiki:Constitution of India preamble original|old documents",
    "voting|ballot box",
-   "queue people|crowd india",
+   "wiki:1951 Indian general election|voting",
    "india crowd|people india"
   ],
   "why": [
@@ -5924,15 +5924,15 @@
    "#Constitution"
   ],
   "video_queries": [
-   "indian flag",
-   "women crowd",
+   "republic day india",
+   "women queue",
    "old documents",
-   "voting"
+   "ballot box"
   ],
   "question": "आपने पहली बार वोट कब डाला था? 👇",
   "category": "samaj",
   "story_queries": [
-   "indian flag",
+   "tricolor",
    "time lapse clouds"
   ]
  },
@@ -5956,7 +5956,7 @@
   ],
   "story_scenes": [
    "dry field|drought",
-   "wheat seeds|scientist field",
+   "wiki:Norman Borlaug|wiki:M. S. Swaminathan|wheat seeds",
    "irrigation|tractor field",
    "wheat field|wheat harvest",
    "grain harvest|combine harvester",
@@ -5973,10 +5973,10 @@
    "#Farmers"
   ],
   "video_queries": [
-   "dry field",
+   "drought",
    "wheat seeds",
-   "irrigation",
-   "wheat field"
+   "tractor field",
+   "wheat harvest"
   ],
   "question": "आपके इलाके में खेती के लिए पानी की हालत कैसी है? 👇",
   "category": "samaj",
@@ -6006,8 +6006,8 @@
   "story_scenes": [
    "cow farmer|dairy farm",
    "milk can|milkman",
-   "village cooperative|village women milk",
-   "dairy|milk factory",
+   "wiki:Amul dairy Anand|village cooperative",
+   "wiki:Verghese Kurien|dairy",
    "milk truck|milk packets",
    "milk glass|pouring milk"
   ],
@@ -6022,8 +6022,8 @@
    "#WhiteRevolution"
   ],
   "video_queries": [
-   "cow farmer",
-   "milk can",
+   "dairy farm",
+   "milkman",
    "village cooperative",
    "dairy"
   ],
@@ -6071,10 +6071,10 @@
    "#SocialChange"
   ],
   "video_queries": [
-   "indian family",
-   "farmers family",
-   "city office",
-   "apartment building"
+   "big family",
+   "farm work",
+   "train commuters",
+   "city flats"
   ],
   "question": "आप संयुक्त परिवार में रहते हैं या एकल? क्या अच्छा लगता है? 👇",
   "category": "samaj",
@@ -6120,10 +6120,10 @@
    "#VillageToCity"
   ],
   "video_queries": [
-   "indian village",
-   "farmer field",
-   "factory",
-   "city aerial"
+   "village aerial",
+   "village farming",
+   "office building",
+   "indian city"
   ],
   "question": "आप गाँव में रहते हैं या शहर में? और क्यों? 👇",
   "category": "samaj",
@@ -6169,10 +6169,10 @@
    "#IndianEconomy"
   ],
   "video_queries": [
-   "gold bars",
-   "bank vault",
-   "old office",
-   "old telephone"
+   "gold",
+   "gold",
+   "files paperwork",
+   "vintage phone"
   ],
   "question": "1991 से पहले का कौन सा इंतज़ार आपके घरवालों को याद है? 👇",
   "category": "samaj",
@@ -6218,10 +6218,10 @@
    "#DigitalIndia"
   ],
   "video_queries": [
-   "telephone booth",
-   "mobile tower",
-   "old mobile phone",
-   "smartphone shop"
+   "old phone",
+   "telecom tower",
+   "vintage mobile",
+   "mobile shop"
   ],
   "question": "आपका पहला मोबाइल कौन सा था? कमेंट में बताइए। 👇",
   "category": "samaj",
@@ -6267,10 +6267,10 @@
    "#DigitalPayments"
   ],
   "video_queries": [
-   "shop counter",
-   "bank queue",
-   "qr code payment",
-   "phone payment"
+   "cash money",
+   "bank",
+   "mobile payment",
+   "smartphone"
   ],
   "question": "आप दिन में कितनी बार UPI से पेमेंट करते हैं? 👇",
   "category": "samaj",
@@ -6316,10 +6316,10 @@
    "#Education"
   ],
   "video_queries": [
-   "old village",
-   "farm workers",
-   "school building",
-   "classroom india"
+   "old people",
+   "farmers",
+   "village school",
+   "students india"
   ],
   "question": "आपके घर में किसने सबसे ज़्यादा पढ़ाई की है? 👇",
   "category": "samaj",
@@ -6365,10 +6365,10 @@
    "#Sociology"
   ],
   "video_queries": [
-   "campfire",
-   "old book",
-   "smartphone",
-   "city life"
+   "time lapse",
+   "printing",
+   "technology",
+   "people walking"
   ],
   "question": "आपके हिसाब से अगला बड़ा बदलाव क्या होगा? 👇",
   "category": "samaj",

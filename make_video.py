@@ -460,6 +460,8 @@ def build_description(topic):
     import captions
     credit = f"Video footage: {backgrounds.provider()}" if backgrounds.enabled() and \
         os.environ.get("STYLE", "slides") not in ("animation", "explainer") else ""
+    if credit and backgrounds.CREDITS:  # archive photos in history episodes
+        credit += "\n📷 Photos: Wikimedia Commons: " + "; ".join(dict.fromkeys(backgrounds.CREDITS))
     note = {"money": MONEY_NOTE, "strategy": STRATEGY_NOTE}.get(growth.category(topic), "")
     return captions.build(topic, follow_links(), (note, AI_NOTE, credit))
 
@@ -609,6 +611,7 @@ def make_story_video(topic, out_dir, engine, voice):
     lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
     if growth.category(topic) != "samaj":
         return _make_story_video(topic, out_dir, engine, voice)
+    backgrounds.CREDITS.clear()
     saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR", "PLACES_CHECK")}
     os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
     os.environ["PLACES_CHECK"] = "on"  # no Colosseum in a Harappa story

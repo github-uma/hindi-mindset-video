@@ -164,8 +164,80 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
     return None
 
 
+# Real archive photos for history episodes ("बदलता समाज"): a scene written as
+# "wiki:<search>" looks up a free photo on Wikimedia Commons (public domain or
+# CC licence, free to use with credit), e.g. a real Mohenjo-daro or Harappan
+# seal photo instead of random stock ruins, and slowly zooms into it. Credits
+# are collected in CREDITS and added to the caption.
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+COMMONS_UA = "HindiHistoryShorts/1.0 (GitHub Actions; non-commercial educational videos)"
+FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by")
+CREDITS = []
+
+
+def _strip_html(text):
+    import re
+    return re.sub(r"<[^>]+>", "", text or "").strip()
+
+
+def fetch_commons(query, used_ids, min_seconds=5):
+    params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+              "gsrsearch": f"filetype:bitmap {query}", "gsrlimit": 12, "prop": "imageinfo",
+              "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600}
+    r = requests.get(COMMONS_API, params=params, timeout=30, headers={"User-Agent": COMMONS_UA})
+    r.raise_for_status()
+    pages = sorted((r.json().get("query") or {}).get("pages", {}).values(),
+                   key=lambda p: p.get("index", 99))
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = _strip_html((meta.get("LicenseShortName") or {}).get("value", "")).lower()
+        title = p.get("title", "")
+        desc = _strip_html((meta.get("ImageDescription") or {}).get("value", ""))[:300]
+        if (title in used_ids or info.get("mime") not in ("image/jpeg", "image/png")
+                or info.get("width", 0) < 800 or not lic.startswith(FREE_LICENCES)
+                or not is_safe(title + " " + desc)):
+            continue
+        url = info.get("thumburl") or info.get("url")
+        img = CACHE / ("commons_" + "".join(c if c.isalnum() else "_" for c in title)[:80] + ".jpg")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        if not img.exists():
+            with requests.get(url, timeout=60, headers={"User-Agent": COMMONS_UA}) as dl:
+                dl.raise_for_status()
+                img.write_bytes(dl.content)
+        clip = img.with_suffix(".mp4")
+        if not clip.exists():
+            _ken_burns(str(img), str(clip), max(20, min_seconds + 2))
+        used_ids.add(title)
+        artist = _strip_html((meta.get("Artist") or {}).get("value", ""))[:60] or "unknown"
+        CREDITS.append(f"{title[5:].rsplit('.', 1)[0][:60]} ({artist}, {lic.upper()})")
+        print(f"Commons photo for '{query}': {title} [{lic}]")
+        return str(clip)
+    return None
+
+
+def _ken_burns(img, out, seconds):
+    """Whole photo on a blurred copy of itself, with a slow zoom (documentary look)."""
+    import subprocess
+    frames = int(seconds * 30)
+    vf = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2[bg];"
+          "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
+          "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,"
+          f"zoompan=z='1+0.12*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          ":s=1080x1920:fps=30,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", img,
+                    "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out], check=True)
+
+
 def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
+    if query.startswith("wiki:"):
+        try:
+            return fetch_commons(query[5:].strip(), used_ids, min_seconds)
+        except Exception as exc:
+            print(f"Commons photo for '{query}' failed: {exc}")
+            return None
     try:
         if provider() == "Pixabay":
             return fetch_pixabay(query, used_ids, min_seconds, creator)

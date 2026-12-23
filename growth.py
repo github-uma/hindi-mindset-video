@@ -47,6 +47,7 @@ SERIES = {
     "moral": "सीख वाली कहानी",
     "kahani": "सुनहरी कहानियाँ",
     "living": "जीने का बेहतर तरीका",
+    "samaj": "बदलता समाज",
 }
 
 # (morning, afternoon, evening) theme per weekday, Monday first. None = any topic.
@@ -132,6 +133,31 @@ def pick_strategy(topics, posted):
     last = {p.get("id"): i for i, p in enumerate(posted)}
     fresh = [t for t in pool if t["id"] not in last]
     return _best_trend_match(fresh) if fresh else min(pool, key=lambda t: last[t["id"]])
+
+
+# Daily society-change history ("बदलता समाज", user ask Dec 19): how society
+# changed from the first fire to UPI, why and how, with real numbers + sources.
+# Its own evening slot, IST. Scripts play in file order (oldest era first).
+def samaj_slots():
+    if os.environ.get("SAMAJ", "on") == "off":
+        return []
+    return [t.strip() for t in os.environ.get("SAMAJ_SLOTS", "18:35").split(",") if t.strip()]
+
+
+def is_samaj_slot(when):
+    return when.astimezone(IST).strftime("%H:%M") in samaj_slots()
+
+
+def is_samaj_story(topic):
+    return category(topic) == "samaj"
+
+
+def pick_samaj(topics, posted):
+    """Next history episode: never-posted first (file order), then oldest."""
+    pool = [t for t in topics if is_samaj_story(t)]
+    last = {p.get("id"): i for i, p in enumerate(posted)}
+    fresh = [t for t in pool if t["id"] not in last]
+    return fresh[0] if fresh else min(pool, key=lambda t: last[t["id"]])
 
 
 def is_finance_slot(when):

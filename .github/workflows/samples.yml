@@ -113,6 +113,10 @@ jobs:
           ls -la samples/*
       - name: Save to the samples branch
         run: |
+          # GitHub refuses files over 100 MB: shrink big preview videos (posts are not affected)
+          find samples -name '*.mp4' -size +95M | while read f; do
+            ffmpeg -loglevel error -y -i "$f" -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart "$f.small.mp4" && mv "$f.small.mp4" "$f"
+          done
           cp -r samples /tmp/samples
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"

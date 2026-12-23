@@ -22,11 +22,20 @@ SUBSCRIBE = "अच्छा लगा तो लाइक कीजिए, क�
 SUB_SPOKEN = SUBSCRIBE + "।"
 PSY_TITLE = "पीछे का मनोविज्ञान"
 PSY_SPOKEN = "अब समझिए, इसके पीछे का मनोविज्ञान।"
+# "बदलता समाज" history episodes explain why the change came, not psychology.
+WHY_TITLE = "यह बदलाव क्यों आया?"
+WHY_SPOKEN = "अब समझिए, यह बदलाव क्यों आया।"
 
-# Nothing that could hurt a community, religion, caste, region or person.
-SENSITIVE = ["जाति", "धर्म", "मज़हब", "मजहब", "हिंदू", "हिन्दू", "मुस्लिम", "मुसलमान", "ईसाई",
-             "सिख", "दलित", "आरक्षण", "राजनीति", "पार्टी", "नेता", "मोदी", "गांधी", "पाकिस्तान",
-             "आतंक", "दंगा", "हत्या", "आत्महत्या", "गाली"]
+
+def _is_history(topic):
+    return bool(topic.get("why")) or mv.growth.category(topic) == "samaj"
+
+
+def _label(topic):
+    return WHY_TITLE if _is_history(topic) else PSY_TITLE
+
+# Nothing that could hurt a community, religion, caste, region or person (safety.py).
+SENSITIVE = __import__("safety").SENSITIVE
 
 
 def check_clean(topic):
@@ -49,6 +58,8 @@ def parts(topic):
     """(story lines, psychology lines, lesson)."""
     lines = topic["lines"]
     lesson = topic.get("recap") or lines[-1]
+    if topic.get("why"):  # history: years are the story itself, keep every line
+        return topic["story"], topic["why"][:2], lesson
     if topic.get("story"):
         story = [s for s in topic["story"] if not _is_research(s)] or topic["story"]
         psy = [lines[1]] + [l for l in lines if _is_research(l)][:1]
@@ -67,7 +78,7 @@ def slides(topic, drop=0):
     hook = topic.get("_hook")
     s = [(hook or topic["title"], __import__("hooks").spoken_open(topic), True)]
     s += [(ln, ln, False) for ln in story]
-    s += [(PSY_TITLE, PSY_SPOKEN, True)]
+    s += [(WHY_TITLE, WHY_SPOKEN, True) if _is_history(topic) else (PSY_TITLE, PSY_SPOKEN, True)]
     s += [(ln, ln, False) for ln in psy]
     s += [("सीख: " + lesson, "सीख: " + lesson, True), (SUBSCRIBE, SUB_SPOKEN, False)]
     return s
@@ -75,19 +86,21 @@ def slides(topic, drop=0):
 
 def title(topic):
     t = topic["title"].replace("<", "").replace(">", "")
-    return f"{t} | पीछे का मनोविज्ञान #Shorts"[:100]
+    return f"{t} | {_label(topic).rstrip('?')} #Shorts"[:100]
 
 
 def description(topic):
     story, psy, lesson = parts(topic)
     q = topic.get("question") or "आपको इससे क्या सीख मिली? कमेंट में ज़रूर बताइए 👇"
     tags = " ".join(mv.growth.hashtags(topic))
-    return (f"{topic['title']}\n\n{story[0]}\n\n🧠 पीछे का मनोविज्ञान: {' '.join(psy)}\n"
+    return (f"{topic['title']}\n\n{story[0]}\n\n{'🔍' if _is_history(topic) else '🧠'} {_label(topic)} {' '.join(psy)}\n"
             f"✅ सीख: {lesson}\n\n{q}\n"
             f"👍 अच्छा लगा तो लाइक कीजिए, 💬 कमेंट में अपनी राय लिखिए।\n"
             f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n"
             f"🙏 दोस्तों और परिवार के साथ शेयर कीजिए।\n\n"
             f"स्रोत (Source): {topic['source']}\nVideo footage: Pixabay\n"
+            + ("Photos: Wikimedia Commons: " + "; ".join(dict.fromkeys(mv.backgrounds.CREDITS)) + "\n"
+               if mv.backgrounds.CREDITS else "") +
             f"{mv.AI_NOTE}\n\n{mv.follow_links()}\n\n{tags} #Shorts").replace("<", "").replace(">", "")
 
 

@@ -10,6 +10,17 @@ SEXUAL_EN = ["sex", "sexy", "sexual", "porn", "nude", "naked", "erotic", "adult"
              "xxx", "nsfw"]
 OTHER_HI = ["शराब", "नशा", "हथियार"]
 
+# Nothing that could hurt a community, religion, caste, region or person.
+SENSITIVE = ["जाति", "धर्म", "मज़हब", "मजहब", "हिंदू", "हिन्दू", "मुस्लिम", "मुसलमान", "ईसाई",
+             "सिख", "दलित", "आरक्षण", "राजनीति", "पार्टी", "नेता", "मोदी", "गांधी", "पाकिस्तान",
+             "आतंक", "दंगा", "हत्या", "आत्महत्या", "गाली"]
+
+
+def sensitive(text):
+    """Whole Hindi words only: "सिख" must not match "सिखाती"."""
+    words = set(re.findall(r"[\u0900-\u097F]+", text))
+    return [w for w in SENSITIVE if words & {w, w + "ों", w + "ो"}]
+
 
 def problems(text):
     low = text.lower()

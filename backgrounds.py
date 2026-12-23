@@ -4,6 +4,7 @@ Set PIXABAY_API_KEY (https://pixabay.com/api/docs/, free, shown after login)
 or PEXELS_API_KEY. Both sites' footage is free for commercial use. Without a
 key the video maker uses plain colour slides.
 """
+import json
 import os
 import random
 from pathlib import Path
@@ -25,6 +26,36 @@ BLOCKED_WORDS = {
     "smoking", "cigarette", "vape", "drugs", "weapon", "gun", "blood", "violence",
     "fight", "horror", "religion", "temple", "church", "mosque", "flag", "politics",
 }
+
+
+# Famous places a viewer would recognise as "not India / not that era". History
+# episodes ("बदलता समाज", PLACES_CHECK=on) skip any clip tagged with one, so a
+# Harappa story never shows the Colosseum. Places of worship are skipped too.
+FAMOUS_PLACES = {
+    "rome", "roman", "colosseum", "coliseum", "italy", "venice", "florence", "pisa", "prague", "paris",
+    "eiffel", "london", "big", "ben", "england", "athens", "acropolis", "greece", "greek", "egypt",
+    "pyramid", "pyramids", "sphinx", "petra", "jordan", "angkor", "cambodia", "machu", "picchu", "peru",
+    "mexico", "maya", "mayan", "aztec", "york", "liberty", "dubai", "china", "beijing", "japan", "tokyo",
+    "kyoto", "spain", "barcelona", "germany", "berlin", "france", "turkey", "istanbul", "russia", "moscow",
+    "usa", "america", "american", "europe", "european", "castle", "church", "cathedral", "mosque",
+    "temple", "monastery", "chapel", "basilica", "pagoda", "shrine", "stonehenge", "vatican", "taj", "mahal",
+    # not places, but wrong for a calm history episode (a wheat field clip once had a tornado)
+    "tornado", "storm", "hurricane", "cyclone", "lightning", "disaster", "explosion", "mask", "masked",
+    "horror", "zombie", "halloween", "graffiti", "apocalypse",
+    # nothing religious in a neutral history episode (a "beads" search once gave a deity statue)
+    "buddha", "buddhist", "buddhism", "statue", "god", "goddess", "deity", "idol", "hindu", "hinduism",
+    "jesus", "christ", "christian", "cross", "islam", "islamic", "muslim", "sikh", "religion",
+    "religious", "prayer", "praying", "worship", "monk", "lama", "guru", "spiritual", "tibet", "tibetan",
+    "rosary", "mala",
+}
+
+
+def place_ok(text):
+    """False when a history clip is tagged with a recognisable foreign/famous place."""
+    if os.environ.get("PLACES_CHECK", "off") != "on":
+        return True
+    words = {w for w in "".join(c.lower() if c.isalnum() else " " for c in text).split()}
+    return not (words & FAMOUS_PLACES)
 
 
 def is_safe(text):
@@ -122,7 +153,8 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
             raw = mine
     hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
-            and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
+            and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))
+            and place_ok(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)
     # Most relevant first: clips whose tags contain the most search words.
     hits.sort(key=lambda h: relevance(query, h), reverse=True)
@@ -141,8 +173,119 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
     return None
 
 
+# Real archive photos for history episodes ("बदलता समाज"): a scene written as
+# "wiki:<search>" looks up a free photo on Wikimedia Commons (public domain or
+# CC licence, free to use with credit), e.g. a real Mohenjo-daro or Harappan
+# seal photo instead of random stock ruins, and slowly zooms into it. Credits
+# are collected in CREDITS and added to the caption.
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+COMMONS_UA = ("HindiHistoryShorts/1.1 (non-commercial educational Hindi history videos; "
+              "one photo per scene, cached) python-requests")
+FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by")
+CREDITS = []
+
+
+def _strip_html(text):
+    import re
+    return re.sub(r"<[^>]+>", "", text or "").strip()
+
+
+def fetch_commons(query, used_ids, min_seconds=5):
+    params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+              "gsrsearch": f"filetype:bitmap {query}", "gsrlimit": 12, "prop": "imageinfo",
+              "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600}
+    r = requests.get(COMMONS_API, params=params, timeout=30, headers={"User-Agent": COMMONS_UA})
+    r.raise_for_status()
+    pages = sorted((r.json().get("query") or {}).get("pages", {}).values(),
+                   key=lambda p: p.get("index", 99))
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = _strip_html((meta.get("LicenseShortName") or {}).get("value", "")).lower()
+        title = p.get("title", "")
+        desc = _strip_html((meta.get("ImageDescription") or {}).get("value", ""))[:300]
+        if (title in used_ids or info.get("mime") not in ("image/jpeg", "image/png")
+                or info.get("width", 0) < 800 or not lic.startswith(FREE_LICENCES)
+                or not is_safe(title + " " + desc)):
+            continue
+        url = info.get("thumburl") or info.get("url")
+        img = CACHE / ("commons_" + "".join(c if c.isalnum() else "_" for c in title)[:80] + ".jpg")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        if not img.exists():
+            img.write_bytes(_commons_get(url))
+        clip = img.with_suffix(".mp4")
+        if not clip.exists():
+            _ken_burns(str(img), str(clip), max(20, min_seconds + 2))
+        used_ids.add(title)
+        artist = _strip_html((meta.get("Artist") or {}).get("value", ""))[:60] or "unknown"
+        CREDITS.append(f"{title[5:].rsplit('.', 1)[0][:60]} ({artist}, {lic.upper()})")
+        print(f"Commons photo for '{query}': {title} [{lic}]")
+        return str(clip)
+    return None
+
+
+def photo_clip(name, min_seconds=5):
+    """Slow-zoom clip of a photo kept in assets/history/ (chosen by hand from
+    Wikimedia Commons; licence + author in assets/history/credits.json)."""
+    folder = Path(__file__).resolve().parent / "assets" / "history"
+    img = folder / name
+    if not img.exists():
+        print(f"Photo missing: {img}")
+        return None
+    CACHE.mkdir(parents=True, exist_ok=True)
+    clip = CACHE / f"photo_{img.stem}.mp4"
+    if not clip.exists():
+        _ken_burns(str(img), str(clip), max(20, min_seconds + 2))
+    try:
+        c = json.loads((folder / "credits.json").read_text(encoding="utf-8")).get(name, {})
+        CREDITS.append(f"{c.get('title', name)[5:].rsplit('.', 1)[0][:50]} ({c.get('artist', '')[:40]}, "
+                       f"{c.get('licence', '')})")
+    except Exception:
+        pass
+    return str(clip)
+
+
+def _commons_get(url):
+    """Wikimedia's image server answers 429 when asked too fast: go slowly and
+    wait as it asks (Retry-After), up to about a minute in all."""
+    import time
+    for wait in (2, 8, 20, 40):
+        time.sleep(wait)
+        dl = requests.get(url, timeout=60, headers={"User-Agent": COMMONS_UA})
+        if dl.status_code != 429:
+            dl.raise_for_status()
+            return dl.content
+        try:
+            time.sleep(min(int(dl.headers.get("Retry-After", "0")), 30))
+        except ValueError:
+            pass
+    dl.raise_for_status()
+
+
+def _ken_burns(img, out, seconds):
+    """Whole photo on a blurred copy of itself, with a slow zoom (documentary look)."""
+    import subprocess
+    frames = int(seconds * 30)
+    vf = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2[bg];"
+          "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
+          "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,"
+          f"zoompan=z='1+0.12*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          ":s=1080x1920:fps=30,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", img,
+                    "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out], check=True)
+
+
 def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
+    if query.startswith("img:"):  # a stored archive photo (assets/history/), credited
+        return photo_clip(query[4:].strip(), min_seconds)
+    if query.startswith("wiki:"):
+        try:
+            return fetch_commons(query[5:].strip(), used_ids, min_seconds)
+        except Exception as exc:
+            print(f"Commons photo for '{query}' failed: {exc}")
+            return None
     try:
         if provider() == "Pixabay":
             return fetch_pixabay(query, used_ids, min_seconds, creator)

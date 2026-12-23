@@ -460,6 +460,8 @@ def build_description(topic):
     import captions
     credit = f"Video footage: {backgrounds.provider()}" if backgrounds.enabled() and \
         os.environ.get("STYLE", "slides") not in ("animation", "explainer") else ""
+    if credit and backgrounds.CREDITS:  # archive photos in history episodes
+        credit += "\n📷 Photos: Wikimedia Commons: " + "; ".join(dict.fromkeys(backgrounds.CREDITS))
     note = {"money": MONEY_NOTE, "strategy": STRATEGY_NOTE}.get(growth.category(topic), "")
     return captions.build(topic, follow_links(), (note, AI_NOTE, credit))
 
@@ -604,6 +606,26 @@ def join_smooth(segs, out, tmp, fade=0.4):
 
 
 def make_story_video(topic, out_dir, engine, voice):
+    """History episodes ("बदलता समाज") need places and objects on screen (ruins,
+    bricks, trains), not a person: so no people-first search and no one-creator
+    lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
+    if growth.category(topic) != "samaj":
+        return _make_story_video(topic, out_dir, engine, voice)
+    backgrounds.CREDITS.clear()
+    saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR", "PLACES_CHECK")}
+    os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
+    os.environ["PLACES_CHECK"] = "on"  # no Colosseum in a Harappa story
+    try:
+        return _make_story_video(topic, out_dir, engine, voice)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def _make_story_video(topic, out_dir, engine, voice):
     """STYLE=story: one calm real-life clip for the whole video, a 'title + भाग N'
     card, then the story told line by line in plain white text with voiceover.
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
@@ -619,7 +641,11 @@ def make_story_video(topic, out_dir, engine, voice):
         slides = [(f"{hook}\n{part}", said, True)]
     else:
         slides = [(f"{topic['title']}\n{part}", topic["title"], True)]
-    slides += [(ln, ln, False) for ln in lines] + [(recap, recap, False), (outro, outro, False)]
+    slides += [(ln, ln, False) for ln in lines]
+    if topic.get("why"):  # "बदलता समाज" history: say why the change came, then the lesson
+        slides += [("यह बदलाव क्यों आया?", "अब समझिए, यह बदलाव क्यों आया।", True)]
+        slides += [(ln, ln, False) for ln in topic["why"]]
+    slides += [(recap, recap, False), (outro, outro, False)]
     if topic.get("_slides"):  # a custom cut (e.g. the YouTube Short)
         slides = topic["_slides"]
     bg = None

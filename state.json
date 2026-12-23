@@ -621,10 +621,34 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "2629311494269677"
+    },
+    {
+      "id": "samaj-fire",
+      "at": "2026-12-24T13:05:00+00:00",
+      "slot_time": "2026-12-24T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "4666337053643253"
+    },
+    {
+      "id": "samaj-language",
+      "at": "2026-12-25T13:05:00+00:00",
+      "slot_time": "2026-12-25T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "4532861276926488"
     }
   ],
   "counts": {
-    "hook": 67,
+    "hook": 69,
     "people": 2,
     "business": 2,
     "habits": 11,
@@ -636,6 +660,7 @@
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 9
+    "strategy": 9,
+    "samaj": 2
   }
 }

@@ -479,13 +479,317 @@
       "hook": "रुकिए! यह आपके काम की बात है",
       "style": "animation",
       "slot": "evening"
+    },
+    "2357835924975057": {
+      "id": "bhajan:kabir-kasturi-kundal",
+      "at": "2026-12-19T00:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1747176887124109": {
+      "id": "credit-card-minimum",
+      "at": "2026-12-19T01:05:00+00:00",
+      "score": 2.1,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 10.1,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1193691193109618": {
+      "id": "break-even-before-opening",
+      "at": "2026-12-19T02:05:00+00:00",
+      "score": 14.0,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 69.8,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "1322929550013646": {
+      "id": "20-20-20-eyes",
+      "at": "2026-12-19T08:05:00+00:00",
+      "score": 10.81,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 53.3,
+      "category": "living",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "afternoon"
+    },
+    "1486918579665103": {
+      "id": "one-percent-better",
+      "at": "2026-12-19T15:05:00+00:00",
+      "score": 2.4,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 11.6,
+      "category": "maths",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "evening"
+    },
+    "1724241232588727": {
+      "id": "bhajan:kabir-bura-jo-dekhan",
+      "at": "2026-12-20T00:35:00+00:00",
+      "score": 0.12,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.4,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1896383434881304": {
+      "id": "debt-snowball",
+      "at": "2026-12-20T01:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning"
+    },
+    "2138052420160981": {
+      "id": "discount-trap",
+      "at": "2026-12-20T02:05:00+00:00",
+      "score": 2.87,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 13.7,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "1660255325783104": {
+      "id": "stroop-effect",
+      "at": "2026-12-20T08:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "visual",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "afternoon"
+    },
+    "1428908782648965": {
+      "id": "zeigarnik-effect",
+      "at": "2026-12-20T15:05:00+00:00",
+      "score": 9.84,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 48.8,
+      "category": "psychology",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "animation",
+      "slot": "evening"
+    },
+    "1175879131700449": {
+      "id": "bhajan:kabir-sai-itna-dijiye",
+      "at": "2026-12-21T00:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "30235321476074532": {
+      "id": "inflation-silent-thief",
+      "at": "2026-12-21T01:05:00+00:00",
+      "score": 12.65,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 63.0,
+      "category": "money",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1919505879190977": {
+      "id": "value-based-pricing",
+      "at": "2026-12-21T02:05:00+00:00",
+      "score": 11.89,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 59.3,
+      "category": "strategy",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "1555442919973858": {
+      "id": "invisible-gorilla",
+      "at": "2026-12-21T08:05:00+00:00",
+      "score": 25.53,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 1.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 107.0,
+      "category": "visual",
+      "hook": "रुकिए! यह आपके काम की बात है",
+      "style": "story",
+      "slot": "afternoon"
+    },
+    "1690592049176890": {
+      "id": "sleep-performance",
+      "at": "2026-12-21T15:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "wellbeing",
+      "hook": "warning",
+      "style": "animation",
+      "slot": "evening"
+    },
+    "29919812407648475": {
+      "id": "bhajan:kabir-kaal-kare-so-aaj",
+      "at": "2026-12-22T00:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "2089396345106492": {
+      "id": "mental-accounting",
+      "at": "2026-12-22T01:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "money",
+      "hook": "question",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1690690482594128": {
+      "id": "customer-lifetime-value",
+      "at": "2026-12-22T02:05:00+00:00",
+      "score": 1.87,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 9.2,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "2629311494269677": {
+      "id": "learned-optimism",
+      "at": "2026-12-22T08:05:00+00:00",
+      "score": 4.96,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 24.4,
+      "category": "wellbeing",
+      "hook": "story",
+      "style": "animation",
+      "slot": "afternoon"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 4,
-        "avg": 6.8
+        "n": 5,
+        "avg": 7.41
       },
       "people": {
         "n": 2,
@@ -500,40 +804,40 @@
         "avg": 5.53
       },
       "wellbeing": {
-        "n": 1,
-        "avg": 4.76
+        "n": 3,
+        "avg": 3.24
       },
       "money": {
-        "n": 6,
-        "avg": 2.62
+        "n": 10,
+        "avg": 3.05
       },
       "moral": {
         "n": 2,
         "avg": 8.61
       },
       "bhakti": {
-        "n": 4,
-        "avg": 4.3
+        "n": 8,
+        "avg": 2.17
       },
       "maths": {
-        "n": 1,
-        "avg": 4.03
+        "n": 2,
+        "avg": 3.21
       },
       "science": {
         "n": 2,
         "avg": 8.11
       },
       "visual": {
-        "n": 1,
-        "avg": 4.78
+        "n": 3,
+        "avg": 10.1
       },
       "strategy": {
-        "n": 1,
-        "avg": 20.48
+        "n": 5,
+        "avg": 10.22
       },
       "living": {
-        "n": 1,
-        "avg": 0.0
+        "n": 2,
+        "avg": 5.41
       }
     },
     "hook": {
@@ -566,12 +870,28 @@
         "avg": 3.67
       },
       "bhajan": {
-        "n": 4,
-        "avg": 4.3
+        "n": 8,
+        "avg": 2.17
       },
       "रुकिए! यह आपके काम की बात है": {
-        "n": 5,
-        "avg": 7.55
+        "n": 16,
+        "avg": 8.11
+      },
+      "warning": {
+        "n": 1,
+        "avg": 0.0
+      },
+      "question": {
+        "n": 1,
+        "avg": 0.0
+      },
+      "secret": {
+        "n": 1,
+        "avg": 1.87
+      },
+      "story": {
+        "n": 1,
+        "avg": 4.96
       }
     },
     "style": {
@@ -580,38 +900,38 @@
         "avg": 7.13
       },
       "animation": {
-        "n": 6,
-        "avg": 2.36
+        "n": 12,
+        "avg": 3.51
       },
       "story": {
-        "n": 16,
-        "avg": 5.58
+        "n": 21,
+        "avg": 6.17
       },
       "bhajan": {
-        "n": 4,
-        "avg": 4.3
+        "n": 8,
+        "avg": 2.17
       },
       "explainer": {
-        "n": 1,
-        "avg": 20.48
+        "n": 5,
+        "avg": 10.22
       }
     },
     "slot": {
       "evening": {
-        "n": 11,
-        "avg": 4.84
+        "n": 14,
+        "avg": 4.68
       },
       "afternoon": {
-        "n": 9,
-        "avg": 5.79
+        "n": 13,
+        "avg": 7.19
       },
       "morning": {
-        "n": 10,
-        "avg": 5.67
+        "n": 22,
+        "avg": 4.65
       }
     }
   },
-  "updated": "2026-12-19T10:05:46.727213+00:00",
+  "updated": "2026-12-23T12:29:18.431753+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -619,9 +939,13 @@
     "card 1516764518178303_122100448161580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100448239580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122102613129580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122102613201580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122104275249580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122104925919580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122106733353580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "post_impressions_unique:  (#100) The value must be a valid insights metric"
   ],
-  "followers": 10,
+  "followers": 19,
   "followers_history": {
     "2026-12-11": 7,
     "2026-12-12": 7,
@@ -631,7 +955,8 @@
     "2026-12-16": 9,
     "2026-12-17": 9,
     "2026-12-18": 10,
-    "2026-12-19": 10
+    "2026-12-19": 10,
+    "2026-12-23": 19
   },
   "cards": {},
   "card_stats": {},
@@ -648,7 +973,11 @@
     "2026-12-15": 2,
     "2026-12-16": 2,
     "2026-12-17": 3,
-    "2026-12-18": 3
+    "2026-12-18": 3,
+    "2026-12-19": 2,
+    "2026-12-20": 5,
+    "2026-12-21": 18,
+    "2026-12-22": 12
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -663,6 +992,726 @@
     "2026-12-15": 0,
     "2026-12-16": 0,
     "2026-12-17": 1,
-    "2026-12-18": 0
+    "2026-12-18": 0,
+    "2026-12-19": 1,
+    "2026-12-20": 1,
+    "2026-12-21": 4,
+    "2026-12-22": 1
+  },
+  "instagram": {
+    "username": "umashanker4340",
+    "followers": 31,
+    "media_count": 55,
+    "views_7d": 1164,
+    "daily": {
+      "2026-12-16": {
+        "reach": 61
+      },
+      "2026-12-17": {
+        "reach": 122
+      },
+      "2026-12-18": {
+        "reach": 122
+      },
+      "2026-12-19": {
+        "reach": 207
+      },
+      "2026-12-20": {
+        "reach": 143
+      },
+      "2026-12-21": {
+        "reach": 6
+      },
+      "2026-12-22": {
+        "reach": 4
+      },
+      "2026-12-23": {
+        "reach": 140
+      }
+    },
+    "posts": [
+      {
+        "id": "17936492628431180",
+        "at": "2026-12-23T10:34:55+0000",
+        "type": "REELS",
+        "title": "🔔 महान लोगों की सीख में आपका स्वागत है!",
+        "link": "https://www.instagram.com/reel/DhSbLeis_mS/",
+        "likes": 0,
+        "comments": 0,
+        "views": 1,
+        "reach": 2,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17964653196015521",
+        "at": "2026-12-23T09:52:52+0000",
+        "type": "REELS",
+        "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा 🌿",
+        "link": "https://www.instagram.com/reel/DhSWXbXNkOE/",
+        "likes": 1,
+        "comments": 0,
+        "views": 35,
+        "reach": 31,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17919408165564769",
+        "at": "2026-12-23T09:52:21+0000",
+        "type": "FEED",
+        "title": "एक बार ज़रूर पढ़िए 👇",
+        "link": "https://www.instagram.com/p/DhSWWHbFLmf/",
+        "likes": 0,
+        "comments": 0,
+        "views": 5,
+        "reach": 3,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18482945590140901",
+        "at": "2026-12-23T09:52:10+0000",
+        "type": "REELS",
+        "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा 🏪",
+        "link": "https://www.instagram.com/reel/DhSWSeLtnf0/",
+        "likes": 0,
+        "comments": 0,
+        "views": 116,
+        "reach": 110,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18109356308154606",
+        "at": "2026-12-23T09:51:39+0000",
+        "type": "REELS",
+        "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? 💰",
+        "link": "https://www.instagram.com/reel/DhSWOrRtZT5/",
+        "likes": 0,
+        "comments": 0,
+        "views": 4,
+        "reach": 3,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18105482504538578",
+        "at": "2026-12-23T09:51:07+0000",
+        "type": "REELS",
+        "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा",
+        "link": "https://www.instagram.com/reel/DhSWKsXN3vM/",
+        "likes": 0,
+        "comments": 0,
+        "views": 4,
+        "reach": 2,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17997282987073463",
+        "at": "2026-12-20T08:11:49+0000",
+        "type": "REELS",
+        "title": "आँखों देखा सच | भाग 4",
+        "link": "https://www.instagram.com/reel/DhKcakLqXf2/",
+        "likes": 1,
+        "comments": 0,
+        "views": 127,
+        "reach": 112,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17956241898052314",
+        "at": "2026-12-20T06:08:39+0000",
+        "type": "REELS",
+        "title": "बिज़नेस की रणनीति | भाग 7",
+        "link": "https://www.instagram.com/reel/DhKOU5QBZ0w/",
+        "likes": 0,
+        "comments": 0,
+        "views": 126,
+        "reach": 120,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18037364453884922",
+        "at": "2026-12-20T03:41:40+0000",
+        "type": "FEED",
+        "title": "अप्प दीपो भव। अपना दीपक स्वयं बनो।",
+        "link": "https://www.instagram.com/p/DhJ9iR4D5nS/",
+        "likes": 0,
+        "comments": 0,
+        "views": 17,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17931619944443493",
+        "at": "2026-12-20T01:12:07+0000",
+        "type": "REELS",
+        "title": "पैसे की समझ | भाग 14",
+        "link": "https://www.instagram.com/reel/DhJsYeQqFnh/",
+        "likes": 3,
+        "comments": 0,
+        "views": 144,
+        "reach": 110,
+        "shares": 1,
+        "saved": 2
+      },
+      {
+        "id": "17944726986407227",
+        "at": "2026-12-20T01:11:30+0000",
+        "type": "REELS",
+        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
+        "link": "https://www.instagram.com/reel/DhJsT1dKfP2/",
+        "likes": 1,
+        "comments": 0,
+        "views": 11,
+        "reach": 8,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18109421558010096",
+        "at": "2026-12-19T17:41:32+0000",
+        "type": "REELS",
+        "title": "गणित का जादू | भाग 4",
+        "link": "https://www.instagram.com/reel/DhI4z9NC2BH/",
+        "likes": 1,
+        "comments": 0,
+        "views": 22,
+        "reach": 19,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17996690744861158",
+        "at": "2026-12-19T08:11:25+0000",
+        "type": "REELS",
+        "title": "जीने का बेहतर तरीका | भाग 4",
+        "link": "https://www.instagram.com/reel/DhH3ky-P1xl/",
+        "likes": 0,
+        "comments": 0,
+        "views": 20,
+        "reach": 14,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17941499847410620",
+        "at": "2026-12-19T03:41:41+0000",
+        "type": "FEED",
+        "title": "भरोसा सालों में बनता है और एक झूठ में टूट जाता है।",
+        "link": "https://www.instagram.com/p/DhHYvq-oFQK/",
+        "likes": 0,
+        "comments": 0,
+        "views": 25,
+        "reach": 11,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18138175540771531",
+        "at": "2026-12-19T03:41:25+0000",
+        "type": "REELS",
+        "title": "बिज़नेस की रणनीति | भाग 6",
+        "link": "https://www.instagram.com/reel/DhHYrk-hZ_F/",
+        "likes": 0,
+        "comments": 0,
+        "views": 123,
+        "reach": 111,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18185464870436794",
+        "at": "2026-12-19T01:12:06+0000",
+        "type": "REELS",
+        "title": "पैसे की समझ | भाग 13",
+        "link": "https://www.instagram.com/reel/DhHHlxxMnss/",
+        "likes": 0,
+        "comments": 0,
+        "views": 14,
+        "reach": 14,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17913059292669753",
+        "at": "2026-12-19T01:11:32+0000",
+        "type": "REELS",
+        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
+        "link": "https://www.instagram.com/reel/DhHHhgvMI2P/",
+        "likes": 0,
+        "comments": 0,
+        "views": 19,
+        "reach": 8,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18349425769274131",
+        "at": "2026-12-18T17:41:26+0000",
+        "type": "REELS",
+        "title": "जीने का बेहतर तरीका | भाग 3",
+        "link": "https://www.instagram.com/reel/DhGUA8QSihe/",
+        "likes": 0,
+        "comments": 0,
+        "views": 10,
+        "reach": 8,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17917248837581811",
+        "at": "2026-12-18T08:11:21+0000",
+        "type": "REELS",
+        "title": "बिज़नेस माइंडसेट | भाग 2",
+        "link": "https://www.instagram.com/reel/DhFSyBxM7mo/",
+        "likes": 1,
+        "comments": 0,
+        "views": 22,
+        "reach": 12,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17970824987983012",
+        "at": "2026-12-18T05:07:04+0000",
+        "type": "FEED",
+        "title": "सबसे अच्छी टीम का राज़",
+        "link": "https://www.instagram.com/p/DhE9sxDGijb/",
+        "likes": 0,
+        "comments": 0,
+        "views": 20,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18137060359689066",
+        "at": "2026-12-18T05:06:39+0000",
+        "type": "REELS",
+        "title": "पैसे की समझ | भाग 12",
+        "link": "https://www.instagram.com/reel/DhE9opjK-pV/",
+        "likes": 0,
+        "comments": 0,
+        "views": 11,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18662592589035915",
+        "at": "2026-12-18T02:37:36+0000",
+        "type": "REELS",
+        "title": "बिज़नेस की रणनीति | भाग 5",
+        "link": "https://www.instagram.com/reel/DhEslN5OFZc/",
+        "likes": 0,
+        "comments": 0,
+        "views": 134,
+        "reach": 121,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17959159704037774",
+        "at": "2026-12-18T02:33:02+0000",
+        "type": "REELS",
+        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
+        "link": "https://www.instagram.com/reel/DhEsDQIKlpE/",
+        "likes": 0,
+        "comments": 0,
+        "views": 12,
+        "reach": 9,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18141197833661554",
+        "at": "2026-12-17T15:11:36+0000",
+        "type": "REELS",
+        "title": "सीख वाली कहानी | भाग 2",
+        "link": "https://www.instagram.com/reel/DhDeEenz9O2/",
+        "likes": 0,
+        "comments": 0,
+        "views": 28,
+        "reach": 9,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18082330811439613",
+        "at": "2026-12-17T08:11:22+0000",
+        "type": "REELS",
+        "title": "विज्ञान की कहानी | भाग 2",
+        "link": "https://www.instagram.com/reel/DhCt-1ByHoA/",
+        "likes": 0,
+        "comments": 0,
+        "views": 20,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18062934008562969",
+        "at": "2026-12-17T03:40:58+0000",
+        "type": "FEED",
+        "title": "डूबी लागत का जाल",
+        "link": "https://www.instagram.com/p/DhCPEreDEAZ/",
+        "likes": 0,
+        "comments": 0,
+        "views": 20,
+        "reach": 11,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18146897278617491",
+        "at": "2026-12-17T01:11:54+0000",
+        "type": "REELS",
+        "title": "पैसे की समझ | भाग 6",
+        "link": "https://www.instagram.com/reel/DhB9-YpzdIq/",
+        "likes": 0,
+        "comments": 0,
+        "views": 23,
+        "reach": 13,
+        "shares": 0,
+        "saved": 1
+      },
+      {
+        "id": "18269973505307757",
+        "at": "2026-12-17T01:11:20+0000",
+        "type": "REELS",
+        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
+        "link": "https://www.instagram.com/reel/DhB96KXT3KV/",
+        "likes": 0,
+        "comments": 0,
+        "views": 20,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18112732250186439",
+        "at": "2026-12-16T15:27:27+0000",
+        "type": "REELS",
+        "title": "आँखों देखा सच | भाग 1",
+        "link": "https://www.instagram.com/reel/DhA7F0HJ0_R/",
+        "likes": 2,
+        "comments": 0,
+        "views": 46,
+        "reach": 35,
+        "shares": 1,
+        "saved": 0
+      },
+      {
+        "id": "17892495057624084",
+        "at": "2026-12-16T08:09:56+0000",
+        "type": "REELS",
+        "title": "विज्ञान की कहानी | भाग 1",
+        "link": "https://www.instagram.com/reel/DhAJBLsKqFY/",
+        "likes": 0,
+        "comments": 0,
+        "views": 18,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      }
+    ],
+    "history": {
+      "2026-12-23": {
+        "followers": 31,
+        "views_7d": 1164
+      }
+    },
+    "updated": "2026-12-23T12:29:18.431753+00:00"
+  },
+  "youtube": {
+    "channel": "#It's KASHVI ",
+    "subscribers": 43,
+    "views": 14698,
+    "videos": 376,
+    "videos_recent": [
+      {
+        "id": "Y3UeKfVczqQ",
+        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे ",
+        "at": "2026-12-23T10:36:18Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "mN8pt4dpDb4",
+        "title": "महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor",
+        "at": "2026-12-23T10:35:40Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Zb96DYpd6_w",
+        "title": "बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से | पीछे का मन",
+        "at": "2026-12-23T10:30:38Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "EQ7Fgmc4Doc",
+        "title": "रोज़ के छोटे खर्च, साल में हज़ारों का छेद | पीछे का मनोविज्ञ",
+        "at": "2026-12-23T10:16:26Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "sAB5m9yTsv0",
+        "title": "ऐसे बोलिए कि सुनने वाले का मन ठंडा हो जाए #Shorts",
+        "at": "2026-12-23T10:00:53Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "hTIlpPe3f_E",
+        "title": "एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन",
+        "at": "2026-12-23T09:59:11Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "WQo4eIG13ic",
+        "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा #Shorts",
+        "at": "2026-12-23T09:53:25Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "cW59L13kZSA",
+        "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts",
+        "at": "2026-12-23T09:53:25Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "elW5hQktXUY",
+        "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? #Shorts",
+        "at": "2026-12-23T09:53:20Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "JLl3e_v3W70",
+        "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
+        "at": "2026-12-23T09:53:16Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 1,
+        "comments": 0
+      },
+      {
+        "id": "R5AzFRfDKK0",
+        "title": "तनाव आपका दुश्मन नहीं है, अगर आप यह मान लें | पीछे का मनोविज",
+        "at": "2026-12-22T15:05:22Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "OcNHCtPaMrU",
+        "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा | पीछे का मनोविज्ञान #S",
+        "at": "2026-12-22T08:05:02Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "DWwwSeHb2FA",
+        "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा | पीछे का म",
+        "at": "2026-12-22T02:05:07Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "a2an0-r1RjI",
+        "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? | पीछे का मनोविज्",
+        "at": "2026-12-22T01:05:10Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "NdEpTWVKqZc",
+        "title": "सिर्फ़ मेहनत नहीं, सही अभ्यास | पीछे का मनोविज्ञान #Shorts",
+        "at": "2026-12-21T15:05:37Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "OJcM3x0G9Xs",
+        "title": "कम सोकर ज़्यादा काम? आप नुकसान कर रहे हैं | पीछे का मनोविज्ञ",
+        "at": "2026-12-21T15:05:00Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "2-kuZ-JgYXE",
+        "title": "नींद कम, काम खराब | पीछे का मनोविज्ञान #Shorts",
+        "at": "2026-12-21T08:05:38Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "JFIdk3B8XC8",
+        "title": "आधे लोगों को सामने खड़ा गोरिल्ला दिखा ही नहीं | पीछे का मनोव",
+        "at": "2026-12-21T08:05:36Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "CylA5Xj96qQ",
+        "title": "दाम खर्च से नहीं, इस चीज़ से तय कीजिए | पीछे का मनोविज्ञान #",
+        "at": "2026-12-21T02:05:23Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "VWCnq-yTqWM",
+        "title": "कीमत खर्च से नहीं, ग्राहक की वैल्यू से तय करें | पीछे का मनो",
+        "at": "2026-12-21T02:05:11Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "VI3o0EKTprQ",
+        "title": "महँगाई: चुपचाप चलने वाला चोर | पीछे का मनोविज्ञान #Shorts",
+        "at": "2026-12-21T01:05:28Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Yvuja1LL7oQ",
+        "title": "आपकी जेब से रोज़ पैसा चोरी हो रहा है, बिना आवाज़ | पीछे का म",
+        "at": "2026-12-21T01:05:17Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "0EU2yBImWXs",
+        "title": "साईं इतना दीजिए | संत कबीर दास | भक्ति वाणी #Shorts",
+        "at": "2026-12-21T00:35:07Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "77lyKwDdZhk",
+        "title": "अधूरा काम रात को सोने क्यों नहीं देता? | पीछे का मनोविज्ञान ",
+        "at": "2026-12-20T15:05:32Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "RDgy4GJfq9Q",
+        "title": "सामने होकर भी दिखा नहीं | पीछे का मनोविज्ञान #Shorts",
+        "at": "2026-12-20T15:05:00Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "mp2_S-IS0Dg",
+        "title": "सिर्फ़ रंग बोलिए, शब्द नहीं। 5 सेकंड का चैलेंज | पीछे का मनो",
+        "at": "2026-12-20T08:05:30Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "69E-wTaQ8lo",
+        "title": "आँखों के लिए 20-20-20 | पीछे का मनोविज्ञान #Shorts",
+        "at": "2026-12-20T08:05:01Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "WcDQR53ILNA",
+        "title": "20% छूट देने से पहले यह गणित देखिए | पीछे का मनोविज्ञान #Sho",
+        "at": "2026-12-20T02:05:28Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "lBZsZSbYSzw",
+        "title": "20% छूट दी, और मुनाफ़ा एक-तिहाई रह गया | पीछे का मनोविज्ञान ",
+        "at": "2026-12-20T02:05:07Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "g2WQrmXRLJ0",
+        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास #Shorts",
+        "at": "2026-12-20T01:12:33Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 1,
+        "comments": 0
+      }
+    ],
+    "history": {
+      "2026-12-23": {
+        "subscribers": 43,
+        "views": 14698
+      }
+    },
+    "updated": "2026-12-23T12:29:18.431753+00:00"
   }
 }

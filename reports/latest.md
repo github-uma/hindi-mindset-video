@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 31** · views in last 7 days: 1207
+**Instagram followers: 31** · views in last 7 days: 1215
 
-12-17: reach 122, +0 followers · 12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 147, +0 followers
+12-17: reach 122, +0 followers · 12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 148, +0 followers
 
 Top recent Instagram posts:
 
@@ -22,7 +22,7 @@ Top recent Instagram posts:
 | 134 | 121 | 0 | 0 | 0 | 0 | बिज़नेस की रणनीति | भाग 5 |
 | 127 | 112 | 1 | 0 | 0 | 0 | आँखों देखा सच | भाग 4 |
 | 126 | 120 | 0 | 0 | 0 | 0 | बिज़नेस की रणनीति | भाग 7 |
-| 123 | 111 | 0 | 0 | 0 | 0 | बिज़नेस की रणनीति | भाग 6 |
+| 124 | 117 | 0 | 0 | 0 | 0 | एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा 🏪 |
 
 ## YouTube (#It's KASHVI )
 
@@ -32,7 +32,7 @@ Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
-| 9 | 2 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
+| 10 | 2 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
 | 2 | 0 | 0 | public | कम सोकर ज़्यादा काम? आप नुकसान कर रहे हैं | पीछे का मनोविज्ञ |
 | 1 | 1 | 0 | public | एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन |
 | 1 | 1 | 0 | public | आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts |

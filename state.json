@@ -825,10 +825,22 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1967504094621090"
+    },
+    {
+      "id": "birthday-paradox",
+      "at": "2026-12-26T15:05:00+00:00",
+      "slot_time": "2026-12-26T20:35:00+05:30",
+      "scheduled": true,
+      "category": "maths",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1176623261787969"
     }
   ],
   "counts": {
-    "hook": 69,
+    "hook": 70,
     "people": 2,
     "business": 2,
     "habits": 11,
@@ -836,7 +848,7 @@
     "money": 16,
     "psychology": 4,
     "moral": 2,
-    "maths": 4,
+    "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,

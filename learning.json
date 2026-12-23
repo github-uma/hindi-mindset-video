@@ -931,7 +931,7 @@
       }
     }
   },
-  "updated": "2026-12-23T17:37:38.245800+00:00",
+  "updated": "2026-12-23T21:22:18.289560+00:00",
   "warnings": [
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -1002,7 +1002,7 @@
     "username": "umashanker4340",
     "followers": 31,
     "media_count": 55,
-    "views_7d": 1207,
+    "views_7d": 1215,
     "daily": {
       "2026-12-16": {
         "reach": 61
@@ -1026,7 +1026,7 @@
         "reach": 4
       },
       "2026-12-23": {
-        "reach": 147
+        "reach": 148
       }
     },
     "posts": [
@@ -1051,8 +1051,8 @@
         "link": "https://www.instagram.com/reel/DhSWXbXNkOE/",
         "likes": 1,
         "comments": 0,
-        "views": 36,
-        "reach": 34,
+        "views": 37,
+        "reach": 35,
         "shares": 0,
         "saved": 0
       },
@@ -1077,8 +1077,8 @@
         "link": "https://www.instagram.com/reel/DhSWSeLtnf0/",
         "likes": 0,
         "comments": 0,
-        "views": 122,
-        "reach": 115,
+        "views": 124,
+        "reach": 117,
         "shares": 0,
         "saved": 0
       },
@@ -1424,10 +1424,10 @@
     "history": {
       "2026-12-23": {
         "followers": 31,
-        "views_7d": 1207
+        "views_7d": 1215
       }
     },
-    "updated": "2026-12-23T17:37:38.245800+00:00"
+    "updated": "2026-12-23T21:22:18.289560+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
@@ -1521,7 +1521,7 @@
         "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
         "at": "2026-12-23T09:53:16Z",
         "privacy": "public",
-        "views": 9,
+        "views": 10,
         "likes": 2,
         "comments": 0
       },
@@ -1712,6 +1712,6 @@
         "views": 14698
       }
     },
-    "updated": "2026-12-23T17:37:38.245800+00:00"
+    "updated": "2026-12-23T21:22:18.289560+00:00"
   }
 }

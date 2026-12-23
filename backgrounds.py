@@ -173,7 +173,8 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
 # seal photo instead of random stock ruins, and slowly zooms into it. Credits
 # are collected in CREDITS and added to the caption.
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
-COMMONS_UA = "HindiHistoryShorts/1.0 (GitHub Actions; non-commercial educational videos)"
+COMMONS_UA = ("HindiHistoryShorts/1.1 (non-commercial educational Hindi history videos; "
+              "one photo per scene, cached) python-requests")
 FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by")
 CREDITS = []
 

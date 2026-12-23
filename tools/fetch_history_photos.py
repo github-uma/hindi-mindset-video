@@ -52,16 +52,19 @@ def get(url):
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "list"
 if MODE == "list":  # search only (not rate-limited): titles to choose from by name
-    found = {}
+    sp = OUT / "search.json"
+    found = {k: v for k, v in (json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}).items() if v}
     for t in [t for t in json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
               if t.get("category") == "samaj"]:
         for i, scene in enumerate(t["story_scenes"]):
-            for alt in [a for a in scene.split("|") if a.startswith("wiki:")]:
+            for alt in [a for a in scene.split("|") if a.startswith("wiki:")][:1]:
+                if any(k.startswith(f"{t['id']}|{i}|") for k in found):
+                    continue
                 try:
                     found[f"{t['id']}|{i}|{alt[5:]}"] = search(alt[5:])
                 except Exception as exc:
                     print("search failed", alt, exc)
-                time.sleep(1)
+                time.sleep(6)
     (OUT / "search.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
     sys.exit(0)
 if MODE == "pick":  # download only the chosen files, slowly, into assets/history/

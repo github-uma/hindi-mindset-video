@@ -42,6 +42,11 @@ FAMOUS_PLACES = {
     # not places, but wrong for a calm history episode (a wheat field clip once had a tornado)
     "tornado", "storm", "hurricane", "cyclone", "lightning", "disaster", "explosion", "mask", "masked",
     "horror", "zombie", "halloween", "graffiti", "apocalypse",
+    # nothing religious in a neutral history episode (a "beads" search once gave a deity statue)
+    "buddha", "buddhist", "buddhism", "statue", "god", "goddess", "deity", "idol", "hindu", "hinduism",
+    "jesus", "christ", "christian", "cross", "islam", "islamic", "muslim", "sikh", "religion",
+    "religious", "prayer", "praying", "worship", "monk", "lama", "guru", "spiritual", "tibet", "tibetan",
+    "rosary", "mala",
 }
 
 

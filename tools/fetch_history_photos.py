@@ -23,7 +23,7 @@ H = {"User-Agent": b.COMMONS_UA}
 def search(q):
     params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
               "gsrsearch": f"filetype:bitmap {q}", "gsrlimit": 10, "prop": "imageinfo",
-              "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1080}
+              "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280}
     r = requests.get(b.COMMONS_API, params=params, timeout=30, headers=H)
     r.raise_for_status()
     pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
@@ -37,7 +37,7 @@ def search(q):
             out.append({"title": p["title"], "url": info.get("thumburl") or info["url"], "licence": lic,
                         "artist": b._strip_html((meta.get("Artist") or {}).get("value", ""))[:80],
                         "page": info.get("descriptionurl", "")})
-    return out[:3]
+    return out[:6]
 
 
 def get(url):
@@ -49,6 +49,41 @@ def get(url):
             return r.content
     return None
 
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else "list"
+if MODE == "list":  # search only (not rate-limited): titles to choose from by name
+    found = {}
+    for t in [t for t in json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
+              if t.get("category") == "samaj"]:
+        for i, scene in enumerate(t["story_scenes"]):
+            for alt in [a for a in scene.split("|") if a.startswith("wiki:")]:
+                try:
+                    found[f"{t['id']}|{i}|{alt[5:]}"] = search(alt[5:])
+                except Exception as exc:
+                    print("search failed", alt, exc)
+                time.sleep(1)
+    (OUT / "search.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
+    sys.exit(0)
+if MODE == "pick":  # download only the chosen files, slowly, into assets/history/
+    picks = json.loads((ROOT / "assets" / "history" / "pick.json").read_text(encoding="utf-8"))
+    credits = {}
+    cp = ROOT / "assets" / "history" / "credits.json"
+    if cp.exists():
+        credits = json.loads(cp.read_text(encoding="utf-8"))
+    for name, c in picks.items():
+        dest = ROOT / "assets" / "history" / name
+        if dest.exists():
+            continue
+        data = get(c["url"])
+        if data:
+            dest.write_bytes(data)
+            credits[name] = {k: c[k] for k in ("title", "artist", "licence", "page")}
+            print("ok", name, flush=True)
+        else:
+            print("429", name, flush=True)
+        cp.write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
+        time.sleep(20)
+    sys.exit(0)
 
 index = {}
 topics = [t for t in json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))

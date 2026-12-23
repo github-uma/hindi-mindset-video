@@ -4,6 +4,7 @@ Set PIXABAY_API_KEY (https://pixabay.com/api/docs/, free, shown after login)
 or PEXELS_API_KEY. Both sites' footage is free for commercial use. Without a
 key the video maker uses plain colour slides.
 """
+import json
 import os
 import random
 from pathlib import Path
@@ -218,6 +219,27 @@ def fetch_commons(query, used_ids, min_seconds=5):
     return None
 
 
+def photo_clip(name, min_seconds=5):
+    """Slow-zoom clip of a photo kept in assets/history/ (chosen by hand from
+    Wikimedia Commons; licence + author in assets/history/credits.json)."""
+    folder = Path(__file__).resolve().parent / "assets" / "history"
+    img = folder / name
+    if not img.exists():
+        print(f"Photo missing: {img}")
+        return None
+    CACHE.mkdir(parents=True, exist_ok=True)
+    clip = CACHE / f"photo_{img.stem}.mp4"
+    if not clip.exists():
+        _ken_burns(str(img), str(clip), max(20, min_seconds + 2))
+    try:
+        c = json.loads((folder / "credits.json").read_text(encoding="utf-8")).get(name, {})
+        CREDITS.append(f"{c.get('title', name)[5:].rsplit('.', 1)[0][:50]} ({c.get('artist', '')[:40]}, "
+                       f"{c.get('licence', '')})")
+    except Exception:
+        pass
+    return str(clip)
+
+
 def _commons_get(url):
     """Wikimedia's image server answers 429 when asked too fast: go slowly and
     wait as it asks (Retry-After), up to about a minute in all."""
@@ -251,6 +273,8 @@ def _ken_burns(img, out, seconds):
 
 def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
+    if query.startswith("img:"):  # a stored archive photo (assets/history/), credited
+        return photo_clip(query[4:].strip(), min_seconds)
     if query.startswith("wiki:"):
         try:
             return fetch_commons(query[5:].strip(), used_ids, min_seconds)

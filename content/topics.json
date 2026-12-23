@@ -4949,7 +4949,6 @@
   "category": "samaj",
   "story_queries": [
    "campfire night",
-   "campfire night",
    "sunrise landscape"
   ]
  },
@@ -4976,7 +4975,7 @@
    "earth from space|planet earth",
    "river|waterfall",
    "friends talking|community",
-   "wiki:Bhimbetka rock painting|storyteller",
+   "storyteller",
    "village|town aerial"
   ],
   "why": [
@@ -5026,7 +5025,7 @@
    "forest hunter|wild forest",
    "walking people|nomad",
    "sowing seeds|planting seeds",
-   "wiki:Mehrgarh|wheat field",
+   "img:mehrgarh-ruins.jpg|wheat field",
    "village|indian village",
    "grain storage|grain sack",
    "farmer working|farmer field"
@@ -5075,13 +5074,13 @@
    "मतलब, नियम और भरोसा ही किसी शहर को बड़ा बनाते हैं।"
   ],
   "story_scenes": [
-   "wiki:Mohenjo-daro|old bricks",
-   "wiki:Mohenjo-daro drainage|wiki:Mohenjo-daro street",
-   "wiki:Harappa brick|wiki:Harappa archaeological site",
-   "wiki:Harappan weights|wiki:Indus Valley weights",
+   "img:mohenjo-daro-entrance.jpg|old bricks",
+   "img:mohenjo-daro-ruins.jpg|old bricks",
+   "img:mohenjo-daro-ruins.jpg|bricks",
+   "img:harappan-balance-weights.jpg|balance scale",
    "wheat field|grain",
-   "wiki:Indus Valley beads|wiki:Harappan carnelian beads",
-   "wiki:Mohenjo-daro ruins|clay pots"
+   "beads|necklace beads",
+   "img:mohenjo-daro-entrance.jpg|clay pots"
   ],
   "why": [
    "अनाज की बचत और व्यापार से शहर बसाने लायक पैसा और लोग मिले।",
@@ -5095,14 +5094,14 @@
   ],
   "video_queries": [
    "old bricks",
-   "wiki:Mohenjo-daro street",
-   "wiki:Harappa archaeological site",
-   "wiki:Indus Valley weights"
+   "old bricks",
+   "bricks",
+   "balance scale"
   ],
   "question": "क्या आपने हड़प्पा के बारे में स्कूल में पढ़ा था? क्या याद है? 👇",
   "category": "samaj",
   "story_queries": [
-   "wiki:Mohenjo-daro",
+   "img:mohenjo-daro-ruins.jpg",
    "old bricks",
    "sunrise landscape"
   ]
@@ -5126,11 +5125,11 @@
    "लिखाई से ज्ञान एक पीढ़ी से दूसरी पीढ़ी तक बिना भूले पहुँचने लगा।"
   ],
   "story_scenes": [
-   "wiki:proto-cuneiform tablet|clay tablet",
-   "wiki:Kushim tablet|wiki:cuneiform administrative tablet",
+   "img:proto-cuneiform-tablets.jpg|clay tablet",
+   "grain sack|sheep flock",
    "warehouse|storage",
-   "wiki:cuneiform clay tablet|wet clay",
-   "wiki:Code of Hammurabi|old book",
+   "img:proto-cuneiform-tablets.jpg|wet clay",
+   "old book",
    "library|books shelf"
   ],
   "why": [
@@ -5145,14 +5144,14 @@
   ],
   "video_queries": [
    "clay tablet",
-   "wiki:cuneiform administrative tablet",
+   "sheep flock",
    "storage",
    "wet clay"
   ],
   "question": "आप अपना हिसाब डायरी में लिखते हैं या फोन में? 👇",
   "category": "samaj",
   "story_queries": [
-   "wiki:proto-cuneiform tablet",
+   "img:proto-cuneiform-tablets.jpg",
    "clay tablet",
    "sunrise landscape"
   ]
@@ -5178,9 +5177,9 @@
   "story_scenes": [
    "market|village market",
    "grain|vegetables market",
-   "wiki:punch-marked coin|silver coins",
-   "wiki:Lydian electrum coin|coins",
-   "wiki:Mauryan punch-marked coins|coin closeup",
+   "silver coins",
+   "img:lydian-electrum-coin.jpg|coins",
+   "img:lydian-coins-museum.jpg|coin closeup",
    "market street|trade"
   ],
   "why": [
@@ -5226,10 +5225,10 @@
    "आगे चलकर यही पहिया चक्की, कुम्हार के चाक और आज के इंजन तक पहुँचा।"
   ],
   "story_scenes": [
-   "wiki:Standard of Ur war side wagon|wiki:Standard of Ur|carrying load",
+   "img:standard-of-ur-peace.jpg|carrying load",
    "walking village|village path",
    "bullock cart|ox cart",
-   "wiki:Indus Valley toy cart|wiki:Harappan terracotta cart|clay toy",
+   "clay toy",
    "village road|truck road",
    "potter wheel|pottery"
   ],
@@ -5252,7 +5251,7 @@
   "question": "आपके हिसाब से पहिये के बाद सबसे बड़ी खोज क्या है? 👇",
   "category": "samaj",
   "story_queries": [
-   "wiki:Standard of Ur war side wagon",
+   "img:standard-of-ur-peace.jpg",
    "carrying load",
    "sunrise landscape"
   ]
@@ -5280,7 +5279,7 @@
    "dense forest|jungle",
    "plough field|farmer ox",
    "harvest|crop field",
-   "wiki:Mahajanapadas map|village market",
+   "village market",
    "river ganga|ganges"
   ],
   "why": [
@@ -5326,11 +5325,11 @@
    "जब लिखने का सामान सस्ता हुआ, तो ज्ञान भी ज़्यादा लोगों तक पहुँचा।"
   ],
   "story_scenes": [
-   "wiki:palm leaf manuscript|palm leaf",
+   "palm leaf",
    "old book|ancient book",
-   "wiki:Cai Lun|paper making",
+   "paper making",
    "letters|writing letter",
-   "wiki:Tiangong Kaiwu paper making|old map",
+   "old map",
    "students reading|library"
   ],
   "why": [
@@ -5352,7 +5351,6 @@
   "question": "आपने आखिरी बार हाथ से चिट्ठी कब लिखी थी? 👇",
   "category": "samaj",
   "story_queries": [
-   "wiki:palm leaf manuscript",
    "palm leaf",
    "sunrise landscape"
   ]
@@ -5377,10 +5375,10 @@
   ],
   "story_scenes": [
    "roman numerals|old clock",
-   "wiki:Bakhshali manuscript|numbers",
-   "wiki:Brahmagupta|old manuscript",
-   "wiki:Muhammad ibn Musa al-Khwarizmi|old map",
-   "wiki:Liber Abaci|accounting",
+   "numbers",
+   "old manuscript",
+   "old map",
+   "accounting",
    "computer code|computer"
   ],
   "why": [
@@ -5428,8 +5426,8 @@
   "story_scenes": [
    "old manuscript|calligraphy",
    "old book|library old",
-   "wiki:Gutenberg printing press replica|printing press",
-   "wiki:Gutenberg Bible|books stack",
+   "printing press",
+   "books stack",
    "old map|map india",
    "people reading|reading book"
   ],
@@ -5477,9 +5475,9 @@
   ],
   "story_scenes": [
    "old book|old library",
-   "wiki:Galileo Galilei portrait Sustermans|telescope",
-   "wiki:Galileo telescopes Museo Galileo|telescope",
-   "wiki:Principia Mathematica title page|wiki:Isaac Newton Kneller|apple tree",
+   "telescope",
+   "telescope",
+   "apple tree",
    "scientist|science lab",
    "technology|modern city"
   ],
@@ -5527,8 +5525,8 @@
   ],
   "story_scenes": [
    "handloom|weaving",
-   "wiki:Watt steam engine|steam engine",
-   "wiki:power loom weaving 1835|textile factory",
+   "steam engine",
+   "textile factory",
    "crowded street|crowd walking",
    "factory workers|workers",
    "school children|children school"
@@ -5577,8 +5575,8 @@
   ],
   "story_scenes": [
    "bullock cart|ox cart",
-   "wiki:first train India 1853|wiki:Bori Bunder|steam train",
-   "wiki:Great Indian Peninsula Railway locomotive|old train",
+   "steam train",
+   "old train",
    "freight train|cargo train",
    "railway station india|train station",
    "indian railway|train india"
@@ -5628,7 +5626,7 @@
   "story_scenes": [
    "sunset village|dusk village",
    "oil lamp|lantern",
-   "wiki:Edison incandescent lamp 1879|wiki:Thomas Edison|light bulb",
+   "light bulb",
    "city night|night shop",
    "electric fan|water pump",
    "village electricity|power lines"
@@ -5678,8 +5676,8 @@
   "story_scenes": [
    "old village|old people village",
    "hospital|doctor",
-   "wiki:Edward Jenner portrait|vaccine",
-   "wiki:smallpox eradication|vaccination",
+   "vaccine",
+   "vaccination",
    "clean water|drinking water",
    "grandparents|old man smiling"
   ],
@@ -5728,8 +5726,8 @@
   "story_scenes": [
    "dirty water|polluted water",
    "fog road|foggy morning",
-   "wiki:Snow cholera map 1854|old map",
-   "wiki:John Snow memorial pump Broadwick Street|water pump",
+   "old map",
+   "water pump",
    "water tap|tap water",
    "sewer|drainage"
   ],
@@ -5777,9 +5775,9 @@
   ],
   "story_scenes": [
    "old letter|writing letter",
-   "wiki:Morse telegraph key|telegraph",
+   "telegraph",
    "telegraph wires|electric wires",
-   "wiki:Alexander Graham Bell telephone 1876|old telephone",
+   "old telephone",
    "post office|postman",
    "smartphone message|mobile phone"
   ],
@@ -5826,9 +5824,9 @@
    "रिसर्च बताती है, पढ़ी-लिखी माँ के बच्चे ज़्यादा स्वस्थ और ज़्यादा पढ़े-लिखे होते हैं।"
   ],
   "story_scenes": [
-   "wiki:Savitribai Phule|girls school",
+   "girls school",
    "old village|village women",
-   "wiki:Savitribai Phule stamp|teacher walking",
+   "teacher walking",
    "village school|classroom",
    "girl student|students india",
    "mother child|mother teaching"
@@ -5852,7 +5850,6 @@
   "question": "आपके परिवार में पहली पढ़ी-लिखी महिला कौन थीं? 👇",
   "category": "samaj",
   "story_queries": [
-   "wiki:Savitribai Phule",
    "girls school",
    "sunrise landscape"
   ]
@@ -5877,7 +5874,7 @@
   ],
   "story_scenes": [
    "indian village|village family",
-   "wiki:Har Bilas Sarda|old documents",
+   "old documents",
    "court|law",
    "girls school|school girls",
    "young women india|college girls",
@@ -5928,9 +5925,9 @@
   "story_scenes": [
    "tricolor|republic day india",
    "women crowd|women queue",
-   "wiki:Constitution of India preamble original|old documents",
+   "old documents",
    "voting|ballot box",
-   "wiki:1951 Indian general election|voting",
+   "voting",
    "india crowd|people india"
   ],
   "why": [
@@ -5977,7 +5974,7 @@
   ],
   "story_scenes": [
    "dry field|drought",
-   "wiki:Norman Borlaug|wiki:M. S. Swaminathan|wheat seeds",
+   "wheat seeds",
    "irrigation|tractor field",
    "wheat field|wheat harvest",
    "grain harvest|combine harvester",
@@ -6028,8 +6025,8 @@
   "story_scenes": [
    "cow farmer|dairy farm",
    "milk can|milkman",
-   "wiki:Amul dairy Anand|village cooperative",
-   "wiki:Verghese Kurien|dairy",
+   "village cooperative",
+   "dairy",
    "milk truck|milk packets",
    "milk glass|pouring milk"
   ],

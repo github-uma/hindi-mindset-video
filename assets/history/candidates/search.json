@@ -1,5 +1,4 @@
 {
- "samaj-language|4|Bhimbetka rock painting": [],
  "samaj-farming|3|Mehrgarh": [
   {
    "title": "File:Mehrgarh ruins.jpg",
@@ -37,11 +36,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Mehrgarh_Site.jpg"
   }
  ],
- "samaj-harappa|0|Mohenjo-daro": [],
- "samaj-harappa|1|Mohenjo-daro drainage": [],
- "samaj-harappa|1|Mohenjo-daro street": [],
- "samaj-harappa|2|Harappa brick": [],
- "samaj-harappa|2|Harappa archaeological site": [],
  "samaj-harappa|3|Harappan weights": [
   {
    "title": "File:Harappan weights Delhi Museum.jpg",
@@ -86,11 +80,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Indus_Valley_Civilization_weight_excavated_in_Susa._Louvre_Museum_Sb_17774.jpg"
   }
  ],
- "samaj-harappa|3|Indus Valley weights": [],
- "samaj-harappa|5|Indus Valley beads": [],
- "samaj-railway|1|first train India 1853": [],
- "samaj-railway|1|Bori Bunder": [],
- "samaj-railway|2|Great Indian Peninsula Railway locomotive": [],
  "samaj-electricity|2|Edison incandescent lamp 1879": [
   {
    "title": "File:Edison incandescent lights.jpg",
@@ -128,8 +117,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Electropolis_Mulhouse_189.JPG"
   }
  ],
- "samaj-electricity|2|Thomas Edison": [],
- "samaj-vaccines|2|Edward Jenner portrait": [],
  "samaj-vaccines|3|smallpox eradication": [
   {
    "title": "File:Child with Smallpox Bangladesh.jpg",
@@ -218,7 +205,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Area_around_Golden_Square_during_Cholera_Epidemic._Wellcome_L0005796.jpg"
   }
  ],
- "samaj-clean-water|3|John Snow memorial pump Broadwick Street": [],
  "samaj-telegram|1|Morse telegraph key": [
   {
    "title": "File:Morse-telegraph-key-master-texture (Smithsonian Institution).png",
@@ -262,5 +248,322 @@
    "artist": "Kannan shanmugam,Shanmugam studio, Kollam",
    "page": "https://commons.wikimedia.org/wiki/File:Old_telegraph_instruments_morse_key_and_morse_sounder.JPG"
   }
- ]
+ ],
+ "samaj-language|4|Bhimbetka rock painting": [
+  {
+   "title": "File:Rock painting, Bhimbetka, Raisen district, MP.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_MP.jpg/1280px-Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_MP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yann (talk)",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_painting,_Bhimbetka,_Raisen_district,_MP.jpg"
+  },
+  {
+   "title": "File:Rock Shelter 8, Bhimbetka 02.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rock_Shelter_8%2C_Bhimbetka_02.jpg/1280px-Rock_Shelter_8%2C_Bhimbetka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Bernard Gagnon",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_Shelter_8,_Bhimbetka_02.jpg"
+  },
+  {
+   "title": "File:Rock Shelter 3, Bhimbetka 01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Rock_Shelter_3%2C_Bhimbetka_01.jpg/1280px-Rock_Shelter_3%2C_Bhimbetka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Bernard Gagnon",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_Shelter_3,_Bhimbetka_01.jpg"
+  },
+  {
+   "title": "File:Rock painting, Bhimbetka, Raisen district, MP, India.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_MP%2C_India.jpg/1280px-Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_MP%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yann (talk)",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_painting,_Bhimbetka,_Raisen_district,_MP,_India.jpg"
+  },
+  {
+   "title": "File:Rock painting, Bhimbetka, Raisen district, Madhya Pradesh, India.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_Madhya_Pradesh%2C_India.jpg/1280px-Rock_painting%2C_Bhimbetka%2C_Raisen_district%2C_Madhya_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yann (talk)",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_painting,_Bhimbetka,_Raisen_district,_Madhya_Pradesh,_India.jpg"
+  },
+  {
+   "title": "File:Rock Shelter 9, Bhimbetka 03.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rock_Shelter_9%2C_Bhimbetka_03.jpg/1280px-Rock_Shelter_9%2C_Bhimbetka_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Bernard Gagnon",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_Shelter_9,_Bhimbetka_03.jpg"
+  }
+ ],
+ "samaj-harappa|0|Mohenjo-daro": [],
+ "samaj-harappa|1|Mohenjo-daro drainage": [],
+ "samaj-harappa|2|Harappa brick": [],
+ "samaj-harappa|5|Indus Valley beads": [],
+ "samaj-harappa|6|Mohenjo-daro ruins": [],
+ "samaj-writing|0|proto-cuneiform tablet": [
+  {
+   "title": "File:Proto cuneiform tablet OIM A02516.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Proto_cuneiform_tablet_OIM_A02516.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Original: Daderot\nDerivative work : Zunkir",
+   "page": "https://commons.wikimedia.org/wiki/File:Proto_cuneiform_tablet_OIM_A02516.jpg"
+  },
+  {
+   "title": "File:Proto cuneiform tablet OIM A12259.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Proto_cuneiform_tablet_OIM_A12259.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Original: Daderot\nDerivative work : Zunkir",
+   "page": "https://commons.wikimedia.org/wiki/File:Proto_cuneiform_tablet_OIM_A12259.jpg"
+  },
+  {
+   "title": "File:Numerical and proto cuneiforms tablets - Oriental Institute.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Numerical_and_proto_cuneiforms_tablets_-_Oriental_Institute.jpg/1280px-Numerical_and_proto_cuneiforms_tablets_-_Oriental_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC0",
+   "artist": "Original: Daderot\nDerivative work : Zunkir",
+   "page": "https://commons.wikimedia.org/wiki/File:Numerical_and_proto_cuneiforms_tablets_-_Oriental_Institute.jpg"
+  },
+  {
+   "title": "File:Archaic cuneiform tablet E.A. Hoffman.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Archaic_cuneiform_tablet_E.A._Hoffman.jpg/1280px-Archaic_cuneiform_tablet_E.A._Hoffman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "Public domain",
+   "artist": "Barton, George A. (12 November 1859 – 28 June 1942)",
+   "page": "https://commons.wikimedia.org/wiki/File:Archaic_cuneiform_tablet_E.A._Hoffman.jpg"
+  },
+  {
+   "title": "File:Cuneiform tablet- administrative account of barley distribution with cylinder seal impression of a male figure, hunting dogs, and boars MET DP297597.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure%2C_hunting_dogs%2C_and_boars_MET_DP297597.jpg/1280px-Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure%2C_hunting_dogs%2C_and_boars_MET_DP297597.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC0",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DP297597.jpg"
+  },
+  {
+   "title": "File:Cuneiform tablet- administrative account of barley distribution with cylinder seal impression of a male figure, hunting dogs, and boars MET DP297596.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure%2C_hunting_dogs%2C_and_boars_MET_DP297596.jpg/1280px-Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure%2C_hunting_dogs%2C_and_boars_MET_DP297596.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC0",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DP297596.jpg"
+  }
+ ],
+ "samaj-writing|1|Kushim tablet": [
+  {
+   "title": "File:Kushim Illustration.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Kushim_Illustration.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "Public domain",
+   "artist": "Born25121642",
+   "page": "https://commons.wikimedia.org/wiki/File:Kushim_Illustration.png"
+  },
+  {
+   "title": "File:Clay Tablet - Louvre - AO29562.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Clay_Tablet_-_Louvre_-_AO29562.jpg/1280px-Clay_Tablet_-_Louvre_-_AO29562.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "Public domain",
+   "artist": "Poulpy",
+   "page": "https://commons.wikimedia.org/wiki/File:Clay_Tablet_-_Louvre_-_AO29562.jpg"
+  },
+  {
+   "title": "File:Clay Tablet - Louvre - AO29562 (cropped).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Clay_Tablet_-_Louvre_-_AO29562_%28cropped%29.jpg/1280px-Clay_Tablet_-_Louvre_-_AO29562_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Clay_Tablet_-_Louvre_-_AO29562_(cropped).jpg"
+  }
+ ],
+ "samaj-writing|3|cuneiform clay tablet": [],
+ "samaj-writing|4|Code of Hammurabi": [],
+ "samaj-coins|2|punch-marked coin": [],
+ "samaj-coins|3|Lydian electrum coin": [
+  {
+   "title": "File:Lydian electrum Lion coins - Flickr - brewbooks.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Lydian_electrum_Lion_coins_-_Flickr_-_brewbooks.jpg/1280px-Lydian_electrum_Lion_coins_-_Flickr_-_brewbooks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 2.0",
+   "artist": "brewbooks from near Seattle, USA",
+   "page": "https://commons.wikimedia.org/wiki/File:Lydian_electrum_Lion_coins_-_Flickr_-_brewbooks.jpg"
+  },
+  {
+   "title": "File:Electrum trite, Alyattes, Lydia, 620-563 BC.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Electrum_trite%2C_Alyattes%2C_Lydia%2C_620-563_BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Unknown / Photography by CNG coins",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg"
+  },
+  {
+   "title": "File:Electrum trite, Alyattes II, Lydia, 610-560 BC.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Electrum_trite%2C_Alyattes_II%2C_Lydia%2C_610-560_BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Unknown / Photography by CNG coins",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes_II,_Lydia,_610-560_BC.jpg"
+  },
+  {
+   "title": "File:Izmir Archaeology museum Greek coins 5810.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Izmir_Archaeology_museum_Greek_coins_5810.jpg/1280px-Izmir_Archaeology_museum_Greek_coins_5810.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Dosseman",
+   "page": "https://commons.wikimedia.org/wiki/File:Izmir_Archaeology_museum_Greek_coins_5810.jpg"
+  }
+ ],
+ "samaj-coins|4|Mauryan punch-marked coins": [],
+ "samaj-wheel|0|Standard of Ur war side wagon": [],
+ "samaj-wheel|3|Indus Valley toy cart": [],
+ "samaj-iron|4|Mahajanapadas map": [],
+ "samaj-paper|0|palm leaf manuscript": [],
+ "samaj-paper|2|Cai Lun": [],
+ "samaj-paper|4|Tiangong Kaiwu paper making": [],
+ "samaj-zero|1|Bakhshali manuscript": [
+  {
+   "title": "File:Bakhshali numerals 1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Bakhshali_numerals_1.jpg/1280px-Bakhshali_numerals_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "Public domain",
+   "artist": "Augustus Hoernle (1841-1918)",
+   "page": "https://commons.wikimedia.org/wiki/File:Bakhshali_numerals_1.jpg"
+  },
+  {
+   "title": "File:Bakhshali manuscript.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Bakhshali_manuscript.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "Public domain",
+   "artist": "National Geographic",
+   "page": "https://commons.wikimedia.org/wiki/File:Bakhshali_manuscript.jpg"
+  },
+  {
+   "title": "File:Bakhshali numerals 2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bakhshali_numerals_2.jpg/1280px-Bakhshali_numerals_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "Public domain",
+   "artist": "Augustus Hoernle (1841-1918)",
+   "page": "https://commons.wikimedia.org/wiki/File:Bakhshali_numerals_2.jpg"
+  },
+  {
+   "title": "File:Bakhshali numerals 1.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bakhshali_numerals_1.png/1280px-Bakhshali_numerals_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "Public domain",
+   "artist": "Augustus Hoernle (1841-1918)",
+   "page": "https://commons.wikimedia.org/wiki/File:Bakhshali_numerals_1.png"
+  }
+ ],
+ "samaj-zero|2|Brahmagupta": [
+  {
+   "title": "File:Bas-relief of Brahmagupta.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Bas-relief_of_Brahmagupta.jpg/1280px-Bas-relief_of_Brahmagupta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC0",
+   "artist": "Pur 0 0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bas-relief_of_Brahmagupta.jpg"
+  },
+  {
+   "title": "File:Pṛthūdhaka’s 10th century commentary on Brahmagupta’s Brāhmasphuṭasiddhānta.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/P%E1%B9%9Bth%C5%ABdhaka%E2%80%99s_10th_century_commentary_on_Brahmagupta%E2%80%99s_Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "Public domain",
+   "artist": "Pṛthūdhaka and Brahmagaputa",
+   "page": "https://commons.wikimedia.org/wiki/File:P%E1%B9%9Bth%C5%ABdhaka%E2%80%99s_10th_century_commentary_on_Brahmagupta%E2%80%99s_Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta.jpg"
+  },
+  {
+   "title": "File:BrahmaguptaTriangle.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/BrahmaguptaTriangle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC0",
+   "artist": "Krishnachandranvn",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahmaguptaTriangle.png"
+  }
+ ],
+ "samaj-zero|3|Muhammad ibn Musa al-Khwarizmi": [],
+ "samaj-zero|4|Liber Abaci": [],
+ "samaj-printing|2|Gutenberg printing press replica": [
+  {
+   "title": "File:Gutenberg press.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Gutenberg_press.png/1280px-Gutenberg_press.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC0",
+   "artist": "International Printing Museum",
+   "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_press.png"
+  },
+  {
+   "title": "File:PrintMus 038.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/PrintMus_038.jpg/1280px-PrintMus_038.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY 2.0",
+   "artist": "[International Printing Museum]",
+   "page": "https://commons.wikimedia.org/wiki/File:PrintMus_038.jpg"
+  },
+  {
+   "title": "File:Printing machine of Johanes Gutenbrg1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Printing_machine_of_Johanes_Gutenbrg1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "Public domain",
+   "artist": "Gruszecki",
+   "page": "https://commons.wikimedia.org/wiki/File:Printing_machine_of_Johanes_Gutenbrg1.jpg"
+  },
+  {
+   "title": "File:Featherbed Alley Printshop Bermuda.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Featherbed_Alley_Printshop_Bermuda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY 2.5",
+   "artist": "Aodhdubh at English Wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:Featherbed_Alley_Printshop_Bermuda.jpg"
+  },
+  {
+   "title": "File:Musée de l'imprimerie de Nantes - 075 - Presse à bras en bois, commandé par Gutenberg.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mus%C3%A9e_de_l%27imprimerie_de_Nantes_-_075_-_Presse_%C3%A0_bras_en_bois%2C_command%C3%A9_par_Gutenberg.jpg/1280px-Mus%C3%A9e_de_l%27imprimerie_de_Nantes_-_075_-_Presse_%C3%A0_bras_en_bois%2C_command%C3%A9_par_Gutenberg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Koreller",
+   "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_l%27imprimerie_de_Nantes_-_075_-_Presse_%C3%A0_bras_en_bois,_command%C3%A9_par_Gutenberg.jpg"
+  },
+  {
+   "title": "File:Jerusalem-Armenian-Museum-437.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Jerusalem-Armenian-Museum-437.jpg/1280px-Jerusalem-Armenian-Museum-437.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY 4.0",
+   "artist": "Bukvoed",
+   "page": "https://commons.wikimedia.org/wiki/File:Jerusalem-Armenian-Museum-437.jpg"
+  }
+ ],
+ "samaj-printing|3|Gutenberg Bible": [
+  {
+   "title": "File:Gutenberg Bible, New York Public Library, USA. Pic 01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Gutenberg_Bible%2C_New_York_Public_Library%2C_USA._Pic_01.jpg/1280px-Gutenberg_Bible%2C_New_York_Public_Library%2C_USA._Pic_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY 2.0",
+   "artist": "Joshua Keller",
+   "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_New_York_Public_Library,_USA._Pic_01.jpg"
+  },
+  {
+   "title": "File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/1280px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 2.0",
+   "artist": "NYC Wanderer (Kevin Eng)",
+   "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"
+  },
+  {
+   "title": "File:Gutenberg Bible in Pelplin, Poland 01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Gutenberg_Bible_in_Pelplin%2C_Poland_01.jpg/1280px-Gutenberg_Bible_in_Pelplin%2C_Poland_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY 4.0",
+   "artist": "Krugerr",
+   "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_in_Pelplin,_Poland_01.jpg"
+  },
+  {
+   "title": "File:Gutenberg Bible in Pelplin, Poland 02.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gutenberg_Bible_in_Pelplin%2C_Poland_02.jpg/1280px-Gutenberg_Bible_in_Pelplin%2C_Poland_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY 4.0",
+   "artist": "Krugerr",
+   "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_in_Pelplin,_Poland_02.jpg"
+  },
+  {
+   "title": "File:Morgan Library Gutenberg Bible.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Morgan_Library_Gutenberg_Bible.jpg/1280px-Morgan_Library_Gutenberg_Bible.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 2.0",
+   "artist": "Rob Shenk",
+   "page": "https://commons.wikimedia.org/wiki/File:Morgan_Library_Gutenberg_Bible.jpg"
+  },
+  {
+   "title": "File:Bodleian Library Gutenberg Bible Vol2 563.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bodleian_Library_Gutenberg_Bible_Vol2_563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "licence": "CC BY 4.0",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Bodleian_Library_Gutenberg_Bible_Vol2_563.jpg"
+  }
+ ],
+ "samaj-science|1|Galileo Galilei portrait Sustermans": [],
+ "samaj-science|2|Galileo telescopes Museo Galileo": [],
+ "samaj-science|3|Principia Mathematica title page": [],
+ "samaj-steam|1|Watt steam engine": [],
+ "samaj-steam|2|power loom weaving 1835": [],
+ "samaj-railway|1|first train India 1853": [],
+ "samaj-railway|2|Great Indian Peninsula Railway locomotive": [],
+ "samaj-vaccines|2|Edward Jenner portrait": [],
+ "samaj-clean-water|3|John Snow memorial pump Broadwick Street": [],
+ "samaj-telegram|3|Alexander Graham Bell telephone 1876": [],
+ "samaj-girls-school|0|Savitribai Phule": [],
+ "samaj-girls-school|2|Savitribai Phule stamp": [],
+ "samaj-child-marriage|1|Har Bilas Sarda": [],
+ "samaj-vote|2|Constitution of India preamble original": [],
+ "samaj-vote|4|1951 Indian general election": [],
+ "samaj-green-revolution|1|Norman Borlaug": [],
+ "samaj-white-revolution|2|Amul dairy Anand": [],
+ "samaj-white-revolution|3|Verghese Kurien": []
 }

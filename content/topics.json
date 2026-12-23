@@ -5072,13 +5072,13 @@
    "मतलब, नियम और भरोसा ही किसी शहर को बड़ा बनाते हैं।"
   ],
   "story_scenes": [
-   "ancient ruins|old ruins",
+   "old bricks|brick ruins",
    "brick wall|old bricks",
    "bricks|brick",
    "balance scale|weighing scale",
    "wheat field|grain",
    "beads|necklace beads",
-   "old city|ancient city"
+   "clay pots|pottery"
   ],
   "why": [
    "अनाज की बचत और व्यापार से शहर बसाने लायक पैसा और लोग मिले।",
@@ -5091,15 +5091,15 @@
    "#IndianHistory"
   ],
   "video_queries": [
-   "ancient ruins",
+   "old bricks",
    "brick wall",
    "bricks",
-   "scale weight"
+   "balance scale"
   ],
   "question": "क्या आपने हड़प्पा के बारे में स्कूल में पढ़ा था? क्या याद है? 👇",
   "category": "samaj",
   "story_queries": [
-   "ancient ruins",
+   "old bricks",
    "time lapse clouds"
   ]
  },
@@ -5122,7 +5122,7 @@
    "लिखाई से ज्ञान एक पीढ़ी से दूसरी पीढ़ी तक बिना भूले पहुँचने लगा।"
   ],
   "story_scenes": [
-   "ancient ruins|desert ruins",
+   "clay tablet|wet clay",
    "grain sack|sheep flock",
    "warehouse|storage",
    "clay|pottery clay",
@@ -5140,7 +5140,7 @@
    "#Knowledge"
   ],
   "video_queries": [
-   "ancient ruins",
+   "clay tablet",
    "grain sack",
    "warehouse",
    "clay"
@@ -5148,7 +5148,7 @@
   "question": "आप अपना हिसाब डायरी में लिखते हैं या फोन में? 👇",
   "category": "samaj",
   "story_queries": [
-   "ancient ruins",
+   "clay tablet",
    "time lapse clouds"
   ]
  },
@@ -5273,7 +5273,7 @@
    "dense forest|jungle",
    "plough field|farmer ox",
    "harvest|crop field",
-   "old town|historic town",
+   "village market|town market",
    "river ganga|ganges"
   ],
   "why": [
@@ -5322,7 +5322,7 @@
    "old book|ancient book",
    "paper making|paper",
    "letters|writing letter",
-   "old city|historic city",
+   "old map|map",
    "students reading|library"
   ],
   "why": [
@@ -5370,7 +5370,7 @@
    "roman numerals|old clock",
    "numbers|mathematics",
    "old manuscript|ancient book",
-   "desert|old city",
+   "old map|world map",
    "accounting|ledger",
    "computer code|computer"
   ],
@@ -5388,7 +5388,7 @@
    "roman numerals",
    "numbers",
    "old manuscript",
-   "desert"
+   "old map"
   ],
   "question": "क्या आपको पता था कि आज के अंक भारत से निकले हैं? 👇",
   "category": "samaj",
@@ -5420,7 +5420,7 @@
    "old book|library old",
    "printing press|printing",
    "books stack|many books",
-   "old church|goa",
+   "old map|map india",
    "people reading|reading book"
   ],
   "why": [
@@ -5517,7 +5517,7 @@
    "handloom|weaving",
    "steam engine|steam train",
    "factory machine|textile factory",
-   "crowded city|old city street",
+   "crowded street|crowd walking",
    "factory workers|workers",
    "school children|children school"
   ],
@@ -5535,7 +5535,7 @@
    "handloom",
    "steam engine",
    "factory machine",
-   "crowded city"
+   "crowded street"
   ],
   "question": "आपके परिवार में गाँव से शहर सबसे पहले कौन आया था? 👇",
   "category": "samaj",
@@ -5710,8 +5710,8 @@
    "इसके बाद शहरों में साफ पानी और सीवर बने, और महामारियाँ घटीं।"
   ],
   "story_scenes": [
-   "old london|old city street",
-   "foggy street|fog city",
+   "dirty water|polluted water",
+   "fog road|foggy morning",
    "old map|map",
    "water pump|hand pump",
    "water tap|tap water",
@@ -5728,15 +5728,15 @@
    "#CleanWater"
   ],
   "video_queries": [
-   "old london",
-   "foggy street",
+   "dirty water",
+   "fog road",
    "old map",
    "water pump"
   ],
   "question": "आपके इलाके में पीने का पानी कहाँ से आता है? 👇",
   "category": "samaj",
   "story_queries": [
-   "old london",
+   "dirty water",
    "time lapse clouds"
   ]
  },
@@ -5761,7 +5761,7 @@
   "story_scenes": [
    "old letter|writing letter",
    "telegraph|morse code",
-   "old kolkata|old building",
+   "telegraph pole|electric poles",
    "old telephone|vintage phone",
    "post office|postman",
    "smartphone message|mobile phone"
@@ -5779,7 +5779,7 @@
   "video_queries": [
    "old letter",
    "telegraph",
-   "old kolkata",
+   "telegraph pole",
    "old telephone"
   ],
   "question": "क्या आपके घर कभी तार आया था? किस बारे में? 👇",
@@ -5906,9 +5906,9 @@
    "2024 तक यह संख्या करीब 97 करोड़ हो गई, दुनिया में सबसे ज़्यादा।"
   ],
   "story_scenes": [
-   "old parliament|historic building",
+   "indian flag|tricolor",
    "women crowd|women queue",
-   "indian flag|republic day",
+   "old documents|signing document",
    "voting|ballot box",
    "queue people|crowd india",
    "india crowd|people india"
@@ -5924,15 +5924,15 @@
    "#Constitution"
   ],
   "video_queries": [
-   "old parliament",
-   "women crowd",
    "indian flag",
+   "women crowd",
+   "old documents",
    "voting"
   ],
   "question": "आपने पहली बार वोट कब डाला था? 👇",
   "category": "samaj",
   "story_queries": [
-   "old parliament",
+   "indian flag",
    "time lapse clouds"
   ]
  },
@@ -6201,7 +6201,7 @@
   ],
   "story_scenes": [
    "telephone booth|old phone",
-   "old kolkata|kolkata",
+   "mobile tower|telecom tower",
    "old mobile phone|vintage mobile",
    "smartphone shop|mobile shop",
    "people phones|crowd smartphone",
@@ -6219,7 +6219,7 @@
   ],
   "video_queries": [
    "telephone booth",
-   "old kolkata",
+   "mobile tower",
    "old mobile phone",
    "smartphone shop"
   ],

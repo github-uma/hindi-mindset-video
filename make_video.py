@@ -609,8 +609,9 @@ def make_story_video(topic, out_dir, engine, voice):
     lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
     if growth.category(topic) != "samaj":
         return _make_story_video(topic, out_dir, engine, voice)
-    saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR")}
+    saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR", "PLACES_CHECK")}
     os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
+    os.environ["PLACES_CHECK"] = "on"  # no Colosseum in a Harappa story
     try:
         return _make_story_video(topic, out_dir, engine, voice)
     finally:

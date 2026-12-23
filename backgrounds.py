@@ -27,6 +27,28 @@ BLOCKED_WORDS = {
 }
 
 
+# Famous places a viewer would recognise as "not India / not that era". History
+# episodes ("बदलता समाज", PLACES_CHECK=on) skip any clip tagged with one, so a
+# Harappa story never shows the Colosseum. Places of worship are skipped too.
+FAMOUS_PLACES = {
+    "rome", "roman", "colosseum", "coliseum", "italy", "venice", "florence", "pisa", "prague", "paris",
+    "eiffel", "london", "big", "ben", "england", "athens", "acropolis", "greece", "greek", "egypt",
+    "pyramid", "pyramids", "sphinx", "petra", "jordan", "angkor", "cambodia", "machu", "picchu", "peru",
+    "mexico", "maya", "mayan", "aztec", "york", "liberty", "dubai", "china", "beijing", "japan", "tokyo",
+    "kyoto", "spain", "barcelona", "germany", "berlin", "france", "turkey", "istanbul", "russia", "moscow",
+    "usa", "america", "american", "europe", "european", "castle", "church", "cathedral", "mosque",
+    "temple", "monastery", "chapel", "basilica", "pagoda", "shrine", "stonehenge", "vatican", "taj", "mahal",
+}
+
+
+def place_ok(text):
+    """False when a history clip is tagged with a recognisable foreign/famous place."""
+    if os.environ.get("PLACES_CHECK", "off") != "on":
+        return True
+    words = {w for w in "".join(c.lower() if c.isalnum() else " " for c in text).split()}
+    return not (words & FAMOUS_PLACES)
+
+
 def is_safe(text):
     words = {w for w in "".join(c.lower() if c.isalnum() else " " for c in text).split()}
     return not (words & BLOCKED_WORDS)
@@ -122,7 +144,8 @@ def fetch_pixabay(query, used_ids, min_seconds=5, creator=None):
             raw = mine
     hits = [h for h in raw
             if h["id"] not in used_ids and h.get("duration", 0) >= min_seconds
-            and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))]
+            and is_safe(h.get("tags", "") + " " + h.get("pageURL", ""))
+            and place_ok(h.get("tags", "") + " " + h.get("pageURL", ""))]
     random.shuffle(hits)
     # Most relevant first: clips whose tags contain the most search words.
     hits.sort(key=lambda h: relevance(query, h), reverse=True)

@@ -132,7 +132,7 @@ def pick_strategy(topics, posted):
     pool = [t for t in topics if is_strategy_story(t)]
     last = {p.get("id"): i for i, p in enumerate(posted)}
     fresh = [t for t in pool if t["id"] not in last]
-    return fresh[0] if fresh else min(pool, key=lambda t: last[t["id"]])
+    return _best_trend_match(fresh) if fresh else min(pool, key=lambda t: last[t["id"]])
 
 
 # Daily society-change history ("बदलता समाज", user ask Dec 19): how society
@@ -178,7 +178,8 @@ def pick_finance(topics, posted):
     # The newer finance stories first, then the older money topics.
     older = set(CATEGORIES["money"].split())
     fresh = sorted((t for t in pool if t["id"] not in last), key=lambda t: t["id"] in older)
-    return fresh[0] if fresh else min(pool, key=lambda t: last[t["id"]])
+    new = [t for t in fresh if t["id"] not in older]
+    return _best_trend_match(new or fresh) if fresh else min(pool, key=lambda t: last[t["id"]])
 
 
 MIN_LEARN = 6  # scored posts needed before learning takes over
@@ -198,23 +199,59 @@ def learned_stats(dim):
 
 
 def pick_topic(candidates, now=None):
-    """Learned best category (bandit) 75% of the time once there is data;
-    otherwise today's weekday theme; else the first unposted topic."""
+    """Half the time the group that trends best on YouTube Shorts (yt_trends.py);
+    else the learned best category (bandit) 75% of the time once there is data;
+    otherwise today's weekday theme; else the first unposted topic. Inside a
+    group, the topic closest to the trending titles goes first."""
     import random
+    trend = _trend_pick(candidates)
+    if trend:
+        return trend
     stats = learned_stats("category")
     if stats and random.random() < 0.75:
         from analyze import ucb_pick
         cats = sorted({category(t) for t in candidates})
         best = ucb_pick(cats, stats)
-        for t in candidates:
-            if category(t) == best:
-                return t
+        pool = [t for t in candidates if category(t) == best]
+        if pool:
+            return _best_trend_match(pool)
     want = theme_for(now)
     if want:
         for t in candidates:
             if category(t) == want:
-                return t
+                return _best_trend_match([t for t in candidates if category(t) == want])
     return candidates[0]
+
+
+def _best_trend_match(pool):
+    """Of topics in one group, the one sharing most words with that group's
+    trending YouTube Shorts (yt_trends.py); the first one on a tie."""
+    try:
+        import yt_trends
+        kw = yt_trends.for_topic(pool[0]).get("keywords", [])
+        return max(pool, key=lambda t: (yt_trends.overlap(t, kw), -pool.index(t)))
+    except Exception:
+        return pool[0]
+
+
+def _trend_pick(candidates):
+    """Half the time (TREND_SHARE) when there's no learned winner: the
+    group that is hottest on YouTube Shorts right now, out of the top 3
+    that we have a topic for, so viewers get more of what they watch."""
+    import random
+    try:
+        import yt_trends
+        rank = yt_trends.ranking()
+    except Exception:
+        return None
+    if not rank or random.random() >= float(os.environ.get("TREND_SHARE") or 0.5):
+        return None
+    cats = {category(t) for t in candidates}
+    hot = [c for c in rank if c in cats][:3]
+    if not hot:
+        return None
+    pick = random.choices(hot, weights=[3, 2, 1][:len(hot)])[0]
+    return _best_trend_match([t for t in candidates if category(t) == pick])
 
 
 def is_story_slot(now=None):

@@ -39,8 +39,8 @@ REEL_LIMIT = 89.0
 GOLD = (255, 214, 120)
 CREAM = (255, 246, 225)
 
-FB_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
-YT_CTA = "अच्छा लगा तो लाइक कीजिए, और रोज़ सुबह भक्ति वाणी के लिए चैनल को सब्सक्राइब कीजिए।"
+FB_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, घंटी वाला नोटिफ़िकेशन ऑन कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
+YT_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी के लिए चैनल को सब्सक्राइब कीजिए, और घंटी दबाकर नोटिफ़िकेशन ऑन कीजिए।"
 BLESSING = "प्रभु सबका भला करें।"
 TAGS = ["#भक्ति", "#भजन", "#दोहे", "#भक्तिवाणी", "#आध्यात्मिक"]
 POET_TAG = {"संत कबीर दास": "#कबीर", "गोस्वामी तुलसीदास": "#तुलसीदास", "मीराबाई": "#मीराबाई",
@@ -301,8 +301,8 @@ def plan(b, cut, refrain=True):
     for i, m in enumerate(b["meaning"]):
         s.append(("अर्थ", m, m, False, 0.6, i == 0))
     cta = YT_CTA if cut == "yt" else FB_CTA
-    end_screen = ("अच्छा लगा तो लाइक, कमेंट\nऔर सब्सक्राइब कीजिए" if cut == "yt"
-                  else "लाइक, कमेंट\nऔर फ़ॉलो कीजिए")
+    end_screen = ("लाइक, कमेंट, सब्सक्राइब\nऔर नोटिफ़िकेशन ऑन कीजिए" if cut == "yt"
+                  else "लाइक, कमेंट, फ़ॉलो\nऔर नोटिफ़िकेशन ऑन कीजिए")
     s.append(("आपकी बारी", f"{b['question']}\n\n{end_screen}", f"{b['question']} कमेंट में ज़रूर लिखिए। {cta} {BLESSING}",
               False, 1.0, False))
     return s
@@ -441,6 +441,7 @@ def schedule(slot_time):
             meta["snippet"].update(title=yt_title(b), description=yt_description(b)[:4900],
                                    tags=[t.lstrip("#") for t in TAGS] + ["bhakti", "bhajan", "Shorts"],
                                    categoryId="10")
+            youtube.trendify(meta, {"id": rec["id"], "group": "bhakti"})
             meta["status"]["privacyStatus"] = "private"
             meta["status"]["publishAt"] = slot_time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
             rec["yt_id"], _ = youtube.upload(youtube.access_token(), yt, meta)

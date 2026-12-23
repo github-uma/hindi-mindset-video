@@ -18,7 +18,7 @@ from pathlib import Path
 import make_video as mv
 
 LIMIT = 58.5  # YouTube Shorts: the user wants 60 s or less
-SUBSCRIBE = "अच्छा लगा तो लाइक कीजिए, कमेंट में अपनी राय लिखिए, और रोज़ ऐसी सीख के लिए चैनल को सब्सक्राइब कीजिए"
+SUBSCRIBE = "अच्छा लगा तो लाइक कीजिए, कमेंट में अपनी राय लिखिए, रोज़ ऐसी सीख के लिए चैनल को सब्सक्राइब कीजिए, और घंटी दबाकर नोटिफ़िकेशन ऑन कीजिए"
 SUB_SPOKEN = SUBSCRIBE + "।"
 PSY_TITLE = "पीछे का मनोविज्ञान"
 PSY_SPOKEN = "अब समझिए, इसके पीछे का मनोविज्ञान।"
@@ -125,11 +125,13 @@ def make_short(topic, out_dir, engine=None, voice=None):
     os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
     try:
         mp4 = None
+        import yt_trends  # aim for the length of this group's trending Shorts
+        aim = yt_trends.target_seconds(topic, LIMIT)
         for drop in range(4):
             mp4 = mv.make_story_video(dict(topic, _slides=slides(topic, drop)), out_dir, engine, voice)
             dur = mv.duration(str(mp4))
-            print(f"YouTube Short ({drop} lines dropped): {dur:.1f}s")
-            if dur <= LIMIT:
+            print(f"YouTube Short ({drop} lines dropped): {dur:.1f}s (aim {aim:.0f}s)")
+            if dur <= aim:
                 break
         if mv.duration(str(mp4)) > LIMIT:
             _trim(mp4)

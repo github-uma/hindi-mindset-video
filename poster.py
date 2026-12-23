@@ -35,6 +35,18 @@ CARD_TYPES = ["truth", "rule", "explainer"]
 QUESTION = {"rule": "आप इसे आज कैसे अपनाएँगे? कमेंट में लिखिए 👇",
             "explainer": "क्या आपने भी ऐसा महसूस किया है? कमेंट में बताइए 👇"}
 
+# Open questions only: Facebook treats "comment yes or no" as engagement bait.
+OLD_YES_NO = "क्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇"
+OPEN_QUESTIONS = [
+    "इस बात से आपको अपना कौन सा अनुभव याद आया? कमेंट में बताइए 👇",
+    "आप इस बात को अपनी ज़िंदगी में कैसे देखते हैं? कमेंट में लिखिए 👇",
+    "इस सीख पर आपकी क्या राय है? कमेंट में बताइए 👇",
+]
+
+
+def open_question(text):
+    return OPEN_QUESTIONS[len(text) % len(OPEN_QUESTIONS)]
+
 
 def _latin_font(size):
     from PIL import ImageFont
@@ -216,7 +228,7 @@ def caption(q):
                 f"{follow_links()}\n\n"
                 "#मनोविज्ञान #सुविचार #बिज़नेस #हिंदी #Psychology")
     head = f"{q['label']} 👇\n\n" if q.get("label") else ""
-    return (f"{head}{q['text']}{by}\n\nक्या आप इस बात से सहमत हैं? कमेंट में 'हाँ' या 'ना' लिखिए 👇\n"
+    return (f"{head}{q['text']}{by}\n\n{open_question(q['text'])}\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"{follow_links()}\n\n"
             "#सुविचार #मोटिवेशन #जीवन #हिंदी #Motivation")

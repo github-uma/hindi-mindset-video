@@ -52,6 +52,14 @@ def main(today=None):
         per_week = left / max(days / 7, 1)
         out += [f"**फ़ॉलोअर्स: {n} / {GOAL}** · लक्ष्य तक {left} बाकी, {days} दिन में "
                 f"(लगभग {per_week:.0f} हर हफ़्ते)", ""]
+    ig, yt = learn.get("instagram") or {}, learn.get("youtube") or {}
+    other = []
+    if ig.get("followers") is not None:
+        other.append(f"Instagram: {ig['followers']} फ़ॉलोअर्स")
+    if yt.get("subscribers") is not None:
+        other.append(f"YouTube: {yt['subscribers']} सब्सक्राइबर, {yt.get('views', 0)} व्यूज़")
+    if other:
+        out += ["दूसरे अकाउंट: " + " · ".join(other), ""]
     q = quotes[today.toordinal() % len(quotes)]
     out += [f"> 💪 {q['text']}", ""]
     st = learn.get("stats", {})

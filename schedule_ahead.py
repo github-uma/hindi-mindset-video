@@ -24,6 +24,14 @@ from growth import IST
 
 MIN_LEAD = timedelta(minutes=20)  # Facebook needs at least ~10 min lead time
 
+# Extra cards on fixed days only, to reach a Facebook weekly "new public posts"
+# target. Past dates do nothing, so this needs no switching off.
+EXTRA_POSTERS = {
+    "2026-12-24": ["12:05", "17:05"],
+    "2026-12-25": ["12:05", "17:05"],
+    "2026-12-26": ["12:05", "17:05"],
+}
+
 
 def slots(kind, now, ahead_h):
     env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
@@ -36,7 +44,8 @@ def slots(kind, now, ahead_h):
     day = start.astimezone(IST).date()
     out = []
     while True:
-        for t in times:
+        extra = EXTRA_POSTERS.get(day.isoformat(), []) if kind == "poster" else []
+        for t in times + extra:
             h, m = map(int, t.split(":"))
             dt = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
             if start <= dt <= end:
@@ -179,6 +188,13 @@ def fill_shorts(now):
             print(f"  YouTube Short for {p['id']} skipped: {exc}", flush=True)
 
 
+def _allowed(t):
+    """Is this moment one of the current slots (or an extra card on its day)?"""
+    t = t.astimezone(IST)
+    hm = t.strftime("%H:%M")
+    return hm in _allowed_times() or hm in EXTRA_POSTERS.get(t.date().isoformat(), [])
+
+
 def _allowed_times():
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
@@ -195,14 +211,13 @@ def prune_queue(now):
     from post_facebook import api_version
     from run_daily import load_state, STATE
     tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
-    ok = _allowed_times()
     soon = now + timedelta(minutes=30)
     state = load_state()
     keep, n = [], 0
     for p in state["posted"]:
         st = p.get("slot_time")
         if st and p.get("scheduled") and datetime.fromisoformat(st) > soon \
-                and datetime.fromisoformat(st).astimezone(IST).strftime("%H:%M") not in ok:
+                and not _allowed(datetime.fromisoformat(st)):
             if p.get("reel_id"):
                 requests.delete(f"https://graph.facebook.com/{v}/{p['reel_id']}",
                                 params={"access_token": tok}, timeout=60)
@@ -219,13 +234,30 @@ def prune_queue(now):
                          timeout=60).json()
         for item in r.get("data", []):
             t = datetime.fromtimestamp(int(item.get("scheduled_publish_time") or 0), timezone.utc)
-            if t > soon and t.astimezone(IST).strftime("%H:%M") not in ok:
+            if t > soon and not _allowed(t):
                 requests.delete(f"https://graph.facebook.com/{v}/{item['id']}",
                                 params={"access_token": tok}, timeout=60)
                 n += 1
     except Exception as exc:
         print(f"Queue check skipped: {exc}")
     print(f"Pruned {n} scheduled posts outside the current slots")
+
+
+def refresh_captions():
+    """Swap the old "comment yes or no" line in cards that are already queued."""
+    import requests
+    import poster
+    from post_facebook import api_version
+    tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
+    r = requests.get(f"https://graph.facebook.com/{v}/{page}/scheduled_posts",
+                     params={"access_token": tok, "fields": "id,message", "limit": 100}, timeout=60).json()
+    for item in r.get("data", []):
+        msg = item.get("message") or ""
+        if poster.OLD_YES_NO in msg:
+            new = msg.replace(poster.OLD_YES_NO, poster.open_question(msg))
+            res = requests.post(f"https://graph.facebook.com/{v}/{item['id']}",
+                                data={"access_token": tok, "message": new}, timeout=60)
+            print(f"  caption updated on {item['id']}: {res.status_code} {res.text[:160]}", flush=True)
 
 
 def _drop_yt(p):
@@ -311,6 +343,10 @@ def main():
         prune_queue(datetime.now(timezone.utc))
     except Exception as exc:
         print(f"Prune failed: {exc}")
+    try:
+        refresh_captions()
+    except Exception as exc:
+        print(f"Caption refresh failed: {exc}")
     try:
         fill_shorts(datetime.now(timezone.utc))
     except Exception as exc:

@@ -114,6 +114,7 @@ def post_reels(story, mp4, record):
             if youtube.enabled():
                 meta = youtube.metadata(story["id"], desc)
                 meta["snippet"]["title"] = re.sub(r"[<>]", "", story["title"])[:90].rstrip() + " #Shorts"
+                youtube.trendify(meta, {"id": story["id"], "group": "kahani"})
                 record["yt_id"], _ = youtube.upload(youtube.access_token(), Path(mp4), meta)
                 print(f"YouTube Short posted: {record['yt_id']}")
         except Exception as exc:
@@ -130,7 +131,7 @@ def main():
     n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)
     import hooks  # punchy first line before the story starts
     story = dict(hooks.apply(story, "kahani"), _series=f"सुनहरी कहानियाँ | भाग {n}",
-                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए, रोज़ एक नई कहानी आएगी।"))
+                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए और नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"))
     os.environ["STYLE"] = "story"
     os.environ.setdefault("BACKGROUND", "video")
     # Folk tales show animals and places, not one actor: match each line's

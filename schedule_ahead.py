@@ -237,6 +237,23 @@ def prune_queue(now):
     print(f"Pruned {n} scheduled posts outside the current slots")
 
 
+def refresh_captions():
+    """Swap the old "comment yes or no" line in cards that are already queued."""
+    import requests
+    import poster
+    from post_facebook import api_version
+    tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
+    r = requests.get(f"https://graph.facebook.com/{v}/{page}/scheduled_posts",
+                     params={"access_token": tok, "fields": "id,message", "limit": 100}, timeout=60).json()
+    for item in r.get("data", []):
+        msg = item.get("message") or ""
+        if poster.OLD_YES_NO in msg:
+            new = msg.replace(poster.OLD_YES_NO, poster.open_question(msg))
+            res = requests.post(f"https://graph.facebook.com/{v}/{item['id']}",
+                                data={"access_token": tok, "message": new}, timeout=60)
+            print(f"  caption updated on {item['id']}: {res.status_code} {res.text[:160]}", flush=True)
+
+
 def _drop_yt(p):
     if p.get("yt_id"):
         try:
@@ -320,6 +337,10 @@ def main():
         prune_queue(datetime.now(timezone.utc))
     except Exception as exc:
         print(f"Prune failed: {exc}")
+    try:
+        refresh_captions()
+    except Exception as exc:
+        print(f"Caption refresh failed: {exc}")
     try:
         fill_shorts(datetime.now(timezone.utc))
     except Exception as exc:

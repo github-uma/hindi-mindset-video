@@ -315,6 +315,38 @@ def schedule_poster(slot_time):
     poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def queued_times():
+    """Publish times (unix seconds) already queued on Facebook, so a slot that is
+    queued but missing from state.json (e.g. a run whose save step failed) is not
+    scheduled twice. Also deletes exact duplicates (same time, same kind)."""
+    import requests
+    from post_facebook import api_version
+    tok, page, v = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"], api_version()
+    times = set()
+    for edge, fields in (("scheduled_posts", "id,scheduled_publish_time"),
+                         ("videos", "id,scheduled_publish_time,published")):
+        seen = {}
+        try:
+            r = requests.get(f"https://graph.facebook.com/{v}/{page}/{edge}",
+                             params={"access_token": tok, "fields": fields, "limit": 100},
+                             timeout=60).json()
+        except Exception as exc:
+            print(f"Queue read ({edge}) skipped: {exc}")
+            continue
+        for item in r.get("data", []):
+            t = int(item.get("scheduled_publish_time") or 0)
+            if not t or item.get("published") is True:
+                continue
+            if t in seen:
+                d = requests.delete(f"https://graph.facebook.com/{v}/{item['id']}",
+                                    params={"access_token": tok}, timeout=60)
+                print(f"  removed duplicate {edge} {item['id']} at {t}: {d.status_code}", flush=True)
+                continue
+            seen[t] = item["id"]
+            times.add(t)
+    return times
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
@@ -339,6 +371,15 @@ def main():
     if os.environ.get("REDO_VIDEOS") == "1":
         redo_videos(datetime.now(timezone.utc), ahead)
         vids, posters = todo(datetime.now(timezone.utc), ahead)
+    try:
+        queued = queued_times()
+        skip = [x for x in vids + posters if int(x.timestamp()) in queued]
+        for x in skip:
+            print(f"  {x:%a %d %b %H:%M} IST is already queued on Facebook, skipping")
+        vids = [x for x in vids if x not in skip]
+        posters = [x for x in posters if x not in skip]
+    except Exception as exc:
+        print(f"Queue check failed: {exc}")
     try:
         prune_queue(datetime.now(timezone.utc))
     except Exception as exc:

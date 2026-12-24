@@ -14,6 +14,9 @@ on:
       story_id:
         description: "story id from content/stories.json (empty = next one)"
         default: ""
+      apps:
+        description: "apps to post to (empty = repo variable STORY_APPS or fb,ig)"
+        default: ""
 
 permissions:
   contents: write
@@ -45,7 +48,7 @@ jobs:
           TTS_VOICE: hi-IN-MadhurNeural
           VOICE_SPEED: ${{ vars.VOICE_SPEED || '1.3' }}
           STORY_POST: ${{ vars.STORY_POST || 'on' }}
-          STORY_APPS: ${{ vars.STORY_APPS || 'fb,ig' }}
+          STORY_APPS: ${{ github.event.inputs.apps || vars.STORY_APPS || 'fb,ig' }}
           STORY_ID: ${{ github.event.inputs.story_id }}
           STORY_REELS: ${{ vars.STORY_REELS || 'on' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

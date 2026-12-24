@@ -54,20 +54,58 @@ def post_fb(mp4):
     return post_story(str(mp4)).get("post_id")
 
 
+def ig_copy(mp4):
+    """Instagram's video spec is stricter (AAC 128k max), and its Story upload
+    rejects files over roughly 25 MB, so send it a 1080x1920 copy sized to
+    about IG_STORY_MB (default 22) MB."""
+    from make_video import run, duration
+    out = Path(mp4).with_name(Path(mp4).stem + "_ig.mp4")
+    mb = float(os.environ.get("IG_STORY_MB", "30"))
+    kbps = int(min(6000, mb * 8000 / max(duration(str(mp4)), 1) - 140))
+    run(["ffmpeg", "-y", "-i", str(mp4), "-vf", "scale=1080:1920,fps=30,format=yuv420p",
+         "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-b:v", f"{kbps}k",
+         "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-c:a", "aac", "-b:a", "128k",
+         "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)])
+    print(f"Instagram copy: {out.stat().st_size / 1e6:.1f} MB at {kbps} kbps")
+    return out
+
+
+def ig_parts(mp4):
+    """Instagram's API rejects Story videos longer than about 30 s (tested Dec 2026:
+    20 s and 30 s upload, 56 s fails at any file size), so cut the Story into
+    equal parts of at most IG_STORY_PART seconds; they play one after another."""
+    from make_video import run, duration
+    dur = duration(str(mp4))
+    limit = float(os.environ.get("IG_STORY_PART", "29.5"))
+    n = max(1, int(-(-dur // limit)))
+    if n == 1:
+        return [mp4]
+    step, parts = dur / n, []
+    for i in range(n):
+        out = Path(mp4).with_name(f"{Path(mp4).stem}_p{i + 1}.mp4")
+        run(["ffmpeg", "-y", "-ss", f"{i * step:.3f}", "-i", str(mp4), "-t", f"{step:.3f}",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(out)])
+        parts.append(out)
+    return parts
+
+
 def post_ig(mp4):
-    """Instagram Story from a local file (resumable upload)."""
+    """Instagram Story from a local file (resumable upload), in parts if long."""
     import instagram
-    ig = instagram.ig_user_id()
-    c = instagram._post(f"{ig}/media", media_type="STORIES", upload_type="resumable")
-    size = Path(mp4).stat().st_size
-    with open(mp4, "rb") as f:
-        up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
-                           headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
-                                    "offset": "0", "file_size": str(size)}, data=f, timeout=600)
-    if not up.ok:
-        raise RuntimeError(f"Instagram upload failed: {up.status_code} {up.text[:200]}")
-    instagram._wait_ready(c["id"], "reel")
-    return instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
+    ig, ids = instagram.ig_user_id(), []
+    for part in ig_parts(ig_copy(mp4)):
+        c = instagram._post(f"{ig}/media", media_type="STORIES", upload_type="resumable")
+        size = Path(part).stat().st_size
+        with open(part, "rb") as f:
+            up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
+                               headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
+                                        "offset": "0", "file_size": str(size)}, data=f, timeout=600)
+        if not up.ok:
+            raise RuntimeError(f"Instagram upload failed: {up.status_code} {up.text[:200]}")
+        instagram._wait_ready(c["id"], "reel")
+        ids.append(instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"])
+    return ",".join(ids)
 
 
 def post_reels(story, mp4, record):

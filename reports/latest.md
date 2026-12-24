@@ -1,46 +1,46 @@
-# Growth report — 2026-12-23
+# Growth report — 2026-12-24
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 
-**Facebook Page followers: 19** (+10 in 7 days)
+**Facebook Page followers: 20** (+11 in 7 days)
 
 **Different people who saw the Page each day** (the number that must grow first):
 
-12-16: 2 seen, +0 follows · 12-17: 3 seen, +1 follows · 12-18: 3 seen, +0 follows · 12-19: 2 seen, +1 follows · 12-20: 5 seen, +1 follows · 12-21: 18 seen, +4 follows · 12-22: 12 seen, +1 follows
+12-17: 3 seen, +1 follows · 12-18: 3 seen, +0 follows · 12-19: 2 seen, +1 follows · 12-20: 5 seen, +1 follows · 12-21: 18 seen, +4 follows · 12-22: 12 seen, +1 follows · 12-23: 80 seen, +3 follows
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 31** · views in last 7 days: 1215
+**Instagram followers: 31** · views in last 7 days: 1173
 
-12-17: reach 122, +0 followers · 12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 148, +0 followers
+12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 18, +0 followers
 
 Top recent Instagram posts:
 
 | Views | Reach | Likes | Comments | Shares | Saves | Post |
 |---|---|---|---|---|---|---|
-| 144 | 110 | 3 | 0 | 1 | 2 | पैसे की समझ | भाग 14 |
+| 145 | 111 | 3 | 0 | 1 | 2 | पैसे की समझ | भाग 14 |
 | 134 | 121 | 0 | 0 | 0 | 0 | बिज़नेस की रणनीति | भाग 5 |
 | 127 | 112 | 1 | 0 | 0 | 0 | आँखों देखा सच | भाग 4 |
 | 126 | 120 | 0 | 0 | 0 | 0 | बिज़नेस की रणनीति | भाग 7 |
-| 124 | 117 | 0 | 0 | 0 | 0 | एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा 🏪 |
+| 125 | 118 | 0 | 0 | 0 | 0 | एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा 🏪 |
 
 ## YouTube (#It's KASHVI )
 
-**YouTube subscribers: 43** · total views 14698 · videos 377
+**YouTube subscribers: 42** · total views 14718 · videos 382
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
-| 10 | 2 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
+| 12 | 4 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
 | 2 | 0 | 0 | public | कम सोकर ज़्यादा काम? आप नुकसान कर रहे हैं | पीछे का मनोविज्ञ |
 | 1 | 1 | 0 | public | एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन |
 | 1 | 1 | 0 | public | आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts |
-| 1 | 0 | 0 | public | महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor |
+| 1 | 0 | 0 | public | खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? #Shorts |
 
 ## Facebook posts
 
-Posts scored: 49 · reach 153 · non-follower reach 153 · follows gained 0 · shares 4
+Posts scored: 50 · reach 153 · non-follower reach 153 · follows gained 0 · shares 4
 
 ## Top posts
 
@@ -58,8 +58,8 @@ Posts scored: 49 · reach 153 · non-follower reach 153 · follows gained 0 · s
 - visual: avg 10.1 over 3 posts
 - moral: avg 8.61 over 2 posts
 - science: avg 8.11 over 2 posts
-- psychology: avg 7.41 over 5 posts
 - people: avg 7.13 over 2 posts
+- psychology: avg 6.17 over 6 posts
 - habits: avg 5.53 over 3 posts
 - living: avg 5.41 over 2 posts
 - wellbeing: avg 3.24 over 3 posts
@@ -82,21 +82,21 @@ Posts scored: 49 · reach 153 · non-follower reach 153 · follows gained 0 · s
 - bhajan: avg 2.17 over 8 posts
 - secret: avg 1.87 over 1 posts
 - warning: avg 0.0 over 1 posts
-- question: avg 0.0 over 1 posts
+- question: avg 0.0 over 2 posts
 
 ## By style
 
 - explainer: avg 10.22 over 5 posts
 - slides: avg 7.13 over 2 posts
-- story: avg 6.17 over 21 posts
+- story: avg 5.89 over 22 posts
 - animation: avg 3.51 over 12 posts
 - bhajan: avg 2.17 over 8 posts
 
 ## By slot
 
 - afternoon: avg 7.19 over 13 posts
-- evening: avg 4.68 over 14 posts
 - morning: avg 4.65 over 22 posts
+- evening: avg 4.37 over 15 posts
 
 ## What the pipeline does with this
 

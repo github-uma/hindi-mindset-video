@@ -632,7 +632,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "4666337053643253"
+      "reel_id": "4666337053643253",
+      "yt_id": "uXGj4NsQ-GI"
     },
     {
       "id": "samaj-language",
@@ -644,7 +645,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "4532861276926488"
+      "reel_id": "4532861276926488",
+      "yt_id": "xR859pQetd8"
     },
     {
       "id": "reciprocity",
@@ -716,7 +718,8 @@
       "scheduled": true,
       "slot": "evening",
       "published": true,
-      "reel_id": "1964152021614519"
+      "reel_id": "1964152021614519",
+      "yt_id": "WiQBvHenR6k"
     },
     {
       "id": "bhajan:kabir-guru-govind",
@@ -740,7 +743,8 @@
       "scheduled": true,
       "slot": "morning",
       "published": true,
-      "reel_id": "3339865549551114"
+      "reel_id": "3339865549551114",
+      "yt_id": "mIFOuLsh5oA"
     },
     {
       "id": "dead-stock-turnover",
@@ -752,7 +756,8 @@
       "scheduled": true,
       "slot": "morning",
       "published": true,
-      "reel_id": "1544001900967964"
+      "reel_id": "1544001900967964",
+      "yt_id": "6PcYyZpdI5M"
     },
     {
       "id": "feedback-done-right",
@@ -764,7 +769,8 @@
       "scheduled": true,
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1196365446197603"
+      "reel_id": "1196365446197603",
+      "yt_id": "5SMA5EcAa-I"
     },
     {
       "id": "deliberate-practice",
@@ -776,7 +782,8 @@
       "scheduled": true,
       "slot": "evening",
       "published": true,
-      "reel_id": "1169842845437030"
+      "reel_id": "1169842845437030",
+      "yt_id": "fXH27w5kKBo"
     },
     {
       "id": "bhajan:kabir-jin-khoja",
@@ -800,7 +807,8 @@
       "scheduled": true,
       "slot": "morning",
       "published": true,
-      "reel_id": "1208132638400317"
+      "reel_id": "1208132638400317",
+      "yt_id": "IcwhC8Yguc8"
     },
     {
       "id": "pareto-customers",
@@ -812,7 +820,8 @@
       "scheduled": true,
       "slot": "morning",
       "published": true,
-      "reel_id": "3569976343173824"
+      "reel_id": "3569976343173824",
+      "yt_id": "UOXtJ-q65gk"
     },
     {
       "id": "pratfall-effect",
@@ -837,15 +846,39 @@
       "slot": "evening",
       "published": true,
       "reel_id": "1176623261787969"
+    },
+    {
+      "id": "bhajan:kabir-nindak-niyare",
+      "at": "2026-12-27T00:35:00+00:00",
+      "slot_time": "2026-12-27T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1204697995578946"
+    },
+    {
+      "id": "card-vs-cash",
+      "at": "2026-12-27T01:05:00+00:00",
+      "slot_time": "2026-12-27T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "shock",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1211995934832667"
     }
   ],
   "counts": {
-    "hook": 70,
+    "hook": 71,
     "people": 2,
     "business": 2,
     "habits": 11,
     "wellbeing": 6,
-    "money": 16,
+    "money": 17,
     "psychology": 4,
     "moral": 2,
     "maths": 5,

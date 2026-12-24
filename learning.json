@@ -783,13 +783,29 @@
       "hook": "story",
       "style": "animation",
       "slot": "afternoon"
+    },
+    "1199847109240539": {
+      "id": "reciprocity",
+      "at": "2026-12-23T15:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "psychology",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 5,
-        "avg": 7.41
+        "n": 6,
+        "avg": 6.17
       },
       "people": {
         "n": 2,
@@ -882,7 +898,7 @@
         "avg": 0.0
       },
       "question": {
-        "n": 1,
+        "n": 2,
         "avg": 0.0
       },
       "secret": {
@@ -904,8 +920,8 @@
         "avg": 3.51
       },
       "story": {
-        "n": 21,
-        "avg": 6.17
+        "n": 22,
+        "avg": 5.89
       },
       "bhajan": {
         "n": 8,
@@ -918,8 +934,8 @@
     },
     "slot": {
       "evening": {
-        "n": 14,
-        "avg": 4.68
+        "n": 15,
+        "avg": 4.37
       },
       "afternoon": {
         "n": 13,
@@ -931,8 +947,10 @@
       }
     }
   },
-  "updated": "2026-12-23T21:22:18.289560+00:00",
+  "updated": "2026-12-24T11:32:51.440034+00:00",
   "warnings": [
+    "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
+    "blue_reels_play_count:  (#100) Tried accessing nonexisting field (video_insights)",
     "card 1516764518178303_122099216097580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122099216289580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122100031851580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
@@ -943,9 +961,15 @@
     "card 1516764518178303_122104275249580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122104925919580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122106733353580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
-    "post_impressions_unique:  (#100) The value must be a valid insights metric"
+    "fb_reels_total_plays:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_impressions_unique:  (#100) The value must be a valid insights metric",
+    "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_video_avg_time_watched:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_video_followers:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_video_social_actions:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_video_view_time:  (#100) Tried accessing nonexisting field (video_insights)"
   ],
-  "followers": 19,
+  "followers": 20,
   "followers_history": {
     "2026-12-11": 7,
     "2026-12-12": 7,
@@ -956,7 +980,8 @@
     "2026-12-17": 9,
     "2026-12-18": 10,
     "2026-12-19": 10,
-    "2026-12-23": 19
+    "2026-12-23": 19,
+    "2026-12-24": 20
   },
   "cards": {},
   "card_stats": {},
@@ -977,7 +1002,8 @@
     "2026-12-19": 2,
     "2026-12-20": 5,
     "2026-12-21": 18,
-    "2026-12-22": 12
+    "2026-12-22": 12,
+    "2026-12-23": 80
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -996,17 +1022,15 @@
     "2026-12-19": 1,
     "2026-12-20": 1,
     "2026-12-21": 4,
-    "2026-12-22": 1
+    "2026-12-22": 1,
+    "2026-12-23": 3
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 31,
-    "media_count": 55,
-    "views_7d": 1215,
+    "media_count": 59,
+    "views_7d": 1173,
     "daily": {
-      "2026-12-16": {
-        "reach": 61
-      },
       "2026-12-17": {
         "reach": 122
       },
@@ -1026,10 +1050,65 @@
         "reach": 4
       },
       "2026-12-23": {
-        "reach": 148
+        "reach": 236
+      },
+      "2026-12-24": {
+        "reach": 18
       }
     },
     "posts": [
+      {
+        "id": "18099779717274355",
+        "at": "2026-12-24T08:11:37+0000",
+        "type": "REELS",
+        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? 🤝",
+        "link": "https://www.instagram.com/reel/DhUvkvspZhL/",
+        "likes": 0,
+        "comments": 0,
+        "views": 11,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18148382134612669",
+        "at": "2026-12-24T07:20:16+0000",
+        "type": "FEED",
+        "title": "यह बात दिल पर लिख लीजिए 👇",
+        "link": "https://www.instagram.com/p/DhUpu2DjRHT/",
+        "likes": 0,
+        "comments": 0,
+        "views": 13,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18083803496758916",
+        "at": "2026-12-24T03:41:55+0000",
+        "type": "FEED",
+        "title": "काश यह पहले पता होता 👇",
+        "link": "https://www.instagram.com/p/DhUQulNFral/",
+        "likes": 0,
+        "comments": 0,
+        "views": 16,
+        "reach": 6,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18131241874923906",
+        "at": "2026-12-24T03:41:33+0000",
+        "type": "REELS",
+        "title": "बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से 🏪",
+        "link": "https://www.instagram.com/reel/DhUQqi2ioej/",
+        "likes": 0,
+        "comments": 0,
+        "views": 104,
+        "reach": 95,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "17936492628431180",
         "at": "2026-12-23T10:34:55+0000",
@@ -1038,8 +1117,8 @@
         "link": "https://www.instagram.com/reel/DhSbLeis_mS/",
         "likes": 0,
         "comments": 0,
-        "views": 14,
-        "reach": 7,
+        "views": 15,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1051,8 +1130,8 @@
         "link": "https://www.instagram.com/reel/DhSWXbXNkOE/",
         "likes": 1,
         "comments": 0,
-        "views": 37,
-        "reach": 35,
+        "views": 38,
+        "reach": 36,
         "shares": 0,
         "saved": 0
       },
@@ -1064,8 +1143,8 @@
         "link": "https://www.instagram.com/p/DhSWWHbFLmf/",
         "likes": 0,
         "comments": 0,
-        "views": 17,
-        "reach": 8,
+        "views": 21,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1077,8 +1156,8 @@
         "link": "https://www.instagram.com/reel/DhSWSeLtnf0/",
         "likes": 0,
         "comments": 0,
-        "views": 124,
-        "reach": 117,
+        "views": 125,
+        "reach": 118,
         "shares": 0,
         "saved": 0
       },
@@ -1090,8 +1169,8 @@
         "link": "https://www.instagram.com/reel/DhSWOrRtZT5/",
         "likes": 0,
         "comments": 0,
-        "views": 10,
-        "reach": 7,
+        "views": 11,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1103,8 +1182,8 @@
         "link": "https://www.instagram.com/reel/DhSWKsXN3vM/",
         "likes": 0,
         "comments": 0,
-        "views": 7,
-        "reach": 6,
+        "views": 8,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1155,8 +1234,8 @@
         "link": "https://www.instagram.com/reel/DhJsYeQqFnh/",
         "likes": 3,
         "comments": 0,
-        "views": 144,
-        "reach": 110,
+        "views": 145,
+        "reach": 111,
         "shares": 1,
         "saved": 2
       },
@@ -1296,9 +1375,9 @@
         "type": "REELS",
         "title": "पैसे की समझ | भाग 12",
         "link": "https://www.instagram.com/reel/DhE9opjK-pV/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 11,
+        "views": 12,
         "reach": 10,
         "shares": 0,
         "saved": 0
@@ -1335,9 +1414,9 @@
         "type": "REELS",
         "title": "सीख वाली कहानी | भाग 2",
         "link": "https://www.instagram.com/reel/DhDeEenz9O2/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 30,
+        "views": 31,
         "reach": 10,
         "shares": 0,
         "saved": 0
@@ -1367,74 +1446,71 @@
         "reach": 11,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18146897278617491",
-        "at": "2026-12-17T01:11:54+0000",
-        "type": "REELS",
-        "title": "पैसे की समझ | भाग 6",
-        "link": "https://www.instagram.com/reel/DhB9-YpzdIq/",
-        "likes": 0,
-        "comments": 0,
-        "views": 23,
-        "reach": 13,
-        "shares": 0,
-        "saved": 1
-      },
-      {
-        "id": "18269973505307757",
-        "at": "2026-12-17T01:11:20+0000",
-        "type": "REELS",
-        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
-        "link": "https://www.instagram.com/reel/DhB96KXT3KV/",
-        "likes": 0,
-        "comments": 0,
-        "views": 20,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18112732250186439",
-        "at": "2026-12-16T15:27:27+0000",
-        "type": "REELS",
-        "title": "आँखों देखा सच | भाग 1",
-        "link": "https://www.instagram.com/reel/DhA7F0HJ0_R/",
-        "likes": 2,
-        "comments": 0,
-        "views": 47,
-        "reach": 36,
-        "shares": 1,
-        "saved": 0
-      },
-      {
-        "id": "17892495057624084",
-        "at": "2026-12-16T08:09:56+0000",
-        "type": "REELS",
-        "title": "विज्ञान की कहानी | भाग 1",
-        "link": "https://www.instagram.com/reel/DhAJBLsKqFY/",
-        "likes": 0,
-        "comments": 0,
-        "views": 18,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
       "2026-12-23": {
         "followers": 31,
         "views_7d": 1215
+      },
+      "2026-12-24": {
+        "followers": 31,
+        "views_7d": 1173
       }
     },
-    "updated": "2026-12-23T21:22:18.289560+00:00"
+    "updated": "2026-12-24T11:32:51.440034+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
-    "subscribers": 43,
-    "views": 14698,
-    "videos": 377,
+    "subscribers": 42,
+    "views": 14718,
+    "videos": 382,
     "videos_recent": [
+      {
+        "id": "dbO8HtG2rPg",
+        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? #Shorts",
+        "at": "2026-12-24T10:55:23Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Y3UeKfVczqQ",
+        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे ",
+        "at": "2026-12-24T08:05:22Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Zb96DYpd6_w",
+        "title": "बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से | पीछे का मन",
+        "at": "2026-12-24T02:05:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "EQ7Fgmc4Doc",
+        "title": "रोज़ के छोटे खर्च, साल में हज़ारों का छेद | पीछे का मनोविज्ञ",
+        "at": "2026-12-24T01:05:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "sAB5m9yTsv0",
+        "title": "ऐसे बोलिए कि सुनने वाले का मन ठंडा हो जाए #Shorts",
+        "at": "2026-12-24T00:35:27Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "hTIlpPe3f_E",
         "title": "एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन",
@@ -1445,47 +1521,11 @@
         "comments": 0
       },
       {
-        "id": "Y3UeKfVczqQ",
-        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे ",
-        "at": "2026-12-23T10:36:18Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "mN8pt4dpDb4",
         "title": "महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor",
         "at": "2026-12-23T10:35:40Z",
         "privacy": "public",
         "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "Zb96DYpd6_w",
-        "title": "बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से | पीछे का मन",
-        "at": "2026-12-23T10:30:38Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "EQ7Fgmc4Doc",
-        "title": "रोज़ के छोटे खर्च, साल में हज़ारों का छेद | पीछे का मनोविज्ञ",
-        "at": "2026-12-23T10:16:26Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "sAB5m9yTsv0",
-        "title": "ऐसे बोलिए कि सुनने वाले का मन ठंडा हो जाए #Shorts",
-        "at": "2026-12-23T10:00:53Z",
-        "privacy": "private",
-        "views": 0,
         "likes": 0,
         "comments": 0
       },
@@ -1521,8 +1561,8 @@
         "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
         "at": "2026-12-23T09:53:16Z",
         "privacy": "public",
-        "views": 10,
-        "likes": 2,
+        "views": 12,
+        "likes": 4,
         "comments": 0
       },
       {
@@ -1683,7 +1723,7 @@
         "title": "20% छूट देने से पहले यह गणित देखिए | पीछे का मनोविज्ञान #Sho",
         "at": "2026-12-20T02:05:28Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1695,23 +1735,18 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "g2WQrmXRLJ0",
-        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास #Shorts",
-        "at": "2026-12-20T01:12:33Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 1,
-        "comments": 0
       }
     ],
     "history": {
       "2026-12-23": {
         "subscribers": 43,
         "views": 14698
+      },
+      "2026-12-24": {
+        "subscribers": 42,
+        "views": 14718
       }
     },
-    "updated": "2026-12-23T21:22:18.289560+00:00"
+    "updated": "2026-12-24T11:32:51.440034+00:00"
   }
 }

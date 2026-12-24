@@ -50,8 +50,23 @@ FAMOUS_PLACES = {
 }
 
 
+# The nightly serial (serial.py) plays around 1815-1838: skip clips tagged with
+# anything modern (ERA_CHECK=on).
+MODERN = {
+    "car", "cars", "traffic", "phone", "smartphone", "mobile", "laptop", "computer", "keyboard",
+    "office", "skyscraper", "skyscrapers", "neon", "airplane", "plane", "train", "metro", "subway",
+    "bus", "motorcycle", "bicycle", "bike", "highway", "television", "tv", "digital", "technology",
+    "robot", "futuristic", "cyberpunk", "selfie", "headphones", "jeans", "gym", "fitness", "basketball",
+    "football", "soccer", "electric", "bulb", "bitcoin", "crypto", "dollar", "dollars", "euro", "yacht",
+    "speedboat", "cruise", "container", "cargo", "surfing", "surfer", "cartoon", "anime", "halloween",
+    "zombie", "ghost", "skull", "santa", "christmas", "covid", "medical",
+}
+
+
 def place_ok(text):
     """False when a history clip is tagged with a recognisable foreign/famous place."""
+    if os.environ.get("ERA_CHECK") == "on" and _words(text) & MODERN:
+        return False
     if os.environ.get("PLACES_CHECK", "off") != "on":
         return True
     words = {w for w in "".join(c.lower() if c.isalnum() else " " for c in text).split()}

@@ -48,6 +48,7 @@ SERIES = {
     "kahani": "सुनहरी कहानियाँ",
     "living": "जीने का बेहतर तरीका",
     "samaj": "बदलता समाज",
+    "serial": "महाकथा",
 }
 
 # (morning, afternoon, evening) theme per weekday, Monday first. None = any topic.

@@ -8,7 +8,7 @@ minute, so a late GitHub run can't delay a post.
     python schedule_ahead.py            # prepare and schedule
     python schedule_ahead.py --plan     # only list the slots that need work
 
-Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · business strategy case 07:35 (STRATEGY_SLOTS) · society-change history 18:35 (SAMAJ_SLOTS) · videos 13:35, 20:35 · poster 09:05 (cut from ~10 posts/day on Dec 12:
+Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · business strategy case 07:35 (STRATEGY_SLOTS) · society-change history 18:35 (SAMAJ_SLOTS) · videos 13:35, 20:35 (20:35 = nightly story part while a serial runs, serial.py) · poster 09:05 (cut from ~10 posts/day on Dec 12:
 each post reached about 1 person, so volume was only diluting the Page). Change with
 VIDEO_SLOTS / POSTER_SLOTS (comma list of HH:MM). Stories can't be scheduled
 by Facebook, so this mode posts Reels and photos only.
@@ -20,6 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 import growth
+import serial
 from growth import IST
 
 MIN_LEAD = timedelta(minutes=20)  # Facebook needs at least ~10 min lead time
@@ -79,6 +80,10 @@ def schedule_video(slot_time):
     if bhajan.is_slot(slot_time):  # daily bhakti verse, its own video maker
         return bhajan.schedule(slot_time)
     topics, state = load_topics(), load_state()
+    if serial.is_slot(slot_time):  # tonight's part of the running story, if one is left
+        part = serial.facebook_topic(state["posted"], slot_time)
+        if part:
+            return schedule_serial(part, slot_time)
     done = {p["id"] for p in state["posted"] if p.get("published", True)}
     finance = growth.is_finance_slot(slot_time)
     strategy = growth.is_strategy_slot(slot_time)
@@ -153,6 +158,25 @@ def schedule_video(slot_time):
         print(f"  share text skipped: {exc}")
 
 
+def schedule_serial(topic, slot_time):
+    """One part of the nightly serial (serial.py): Facebook now, then YouTube in order."""
+    from make_video import ROOT, build_description
+    from post_facebook import _rupload, mark_ai
+    from run_daily import load_state, STATE
+    print(f"[{slot_time:%a %d %b %H:%M} IST] {topic['id']} | serial", flush=True)
+    os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
+    mp4 = serial.make(topic, ROOT / "output")
+    r = _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_reels", str(mp4),
+                 {"video_state": "SCHEDULED", "description": build_description(topic),
+                  "scheduled_publish_time": str(int(slot_time.timestamp()))})
+    print(f"  scheduled reel {r['video_id']}: {r.get('message', r)}", flush=True)
+    state = load_state()
+    state["posted"].append(serial.record(topic, slot_time, r["video_id"]))
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    mark_ai(r["video_id"])
+    serial.fill_youtube(datetime.now(timezone.utc))
+
+
 def missing_shorts(now):
     """Queued Reels (15+ min out) that still lack their own YouTube Short."""
     if os.environ.get("YT_CUSTOM", "off") != "on":
@@ -160,6 +184,7 @@ def missing_shorts(now):
     soon = now + timedelta(minutes=15)
     return [p for p in _read("state.json", {}).get("posted", [])
             if p.get("reel_id") and not p.get("yt_id") and p.get("slot_time")
+            and not p.get("serial")  # serial.py uploads those, in order
             and datetime.fromisoformat(p["slot_time"]) > soon]
 
 
@@ -390,7 +415,8 @@ def main():
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 import status
                 need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
-                need_yt = bool(missing_shorts(datetime.now(timezone.utc)))
+                need_yt = bool(missing_shorts(datetime.now(timezone.utc))
+                               or serial.youtube_due(_read("state.json", {}).get("posted", [])))
                 f.write(f"work={'yes' if vids or posters or redo or need_status or need_yt else 'no'}\n")
         return
     from make_video import load_env
@@ -404,6 +430,7 @@ def main():
         for x in skip:
             print(f"  {x:%a %d %b %H:%M} IST is already queued on Facebook, skipping")
         adopt_cards([x for x in posters if x in skip])
+        serial.adopt([x for x in vids if x in skip])
         vids = [x for x in vids if x not in skip]
         posters = [x for x in posters if x not in skip]
     except Exception as exc:
@@ -416,6 +443,10 @@ def main():
         refresh_captions()
     except Exception as exc:
         print(f"Caption refresh failed: {exc}")
+    try:  # first in line for YouTube's daily upload limit
+        serial.fill_youtube(datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"Serial YouTube catch-up failed: {exc}")
     try:
         fill_shorts(datetime.now(timezone.utc))
     except Exception as exc:

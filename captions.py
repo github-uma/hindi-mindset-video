@@ -25,10 +25,11 @@ CATEGORY_TAG = {"strategy": "#MarketingTips", "money": "#MoneyTips", "psychology
                 "habits": "#HabitScience", "people": "#PeopleSkills", "business": "#BusinessMindset",
                 "wellbeing": "#MentalStrength", "visual": "#BrainFacts", "maths": "#MathsMagic",
                 "science": "#ScienceFacts", "moral": "#MoralStory", "kahani": "#HindiKahani",
-                "living": "#LifeLessons", "samaj": "#BadaltaSamaj"}
+                "living": "#LifeLessons", "samaj": "#BadaltaSamaj", "serial": "#HindiKahani"}
 
 AUDIENCE_TAG = {"strategy": "#SmallBusinessIndia", "money": "#FinanceHindi",
-                "business": "#SmallBusinessIndia", "samaj": "#HistoryInHindi"}
+                "business": "#SmallBusinessIndia", "samaj": "#HistoryInHindi",
+                "serial": "#KahaniSeries"}
 DEFAULT_AUDIENCE = "#HindiMotivation"
 
 # Topic tags used when a script only has broad ones.
@@ -145,6 +146,9 @@ def _result(topic, steps):
 
 
 def build(topic, links="", notes=()):
+    if topic.get("_serial"):  # nightly story part
+        import serial
+        return serial.caption(topic, links, notes)
     cat = _category(topic)
     emoji = EMOJI.get(cat, "💡")
     story = topic.get("story") or topic["lines"]

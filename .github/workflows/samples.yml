@@ -27,6 +27,9 @@ on:
       explainer_topic:
         description: "business case topic for the cartoon explainer sample (leave empty to skip)"
         default: ""
+      serial_part:
+        description: "part number of the nightly story serial, both cuts (leave empty to skip)"
+        default: ""
       merge_branch:
         description: "also try another open PR branch in this sample run only (nothing is pushed)"
         default: ""
@@ -71,6 +74,11 @@ jobs:
             git fetch -q --unshallow origin || true
             git fetch -q origin "${{ github.event.inputs.merge_branch }}"
             git merge -q --no-edit FETCH_HEAD
+          fi
+          if [ -n "${{ github.event.inputs.serial_part }}" ]; then
+            python serial.py --lengths | tee samples/serial_lengths.txt
+            python serial.py --part "${{ github.event.inputs.serial_part }}" --out samples/serial
+            exit 0
           fi
           if [ -n "${{ github.event.inputs.explainer_topic }}" ]; then
             STYLE=explainer BACKGROUND=slides VOICE_SPEED="${{ github.event.inputs.voice_speed || vars.STRATEGY_VOICE_SPEED || '1.0' }}" \

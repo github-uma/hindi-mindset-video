@@ -61,6 +61,8 @@ def due(now, st):
     out = []
     for p in instagram._read("state.json").get("posted", []):
         t, fid = p.get("slot_time"), p.get("reel_id")
+        if p.get("serial"):  # serial.py uploads the story parts, in order
+            continue
         if p.get("yt_id"):  # already scheduled on YouTube as its own Short
             continue
         if t and fid and back <= datetime.fromisoformat(t) <= now:
@@ -167,7 +169,13 @@ def schedule_short(path, topic, publish_at):
     meta = metadata(topic["id"], "")
     meta["snippet"]["title"] = yt_short.title(topic)
     meta["snippet"]["description"] = yt_short.description(topic)[:4900]
-    trendify(meta, topic)
+    if topic.get("_serial"):  # nightly story part
+        import serial
+        meta["snippet"]["title"], meta["snippet"]["description"] = serial.youtube_text(topic)
+        meta["snippet"]["tags"] = [h.lstrip("#") for h in __import__("captions").hashtags(topic)]
+        trendify(meta, {"id": topic["id"], "group": "kahani"})
+    else:
+        trendify(meta, topic)
     meta["status"]["privacyStatus"] = "private"
     meta["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     import safety

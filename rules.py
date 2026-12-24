@@ -141,6 +141,8 @@ def check_content():
             if safety.problems(_text(item)):
                 key = item.get("id", i) if isinstance(item, dict) else i
                 errors.append(f"{name}/{key}: not family-safe {safety.problems(_text(item))}")
+    import serial
+    errors += serial.problems()
     import hooks  # rule 11: every item opens with a short, strong hook
     errors += [f"hooks: {p}" for p in hooks.problems()]
     for app in CTA:  # the caption gate itself

@@ -22,6 +22,7 @@ Most are enforced by code, so they hold without anyone checking by hand:
 | 10 | **Honest AI label.** | Every video caption carries the AI note and Facebook's AI flag is set. |
 | 11 | **Stop the scroll in 2 seconds.** Every video, Reel, Short, Story, bhakti post and card opens with a strong title and first line: a myth to bust, a surprising number, a direct question, a warning, or a story cut at the exciting moment. No greeting or "आज की वीडियो में" first. The hook must be true to what the video says. | `content/hooks.json` has a title (`t`) and opening line (`o`) for every topic, story and verse; `hooks.py` puts them on the first screen, first spoken words, post title, first caption line and YouTube title. `rules.py` fails if an item has no hook, or a hook is too long or starts slow. |
 | 12 | **Page name on every poster.** "महान लोगों की सीख" in big letters on the white band at the bottom of every card and WhatsApp Status poster. | `poster.draw_brand()` runs for every poster `make_poster()` draws. |
+| 13 | **Story parts stay in order.** The nightly serial (`content/serials.json`, 20:35 IST) never shows a later part before an earlier one, on any app. Only public-domain classics, retold in our own words. | `serial.py` picks the part from what is queued before and after a slot; Instagram and YouTube hold later parts until the missing one is up. `rules.py` checks length (under 60 s), the "अब तक" line, hooks and scenes. |
 
 ## Working rules (keep effort low)
 

@@ -24,6 +24,8 @@ from pathlib import Path
 
 import requests
 
+import serial
+
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "ig_state.json"
 V = os.environ.get("FB_API_VERSION", "v26.0")
@@ -78,6 +80,8 @@ def due(now, st):
     out = []
     for p in _read("state.json").get("posted", []):
         t, fid = p.get("slot_time"), p.get("reel_id")
+        if p.get("serial"):  # story parts go strictly in order, see below
+            continue
         if t and fid and back <= datetime.fromisoformat(t) <= now:
             out.append(("reel", fid, t))
     for h in _read("poster_state.json").get("history", []):
@@ -85,8 +89,15 @@ def due(now, st):
         if t and fid and back <= datetime.fromisoformat(t) <= now:
             out.append(("card", fid, t))
     tries = st.get("tries", {})
-    return [d for d in sorted(out, key=lambda d: d[2])
-            if d[1] not in st["done"] and tries.get(d[1], 0) < 4]
+    out = [d for d in out if d[1] not in st["done"] and tries.get(d[1], 0) < 4]
+    # Only the oldest story part that is missing, for as long as it takes: the
+    # next part must never appear before it.
+    part = serial.waiting(_read("state.json").get("posted", []), st["done"], now)
+    if part:
+        out.append(("reel", part["reel_id"], part["slot_time"]))
+        if tries.get(part["reel_id"], 0) >= 4:
+            print(f"::warning::Instagram: {part['id']} failed {tries[part['reel_id']]} times, later parts wait")
+    return sorted(out, key=lambda d: d[2])
 
 
 def _wait_ready(container, kind):
@@ -153,6 +164,7 @@ FB_CTA = re.compile(r"(हमारे )?पेज को फ़ॉलो (क�
 def ig_caption(caption):
     """Facebook captions ask to follow the Page; on Instagram ask to follow
     the account instead."""
+    caption = re.sub(rf"^{serial.PREV_MARK}.*\n?", "", caption, flags=re.M)  # a Facebook link
     return FB_CTA.sub(r"हमें Instagram पर फ़ॉलो \2", caption)
 
 

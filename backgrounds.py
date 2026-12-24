@@ -60,6 +60,9 @@ MODERN = {
     "football", "soccer", "electric", "bulb", "bitcoin", "crypto", "dollar", "dollars", "euro", "yacht",
     "speedboat", "cruise", "container", "cargo", "surfing", "surfer", "cartoon", "anime", "halloween",
     "zombie", "ghost", "skull", "santa", "christmas", "covid", "medical",
+    # sea life and divers: a turtle once swam through the escape from the prison
+    "turtle", "fish", "fishes", "diver", "diving", "scuba", "snorkeling", "dolphin", "shark", "whale",
+    "coral", "jellyfish", "aquarium", "pool", "swimming",
 }
 
 

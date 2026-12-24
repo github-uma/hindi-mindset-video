@@ -26,14 +26,14 @@
     "cliff": "पर भीड़ में दो आदमी ताली नहीं बजा रहे थे। वे उसे मिटाने की सोच रहे थे।",
     "question": "क्या कामयाबी सबको बता देनी चाहिए?",
     "lesson": "आपकी तरक्की पर कौन ताली नहीं बजाता, इस पर भी ध्यान दीजिए।",
-    "open_scene": "sailing ship sea|tall ship",
+    "open_scene": "art:monte-cristo/0025.jpg",
     "scenes": [
-     "old sailing ship|tall ship harbor",
-     "ship deck sailor|sailing ship ropes",
-     "captain ship wheel|ship wheel",
-     "village by the sea|mediterranean harbor",
-     "sunset sea|harbor sunset",
-     "shadow man silhouette|dark silhouette"
+     "art:monte-cristo/0103.jpg",
+     "art:monte-cristo/0023.jpg",
+     "art:monte-cristo/0027.jpg",
+     "art:monte-cristo/0029.jpg",
+     "art:monte-cristo/0065.jpg",
+     "art:monte-cristo/0051.jpg"
     ]
    },
    {
@@ -52,15 +52,15 @@
     "cliff": "अगले दिन सगाई की दावत में, दरवाज़े पर तीन बार दस्तक हुई। बाहर सिपाही खड़े थे।",
     "question": "ज़्यादा गुनहगार कौन, लिखने वाला या चुप रहने वाला?",
     "lesson": "गलत होते देखकर चुप रहना भी गलत का साथ देना है।",
-    "open_scene": "quill writing letter|writing old letter",
+    "open_scene": "art:monte-cristo/0056.jpg",
     "scenes": [
-     "candle dark room|candle",
-     "two men shadow|silhouette men",
-     "quill pen|feather pen writing",
-     "old letter|sealed letter",
-     "old street night|narrow alley night",
-     "man looking down dark|sad man silhouette",
-     "old wooden door|door opening dark"
+     "art:monte-cristo/0069.jpg",
+     "art:monte-cristo/0045.jpg",
+     "feather pen writing|quill pen|art:monte-cristo/0056.jpg",
+     "art:monte-cristo/0159.jpg",
+     "art:monte-cristo/0057.jpg",
+     "art:monte-cristo/0037.jpg",
+     "art:monte-cristo/0075.jpg"
     ]
    },
    {
@@ -79,15 +79,15 @@
     "cliff": "उसी रात एक नाव उसे समुद्र में खड़े काले किले की ओर ले गई।",
     "question": "क्या आप उस मुस्कान पर भरोसा करते?",
     "lesson": "जिसके हाथ में फैसला है, पहले यह देखिए कि उसका अपना फायदा किसमें है।",
-    "open_scene": "old courthouse|gavel",
+    "open_scene": "art:monte-cristo/0085.jpg",
     "scenes": [
-     "old letter|wax seal",
-     "old books desk|antique desk",
-     "candle desk|candle light",
-     "old envelope|old paper",
-     "man face shadow|dark portrait man",
-     "burning paper|paper fire",
-     "fortress sea|castle island sea"
+     "art:monte-cristo/0079.jpg",
+     "art:monte-cristo/0099.jpg",
+     "art:monte-cristo/0019.jpg",
+     "art:monte-cristo/0151.jpg",
+     "art:monte-cristo/0155.jpg",
+     "art:monte-cristo/0105.jpg",
+     "art:monte-cristo/0107.jpg"
     ]
    },
    {
@@ -106,15 +106,15 @@
     "cliff": "उसने दीवार पर तीन बार मारा। आवाज़ फ़ौरन रुक गई। यानी उधर कोई इंसान था!",
     "question": "सबसे बुरे दिन में आपको किसने उम्मीद दी?",
     "lesson": "उम्मीद अक्सर तब आती है, जब हम उसे छोड़ने ही वाले होते हैं।",
-    "open_scene": "prison cell dark|dungeon",
+    "open_scene": "art:monte-cristo/0113.jpg",
     "scenes": [
-     "castle island sea|fortress sea",
-     "stone fortress|old fortress wall",
-     "prison bars|jail bars",
-     "light through window dark|dark cell window",
-     "time passing clouds|moon clouds night",
-     "stone wall dark|old stone wall",
-     "candle dark|stone tunnel"
+     "art:monte-cristo/0111.jpg",
+     "art:monte-cristo/0119.jpg",
+     "art:monte-cristo/0120.jpg",
+     "art:monte-cristo/0173.jpg",
+     "art:monte-cristo/0185.jpg",
+     "art:monte-cristo/0193.jpg",
+     "art:monte-cristo/0191.jpg"
     ]
    },
    {
@@ -133,15 +133,15 @@
     "cliff": "फिर बूढ़े ने पूछा, बताओ बेटा, तुम्हें यहाँ भेजकर फायदा किसका हुआ?",
     "question": "सालों की मेहनत बेकार जाए तो आप क्या करेंगे?",
     "lesson": "गलत रास्ता भी कभी सही इंसान तक पहुँचा देता है।",
-    "open_scene": "tunnel dark|cave tunnel",
+    "open_scene": "art:monte-cristo/0209.jpg",
     "scenes": [
-     "stone wall dark|old stone wall",
-     "broken pottery|clay pot",
-     "old man beard|old man portrait",
-     "old tools|antique tools",
-     "old map|map compass",
-     "old man smiling|light through window dark",
-     "old man eyes|candle dark"
+     "art:monte-cristo/0193.jpg",
+     "art:monte-cristo/0191.jpg",
+     "art:monte-cristo/0197.jpg",
+     "art:monte-cristo/0175.jpg",
+     "art:monte-cristo/0215.jpg",
+     "art:monte-cristo/0201.jpg",
+     "art:monte-cristo/0207.jpg"
     ]
    },
    {
@@ -160,15 +160,15 @@
     "cliff": "फारिया ने एडमंड की आँखें देखीं और बोला, मुझे अफ़सोस है, मैंने तुम्हारे दिल में बदला जगा दिया।",
     "question": "सच जानना अच्छा है या अनजान रहना?",
     "lesson": "हर उलझन में पहले यह पूछिए, इससे फायदा किसका हो रहा है।",
-    "open_scene": "chess board|chess",
+    "open_scene": "art:monte-cristo/0215.jpg",
     "scenes": [
-     "old man candle|candle dark",
-     "ship wheel|sailing ship",
-     "woman by the sea silhouette|sea sunset",
-     "quill writing|feather pen writing",
-     "burning paper|paper fire",
-     "sunlight window dark|light rays dark",
-     "eyes close up|man face shadow"
+     "art:monte-cristo/0197.jpg",
+     "art:monte-cristo/0051.jpg",
+     "art:monte-cristo/0045.jpg",
+     "art:monte-cristo/0056.jpg",
+     "art:monte-cristo/0105.jpg",
+     "art:monte-cristo/0209.jpg",
+     "art:monte-cristo/0233.jpg"
     ]
    },
    {
@@ -187,15 +187,15 @@
     "cliff": "फिर एक दिन फारिया ज़मीन पर गिर पड़ा। काँपते हाथ से उसने एक आधा जला कागज़ निकाला।",
     "question": "एक साल खाली मिले तो आप क्या सीखेंगे?",
     "lesson": "हालात आपका वक्त छीन सकते हैं, पर सीखने की आदत नहीं।",
-    "open_scene": "old books candle|old books",
+    "open_scene": "art:monte-cristo/0213.jpg",
     "scenes": [
-     "stone wall dark|light through window dark",
-     "old man teaching|old man portrait",
-     "feather pen writing|ink pen writing",
-     "old books|antique books",
-     "light rays window|sunlight window dark",
-     "man silhouette light|silhouette man window",
-     "burnt paper|old paper"
+     "art:monte-cristo/0209.jpg",
+     "art:monte-cristo/0207.jpg",
+     "feather pen writing|ink pen writing|art:monte-cristo/0213.jpg",
+     "art:monte-cristo/0215.jpg",
+     "art:monte-cristo/0185.jpg",
+     "art:monte-cristo/0233.jpg",
+     "art:monte-cristo/0229.jpg"
     ]
    },
    {
@@ -214,15 +214,15 @@
     "cliff": "एडमंड बोरी के पास अकेला बैठा था। तभी उसने सोचा, यहाँ से ज़िंदा तो कोई नहीं निकलता...",
     "question": "आप उस बूढ़े की बात मानते या हँसते?",
     "lesson": "जिसे दुनिया पागल कहे, कभी उसकी बात भी ध्यान से सुनिए।",
-    "open_scene": "treasure map|old map",
+    "open_scene": "art:monte-cristo/0175.jpg",
     "scenes": [
-     "burnt paper|old paper",
-     "old map candle|old map",
-     "small island sea|rocky island",
-     "prison bars|jail bars",
-     "old man candle|old man portrait",
-     "candle going out|candle smoke",
-     "man thinking dark|silhouette man window"
+     "art:monte-cristo/0229.jpg",
+     "art:monte-cristo/0245.jpg",
+     "art:monte-cristo/0289.jpg",
+     "art:monte-cristo/0177.jpg",
+     "art:monte-cristo/0243.jpg",
+     "art:monte-cristo/0259.jpg",
+     "art:monte-cristo/0257.jpg"
     ]
    },
    {
@@ -241,15 +241,15 @@
     "cliff": "तभी लहरों की आवाज़ आई। इस किले का कब्रिस्तान ज़मीन नहीं था। वह समुद्र था।",
     "question": "उस बोरी में आप क्या सोच रहे होते?",
     "lesson": "हर प्लान में एक बात ऐसी होती है, जो हमें पता नहीं होती। तैयारी रखिए।",
-    "open_scene": "night sea waves|dark ocean waves",
+    "open_scene": "art:monte-cristo/0263.jpg",
     "scenes": [
-     "candle dark|candle smoke",
-     "tunnel dark|stone tunnel",
-     "sewing needle thread|burlap sack",
-     "moon night clouds|full moon",
-     "walking lantern night|lantern night",
-     "iron chain|old chain",
-     "waves rocks night|waves crashing rocks"
+     "art:monte-cristo/0259.jpg",
+     "art:monte-cristo/0255.jpg",
+     "art:monte-cristo/0263.jpg",
+     "art:monte-cristo/0257.jpg",
+     "art:monte-cristo/0011.jpg",
+     "iron chain|old chain|art:monte-cristo/0011.jpg",
+     "art:monte-cristo/0267.jpg"
     ]
    },
    {
@@ -268,15 +268,15 @@
     "cliff": "उसने आईना देखा, और खुद को पहचान नहीं पाया। तो फिर उसके दुश्मन कैसे पहचानेंगे?",
     "question": "14 साल बाद सबसे पहले किससे मिलते?",
     "lesson": "डूबते वक्त सबसे पहले वह रस्सी काटिए, जो आपको नीचे खींच रही है।",
-    "open_scene": "underwater dark|deep underwater",
+    "open_scene": "art:monte-cristo/0267.jpg",
     "scenes": [
-     "waves rocks night|dark ocean waves",
-     "underwater bubbles|underwater",
-     "sunlight underwater|water surface underwater",
-     "stormy sea|big waves ocean",
-     "sailing boat sunrise|boat sunrise",
-     "calendar old|clock old",
-     "old mirror|mirror reflection man"
+     "art:monte-cristo/0011.jpg",
+     "deep underwater|underwater|art:monte-cristo/0267.jpg",
+     "underwater bubbles|sunlight underwater|art:monte-cristo/0267.jpg",
+     "stormy ocean waves|big waves ocean|art:monte-cristo/0267.jpg",
+     "art:monte-cristo/0277.jpg",
+     "art:monte-cristo/0285.jpg",
+     "art:monte-cristo/0283.jpg"
     ]
    },
    {
@@ -295,15 +295,15 @@
     "cliff": "अब वह बेहद अमीर था। पर पहले उसे एक जवाब चाहिए था।",
     "question": "आप सबसे पहले क्या करते?",
     "lesson": "खाली गुफा देखकर मत लौटिए। असली चीज़ अक्सर एक कदम आगे होती है।",
-    "open_scene": "treasure chest|gold coins",
+    "open_scene": "art:monte-cristo/0307.jpg",
     "scenes": [
-     "small island sea|rocky island",
-     "rocky island boat|sailing boat sea",
-     "rocks sea|rock carving",
-     "cave entrance|cave",
-     "digging ground|shovel digging",
-     "gold coins|treasure chest",
-     "island sunset|sea sunset"
+     "art:monte-cristo/0283.jpg",
+     "art:monte-cristo/0289.jpg",
+     "art:monte-cristo/0301.jpg",
+     "art:monte-cristo/0303.jpg",
+     "cave entrance|cave|art:monte-cristo/0303.jpg",
+     "art:monte-cristo/0307.jpg",
+     "art:monte-cristo/0313.jpg"
     ]
    },
    {
@@ -322,15 +322,15 @@
     "cliff": "एडमंड की मुट्ठी बंद हो गई। पर उसने कहा, बदला बाद में। पहले एक एहसान चुकाना है।",
     "question": "पहले बदला या पहले एहसान, आप क्या चुनते?",
     "lesson": "दुश्मन को बाद में याद कीजिए, पहले उसे जिसने बुरे वक्त में साथ दिया।",
-    "open_scene": "old town street|old city street",
+    "open_scene": "art:monte-cristo/0319.jpg",
     "scenes": [
-     "man hood cloak|cloak silhouette",
-     "old inn|old house candle",
-     "empty chair window|empty chair",
-     "old mansion|chandelier",
-     "old bank coins|gold coins",
-     "old ship harbor|empty harbor",
-     "fist hand close up|hand silhouette"
+     "art:monte-cristo/0307.jpg",
+     "art:monte-cristo/0327.jpg",
+     "art:monte-cristo/0341.jpg",
+     "art:monte-cristo/0351.jpg",
+     "art:monte-cristo/40086.jpg",
+     "art:monte-cristo/20035.jpg",
+     "art:monte-cristo/0317.jpg"
     ]
    },
    {
@@ -349,15 +349,15 @@
     "cliff": "दूर खड़ा एक अजनबी मुस्कुराया, भलाई का हिसाब पूरा। अब बाकी तीन का हिसाब।",
     "question": "क्या भलाई सच में लौटकर आती है?",
     "lesson": "भलाई का कोई हिसाब नहीं रखता, पर वह रास्ता याद रखती है।",
-    "open_scene": "old clock|clock ticking",
+    "open_scene": "art:monte-cristo/20049.jpg",
     "scenes": [
-     "old ship harbor|old harbor",
-     "antique clock|old clock",
-     "stormy sea ship|big waves ocean",
-     "running stairs|old stairs",
-     "red purse|red velvet",
-     "tall ship sails|sailing ship sea",
-     "man silhouette harbor|silhouette man sea"
+     "art:monte-cristo/0027.jpg",
+     "art:monte-cristo/20057.jpg",
+     "art:monte-cristo/20043.jpg",
+     "art:monte-cristo/20053.jpg",
+     "art:monte-cristo/20061.jpg",
+     "art:monte-cristo/0313.jpg",
+     "art:monte-cristo/50211.jpg"
     ]
    },
    {
@@ -376,15 +376,15 @@
     "cliff": "काउंट मुस्कुराया। क्योंकि अल्बर्ट के पिता का नाम था, फर्नांड।",
     "question": "क्या यह इत्तेफ़ाक था या प्लान?",
     "lesson": "गुस्से में किया काम जल्दी होता है, तैयारी से किया काम गहरा।",
-    "open_scene": "man cloak night|cloak silhouette",
+    "open_scene": "art:monte-cristo/20243.jpg",
     "scenes": [
-     "island sunset|sea sunset",
-     "old town night|ancient ruins night",
-     "old clock night|clock old",
-     "cave torch|cave fire",
-     "torch fire dark|torch",
-     "horse carriage|carriage",
-     "man silhouette smile|man face shadow"
+     "art:monte-cristo/0315.jpg",
+     "art:monte-cristo/20101.jpg",
+     "art:monte-cristo/20207.jpg",
+     "art:monte-cristo/20203.jpg",
+     "art:monte-cristo/20211.jpg",
+     "art:monte-cristo/20219.jpg",
+     "art:monte-cristo/20265.jpg"
     ]
    },
    {
@@ -403,15 +403,15 @@
     "cliff": "वह आवाज़ उसने तेईस साल पहले सुनी थी। पर उसने किसी से कुछ नहीं कहा।",
     "question": "मर्सिडीज़ चुप क्यों रही होगी?",
     "lesson": "लोग चेहरा और पैसा देखते हैं। जो सच में अपना है, वह आवाज़ पहचानता है।",
-    "open_scene": "masquerade mask|chandelier ballroom",
+    "open_scene": "art:monte-cristo/20249.jpg",
     "scenes": [
-     "horse carriage|carriage",
-     "old paris street|old city street",
-     "handshake silhouette|handshake",
-     "gold coins|antique desk",
-     "chess board|chess",
-     "woman window silhouette|woman silhouette",
-     "woman silhouette sea|sea sunset"
+     "art:monte-cristo/20243.jpg",
+     "art:monte-cristo/30241.jpg",
+     "art:monte-cristo/20265.jpg",
+     "art:monte-cristo/20351.jpg",
+     "art:monte-cristo/30223.jpg",
+     "art:monte-cristo/20261.jpg",
+     "art:monte-cristo/20269.jpg"
     ]
    },
    {
@@ -430,15 +430,15 @@
     "cliff": "लाखों डूब गए। पर काउंट के लिए यह सिर्फ़ पहली चाल थी। अब बारी थी फर्नांड की।",
     "question": "डर में लिया फैसला कभी महँगा पड़ा है?",
     "lesson": "पैसे के फैसले न डर में लीजिए, न घमंड में।",
-    "open_scene": "gold coins falling|gold coins",
+    "open_scene": "art:monte-cristo/30107.jpg",
     "scenes": [
-     "chess board|chess",
-     "rich mansion|chandelier",
-     "old documents desk|antique desk",
-     "man worried shadow|man thinking dark",
-     "old tower hill|windmill hill",
-     "papers falling|old paper",
-     "chess king falling|chess"
+     "art:monte-cristo/20249.jpg",
+     "art:monte-cristo/20347.jpg",
+     "art:monte-cristo/30253.jpg",
+     "art:monte-cristo/30245.jpg",
+     "art:monte-cristo/30183.jpg",
+     "art:monte-cristo/30193.jpg",
+     "art:monte-cristo/20265.jpg"
     ]
    },
    {
@@ -457,15 +457,15 @@
     "cliff": "फर्नांड भाग निकला। पर उसका बेटा अल्बर्ट, अब काउंट से लड़ने आ रहा था।",
     "question": "क्या पिता की गलती की सज़ा बेटे को मिले?",
     "lesson": "झूठ पर बनी इज़्ज़त को गिराने के लिए, एक सच्ची आवाज़ काफ़ी है।",
-    "open_scene": "old palace hall|palace interior",
+    "open_scene": "art:monte-cristo/40064.jpg",
     "scenes": [
-     "chess board|chess",
-     "medal old|old uniform",
-     "old palace|desert fort",
-     "printing press|old newspaper",
-     "door opening light|old wooden door",
-     "woman silhouette light|woman silhouette",
-     "crowd silhouette|sword"
+     "art:monte-cristo/30183.jpg",
+     "art:monte-cristo/20265.jpg",
+     "art:monte-cristo/40068.jpg",
+     "art:monte-cristo/40196.jpg",
+     "art:monte-cristo/40062.jpg",
+     "art:monte-cristo/40202.jpg",
+     "art:monte-cristo/40104.jpg"
     ]
    },
    {
@@ -484,15 +484,15 @@
     "cliff": "काउंट नाविक के पुराने कपड़ों में लौटा। फर्नांड बस इतना बोल पाया, एडमंड!",
     "question": "अल्बर्ट की माफ़ी हिम्मत थी या कमज़ोरी?",
     "lesson": "सबके सामने माफ़ी माँगने में, लड़ने से ज़्यादा हिम्मत लगती है।",
-    "open_scene": "door opening light|old wooden door",
+    "open_scene": "art:monte-cristo/40227.jpg",
     "scenes": [
-     "candle dark|candle",
-     "woman silhouette window|woman silhouette",
-     "old letter|old paper",
-     "sunrise fog|misty morning",
-     "forest morning fog|foggy forest",
-     "man angry shadow|man face shadow",
-     "sailor ship|sailing ship ropes"
+     "art:monte-cristo/40206.jpg",
+     "art:monte-cristo/40219.jpg",
+     "old letter|sealed letter|art:monte-cristo/40227.jpg",
+     "art:monte-cristo/20243.jpg",
+     "art:monte-cristo/40248.jpg",
+     "art:monte-cristo/40262.jpg",
+     "art:monte-cristo/40268.jpg"
     ]
    },
    {
@@ -511,15 +511,15 @@
     "cliff": "काउंट का चेहरा उतर गया। उसने पहली बार खुद से पूछा, क्या मुझे यह हक था?",
     "question": "बदले की हद कहाँ होनी चाहिए?",
     "lesson": "बदला सिर्फ़ दुश्मन को नहीं जलाता, आसपास वालों को भी जला देता है।",
-    "open_scene": "scales of justice|gavel",
+    "open_scene": "art:monte-cristo/50189.jpg",
     "scenes": [
-     "chess board|chess",
-     "gavel|scales of justice",
-     "old hall|courtroom",
-     "man silhouette light|man face shadow",
-     "empty house|empty room old",
-     "empty swing|broken glass",
-     "man alone sea|silhouette man sea"
+     "art:monte-cristo/40268.jpg",
+     "art:monte-cristo/30031.jpg",
+     "art:monte-cristo/50181.jpg",
+     "art:monte-cristo/50183.jpg",
+     "art:monte-cristo/50191.jpg",
+     "art:monte-cristo/50197.jpg",
+     "art:monte-cristo/50223.jpg"
     ]
    },
    {
@@ -538,15 +538,15 @@
     "cliff": "काउंट रोशनी में आया। मैं एडमंड हूँ। और मैं तुम्हें माफ़ करता हूँ।",
     "question": "क्या आप डांगलर को माफ़ कर पाते?",
     "lesson": "पैसा तभी तक ताकत है, जब तक भूख की कीमत कोई और तय न करे।",
-    "open_scene": "cave torch|torch fire dark",
+    "open_scene": "art:monte-cristo/50245.jpg",
     "scenes": [
-     "chess king falling|chess",
-     "horse carriage night|carriage",
-     "roast chicken|bread wooden table",
-     "gold coins|coins hand",
-     "empty plate|empty chair",
-     "cave dark|cave light",
-     "light in cave|light rays dark"
+     "art:monte-cristo/50197.jpg",
+     "art:monte-cristo/50243.jpg",
+     "art:monte-cristo/50253.jpg",
+     "art:monte-cristo/50255.jpg",
+     "art:monte-cristo/0341.jpg",
+     "art:monte-cristo/50227.jpg",
+     "art:monte-cristo/50261.jpg"
     ]
    },
    {
@@ -565,17 +565,18 @@
     "cliff": "खत के आखिर में लिखा था, सारी समझ दो शब्दों में है। इंतज़ार, और उम्मीद।",
     "question": "21 भागों में आपका पसंदीदा पल कौन सा था?",
     "lesson": "इंतज़ार करो, और उम्मीद रखो।",
-    "open_scene": "sailing ship sunset|sailing ship sea",
+    "open_scene": "art:monte-cristo/50267.jpg",
     "scenes": [
-     "small island sea|rocky island",
-     "man alone sea|silhouette man sea",
-     "island sunset|sea sunset",
-     "door opening light|light rays dark",
-     "sunrise sea|sunrise ocean",
-     "old letter|old paper",
-     "sailing ship horizon|sailing ship sunset"
+     "art:monte-cristo/50261.jpg",
+     "art:monte-cristo/50231.jpg",
+     "art:monte-cristo/50271.jpg",
+     "art:monte-cristo/50275.jpg",
+     "art:monte-cristo/50279.jpg",
+     "art:monte-cristo/50277.jpg",
+     "sailing ship sunset|sailing ship sea|art:monte-cristo/0025.jpg"
     ]
    }
-  ]
+  ],
+  "pictures": "Drawings by G. Staal, J.-A. Beaucé and others, from the 1888 Routledge edition (public domain, via Project Gutenberg eBook 1184)"
  }
 ]

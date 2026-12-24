@@ -97,11 +97,13 @@ def topic_for(serial, n, app="facebook", prev_link=""):
         "lines": p["story"], "story": p["story"], "recap": p["lesson"], "question": p["question"],
         "source": serial["source"], "hashtags": serial["tags"],
         "story_queries": [q.strip() for q in p["open_scene"].split("|")],
-        "story_scenes": p["scenes"],
+        # the last screen (comment + follow) teases the next part's opening picture
+        "story_scenes": p["scenes"] + [(serial["parts"][n] if n < total else p)["open_scene"]],
+        "_text_y": 0.21,  # words above, the drawing below
         "_slides": slides, "_series": f"{serial['name']} | {label}",
         "_hook": p["open"], "_hook_kind": p["kind"], "_hooked": True,
         "_serial": serial["id"], "_part": n, "_total": total, "_so_far": p["recap"],
-        "_emoji": serial["emoji"], "_prev_link": prev_link,
+        "_pictures": serial["pictures"], "_emoji": serial["emoji"], "_prev_link": prev_link,
     }
 
 
@@ -141,7 +143,8 @@ def caption(topic, links="", notes=(), app="facebook"):
         parts.append(f"{PREV_MARK} {topic['_prev_link']}")
     parts += ["", f"🎯 सीख: {topic['recap']}", f"💬 {topic['question']} 👇",
               "📌 Save कर लो, और कहानी पसंद करने वाले दोस्त को भेजो 📤", follow, "",
-              f"📚 मूल कहानी: {topic['source']}। हमारे अपने शब्दों में, छोटे रूप में।"]
+              f"📚 मूल कहानी: {topic['source']}। हमारे अपने शब्दों में, छोटे रूप में।",
+              f"🖼️ {topic['_pictures']}"]
     parts += [x for x in notes if x]
     if links:
         parts += ["", links]
@@ -154,8 +157,6 @@ def youtube_text(topic):
     import make_video as mv
     title = f"{topic['title']} | भाग {topic['_part']}/{topic['_total']} #Shorts"
     notes = ["Video footage: Pixabay", mv.AI_NOTE]
-    if mv.backgrounds.CREDITS:
-        notes.insert(1, "Pictures: " + "; ".join(dict.fromkeys(mv.backgrounds.CREDITS)))
     desc = caption(topic, mv.follow_links(), notes, app="youtube") + " #Shorts"
     return title[:100], re.sub(r"[<>]", "", desc)
 
@@ -279,6 +280,10 @@ def problems():
                 out.append(f"{key}: opening line or title breaks the hook rules")
             if i > 1 and not p["recap"].startswith("अब तक"):
                 out.append(f"{key}: no 'अब तक' line for new viewers")
+            missing = [a for q in [p["open_scene"], *p["scenes"]] for a in q.split("|")
+                       if a.startswith("art:") and not (ROOT / "assets" / "serial" / a[4:]).exists()]
+            if missing:
+                out.append(f"{key}: drawing missing {missing}")
             if len(p["scenes"]) != bool(p["recap"]) + len(p["story"]) + 1:
                 out.append(f"{key}: needs one scene per line")
             if not backgrounds.is_safe(" ".join([p["open_scene"], *p["scenes"]]).replace("|", " ")):

@@ -28,7 +28,7 @@ on:
         description: "business case topic for the cartoon explainer sample (leave empty to skip)"
         default: ""
       serial_part:
-        description: "part number of the nightly story serial, both cuts (leave empty to skip)"
+        description: "part number(s) of the nightly story serial, comma separated, both cuts (leave empty to skip)"
         default: ""
       merge_branch:
         description: "also try another open PR branch in this sample run only (nothing is pushed)"
@@ -77,7 +77,9 @@ jobs:
           fi
           if [ -n "${{ github.event.inputs.serial_part }}" ]; then
             python serial.py --lengths | tee samples/serial_lengths.txt
-            python serial.py --part "${{ github.event.inputs.serial_part }}" --out samples/serial
+            for n in $(echo "${{ github.event.inputs.serial_part }}" | tr ',' ' '); do
+              python serial.py --part "$n" --out samples/serial
+            done
             exit 0
           fi
           if [ -n "${{ github.event.inputs.explainer_topic }}" ]; then

@@ -556,7 +556,7 @@ STORY_QUERIES = ["window city evening", "balcony sunset", "rain window", "sunset
                  "evening street lights", "tea cup window"]
 
 
-def story_text(path, text, big=False):
+def story_text(path, text, big=False, y=0.30):
     """Plain white words over the footage, no box: the 'phone story' look."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -568,11 +568,11 @@ def story_text(path, text, big=False):
     for part in text.split("\n"):
         lines += wrap(d, part, f, W - 160)
     lh = int(size * 1.4)
-    y0 = int(H * 0.30) - (len(lines) * lh) // 2
+    y0 = int(H * y) - (len(lines) * lh) // 2
     for i, ln in enumerate(lines):
-        y = y0 + i * lh + lh // 2
-        d.text((W // 2 + 4, y + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
-        d.text((W // 2, y), ln, font=f, fill="white", anchor="mm", stroke_width=2,
+        ly = y0 + i * lh + lh // 2
+        d.text((W // 2 + 4, ly + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
+        d.text((W // 2, ly), ln, font=f, fill="white", anchor="mm", stroke_width=2,
                stroke_fill=(0, 0, 0))
     img.save(path)
 
@@ -677,7 +677,7 @@ def _make_story_video(topic, out_dir, engine, voice):
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
-        story_text(img, caption, big)
+        story_text(img, caption, big, y=topic.get("_text_y", 0.30))
         if not bg:
             base = plain.copy().convert("RGBA")
             base.alpha_composite(Image.open(img))

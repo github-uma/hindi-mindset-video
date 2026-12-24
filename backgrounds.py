@@ -291,10 +291,56 @@ def _ken_burns(img, out, seconds):
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out], check=True)
 
 
+def art_clip(name, min_seconds=5):
+    """Moving clip of a book drawing in assets/serial/ (the nightly story): the
+    drawing large in the lower part, room for the words above it, slow zoom; a wide
+    drawing also glides sideways."""
+    import subprocess
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    src = Path(__file__).resolve().parent / "assets" / "serial" / name
+    if not src.exists():
+        print(f"Drawing missing: {src}")
+        return None
+    CACHE.mkdir(parents=True, exist_ok=True)
+    clip = CACHE / ("art_" + name.replace("/", "_").rsplit(".", 1)[0] + ".mp4")
+    if clip.exists():
+        return str(clip)
+    w, h, top, secs = 1080, 1920, 560, 12
+    im = Image.open(src).convert("RGB")
+    im = im.crop((int(im.width * .02), int(im.height * .02), int(im.width * .98), int(im.height * .94)))  # printed caption
+    im = ImageOps.colorize(ImageOps.autocontrast(im.convert("L"), cutoff=1), (24, 16, 12), (240, 220, 184))
+    back = ImageOps.fit(im, (w // 4, h // 4)).filter(ImageFilter.GaussianBlur(14))
+    back = ImageEnhance.Brightness(back).enhance(.32).resize((w, h))
+    scale = max((h - top) / im.height, w / im.width)
+    art = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    art = art.crop((0, 0, art.width, min(art.height, h - top)))
+    mask = Image.new("L", art.size, 255)  # soft upper edge, so it melts into the dark
+    fade = Image.linear_gradient("L").resize((art.width, 200))
+    mask.paste(fade, (0, 0))
+    art.putalpha(mask)
+    b, a = clip.with_suffix(".b.png"), clip.with_suffix(".a.png")
+    back.save(b)
+    art.save(a)
+    extra, n = art.width - w, secs * 30
+    glide = f"-{extra}*(0.15+0.7*n/{n})"
+    vf = (f"[0:v][1:v]overlay=x='{glide}':y={h - art.height}:format=auto,scale=2160:3840,"
+          f"zoompan=z='1+0.10*on/{n}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.62-(ih/zoom*0.62)'"
+          f":s={w}x{h}:fps=30,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(b),
+                    "-loop", "1", "-framerate", "30", "-i", str(a), "-filter_complex", vf, "-map", "[v]",
+                    "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(clip)],
+                   check=True)
+    b.unlink()
+    a.unlink()
+    return str(clip)
+
+
 def fetch(query, used_ids, min_seconds=5, creator=None):
     """Download one background clip for query. Returns a local path or None."""
     if query.startswith("img:"):  # a stored archive photo (assets/history/), credited
         return photo_clip(query[4:].strip(), min_seconds)
+    if query.startswith("art:"):  # a drawing from the story's own old book (assets/serial/)
+        return art_clip(query[4:].strip(), min_seconds)
     if query.startswith("wiki:"):
         try:
             return fetch_commons(query[5:].strip(), used_ids, min_seconds)

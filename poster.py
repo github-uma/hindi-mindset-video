@@ -29,6 +29,7 @@ PALETTES = [
     ((44, 62, 80), (76, 161, 175)), ((238, 9, 121), (255, 106, 0)),
 ]
 CTA = "रोज़ ऐसी बातों के लिए हमें फ़ॉलो करें"
+PAGE_NAME = "महान लोगों की सीख"  # repo variable PAGE_NAME overrides it
 
 
 CARD_TYPES = ["truth", "rule", "explainer"]
@@ -65,6 +66,32 @@ def _fit(d, parts, width, start, floor, room):
         if len(lines) * size * 1.5 < room or size <= floor:
             return f, size, lines
         size -= 4
+
+
+def page_name():
+    return (os.environ.get("PAGE_NAME") or "").strip() or PAGE_NAME
+
+
+def draw_brand(d, PH):
+    """Page name, big and dark on a white band, on every poster (user's rule,
+    Dec 24 2026). Under it a small follow line with the short link, so a poster
+    saved to WhatsApp Status still leads here."""
+    name = page_name()
+    size = 74
+    while size > 40 and d.textlength(name, font=font(size)) > PW - 260:
+        size -= 2
+    d.rounded_rectangle((90, PH - 205, PW - 90, PH - 80), 60, fill=(255, 255, 255))
+    d.text((PW // 2, PH - 142), name, font=font(size), fill=(30, 30, 40), anchor="mm")
+    link = os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
+    nf, lf = font(34), _latin_font(32)
+    sep = "  |  "
+    parts = [(CTA, nf), (sep, lf), (link, lf)]
+    widths = [d.textlength(t, font=f) for t, f in parts]
+    x = (PW - sum(widths)) / 2
+    for (t, f), w in zip(parts, widths):
+        d.text((x, PH - 38), t, font=f, fill=(255, 255, 255), anchor="lm",
+               stroke_width=2, stroke_fill=(0, 0, 0))
+        x += w
 
 
 def make_poster(q, idx, out, ph=None):
@@ -127,20 +154,7 @@ def make_poster(q, idx, out, ph=None):
         qtext = "".join(c for c in q["question"] if ord(c) < 0x2000).strip()  # no emoji in image
         d.text((PW // 2, PH - 290), qtext, font=font(40), fill=(255, 255, 255),
                anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
-    # CTA band
-    d.rounded_rectangle((90, PH - 190, PW - 90, PH - 80), 55, fill=(255, 255, 255))
-    d.text((PW // 2, PH - 135), CTA, font=font(44), fill=(30, 30, 40), anchor="mm")
-    # Page name + short link, so a poster saved to WhatsApp Status still leads here.
-    name = os.environ.get("PAGE_NAME") or "महान लोगों की सीख"
-    link = os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
-    nf, lf = font(34), _latin_font(32)
-    sep = "  |  "
-    wn, ws, wl = d.textlength(name, font=nf), d.textlength(sep, font=lf), d.textlength(link, font=lf)
-    x = (PW - (wn + ws + wl)) / 2
-    for txt, f_, w_ in ((name, nf, wn), (sep, lf, ws), (link, lf, wl)):
-        d.text((x, PH - 38), txt, font=f_, fill=(255, 255, 255), anchor="lm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
-        x += w_
+    draw_brand(d, PH)
     img.convert("RGB").save(out, quality=92)
 
 

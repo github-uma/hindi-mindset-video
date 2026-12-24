@@ -870,13 +870,63 @@
       "slot": "morning",
       "published": true,
       "reel_id": "1211995934832667"
+    },
+    {
+      "id": "porter-stuck-in-middle",
+      "at": "2026-12-27T02:05:00+00:00",
+      "slot_time": "2026-12-27T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "warning",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1216863254122918"
+    },
+    {
+      "id": "grit",
+      "at": "2026-12-27T08:05:00+00:00",
+      "slot_time": "2026-12-27T13:35:00+05:30",
+      "scheduled": true,
+      "category": "habits",
+      "hook": "myth",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "4059877030974717"
+    },
+    {
+      "id": "samaj-farming",
+      "at": "2026-12-27T13:05:00+00:00",
+      "slot_time": "2026-12-27T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "story",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1186910627116371"
+    },
+    {
+      "id": "monte-cristo-01",
+      "at": "2026-12-27T15:05:00+00:00",
+      "slot_time": "2026-12-27T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "story",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2435217407221608",
+      "serial": "monte-cristo",
+      "part": 1
     }
   ],
   "counts": {
-    "hook": 71,
+    "hook": 74,
     "people": 2,
     "business": 2,
-    "habits": 11,
+    "habits": 12,
     "wellbeing": 6,
     "money": 17,
     "psychology": 4,
@@ -885,7 +935,7 @@
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 9,
-    "samaj": 2
+    "strategy": 10,
+    "samaj": 3
   }
 }

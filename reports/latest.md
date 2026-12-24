@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 31** · views in last 7 days: 1173
+**Instagram followers: 29** · views in last 7 days: 1241
 
-12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 18, +0 followers
+12-18: reach 122, +0 followers · 12-19: reach 207, +0 followers · 12-20: reach 143, +0 followers · 12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 32, +0 followers
 
 Top recent Instagram posts:
 
@@ -26,21 +26,21 @@ Top recent Instagram posts:
 
 ## YouTube (#It's KASHVI )
 
-**YouTube subscribers: 42** · total views 14718 · videos 382
+**YouTube subscribers: 42** · total views 14720 · videos 384
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
-| 12 | 4 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
+| 14 | 5 | 0 | public | 🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts |
+| 2 | 0 | 0 | public | खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? #Shorts |
 | 2 | 0 | 0 | public | कम सोकर ज़्यादा काम? आप नुकसान कर रहे हैं | पीछे का मनोविज्ञ |
-| 1 | 1 | 0 | public | एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन |
-| 1 | 1 | 0 | public | आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts |
-| 1 | 0 | 0 | public | खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? #Shorts |
+| 1 | 0 | 0 | public | खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे  |
+| 1 | 0 | 0 | public | बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? | पीछे का मनोविज् |
 
 ## Facebook posts
 
-Posts scored: 50 · reach 153 · non-follower reach 153 · follows gained 0 · shares 4
+Posts scored: 54 · reach 154 · non-follower reach 154 · follows gained 0 · shares 5
 
 ## Top posts
 
@@ -50,22 +50,22 @@ Posts scored: 50 · reach 153 · non-follower reach 153 · follows gained 0 · s
 | 20.48 | contribution-margin-mix | 1 | 1 | 0 | 0 |
 | 16.1 | starfish-story | 4 | 4 | 0 | 0 |
 | 14.76 | pygmalion-effect | 3 | 3 | 0 | 1 |
-| 14.0 | break-even-before-opening | 1 | 1 | 0 | 0 |
+| 14.11 | social-proof | 1 | 1 | 0 | 1 |
 
 ## By category
 
-- strategy: avg 10.22 over 5 posts
 - visual: avg 10.1 over 3 posts
 - moral: avg 8.61 over 2 posts
+- strategy: avg 8.52 over 6 posts
 - science: avg 8.11 over 2 posts
+- psychology: avg 7.31 over 7 posts
 - people: avg 7.13 over 2 posts
-- psychology: avg 6.17 over 6 posts
 - habits: avg 5.53 over 3 posts
 - living: avg 5.41 over 2 posts
 - wellbeing: avg 3.24 over 3 posts
 - maths: avg 3.21 over 2 posts
-- money: avg 3.05 over 10 posts
-- bhakti: avg 2.17 over 8 posts
+- money: avg 2.77 over 11 posts
+- bhakti: avg 1.93 over 9 posts
 - business: avg 1.83 over 2 posts
 
 ## By hook
@@ -79,24 +79,24 @@ Posts scored: 50 · reach 153 · non-follower reach 153 · follows gained 0 · s
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
 - सफल लोग यह बात जानते हैं: avg 3.67 over 6 posts
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
-- bhajan: avg 2.17 over 8 posts
+- question: avg 2.82 over 5 posts
+- bhajan: avg 1.93 over 9 posts
 - secret: avg 1.87 over 1 posts
 - warning: avg 0.0 over 1 posts
-- question: avg 0.0 over 2 posts
 
 ## By style
 
-- explainer: avg 10.22 over 5 posts
+- explainer: avg 8.52 over 6 posts
 - slides: avg 7.13 over 2 posts
-- story: avg 5.89 over 22 posts
+- story: avg 5.99 over 24 posts
 - animation: avg 3.51 over 12 posts
-- bhajan: avg 2.17 over 8 posts
+- bhajan: avg 1.93 over 9 posts
 
 ## By slot
 
-- afternoon: avg 7.19 over 13 posts
-- morning: avg 4.65 over 22 posts
+- afternoon: avg 7.68 over 14 posts
 - evening: avg 4.37 over 15 posts
+- morning: avg 4.09 over 25 posts
 
 ## What the pipeline does with this
 

@@ -1,6 +1,12 @@
-"""Copy each Facebook Reel to YouTube as a Short once Facebook has published it.
+"""YouTube uploads. Every Short is its own cut that asks viewers to subscribe
+(yt_short.py, bhajan.py, serial.py, story_daily.py, through schedule_short() / upload()).
 
-Runs in the same workflow as instagram.py (a few minutes after the 13:35 and
+Copying the Facebook Reel itself is off, because that video asks people to
+follow (user's rule, Dec 25 2026: YouTube gets YouTube asks only). A Short that
+could not be uploaded is made again by schedule_ahead.fill_shorts() on its next
+run. YT_COPY=on brings the copying below back.
+
+The copy runs in the same workflow as instagram.py (a few minutes after the 13:35 and
 20:35 IST Reels, plus the 23:10 catch-up). It finds Reels that went live in
 the last YT_LOOKBACK_HOURS (default 36) and aren't on YouTube yet, downloads
 the video from Facebook and uploads it with the YouTube Data API v3 (free
@@ -215,6 +221,9 @@ def sync(now=None, check=False):
         return 0
     if not all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         print("YouTube skipped: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN not set")
+        return 0
+    if os.environ.get("YT_COPY", "off") != "on":
+        print("YouTube gets its own Shorts from the scheduling run, Facebook Reels are not copied")
         return 0
     now = now or datetime.now(timezone.utc)
     first = not STATE.exists()

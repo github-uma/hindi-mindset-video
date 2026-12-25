@@ -93,7 +93,12 @@ def description(topic):
     story, psy, lesson = parts(topic)
     q = topic.get("question") or "आपको इससे क्या सीख मिली? कमेंट में ज़रूर बताइए 👇"
     tags = " ".join(mv.growth.hashtags(topic))
-    return (f"{topic['title']}\n\n{story[0]}\n\n{'🔍' if _is_history(topic) else '🧠'} {_label(topic)} {' '.join(psy)}\n"
+    from captions import standalone
+    label = _label(topic) if _is_history(topic) else _label(topic) + ":"
+    psy = [standalone(psy[0]), *psy[1:]]
+    import apps
+    kind = apps.type_line(apps.video_type(mv.growth.category(topic)), "youtube")
+    return (f"{topic['title']}\n{kind}\n\n{story[0]}\n\n{'🔍' if _is_history(topic) else '🧠'} {label} {' '.join(psy)}\n"
             f"✅ सीख: {lesson}\n\n{q}\n"
             f"👍 अच्छा लगा तो लाइक कीजिए, 💬 कमेंट में अपनी राय लिखिए।\n"
             f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n"

@@ -13,9 +13,9 @@ runs at the time the Story should go live (stories.yml).
 STORY_POST=off stops posting. STORY_APPS=fb,ig picks the apps.
 
 Stories only reach people who already follow, so the same video is also
-posted as a Facebook Reel, an Instagram Reel and a YouTube Short, which
-strangers can find. STORY_REELS=off turns that off; STORY_REEL_APPS picks
-the apps (default fb,ig,yt).
+posted as a Facebook Reel and an Instagram Reel, and a cut with a Subscribe
+ending as a YouTube Short, which strangers can find. STORY_REELS=off turns
+that off; STORY_REEL_APPS picks the apps (default fb,ig,yt).
 """
 import argparse
 import json
@@ -30,6 +30,9 @@ from make_video import ROOT, load_env, make_video, story_version
 
 STATE = ROOT / "story_state.json"
 STORIES = ROOT / "content" / "stories.json"
+# Facebook and Instagram share one video; YouTube gets its own ending.
+OUTRO = "कहानी अच्छी लगी तो लाइक और फ़ॉलो कीजिए, नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"
+YT_OUTRO = "कहानी अच्छी लगी तो लाइक और सब्सक्राइब कीजिए, घंटी दबाइए, रोज़ एक नई कहानी आएगी।"
 
 
 def load(path, default):
@@ -71,8 +74,7 @@ def post_ig(mp4):
 
 
 def post_reels(story, mp4, record):
-    """Same video as public Reels / Short, so non-followers can see it too."""
-    import re
+    """Same video as public Reels, so non-followers can see it too."""
     from make_video import build_description
     import safety
     desc = build_description(story)
@@ -93,9 +95,10 @@ def post_reels(story, mp4, record):
     if "ig" in apps:
         try:
             import instagram
+            import rules
             ig = instagram.ig_user_id()
             c = instagram._post(f"{ig}/media", media_type="REELS", upload_type="resumable",
-                                caption=instagram.ig_caption(desc)[:2200], share_to_feed="true")
+                                caption=rules.finalize(instagram.ig_caption(desc), "instagram"), share_to_feed="true")
             size = Path(mp4).stat().st_size
             with open(mp4, "rb") as f:
                 up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
@@ -108,10 +111,20 @@ def post_reels(story, mp4, record):
             print(f"ig Reel posted: {record['ig_reel_id']}")
         except Exception as exc:
             print(f"ig Reel failed: {exc}")
-    if "yt" in apps:
+
+
+def post_short(story, record):
+    """The story again with the YouTube ending (subscribe + bell), as a Short."""
+    import re
+    from make_video import build_description
+    if "yt" in os.environ.get("STORY_REEL_APPS", "fb,ig,yt").split(","):
         try:
             import youtube
             if youtube.enabled():
+                mp4 = story_version(make_video(dict(story, outro=YT_OUTRO), ROOT / "output" / "yt",
+                                               os.environ.get("TTS_ENGINE", "edge"),
+                                               os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural")))
+                desc = build_description(story)
                 meta = youtube.metadata(story["id"], desc)
                 meta["snippet"]["title"] = re.sub(r"[<>]", "", story["title"])[:90].rstrip() + " #Shorts"
                 youtube.trendify(meta, {"id": story["id"], "group": "kahani"})
@@ -131,7 +144,7 @@ def main():
     n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)
     import hooks  # punchy first line before the story starts
     story = dict(hooks.apply(story, "kahani"), _series=f"सुनहरी कहानियाँ | भाग {n}",
-                 outro=os.environ.get("STORY_OUTRO", "कहानी अच्छी लगी तो फ़ॉलो कीजिए और नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"))
+                 outro=os.environ.get("STORY_OUTRO") or OUTRO)
     os.environ["STYLE"] = "story"
     os.environ.setdefault("BACKGROUND", "video")
     # Folk tales show animals and places, not one actor: match each line's
@@ -163,9 +176,16 @@ def main():
                 time.sleep(20)
     if os.environ.get("STORY_REELS", "on") != "off":
         post_reels(story, mp4, record)
-        ok = ok or any(record.get(k) for k in ("fb_reel_id", "ig_reel_id", "yt_id"))
+        ok = ok or any(record.get(k) for k in ("fb_reel_id", "ig_reel_id"))
     if ok:
         state["posted"].append(record)
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    if os.environ.get("STORY_REELS", "on") != "off":  # last: it renders a second video
+        post_short(story, record)
+        if record.get("yt_id") and not ok:
+            state["posted"].append(record)
+            ok = True
+    if ok:
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     else:
         raise SystemExit("No Story was posted")

@@ -967,10 +967,48 @@
       "published": true,
       "reel_id": "1201362972424596",
       "yt_id": "PnmYcZRGHMM"
+    },
+    {
+      "id": "bhajan:kabir-jab-main-tha",
+      "at": "2026-12-28T00:35:00+00:00",
+      "slot_time": "2026-12-28T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1506723638193750"
+    },
+    {
+      "id": "samaj-harappa",
+      "at": "2026-12-28T13:05:00+00:00",
+      "slot_time": "2026-12-28T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2198573890734324"
+    },
+    {
+      "id": "monte-cristo-02",
+      "at": "2026-12-28T15:05:00+00:00",
+      "slot_time": "2026-12-28T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1520952243268029",
+      "serial": "monte-cristo",
+      "part": 2
     }
   ],
   "counts": {
-    "hook": 77,
+    "hook": 78,
     "people": 3,
     "business": 2,
     "habits": 12,
@@ -983,6 +1021,6 @@
     "visual": 5,
     "living": 4,
     "strategy": 11,
-    "samaj": 3
+    "samaj": 4
   }
 }

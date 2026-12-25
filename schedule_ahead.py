@@ -145,7 +145,7 @@ def schedule_video(slot_time):
                 short = yt_short.make_short(topic, ROOT / "output" / "yt")
                 record["yt_id"] = youtube.schedule_short(short, topic, slot_time)
                 print(f"  scheduled YouTube Short {record['yt_id']}", flush=True)
-        except Exception as exc:  # the Reel copy in youtube.py stays as a fallback
+        except Exception as exc:  # fill_shorts() tries again on the next run
             print(f"  YouTube Short skipped: {exc}", flush=True)
     counts["hook"] = counts.get("hook", 0) + 1
     counts[cat] = counts.get(cat, 0) + 1
@@ -178,19 +178,25 @@ def schedule_serial(topic, slot_time):
 
 
 def missing_shorts(now):
-    """Queued Reels (15+ min out) that still lack their own YouTube Short."""
-    if os.environ.get("YT_CUSTOM", "off") != "on":
+    """Reels that still lack their own YouTube Short: queued ones first, soonest
+    first, then those that went out in the last YT_LOOKBACK_HOURS (default 36)."""
+    if os.environ.get("YT_CUSTOM", "off") != "on" or os.environ.get("YT_POST", "on") == "off":
         return []
-    soon = now + timedelta(minutes=15)
-    return [p for p in _read("state.json", {}).get("posted", [])
+    back = now - timedelta(hours=float(os.environ.get("YT_LOOKBACK_HOURS") or 36))
+    copied = _read("yt_state.json", {}).get("done", {})  # copies made before Dec 25
+    todo = [p for p in _read("state.json", {}).get("posted", [])
             if p.get("reel_id") and not p.get("yt_id") and p.get("slot_time")
             and not p.get("serial")  # serial.py uploads those, in order
-            and datetime.fromisoformat(p["slot_time"]) > soon]
+            and p["reel_id"] not in copied
+            and datetime.fromisoformat(p["slot_time"]) > back]
+    return sorted(todo, key=lambda p: (datetime.fromisoformat(p["slot_time"]) <= now,
+                                       datetime.fromisoformat(p["slot_time"])))
 
 
 def fill_shorts(now):
-    """Give older queued Reels the YouTube cut (Subscribe ending), so the
-    copy step doesn't send the Facebook version with its Follow ending."""
+    """Give every Reel without one its YouTube cut (Subscribe ending). YouTube
+    never gets the Facebook video, because that one asks people to follow."""
+    import bhajan
     import youtube
     import yt_short
     from make_video import ROOT, load_topics
@@ -198,19 +204,29 @@ def fill_shorts(now):
     if not youtube.enabled() or not missing_shorts(now):
         return
     topics = {t["id"]: t for t in load_topics()}
+    verses = {bhajan.record_id(b): b for b in bhajan.load()}
     state = load_state()
-    for p in state["posted"]:
-        if p not in missing_shorts(now) or p.get("id") not in topics:
+    by_reel = {p.get("reel_id"): p for p in state["posted"]}
+    for todo in missing_shorts(now):
+        p = by_reel[todo["reel_id"]]
+        if p.get("id") not in topics and p.get("id") not in verses:
             continue
+        # its own slot, or soon if that has passed
+        when = max(datetime.fromisoformat(p["slot_time"]), datetime.now(timezone.utc) + timedelta(minutes=20))
         try:
-            t = growth.with_hook(topics[p["id"]], 0)
-            short = yt_short.make_short(t, ROOT / "output" / "yt")
-            p["yt_id"] = youtube.schedule_short(short, t,
-                                                datetime.fromisoformat(p["slot_time"]))
+            if p["id"] in verses:
+                p["yt_id"] = bhajan.schedule_short(verses[p["id"]], when)
+            else:
+                t = growth.with_hook(topics[p["id"]], 0)
+                short = yt_short.make_short(t, ROOT / "output" / "yt")
+                p["yt_id"] = youtube.schedule_short(short, t, when)
             print(f"  YouTube Short for {p['id']}: {p['yt_id']}", flush=True)
             STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception as exc:
             print(f"  YouTube Short for {p['id']} skipped: {exc}", flush=True)
+            if "uploadLimitExceeded" in str(exc) or "quotaExceeded" in str(exc):
+                print("  YouTube's daily limit is reached, the next run carries on", flush=True)
+                return
 
 
 def _allowed(t):
@@ -334,7 +350,12 @@ def schedule_poster(slot_time):
     from PIL import Image
     (poster.ROOT / "share").mkdir(exist_ok=True)
     Image.open(out).save(poster.ROOT / "share" / "latest_poster.jpg", quality=80)
-    poster.record_card(st, q, res.get("post_id") or res.get("id"), slot_time.isoformat())
+    try:
+        ig_image = poster.save_instagram(q, idx, slot_time)
+    except Exception as exc:  # Instagram then gets the Facebook card
+        ig_image = None
+        print(f"  Instagram card skipped: {exc}")
+    poster.record_card(st, q, res.get("post_id") or res.get("id"), slot_time.isoformat(), ig_image)
     st.setdefault("scheduled", []).append(slot_time.isoformat())
     st["scheduled"] = st["scheduled"][-60:]
     poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")

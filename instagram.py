@@ -113,6 +113,23 @@ def _wait_ready(container, kind):
     raise RuntimeError("Instagram took too long to process the media")
 
 
+def record_for(fid):
+    """What we saved about this post when it was scheduled."""
+    for p in _read("state.json").get("posted", []):
+        if p.get("reel_id") == fid:
+            return p
+    return next((h for h in _read("poster_state.json").get("history", []) if h.get("id") == fid), {})
+
+
+def own_card(fid):
+    """Public URL of the Instagram version of a card (poster.save_instagram), or None."""
+    path = record_for(fid).get("ig_image")
+    if not path or not (ROOT / path).exists():
+        return None
+    repo = os.environ.get("GITHUB_REPOSITORY") or "github-uma/hindi-mindset-video"
+    return f"https://raw.githubusercontent.com/{repo}/main/{path}"
+
+
 def media_for(kind, fid):
     """(public media URL, caption) of a published Facebook post, or None if
     Facebook hasn't published it yet."""
@@ -176,8 +193,8 @@ def already_on_ig(ig, caption):
         recent = _get(f"{ig}/media", fields="id,caption", limit=8).get("data", [])
     except Exception:
         return None
-    head = caption[:80]
-    return next((m["id"] for m in recent if (m.get("caption") or "")[:80] == head), None)
+    head = caption[:160]
+    return next((m["id"] for m in recent if (m.get("caption") or "")[:160] == head), None)
 
 
 def post_one(ig, kind, fid):
@@ -186,7 +203,10 @@ def post_one(ig, kind, fid):
         return None
     url, caption = m
     import rules  # family-safe, all-account links, like + comment + follow, 2,200 chars
-    caption = rules.finalize(ig_caption(caption), "instagram")
+    import apps
+    rec = record_for(fid)
+    name = apps.poster_type(rec.get("kind")) if kind == "card" else apps.video_type(rec.get("category"))
+    caption = rules.finalize(ig_caption(caption), "instagram", name, poster=kind == "card")
     dup = already_on_ig(ig, caption)
     if dup:
         print(f"  {kind} {fid}: same caption already on Instagram ({dup}), not posting again")
@@ -194,7 +214,15 @@ def post_one(ig, kind, fid):
     if kind == "reel":
         c = upload_reel(ig, url, caption)
     else:
-        c = _post(f"{ig}/media", image_url=url, caption=caption)
+        own = own_card(fid)  # the card with our Instagram name on it
+        try:
+            if not own:
+                raise RuntimeError("no Instagram version saved")
+            c = _post(f"{ig}/media", image_url=own, caption=caption)
+            _wait_ready(c["id"], kind)
+        except Exception as exc:
+            print(f"  using the Facebook card: {exc}")
+            c = _post(f"{ig}/media", image_url=url, caption=caption)
     _wait_ready(c["id"], kind)
     return _post(f"{ig}/media_publish", creation_id=c["id"])["id"]
 

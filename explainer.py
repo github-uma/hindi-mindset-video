@@ -320,7 +320,8 @@ def badges(img, ep, brand):
     _pill(d, (34, 40, 34 + 40 + d.textlength(f"#{ep}", font=f) + 30, 104), (20, 20, 30, 200))
     d.text((70, 72), f"#{ep}", font=f, fill="white", anchor="lm")
     tx = 34 + 40 + d.textlength(f"#{ep}", font=f) + 44
-    tag = "बिज़नेस केस"
+    import apps
+    tag = apps.video_type("strategy")
     _pill(d, (tx, 48, tx + d.textlength(tag, font=font(30)) + 36, 98), YELLOW)
     d.text((tx + 18, 73), tag, font=font(30), fill=INK, anchor="lm")
     bw = d.textlength(brand, font=f) + 110

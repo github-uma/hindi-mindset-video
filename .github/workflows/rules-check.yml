@@ -11,13 +11,13 @@ on:
 jobs:
   rules:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q requests
+      - run: pip install -q -r requirements.txt
       - name: Check every script and caption against RULES.md
         env:
           YT_LINK: ${{ vars.YT_LINK }}

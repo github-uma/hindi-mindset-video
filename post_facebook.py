@@ -112,7 +112,7 @@ def schedule_photo(path, message, when_ts):
     create a scheduled feed post that attaches it."""
     import json as _json
     import rules  # family-safe, all-account links, like + comment + follow
-    message = rules.finalize(message, "facebook")
+    message = rules.finalize(message, "facebook", poster=True)
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     base = f"https://graph.facebook.com/{api_version()}/{page}"
     with open(path, "rb") as f:

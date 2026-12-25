@@ -95,7 +95,21 @@ def gradient(top, bottom):
     return img
 
 
-def render_slide(path, theme, header, body, footer, step=None, total=None, big=False):
+def type_pill(d, cy, text, size=38):
+    """Small yellow tag naming the type of video or poster (rule 14)."""
+    f = font(size)
+    w = d.textlength(text, font=f) + size * 1.6
+    d.rounded_rectangle((W / 2 - w / 2, cy - size * 0.85, W / 2 + w / 2, cy + size * 0.85),
+                        int(size * 0.85), fill=(255, 220, 120), outline=(30, 30, 40), width=3)
+    d.text((W // 2, cy), text, font=f, fill=(30, 30, 40), anchor="mm")
+
+
+def video_kind(topic):
+    import apps
+    return apps.video_type(growth.category(topic))
+
+
+def render_slide(path, theme, header, body, footer, step=None, total=None, big=False, kind=None):
     """Draw one slide. If theme is RGBA (video mode) the PNG stays transparent
     so the footage shows through; otherwise it is a solid colour slide."""
     overlay = theme.mode == "RGBA"
@@ -103,9 +117,12 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     d = ImageDraw.Draw(img)
     # header
     hf = font(46)
-    for i, ln in enumerate(wrap(d, header, hf, W - 160)):
+    head = wrap(d, header, hf, W - 160)
+    for i, ln in enumerate(head):
         d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm",
                stroke_width=3, stroke_fill=(0, 0, 0))
+    if kind:
+        type_pill(d, 185 + len(head) * 70, kind)
     # body caption, centered vertically
     size = 84 if big else 72
     bf = font(size)
@@ -382,7 +399,7 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv4
        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 
 
-def caption_overlay(title, caption, footer):
+def caption_overlay(title, caption, footer, kind=None):
     """Transparent overlay for animation: title on top, subtitles at bottom."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -392,6 +409,8 @@ def caption_overlay(title, caption, footer):
     for i, ln in enumerate(tl):
         d.text((W // 2, 125 + i * 72), ln, font=hf, fill=(255, 220, 120), anchor="mm",
                stroke_width=3, stroke_fill=(0, 0, 0))
+    if kind:
+        type_pill(d, 165 + len(tl) * 72, kind)
     size = 64
     bf = font(size)
     lines = wrap(d, caption, bf, W - 120)
@@ -451,7 +470,7 @@ def outro_text(topic):
         return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
     return (f"{q} कमेंट में ज़रूर बताइए। अच्छा लगा तो लाइक कीजिए, अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
-            "घंटी वाला नोटिफ़िकेशन ऑन कीजिए, और शेयर भी कीजिए।")
+            "नोटिफ़िकेशन ऑन कीजिए, और शेयर भी कीजिए।")
 
 
 def build_description(topic):
@@ -556,8 +575,9 @@ STORY_QUERIES = ["window city evening", "balcony sunset", "rain window", "sunset
                  "evening street lights", "tea cup window"]
 
 
-def story_text(path, text, big=False, y=0.30):
-    """Plain white words over the footage, no box: the 'phone story' look."""
+def story_text(path, text, big=False, y=0.30, kind=None):
+    """Plain white words over the footage, no box: the 'phone story' look.
+    kind: name of the video type, shown as a tag above the words."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # The Devanagari font has no emoji (👇 shows as an empty box): leave them out.
@@ -569,6 +589,9 @@ def story_text(path, text, big=False, y=0.30):
         lines += wrap(d, part, f, W - 160)
     lh = int(size * 1.4)
     y0 = int(H * y) - (len(lines) * lh) // 2
+    if kind:
+        y0 = max(y0, 230)  # room for the tag below the app's own top bar
+        type_pill(d, y0 - 50, kind)
     for i, ln in enumerate(lines):
         ly = y0 + i * lh + lh // 2
         d.text((W // 2 + 4, ly + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
@@ -677,7 +700,8 @@ def _make_story_video(topic, out_dir, engine, voice):
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
-        story_text(img, caption, big, y=topic.get("_text_y", 0.30))
+        story_text(img, caption, big, y=topic.get("_text_y", 0.30),
+                   kind=video_kind(topic) if i == 0 else None)
         if not bg:
             base = plain.copy().convert("RGBA")
             base.alpha_composite(Image.open(img))
@@ -792,7 +816,7 @@ def make_video(topic, out_dir, engine, voice):
             word = words[i % len(words)] if words else "?"
             bfont = font(70)
             bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
-            cap = caption_overlay(topic["title"], caption, footer)
+            cap = caption_overlay(topic["title"], caption, footer, video_kind(topic) if i == 0 else None)
             animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
             segs.append(seg)
             if i == 1:
@@ -802,7 +826,7 @@ def make_video(topic, out_dir, engine, voice):
             continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
         render_slide(img, tint if bg else theme, topic["title"], caption,
-                     footer, step, total, big=big)
+                     footer, step, total, big=big, kind=video_kind(topic) if i == 0 else None)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
         make_segment(img, audio, seg, bg)

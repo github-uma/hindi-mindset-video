@@ -863,13 +863,45 @@
       "hook": "question",
       "style": "story",
       "slot": "afternoon"
+    },
+    "4666337053643253": {
+      "id": "samaj-fire",
+      "at": "2026-12-24T13:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "samaj",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1964152021614519": {
+      "id": "foot-in-the-door",
+      "at": "2026-12-24T15:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "psychology",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 7,
-        "avg": 7.31
+        "n": 8,
+        "avg": 6.39
       },
       "people": {
         "n": 2,
@@ -918,6 +950,10 @@
       "living": {
         "n": 2,
         "avg": 5.41
+      },
+      "samaj": {
+        "n": 1,
+        "avg": 0.0
       }
     },
     "hook": {
@@ -962,8 +998,8 @@
         "avg": 0.0
       },
       "question": {
-        "n": 5,
-        "avg": 2.82
+        "n": 7,
+        "avg": 2.02
       },
       "secret": {
         "n": 1,
@@ -984,8 +1020,8 @@
         "avg": 3.51
       },
       "story": {
-        "n": 24,
-        "avg": 5.99
+        "n": 26,
+        "avg": 5.53
       },
       "bhajan": {
         "n": 9,
@@ -998,8 +1034,8 @@
     },
     "slot": {
       "evening": {
-        "n": 15,
-        "avg": 4.37
+        "n": 17,
+        "avg": 3.85
       },
       "afternoon": {
         "n": 14,
@@ -1011,7 +1047,7 @@
       }
     }
   },
-  "updated": "2026-12-24T21:20:03.737813+00:00",
+  "updated": "2026-12-25T11:34:54.921306+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1029,6 +1065,7 @@
     "card 1516764518178303_122106733353580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058083580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058149580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122109058251580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "fb_reels_total_plays:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_impressions_unique:  (#100) The value must be a valid insights metric",
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
@@ -1049,7 +1086,8 @@
     "2026-12-18": 10,
     "2026-12-19": 10,
     "2026-12-23": 19,
-    "2026-12-24": 20
+    "2026-12-24": 20,
+    "2026-12-25": 20
   },
   "cards": {},
   "card_stats": {},
@@ -1071,7 +1109,8 @@
     "2026-12-20": 5,
     "2026-12-21": 18,
     "2026-12-22": 12,
-    "2026-12-23": 80
+    "2026-12-23": 80,
+    "2026-12-24": 55
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1091,17 +1130,15 @@
     "2026-12-20": 1,
     "2026-12-21": 4,
     "2026-12-22": 1,
-    "2026-12-23": 3
+    "2026-12-23": 3,
+    "2026-12-24": 1
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 62,
-    "views_7d": 1241,
+    "media_count": 68,
+    "views_7d": 1239,
     "daily": {
-      "2026-12-17": {
-        "reach": 122
-      },
       "2026-12-18": {
         "reach": 122
       },
@@ -1121,10 +1158,91 @@
         "reach": 236
       },
       "2026-12-24": {
-        "reach": 32
+        "reach": 142
+      },
+      "2026-12-25": {
+        "reach": 8
       }
     },
     "posts": [
+      {
+        "id": "17939633226144201",
+        "at": "2026-12-25T08:11:30+0000",
+        "type": "REELS",
+        "title": "गलत फ़ीडबैक, काम को और खराब कर देता है 🤝",
+        "link": "https://www.instagram.com/reel/DhXUWs6zzIA/",
+        "likes": 0,
+        "comments": 0,
+        "views": 15,
+        "reach": 6,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18111056960362625",
+        "at": "2026-12-25T07:36:36+0000",
+        "type": "FEED",
+        "title": "जिसने यह समझा, वह जीता 👇",
+        "link": "https://www.instagram.com/p/DhXQYLNndbb/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18445860727196682",
+        "at": "2026-12-25T03:41:40+0000",
+        "type": "FEED",
+        "title": "ज़िंदगी का कड़वा सच 👇",
+        "link": "https://www.instagram.com/p/DhW1gw_j0_w/",
+        "likes": 0,
+        "comments": 0,
+        "views": 11,
+        "reach": 7,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18024012077969913",
+        "at": "2026-12-25T03:41:27+0000",
+        "type": "REELS",
+        "title": "अलमारी में पड़ा माल, आपका पैसा खा रहा है 🏪",
+        "link": "https://www.instagram.com/reel/DhW1c6mAwvf/",
+        "likes": 1,
+        "comments": 0,
+        "views": 130,
+        "reach": 115,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18155291578564613",
+        "at": "2026-12-25T01:12:06+0000",
+        "type": "REELS",
+        "title": "'एक महीने में पैसा दोगुना'? भागिए वहाँ से 💰",
+        "link": "https://www.instagram.com/reel/DhWkXBZJHYR/",
+        "likes": 0,
+        "comments": 0,
+        "views": 14,
+        "reach": 7,
+        "shares": 0,
+        "saved": 1
+      },
+      {
+        "id": "18105679097421799",
+        "at": "2026-12-25T01:11:34+0000",
+        "type": "REELS",
+        "title": "🙏 गुरु और भगवान दोनों सामने हों, तो पहले किसके पैर छुएँ?",
+        "link": "https://www.instagram.com/reel/DhWkTNwJ-N_/",
+        "likes": 0,
+        "comments": 0,
+        "views": 6,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18134254616483747",
         "at": "2026-12-24T17:41:25+0000",
@@ -1133,8 +1251,8 @@
         "link": "https://www.instagram.com/reel/DhVwyDwgmW2/",
         "likes": 1,
         "comments": 0,
-        "views": 3,
-        "reach": 3,
+        "views": 6,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1146,8 +1264,8 @@
         "link": "https://www.instagram.com/reel/DhVfr6VhzQ3/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "reach": 5,
+        "views": 12,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1159,8 +1277,8 @@
         "link": "https://www.instagram.com/p/DhVG-ogHISC/",
         "likes": 1,
         "comments": 0,
-        "views": 19,
-        "reach": 8,
+        "views": 21,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1211,8 +1329,8 @@
         "link": "https://www.instagram.com/reel/DhUQqi2ioej/",
         "likes": 0,
         "comments": 0,
-        "views": 117,
-        "reach": 107,
+        "views": 119,
+        "reach": 108,
         "shares": 0,
         "saved": 0
       },
@@ -1250,7 +1368,7 @@
         "link": "https://www.instagram.com/p/DhSWWHbFLmf/",
         "likes": 0,
         "comments": 0,
-        "views": 21,
+        "views": 23,
         "reach": 9,
         "shares": 0,
         "saved": 0
@@ -1277,7 +1395,7 @@
         "likes": 0,
         "comments": 0,
         "views": 11,
-        "reach": 8,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1436,84 +1554,6 @@
         "reach": 8,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18349425769274131",
-        "at": "2026-12-18T17:41:26+0000",
-        "type": "REELS",
-        "title": "जीने का बेहतर तरीका | भाग 3",
-        "link": "https://www.instagram.com/reel/DhGUA8QSihe/",
-        "likes": 0,
-        "comments": 0,
-        "views": 10,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17917248837581811",
-        "at": "2026-12-18T08:11:21+0000",
-        "type": "REELS",
-        "title": "बिज़नेस माइंडसेट | भाग 2",
-        "link": "https://www.instagram.com/reel/DhFSyBxM7mo/",
-        "likes": 1,
-        "comments": 0,
-        "views": 22,
-        "reach": 12,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17970824987983012",
-        "at": "2026-12-18T05:07:04+0000",
-        "type": "FEED",
-        "title": "सबसे अच्छी टीम का राज़",
-        "link": "https://www.instagram.com/p/DhE9sxDGijb/",
-        "likes": 0,
-        "comments": 0,
-        "views": 20,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18137060359689066",
-        "at": "2026-12-18T05:06:39+0000",
-        "type": "REELS",
-        "title": "पैसे की समझ | भाग 12",
-        "link": "https://www.instagram.com/reel/DhE9opjK-pV/",
-        "likes": 1,
-        "comments": 0,
-        "views": 12,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18662592589035915",
-        "at": "2026-12-18T02:37:36+0000",
-        "type": "REELS",
-        "title": "बिज़नेस की रणनीति | भाग 5",
-        "link": "https://www.instagram.com/reel/DhEslN5OFZc/",
-        "likes": 0,
-        "comments": 0,
-        "views": 134,
-        "reach": 121,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17959159704037774",
-        "at": "2026-12-18T02:33:02+0000",
-        "type": "REELS",
-        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
-        "link": "https://www.instagram.com/reel/DhEsDQIKlpE/",
-        "likes": 0,
-        "comments": 0,
-        "views": 12,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1524,22 +1564,53 @@
       "2026-12-24": {
         "followers": 29,
         "views_7d": 1241
+      },
+      "2026-12-25": {
+        "followers": 29,
+        "views_7d": 1239
       }
     },
-    "updated": "2026-12-24T21:20:03.737813+00:00"
+    "updated": "2026-12-25T11:34:54.921306+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
     "subscribers": 42,
-    "views": 14720,
-    "videos": 384,
+    "views": 14719,
+    "videos": 387,
     "videos_recent": [
+      {
+        "id": "5SMA5EcAa-I",
+        "title": "गलत फ़ीडबैक, काम को और खराब कर देता है | पीछे का मनोविज्ञान ",
+        "at": "2026-12-25T08:05:05Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "6PcYyZpdI5M",
+        "title": "अलमारी में पड़ा माल, आपका पैसा खा रहा है | पीछे का मनोविज्ञा",
+        "at": "2026-12-25T02:05:32Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "mIFOuLsh5oA",
+        "title": "'एक महीने में पैसा दोगुना'? भागिए वहाँ से | पीछे का मनोविज्ञ",
+        "at": "2026-12-25T01:05:39Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "WiQBvHenR6k",
         "title": "बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए | पीछे का मनोविज्",
         "at": "2026-12-24T15:05:25Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1566,7 +1637,7 @@
         "title": "क्या आग ने इंसान का दिमाग बड़ा किया? | यह बदलाव क्यों आया #S",
         "at": "2026-12-24T13:05:34Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1574,33 +1645,6 @@
         "id": "fXH27w5kKBo",
         "title": "10 साल काम करके भी लोग एक्सपर्ट क्यों नहीं बनते? | पीछे का म",
         "at": "2026-12-24T12:54:38Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "5SMA5EcAa-I",
-        "title": "गलत फ़ीडबैक, काम को और खराब कर देता है | पीछे का मनोविज्ञान ",
-        "at": "2026-12-24T12:50:36Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "6PcYyZpdI5M",
-        "title": "अलमारी में पड़ा माल, आपका पैसा खा रहा है | पीछे का मनोविज्ञा",
-        "at": "2026-12-24T12:46:57Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "mIFOuLsh5oA",
-        "title": "'एक महीने में पैसा दोगुना'? भागिए वहाँ से | पीछे का मनोविज्ञ",
-        "at": "2026-12-24T12:30:07Z",
         "privacy": "private",
         "views": 0,
         "likes": 0,
@@ -1710,7 +1754,7 @@
         "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
         "at": "2026-12-23T09:53:16Z",
         "privacy": "public",
-        "views": 14,
+        "views": 15,
         "likes": 5,
         "comments": 0
       },
@@ -1813,8 +1857,12 @@
       "2026-12-24": {
         "subscribers": 42,
         "views": 14720
+      },
+      "2026-12-25": {
+        "subscribers": 42,
+        "views": 14719
       }
     },
-    "updated": "2026-12-24T21:20:03.737813+00:00"
+    "updated": "2026-12-25T11:34:54.921306+00:00"
   }
 }

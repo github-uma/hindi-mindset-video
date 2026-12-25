@@ -833,7 +833,8 @@
       "scheduled": true,
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1967504094621090"
+      "reel_id": "1967504094621090",
+      "yt_id": "QwHy6XFADoo"
     },
     {
       "id": "birthday-paradox",
@@ -845,7 +846,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "1176623261787969"
+      "reel_id": "1176623261787969",
+      "yt_id": "UFtTuYAGlrc"
     },
     {
       "id": "bhajan:kabir-nindak-niyare",
@@ -869,7 +871,8 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1211995934832667"
+      "reel_id": "1211995934832667",
+      "yt_id": "lscFL2cc1Z8"
     },
     {
       "id": "porter-stuck-in-middle",
@@ -881,7 +884,8 @@
       "style": "explainer",
       "slot": "morning",
       "published": true,
-      "reel_id": "1216863254122918"
+      "reel_id": "1216863254122918",
+      "yt_id": "ZQeR-05ubPE"
     },
     {
       "id": "grit",
@@ -893,7 +897,8 @@
       "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "4059877030974717"
+      "reel_id": "4059877030974717",
+      "yt_id": "AFTsTwt_Kyc"
     },
     {
       "id": "samaj-farming",
@@ -905,7 +910,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "1186910627116371"
+      "reel_id": "1186910627116371",
+      "yt_id": "vj0LkmF2oLI"
     },
     {
       "id": "monte-cristo-01",
@@ -919,23 +925,64 @@
       "published": true,
       "reel_id": "2435217407221608",
       "serial": "monte-cristo",
-      "part": 1
+      "part": 1,
+      "yt_id": "hHJqtGTzeYk",
+      "yt_at": "2026-12-27T20:35:00+05:30"
+    },
+    {
+      "id": "future-self",
+      "at": "2026-12-28T01:05:00+00:00",
+      "slot_time": "2026-12-28T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "shock",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1839858907298921",
+      "yt_id": "_TJ9x6ACgFE"
+    },
+    {
+      "id": "blue-ocean-salon",
+      "at": "2026-12-28T02:05:00+00:00",
+      "slot_time": "2026-12-28T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1728194138920132",
+      "yt_id": "BanQDejWVck"
+    },
+    {
+      "id": "ben-franklin-effect",
+      "at": "2026-12-28T08:05:00+00:00",
+      "slot_time": "2026-12-28T13:35:00+05:30",
+      "scheduled": true,
+      "category": "people",
+      "hook": "secret",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1201362972424596",
+      "yt_id": "PnmYcZRGHMM"
     }
   ],
   "counts": {
-    "hook": 74,
-    "people": 2,
+    "hook": 77,
+    "people": 3,
     "business": 2,
     "habits": 12,
     "wellbeing": 6,
-    "money": 17,
+    "money": 18,
     "psychology": 4,
     "moral": 2,
     "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 10,
+    "strategy": 11,
     "samaj": 3
   }
 }

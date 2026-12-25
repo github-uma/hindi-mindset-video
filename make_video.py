@@ -69,6 +69,52 @@ def font(size):
     return ImageFont.truetype(find_font(), size, layout_engine=layout)
 
 
+def latin_font(size):
+    for p in ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return font(size)
+
+
+def _word_font(word, size):
+    """The Hindi font has no A-Z (it shows empty boxes): UPI, QR and journal
+    names get a Latin font."""
+    return latin_font(int(size * 0.9)) if re.search("[A-Za-z]", word) else font(size)
+
+
+def draw_centered(d, xy, text, size, **kw):
+    """One centred line; English words inside it get a font that has them."""
+    x, y = xy
+    if not re.search("[A-Za-z]", text):
+        d.text(xy, text, font=font(size), anchor="mm", **kw)
+        return
+    words = [(w, _word_font(w, size)) for w in text.split()]
+    widths = [d.textlength(w, font=f) for w, f in words]
+    space = d.textlength(" ", font=font(size))
+    x -= (sum(widths) + space * (len(words) - 1)) / 2
+    for (w, f), n in zip(words, widths):
+        d.text((x, y), w, font=f, anchor="lm", **kw)
+        x += n + space
+
+
+def draw_footer(d, y, text, size):
+    """Small centred lines at the bottom: the Page name or the research source."""
+    lines, cur, width = [], "", 0
+    space = d.textlength(" ", font=font(size))
+    for w in text.split():
+        n = d.textlength(w, font=_word_font(w, size))
+        if cur and width + space + n > W - 160:
+            lines.append(cur)
+            cur, width = "", 0
+        width += n + (space if cur else 0)
+        cur = (cur + " " + w).strip()
+    lines.append(cur)
+    for i, ln in enumerate(lines[:3]):
+        draw_centered(d, (W // 2, y + i * int(size * 1.45)), ln, size, fill=(240, 240, 240),
+                      stroke_width=2, stroke_fill=(0, 0, 0))
+
+
 def wrap(draw, text, fnt, max_w):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -119,8 +165,8 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     hf = font(46)
     head = wrap(d, header, hf, W - 160)
     for i, ln in enumerate(head):
-        d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm",
-               stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, 160 + i * 70), ln, 46, fill=(255, 220, 120),
+                      stroke_width=3, stroke_fill=(0, 0, 0))
     if kind:
         type_pill(d, 185 + len(head) * 70, kind)
     # body caption, centered vertically
@@ -143,18 +189,15 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
         img = img.convert("RGB")
     d = ImageDraw.Draw(img)
     for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, y0 + i * lh + lh // 2), ln, size, fill="white",
+                      stroke_width=2, stroke_fill=(0, 0, 0))
     # progress bar
     if step and total:
         bw = int((W - 200) * step / total)
         d.rounded_rectangle((100, H - 300, W - 100, H - 285), radius=8, fill=(80, 80, 100))
         d.rounded_rectangle((100, H - 300, 100 + bw, H - 285), radius=8, fill=(255, 220, 120))
     # footer
-    ff = font(34)
-    for i, ln in enumerate(wrap(d, footer, ff, W - 160)):
-        d.text((W // 2, H - 220 + i * 50), ln, font=ff, fill=(230, 230, 230), anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
+    draw_footer(d, H - 220, footer, 34)
     img.save(path)
 
 
@@ -407,8 +450,8 @@ def caption_overlay(title, caption, footer, kind=None):
     tl = wrap(d, title, hf, W - 120)
     d.rounded_rectangle((40, 70, W - 40, 110 + len(tl) * 72), 30, fill=(0, 0, 0, 120))
     for i, ln in enumerate(tl):
-        d.text((W // 2, 125 + i * 72), ln, font=hf, fill=(255, 220, 120), anchor="mm",
-               stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, 125 + i * 72), ln, 50, fill=(255, 220, 120),
+                      stroke_width=3, stroke_fill=(0, 0, 0))
     if kind:
         type_pill(d, 165 + len(tl) * 72, kind)
     size = 64
@@ -423,11 +466,9 @@ def caption_overlay(title, caption, footer, kind=None):
     y0 = y1 - len(lines) * lh
     d.rounded_rectangle((30, y0 - 30, W - 30, y1 + 25), 34, fill=(0, 0, 0, 165))
     for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
-    ff = font(32)
-    d.text((W // 2, H - 110), footer, font=ff, fill=(255, 255, 255), anchor="mm",
-           stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, y0 + i * lh + lh // 2), ln, size, fill="white",
+                      stroke_width=2, stroke_fill=(0, 0, 0))
+    draw_footer(d, H - 120, footer, 32)
     return img
 
 
@@ -594,9 +635,9 @@ def story_text(path, text, big=False, y=0.30, kind=None):
         type_pill(d, y0 - 50, kind)
     for i, ln in enumerate(lines):
         ly = y0 + i * lh + lh // 2
-        d.text((W // 2 + 4, ly + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
-        d.text((W // 2, ly), ln, font=f, fill="white", anchor="mm", stroke_width=2,
-               stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2 + 4, ly + 4), ln, size, fill=(0, 0, 0, 160))  # soft shadow
+        draw_centered(d, (W // 2, ly), ln, size, fill="white", stroke_width=2,
+                      stroke_fill=(0, 0, 0))
     img.save(path)
 
 

@@ -257,7 +257,7 @@ def _crickets(n):
     out = np.zeros(n)
     for f, rate, slow, ph in ((4300, 17, .43, 0), (4720, 21, .31, 2)):
         out += np.sin(2 * np.pi * f * t) * (np.sin(2 * np.pi * rate * t) > .1) * (np.sin(2 * np.pi * slow * t + ph) > -.1)
-    return .06 * music._smooth(out, .00012)[:n]
+    return .03 * music._smooth(out, .00012)[:n]
 
 
 def _drips(n, rng):

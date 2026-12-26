@@ -322,6 +322,8 @@ def art_clip(name, min_seconds=5):
     im = Image.open(src).convert("RGB")
     im = im.crop((int(im.width * .02), int(im.height * .02), int(im.width * .98), int(im.height * .94)))  # printed caption
     tint = PAINTED.get(name.split("/")[0])
+    if tint:  # these scans have a wider white edge
+        im = im.crop((int(im.width * .02), int(im.height * .015), int(im.width * .98), im.height))
     if tint and _is_colour(im):
         im = ImageEnhance.Color(ImageOps.autocontrast(im, cutoff=1, preserve_tone=True)).enhance(1.15)
     else:

@@ -90,10 +90,9 @@ def due(now, st):
             out.append(("card", fid, t))
     tries = st.get("tries", {})
     out = [d for d in out if d[1] not in st["done"] and tries.get(d[1], 0) < 4]
-    # Only the oldest story part that is missing, for as long as it takes: the
+    # Only the oldest missing part of each story, for as long as it takes: the
     # next part must never appear before it.
-    part = serial.waiting(_read("state.json").get("posted", []), st["done"], now)
-    if part:
+    for part in serial.waiting(_read("state.json").get("posted", []), st["done"], now):
         out.append(("reel", part["reel_id"], part["slot_time"]))
         if tries.get(part["reel_id"], 0) >= 4:
             print(f"::warning::Instagram: {part['id']} failed {tries[part['reel_id']]} times, later parts wait")

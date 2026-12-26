@@ -152,7 +152,7 @@ def type_pill(d, cy, text, size=38):
 
 def video_kind(topic):
     import apps
-    return apps.video_type(growth.category(topic))
+    return topic.get("_type") or apps.video_type(growth.category(topic))
 
 
 def render_slide(path, theme, header, body, footer, step=None, total=None, big=False, kind=None):
@@ -729,7 +729,12 @@ def _make_story_video(topic, out_dir, engine, voice):
         else:
             os.environ["PEOPLE_FIRST"] = old
     plain = gradient((15, 15, 25), (40, 40, 60))
-    parts = narrate([sp for _, sp, _ in slides], tmp, voice) if engine == "edge" else None
+    background = None
+    if topic.get("_drama") and engine == "edge":  # voices, sound effects and music of its own
+        import drama
+        parts, background, _ = drama.produce(topic["_drama"], tmp)
+    else:
+        parts = narrate([sp for _, sp, _ in slides], tmp, voice) if engine == "edge" else None
     pad = 0.0 if parts else PAUSE_SEC
     segs, t, used_scenes = [], 0.0, set()
     # Same actor all through: pick the Pixabay creator with the most clips that
@@ -797,7 +802,10 @@ def _make_story_video(topic, out_dir, engine, voice):
              "-af", "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k",
              "-ar", "48000", "-movflags", "+faststart",
              "-metadata", "comment=AI-generated content (AI voice and visuals)", str(mp4)])
-    add_music(mp4)
+    if background:
+        drama.mix(mp4, background)
+    else:
+        add_music(mp4)
     fit_reel(mp4)
     (Path(out_dir) / f"{topic['id']}.txt").write_text(build_description(topic), encoding="utf-8")
     run(["ffmpeg", "-y", "-ss", "4", "-i", str(mp4), "-frames:v", "1",

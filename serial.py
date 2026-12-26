@@ -360,7 +360,7 @@ def lengths(sid=""):
             t = mv.hinglish(topic_for(s, i, "youtube"))
             if t.get("_drama"):
                 import drama
-                print(f"{t['id']}: {drama.produce(t['_drama'], tempfile.mkdtemp())[2]:.1f}s", flush=True)
+                print(f"{t['id']}: {drama.produce(t['_drama'], tempfile.mkdtemp(), measure=True)[2]:.1f}s", flush=True)
                 continue
             f = Path(tempfile.mkdtemp()) / "a.mp3"
             text = " ".join(sp.rstrip("।.!?") + "।" for _, sp, _ in t["_slides"])

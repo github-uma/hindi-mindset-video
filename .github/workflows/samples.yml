@@ -79,10 +79,11 @@ jobs:
             git merge -q --no-edit FETCH_HEAD
           fi
           if [ -n "${{ github.event.inputs.serial_part }}" ]; then
-            python serial.py --serial "${{ github.event.inputs.serial_id }}" --lengths | tee samples/serial_lengths.txt
+            python serial.py --serial "${{ github.event.inputs.serial_id }}" --lengths > samples/serial_lengths.txt &
             for n in $(echo "${{ github.event.inputs.serial_part }}" | tr ',' ' '); do
               python serial.py --serial "${{ github.event.inputs.serial_id }}" --part "$n" --out samples/serial
             done
+            wait
             exit 0
           fi
           if [ -n "${{ github.event.inputs.explainer_topic }}" ]; then

@@ -53,7 +53,7 @@ MOOD_SPEED = {"battle": 6, "tense": 4, "night": 0, "forest": 0, "cave": -2, "won
 GAP = {"open": 0.45, "recap": 0.35, "story": 0.30, "cliff": 0.75, "end": 0.5}
 BEFORE_CLIFF = 0.45
 BETWEEN_SPEAKERS = 0.10
-BOOSTS = (0, 6, 12)  # % faster when a part would run over its limit
+MAX_BOOST = 14  # % faster at most when a part would run over its limit
 
 
 def events(text):
@@ -391,18 +391,25 @@ def _write(path, x):
     return str(path)
 
 
-def produce(drama, tmp, limit=58.0):
+def produce(drama, tmp, limit=58.0, measure=False):
     """Record one part. drama = {"lines": [(kind, text with marks)], "mood", "id"}.
-    Returns (voice wav per line, background wav, seconds)."""
+    Returns (voice wav per line, background wav, seconds). measure: only the seconds,
+    at normal speed."""
     tmp, lines, mood = Path(tmp), drama["lines"], drama["mood"]
     t0 = time.time()
-    for boost in BOOSTS:
-        tracks, sounds, starts = _lay_out(lines, _voices(lines, mood, tmp, boost))
+    boost = 0
+    while True:
+        voices = _voices(lines, mood, tmp, boost)
+        tracks, sounds, starts = _lay_out(lines, voices)
         total = sum(len(x) for x in tracks) / SR
         print(f"Drama: {total:.1f}s at +{boost}% speed", flush=True)
-        if total <= limit:
+        if total <= limit or boost or measure:
             break
-    else:
+        said = sum(len(v) for v in voices.values()) / SR  # only the speech can go faster
+        boost = min(int(np.ceil(100 * said / max(said - (total - limit), 1) - 100)) + 1, MAX_BOOST)
+    if measure:
+        return None, None, total
+    if total > limit:
         print(f"::warning::{drama['id']} runs {total:.1f}s, over {limit}s", flush=True)
     c = next(i for i, (kind, _) in enumerate(lines) if kind == "cliff")
     end = starts[c] + len(tracks[c]) / SR - GAP["cliff"]

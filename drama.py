@@ -15,8 +15,11 @@ serial.plain() gives the line as viewers read it, without the marks.
 """
 import argparse
 import asyncio
+import hashlib
 import re
+import shutil
 import subprocess
+import tempfile
 import time
 import wave
 from pathlib import Path
@@ -303,18 +306,28 @@ def bed(total, mood, cliff_at, cliff_end, seed):
 
 # ---------- the voices ----------
 
+TAKES = Path(tempfile.gettempdir()) / "drama_takes"  # the YouTube cut reuses the Facebook cut's recordings
+
+
 async def _say(words, voice, rate, pitch, out):
     import edge_tts
     from make_video import spoken
-    for attempt in range(5):
+    TAKES.mkdir(exist_ok=True)
+    take = TAKES / (hashlib.md5(f"{spoken(words)}|{voice}|{rate}|{pitch}".encode()).hexdigest() + ".mp3")
+    if take.exists():
+        shutil.copy(take, out)
+        return
+    tries = 9  # the free voice service drops many requests; the next try mostly works
+    for attempt in range(tries):
         try:
             await edge_tts.Communicate(spoken(words), voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz").save(out)
+            shutil.copy(out, take)
             return
         except Exception as exc:
-            if attempt == 4:
+            if attempt == tries - 1:
                 raise
             print(f"Voice attempt {attempt + 1} failed: {exc}", flush=True)
-            await asyncio.sleep(4 * (attempt + 1))
+            await asyncio.sleep(2 * (attempt + 1))
 
 
 def _load(path, size=1.0):
@@ -351,7 +364,7 @@ def _voices(lines, mood, tmp, boost):
             jobs.append(((i, j), words, voice, rate, pitch, size, place))
 
     async def all_of_them():
-        gate = asyncio.Semaphore(4)
+        gate = asyncio.Semaphore(3)
 
         async def one(job):
             async with gate:

@@ -14,7 +14,8 @@ rules every post follows, and how the code enforces them.
 | 1:35 PM | Mindset Reel (real footage) | FB, IG, YT |
 | 6:35 PM | बदलता समाज (how society changed, why and how: 30 real-history episodes, fire to UPI) Reel | FB, IG, YT |
 | 7:30 PM | Daily kahani Story + Reel | FB, IG, YT |
-| 8:35 PM | Mindset Reel | FB, IG, YT |
+| 8:35 PM | Story serial, one part a day (The Count of Monte Cristo), then the mindset Reel again | FB, IG, YT |
+| 9:35 PM | Second story serial, one part a day (चंद्रकांता, a radio drama), only while it has parts left | FB, IG, YT |
 
 Only four workflows, nothing to do by hand:
 

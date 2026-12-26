@@ -39,7 +39,7 @@ REEL_LIMIT = 89.0
 GOLD = (255, 214, 120)
 CREAM = (255, 246, 225)
 
-FB_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, घंटी वाला नोटिफ़िकेशन ऑन कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
+FB_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी सुनने के लिए हमें फ़ॉलो कीजिए, नोटिफ़िकेशन ऑन कीजिए, और अपने परिवार के साथ शेयर कीजिए।"
 YT_CTA = "अच्छा लगा तो लाइक कीजिए, रोज़ सुबह भक्ति वाणी के लिए चैनल को सब्सक्राइब कीजिए, और घंटी दबाकर नोटिफ़िकेशन ऑन कीजिए।"
 BLESSING = "प्रभु सबका भला करें।"
 TAGS = ["#भक्ति", "#भजन", "#दोहे", "#भक्तिवाणी", "#आध्यात्मिक"]
@@ -90,8 +90,10 @@ def caption(b):
     """Facebook caption (instagram.py swaps the follow line for Instagram)."""
     verse = "\n".join(b["verse"])
     tags = TAGS[:4] + [POET_TAG.get(b["poet"], "#संतवाणी")]
+    import apps
     import hooks  # first line = scroll-stopping hook title
-    return (f"🙏 {hooks.title(b)}\n{b['title']} | {b['poet']} | आज की भक्ति वाणी\n\n{verse}\n\n"
+    return (f"🙏 {hooks.title(b)}\n{apps.type_line(apps.video_type('bhakti'))}\n"
+            f"{b['title']} | {b['poet']}\n\n{verse}\n\n"
             f"अर्थ: {' '.join(b['meaning'])}\n\n"
             f"{b['question']} 👇\n"
             f"👍 अच्छा लगा तो लाइक कीजिए\n"
@@ -112,8 +114,10 @@ def yt_title(b):
 def yt_description(b):
     verse = "\n".join(b["verse"])
     tags = TAGS + [POET_TAG.get(b["poet"], "#संतवाणी"), "#Shorts"]
+    import apps
     import hooks  # first line = scroll-stopping hook title
-    return (f"🙏 {hooks.title(b)}\n{b['title']} | {b['poet']} | आज की भक्ति वाणी\n\n{verse}\n\n"
+    return (f"🙏 {hooks.title(b)}\n{apps.type_line(apps.video_type('bhakti'), 'youtube')}\n"
+            f"{b['title']} | {b['poet']}\n\n{verse}\n\n"
             f"अर्थ: {' '.join(b['meaning'])}\n\n"
             f"{b['question']} 👇\n"
             f"👍 अच्छा लगा तो लाइक कीजिए\n"
@@ -291,7 +295,7 @@ def plan(b, cut, refrain=True):
     poet = b["poet"]
     import hooks  # open on the hook line, not a slow "आज की भक्ति वाणी"
     hook = hooks.opener(b, "bhakti")
-    s = [(b["title"], f"{hook}\n— {poet} —", f"{hook} सुनिए, {poet} जी की वाणी।", False, 0.8, True)]
+    s = [(f"भक्ति वाणी: {b['title']}", f"{hook}\n— {poet} —", f"{hook} सुनिए, {poet} जी की वाणी।", False, 0.8, True)]
     for ln in b["verse"]:
         s.append((poet, ln, ln, True, 1.1, False))
     if refrain and len(b["verse"]) > 1:
@@ -406,6 +410,21 @@ def render(b, out_dir, cut="fb"):
 
 # ---------------------------------------------------------------- schedule
 
+def schedule_short(b, publish_at):
+    """Make the YouTube cut (Subscribe ending) and upload it to go public at publish_at."""
+    from datetime import timezone
+    import youtube
+    yt = render(b, ROOT / "output" / "bhajan", "yt")
+    meta = youtube.metadata(record_id(b), "")
+    meta["snippet"].update(title=yt_title(b), description=yt_description(b)[:4900],
+                           tags=[t.lstrip("#") for t in TAGS] + ["bhakti", "bhajan", "Shorts"],
+                           categoryId="10")
+    youtube.trendify(meta, {"id": record_id(b), "group": "bhakti"})
+    meta["status"]["privacyStatus"] = "private"
+    meta["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    return youtube.upload(youtube.access_token(), yt, meta)[0]
+
+
 def schedule(slot_time):
     """Render both cuts, schedule the Reel on Facebook and the Short on
     YouTube for slot_time, and record it in state.json (Instagram copies it
@@ -435,18 +454,10 @@ def schedule(slot_time):
            "published": True, "reel_id": r.get("video_id")}
     try:
         import youtube
-        if youtube.enabled() and os.environ.get("YT_POST", "on") != "off":
-            yt = render(b, out, "yt")
-            meta = youtube.metadata(rec["id"], "")
-            meta["snippet"].update(title=yt_title(b), description=yt_description(b)[:4900],
-                                   tags=[t.lstrip("#") for t in TAGS] + ["bhakti", "bhajan", "Shorts"],
-                                   categoryId="10")
-            youtube.trendify(meta, {"id": rec["id"], "group": "bhakti"})
-            meta["status"]["privacyStatus"] = "private"
-            meta["status"]["publishAt"] = slot_time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-            rec["yt_id"], _ = youtube.upload(youtube.access_token(), yt, meta)
+        if youtube.enabled():
+            rec["yt_id"] = schedule_short(b, slot_time)
             print(f"  scheduled YouTube Short {rec['yt_id']}", flush=True)
-    except Exception as exc:  # youtube.py's copy step stays as a fallback
+    except Exception as exc:  # schedule_ahead.fill_shorts() tries again on the next run
         print(f"  YouTube Short skipped: {exc}", flush=True)
     state["posted"].append(rec)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")

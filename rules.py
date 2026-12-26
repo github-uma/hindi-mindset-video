@@ -7,6 +7,8 @@ Instagram or YouTube, so no post can go out without:
   * the call to action that fits the app (added if missing):
       Facebook / Instagram: like + comment + follow
       YouTube:              like + comment + subscribe
+  * a line saying what type of video or poster it is (apps.py),
+  * only asks for features of the app it is on (apps.py).
 
 `python rules.py` checks every script in content/ against the content rules
 (family-safe, third-person business/money stories, script length). It runs
@@ -17,8 +19,9 @@ import re
 import sys
 from pathlib import Path
 
+import apps
 import safety
-from links import follow_links
+from links import HEAD, follow_links
 
 ROOT = Path(__file__).resolve().parent
 
@@ -42,7 +45,7 @@ SHARE = {
     "instagram": "🔁 Story में शेयर करें या दोस्तों को भेजें, और 🔔 प्रोफ़ाइल पर घंटी दबाकर पोस्ट/रील नोटिफ़िकेशन ऑन करें",
     "youtube": "🔁 दोस्तों को शेयर करें और 🔔 घंटी दबाकर 'सभी' चुनें, ताकि हर नया वीडियो आपको मिले",
 }
-LINKS_HEAD = "📲 हमें हर जगह फ़ॉलो करें:"
+LINKS_HEADS = (HEAD, "📲 हमें हर जगह फ़ॉलो करें:")  # the second one: posts queued before Dec 25
 
 # Business and money stories are told about a named owner or shop, never "I".
 FIRST_PERSON = re.compile(r"(?<![\u0900-\u097F])(मैं|मैंने|मेरा|मेरी|मेरे|मुझे|मुझसे)(?![\u0900-\u097F])")
@@ -55,7 +58,7 @@ class RuleBroken(RuntimeError):
 
 
 def _has_links(text):
-    return "facebook.com/" in text and "instagram.com/" in text
+    return all(x in text for x in ("facebook.com/", "instagram.com/", "youtube.com/"))
 
 
 def _split(text):
@@ -65,30 +68,31 @@ def _split(text):
     if m:
         tags, text = m.group(1).strip(), ("\n" + text)[:m.start()].strip()
     links = ""
-    cut = text.rfind(LINKS_HEAD)
+    cut = max(text.rfind(h) for h in LINKS_HEADS)
     if cut >= 0:
         text, links = text[:cut].strip(), text[cut:].strip()
     return text, links, tags
 
 
-def finalize(text, app):
-    """Return the caption with every rule applied, or raise RuleBroken."""
-    text = (text or "").strip()
+def finalize(text, app, kind=None, poster=False):
+    """Return the caption with every rule applied, or raise RuleBroken.
+    kind / poster: the type to name if the caption doesn't say it yet."""
+    text = apps.nfc(text).strip()
     bad = safety.problems(text)
     if bad:
         raise RuleBroken(f"{app} caption failed the family-safe check: {bad}")
-    # Don't ask Instagram/YouTube viewers to follow the Facebook Page.
-    if app == "instagram":
-        text = re.sub(r"(हमारे )?पेज को फ़ॉलो (करें|कीजिए)", r"हमें Instagram पर फ़ॉलो \2", text)
-    elif app == "youtube":
-        text = re.sub(r"(रोज़ ऐसी काम की बातों के लिए )?(हमारे )?पेज को फ़ॉलो (करें|कीजिए)[^\n]*",
-                      CTA[app], text)
     body, links, tags = _split(text)
+    body = apps.fit(apps.with_type(body, app, kind, poster), app)
+    if app != "youtube":
+        tags = " ".join(t for t in tags.split() if t.lower() != "#shorts")
     if not all(w in body for w in NEEDS[app]):
         body = (body + "\n\n" + CTA[app]).strip()
     if "शेयर" not in body or "नोटिफ़िकेशन" not in body and "घंटी" not in body:
         body = (body + "\n" + SHARE[app]).strip()
-    if not _has_links(links or body):
+    wrong = apps.problems(body, app)
+    if wrong:
+        raise RuleBroken(f"{app} caption: {wrong}")
+    if not _has_links(links) or HEAD not in links:
         links = follow_links()
     tail = "\n\n".join(x for x in (links, tags) if x)
     out = "\n\n".join(x for x in (body, tail) if x)
@@ -115,6 +119,104 @@ def _text(item):
     return json.dumps(item, ensure_ascii=False)
 
 
+def _captions():
+    """(name, app, caption) for every script, exactly as it would be posted."""
+    import bhajan
+    import growth
+    import hooks
+    import make_video as mv
+    import poster
+    import serial
+    import yt_short
+    for t in _load("topics.json"):
+        t = dict(growth.with_hook(t, 0), _series=growth.series_title(t, 1))
+        yield f"topics/{t['id']}", "video", mv.build_description(t), yt_short.description(t)
+    for t in _load("stories.json"):
+        text = mv.build_description(hooks.apply(t, "kahani"))
+        yield f"stories/{t['id']}", "video", text, text
+    for b in _load("bhajans.json"):
+        yield f"bhajans/{b['id']}", "video", bhajan.caption(b), bhajan.yt_description(b)
+    for s in serial.serials():
+        for n in range(1, len(s["parts"]) + 1):
+            link = "https://www.facebook.com/reel/1" if n > 1 else ""
+            yield (f"serials/{s['id']}/{n}", "video", mv.build_description(serial.topic_for(s, n, prev_link=link)),
+                   serial.youtube_text(serial.topic_for(s, n, "youtube"))[1])
+    for i, q in enumerate(_load("quotes.json")):
+        yield f"quotes/{i}", "poster", poster.caption(dict(q, kind="truth", label=hooks.card_label(i))), None
+
+
+def check_captions():
+    """Every script's caption on every app: type line, own app's words, links, CTA."""
+    try:
+        import make_video  # noqa: F401  (needs Pillow; the quick check runs without it)
+    except ImportError as exc:
+        print(f"Caption check skipped ({exc})")
+        return []
+    errors = []
+    for key, fmt, meta_text, yt_text in _captions():
+        for app in CTA:
+            raw = yt_text if app == "youtube" else meta_text
+            if raw is None:
+                continue
+            if app == "instagram":
+                import instagram
+                raw = instagram.ig_caption(raw)
+            errors += [f"{key} ({app}): {p}" for p in caption_problems(raw, app, fmt)]
+    return errors
+
+
+def caption_problems(raw, app, fmt="video"):
+    raw = apps.nfc(raw)
+    if not apps._LINE.search(raw):
+        return ["the caption maker does not name the type"]
+    try:
+        out = finalize(raw, app)
+    except RuleBroken as exc:
+        return [str(exc)]
+    body, links, tags = _split(out)
+    bad = []
+    if apps.type_line("", app, fmt == "poster") not in out:
+        bad.append("wrong type line")
+    if not _has_links(links):
+        bad.append("a link to one of our accounts is missing")
+    if not all(w in body for w in NEEDS[app]):
+        bad.append(f"must ask for {', '.join(NEEDS[app])}")
+    if "?" not in body:
+        bad.append("asks viewers no question")
+    if not tags:
+        bad.append("no hashtags")
+    if len(out) > LIMIT[app] or "…\n\n" in out:
+        bad.append(f"too long for {app}")
+    return bad
+
+
+def check_videos():
+    """What the videos say and show at the end, per app."""
+    try:
+        import bhajan
+        import make_video as mv
+        import yt_short
+    except ImportError:
+        return []
+    import serial
+    import story_daily
+    s = serial.serials()[0]
+    # Facebook and Instagram get the same file, so its words must fit both.
+    said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", story_daily.OUTRO),
+            ("youtube", yt_short.SUBSCRIBE), ("youtube", bhajan.YT_CTA), ("youtube", story_daily.YT_OUTRO),
+            ("facebook", serial.topic_for(s, 1)["_slides"][-1][1]),
+            ("youtube", serial.topic_for(s, 1, "youtube")["_slides"][-1][1])]
+    errors = []
+    for app, text in said:
+        text = apps.nfc(text)
+        for a in (("facebook", "instagram") if app == "facebook" else ("youtube",)):
+            if apps.FOREIGN[a].search(text) or NEEDS[a][-1] not in text or NEEDS[a][0] not in text:
+                errors.append(f"video ending does not fit {a}: {text}")
+        if app == "facebook" and "घंटी" in text:
+            errors.append(f"video ending on Facebook/Instagram mentions the YouTube bell: {text}")
+    return errors
+
+
 def check_content():
     import growth
     errors = []
@@ -136,6 +238,10 @@ def check_content():
                 errors.append(f"topics/{tid}: history script uses sensitive words {hits}")
         if not t.get("source"):
             errors.append(f"topics/{tid}: no research source")
+        if "?" not in (t.get("question") or ""):
+            errors.append(f"topics/{tid}: no question of its own for the viewers")
+        if cat not in apps.VIDEO_TYPES:
+            errors.append(f"topics/{tid}: category '{cat}' has no type name in apps.py")
     for name in ("stories.json", "bhajans.json", "quotes.json"):
         for i, item in enumerate(_load(name)):
             if safety.problems(_text(item)):
@@ -145,6 +251,7 @@ def check_content():
     errors += serial.problems()
     import hooks  # rule 11: every item opens with a short, strong hook
     errors += [f"hooks: {p}" for p in hooks.problems()]
+    errors += check_captions() + check_videos()
     for app in CTA:  # the caption gate itself
         out = finalize("टेस्ट #Test", app)
         if not (_has_links(out) and all(w in out for w in NEEDS[app])):

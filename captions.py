@@ -95,6 +95,11 @@ def _clean(line):
     return line.strip().rstrip("।.").strip()
 
 
+def standalone(line):
+    """A story line on its own: no leading "but / so / and"."""
+    return re.sub(r"^(पर|लेकिन|तो|और|इसलिए) ", "", line)
+
+
 def _sentence(line):
     line = _clean(line)
     return line if line[-1:] in "?!" else line + "।"
@@ -162,7 +167,8 @@ def build(topic, links="", notes=()):
         question += " 👇"
     # First caption line = the scroll-stopping hook (it is all people see
     # before "...more"), then the series number.
-    parts = [hook]
+    import apps
+    parts = [hook, apps.type_line(apps.video_type(cat))]
     if topic.get("_series"):
         parts.append(topic["_series"])
     parts += ["", intro, ""]
@@ -174,7 +180,7 @@ def build(topic, links="", notes=()):
     parts += [f"{nums[i]} {s}" for i, s in enumerate(steps)]
     outcome = _result(topic, steps) if cat in ("strategy", "money", "samaj") else ""
     if outcome:
-        parts.append(f"📊 नतीजा: {outcome} 🤯")
+        parts.append(f"📊 नतीजा: {standalone(outcome)} 🤯")
     parts += ["", f"🎯 सीख: {result} 😎"]
     ex = topic.get("cap_examples") or EXAMPLES.get(cat)
     if ex:

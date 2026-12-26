@@ -27,7 +27,8 @@
    "reading book",
    "stairs climbing",
    "sunrise city"
-  ]
+  ],
+  "question": "आप कौन सी एक आदत 66 दिन तक निभाना चाहेंगे?"
  },
  {
   "id": "loss-aversion",
@@ -57,7 +58,8 @@
    "worried man office",
    "chess game",
    "sunset city"
-  ]
+  ],
+  "question": "नुकसान के डर से आपने कौन सा अच्छा मौका छोड़ दिया था?"
  },
  {
   "id": "if-then-planning",
@@ -85,7 +87,8 @@
    "planning notebook",
    "checklist",
    "walking city"
-  ]
+  ],
+  "question": "आपका 'अगर-तो' वाक्य क्या होगा?"
  },
  {
   "id": "growth-mindset",
@@ -113,7 +116,8 @@
    "mountain climbing",
    "plant growing",
    "sunrise"
-  ]
+  ],
+  "question": "ऐसी कौन सी चीज़ है जो आप 'अभी' नहीं कर सकते, पर सीख रहे हैं?"
  },
  {
   "id": "sunk-cost",
@@ -162,7 +166,8 @@
    "indian man thinking",
    "indian man window",
    "indian man smiling"
-  ]
+  ],
+  "question": "कौन सा काम आप सिर्फ़ इसलिए करते रहे क्योंकि उसमें पैसा लग चुका था?"
  },
  {
   "id": "deliberate-practice",
@@ -190,7 +195,8 @@
    "writing notes",
    "basketball practice",
    "piano hands"
-  ]
+  ],
+  "question": "अपने काम का कौन सा एक हिस्सा आप रोज़ सुधारना चाहते हैं?"
  },
  {
   "id": "anchoring-negotiation",
@@ -244,7 +250,8 @@
   "story_queries": [
    "city evening",
    "sunset clouds"
-  ]
+  ],
+  "question": "मोलभाव में आपकी सबसे बड़ी जीत कौन सी रही?"
  },
  {
   "id": "psychological-safety",
@@ -272,7 +279,8 @@
    "office colleagues",
    "team high five",
    "smiling coworkers"
-  ]
+  ],
+  "question": "क्या आपकी टीम में लोग गलती खुलकर बता पाते हैं? अपना अनुभव लिखिए"
  },
  {
   "id": "kaizen",
@@ -300,7 +308,8 @@
    "shop owner",
    "office work",
    "stairs climbing"
-  ]
+  ],
+  "question": "आज आप किस चीज़ को सिर्फ़ एक प्रतिशत बेहतर करेंगे?"
  },
  {
   "id": "grit",
@@ -328,7 +337,8 @@
    "boxing training",
    "climbing rock",
    "sunrise mountain"
-  ]
+  ],
+  "question": "मुश्किल वक्त में भी आपने किस लक्ष्य को नहीं छोड़ा?"
  },
  {
   "id": "pygmalion-effect",
@@ -353,7 +363,8 @@
    "team meeting office",
    "mentor coaching",
    "smiling coworkers"
-  ]
+  ],
+  "question": "किसके भरोसे ने आपको आगे बढ़ाया? उनका नाम लिखिए"
  },
  {
   "id": "zeigarnik-effect",
@@ -378,7 +389,8 @@
    "notebook planning",
    "calm evening",
    "laptop typing"
-  ]
+  ],
+  "question": "कौन सा अधूरा काम आपके दिमाग में सबसे ज़्यादा घूमता है?"
  },
  {
   "id": "dunning-kruger",
@@ -403,7 +415,8 @@
    "student studying",
    "office meeting",
    "mountain climbing"
-  ]
+  ],
+  "question": "किस चीज़ को सीखने के बाद पता चला कि आप उसके बारे में कितना कम जानते थे?"
  },
  {
   "id": "confirmation-bias",
@@ -427,7 +440,8 @@
    "chess game",
    "office meeting",
    "magnifying glass"
-  ]
+  ],
+  "question": "किस बात पर आपने सबूत देखकर अपनी राय बदली?"
  },
  {
   "id": "choice-overload",
@@ -452,7 +466,8 @@
    "shop owner",
    "customer shopping",
    "market india"
-  ]
+  ],
+  "question": "ज़्यादा विकल्प देखकर आप कब बिना कुछ खरीदे लौट आए?"
  },
  {
   "id": "reciprocity",
@@ -477,7 +492,8 @@
    "shop owner",
    "customer service",
    "coffee shop"
-  ]
+  ],
+  "question": "किसकी छोटी सी मदद आप आज तक नहीं भूले?"
  },
  {
   "id": "social-proof",
@@ -501,7 +517,8 @@
    "people shopping",
    "customer review phone",
    "busy market"
-  ]
+  ],
+  "question": "कुछ खरीदने से पहले आप किसकी राय सबसे ज़्यादा मानते हैं?"
  },
  {
   "id": "scarcity-effect",
@@ -526,7 +543,8 @@
    "market india",
    "price tag",
    "shopping"
-  ]
+  ],
+  "question": "'आखिरी दो पीस' देखकर आपने जल्दी में क्या खरीद लिया था?"
  },
  {
   "id": "foot-in-the-door",
@@ -551,7 +569,8 @@
    "small steps",
    "customer service",
    "walking forward"
-  ]
+  ],
+  "question": "आपकी किस छोटी शुरुआत से बड़ा काम बन गया?"
  },
  {
   "id": "endowment-effect",
@@ -576,7 +595,8 @@
    "market bargaining",
    "price tag",
    "office desk"
-  ]
+  ],
+  "question": "घर की कौन सी पुरानी चीज़ आप कभी नहीं बेचेंगे, और क्यों?"
  },
  {
   "id": "pomodoro",
@@ -601,7 +621,8 @@
    "student studying",
    "office desk work",
    "coffee break"
-  ]
+  ],
+  "question": "आप अपने पहले 25 मिनट किस काम को देंगे?"
  },
  {
   "id": "eisenhower-matrix",
@@ -625,7 +646,8 @@
    "office desk work",
    "businessman thinking",
    "whiteboard"
-  ]
+  ],
+  "question": "कौन सा अहम काम आप रोज़ कल पर टाल देते हैं?"
  },
  {
   "id": "pareto-principle",
@@ -650,7 +672,8 @@
    "businessman thinking",
    "calculator",
    "shop owner"
-  ]
+  ],
+  "question": "आपके कौन से 20 प्रतिशत काम से सबसे ज़्यादा नतीजा आता है?"
  },
  {
   "id": "gratitude-journal",
@@ -674,7 +697,8 @@
    "tea cup morning",
    "family dinner",
    "nature calm"
-  ]
+  ],
+  "question": "आज आप किन तीन बातों के लिए आभारी हैं?"
  },
  {
   "id": "sleep-performance",
@@ -698,7 +722,8 @@
    "night city",
    "tired office worker",
    "sunrise calm"
-  ]
+  ],
+  "question": "आप रोज़ कितने घंटे सोते हैं, और अगला दिन कैसा जाता है?"
  },
  {
   "id": "multitasking-myth",
@@ -722,7 +747,8 @@
    "office desk work",
    "busy office",
    "calm work"
-  ]
+  ],
+  "question": "काम के बीच आपका ध्यान सबसे ज़्यादा कौन सी चीज़ तोड़ती है?"
  },
  {
   "id": "flow-state",
@@ -747,7 +773,8 @@
    "programmer coding",
    "potter wheel",
    "climbing rock"
-  ]
+  ],
+  "question": "कौन सा काम करते हुए आपको समय का पता ही नहीं चलता?"
  },
  {
   "id": "planning-fallacy",
@@ -772,7 +799,8 @@
    "clock time",
    "student studying",
    "office desk work"
-  ]
+  ],
+  "question": "कौन सा काम आपके अंदाज़े से दोगुना समय ले गया?"
  },
  {
   "id": "peak-end-rule",
@@ -796,7 +824,8 @@
    "shop owner",
    "smiling coworkers",
    "business handshake"
-  ]
+  ],
+  "question": "किस दुकान का आखिरी पल आपको आज भी याद है?"
  },
  {
   "id": "halo-effect",
@@ -821,7 +850,8 @@
    "business handshake",
    "shop owner",
    "team meeting office"
-  ]
+  ],
+  "question": "पहली नज़र में आपने किसे गलत समझ लिया था?"
  },
  {
   "id": "framing-effect",
@@ -846,7 +876,8 @@
    "chess game",
    "picture frame",
    "whiteboard"
-  ]
+  ],
+  "question": "एक ही बात अलग ढंग से सुनकर आपका कौन सा फ़ैसला बदल गया?"
  },
  {
   "id": "default-effect",
@@ -870,7 +901,8 @@
    "office desk work",
    "hospital",
    "businessman thinking"
-  ]
+  ],
+  "question": "आपके फ़ोन की कौन सी सेटिंग है जो आपने कभी बदली ही नहीं?"
  },
  {
   "id": "self-determination",
@@ -894,7 +926,8 @@
    "workers teamwork",
    "mentor coaching",
    "office colleagues"
-  ]
+  ],
+  "question": "आपको काम में सबसे ज़्यादा खुशी किससे मिलती है: आज़ादी, सीखना या अपनापन?"
  },
  {
   "id": "overjustification",
@@ -918,7 +951,8 @@
    "children learning",
    "classroom",
    "teacher classroom"
-  ]
+  ],
+  "question": "कौन सा काम आप बिना किसी इनाम के भी करेंगे?"
  },
  {
   "id": "goal-setting-theory",
@@ -942,7 +976,8 @@
    "data charts",
    "runner training",
    "checklist"
-  ]
+  ],
+  "question": "इस महीने का आपका एक साफ़ लक्ष्य क्या है, नंबर और तारीख के साथ?"
  },
  {
   "id": "feedback-done-right",
@@ -966,7 +1001,8 @@
    "team meeting office",
    "people discussing",
    "manager talking"
-  ]
+  ],
+  "question": "किसकी सच्ची सलाह ने आपका काम बदल दिया?"
  },
  {
   "id": "pratfall-effect",
@@ -991,7 +1027,8 @@
    "smiling coworkers",
    "public speaking",
    "team meeting office"
-  ]
+  ],
+  "question": "आपकी कौन सी छोटी गलती पर सब साथ में हँस पड़े थे?"
  },
  {
   "id": "ben-franklin-effect",
@@ -1015,7 +1052,8 @@
    "people discussing",
    "office colleagues",
    "coffee shop"
-  ]
+  ],
+  "question": "मदद माँगने से आपका कौन सा रिश्ता गहरा हुआ?"
  },
  {
   "id": "customer-retention",
@@ -1039,7 +1077,8 @@
    "business handshake",
    "coffee shop",
    "market india"
-  ]
+  ],
+  "question": "किस दुकान पर आप सालों से जा रहे हैं, और क्यों?"
  },
  {
   "id": "five-whys",
@@ -1063,7 +1102,8 @@
    "engineer working",
    "whiteboard",
    "workers teamwork"
-  ]
+  ],
+  "question": "अपनी किस समस्या पर आप आज पाँच बार 'क्यों' पूछेंगे?"
  },
  {
   "id": "rule-of-72",
@@ -1087,7 +1127,8 @@
    "plant growing",
    "savings jar",
    "data charts"
-  ]
+  ],
+  "question": "आपने बचत किस उम्र में शुरू की, या कब शुरू करेंगे?"
  },
  {
   "id": "diversification",
@@ -1137,7 +1178,8 @@
   "story_queries": [
    "city evening",
    "sunset clouds"
-  ]
+  ],
+  "question": "क्या आपकी पूरी कमाई एक ही जगह से आती है? दूसरा रास्ता क्या हो सकता है?"
  },
  {
   "id": "marshmallow-test",
@@ -1179,7 +1221,8 @@
    "परिवार?",
    "?",
    "?"
-  ]
+  ],
+  "question": "बड़े फ़ायदे के लिए आपने किस चीज़ का लंबा इंतज़ार किया?"
  },
  {
   "id": "self-efficacy",
@@ -1203,7 +1246,8 @@
    "child learning",
    "mountain hiking",
    "student studying"
-  ]
+  ],
+  "question": "आपकी कौन सी छोटी जीत ने आपका भरोसा बढ़ाया?"
  },
  {
   "id": "learned-optimism",
@@ -1227,7 +1271,8 @@
    "office desk work",
    "smiling coworkers",
    "walking forward"
-  ]
+  ],
+  "question": "हार के बाद आप खुद से पहली बात क्या कहते हैं?"
  },
  {
   "id": "stress-mindset",
@@ -1251,7 +1296,8 @@
    "office desk work",
    "deep breathing",
    "sunrise calm"
-  ]
+  ],
+  "question": "किस तनाव ने आखिर में आपसे अच्छा काम करवाया?"
  },
  {
   "id": "because-effect",
@@ -1275,7 +1321,8 @@
    "office colleagues",
    "people discussing",
    "manager talking"
-  ]
+  ],
+  "question": "वजह बताने से आपकी कौन सी बात तुरंत मान ली गई?"
  },
  {
   "id": "spacing-effect",
@@ -1300,7 +1347,8 @@
    "writing notes",
    "calendar planning",
    "reading book"
-  ]
+  ],
+  "question": "बचपन में रटी हुई कौन सी चीज़ आपको आज भी याद है?"
  },
  {
   "id": "testing-effect",
@@ -1324,7 +1372,8 @@
    "classroom",
    "library books",
    "flash cards"
-  ]
+  ],
+  "question": "पढ़ी हुई बात याद रखने का आपका तरीका क्या है?"
  },
  {
   "id": "bystander-effect",
@@ -1349,7 +1398,8 @@
    "people waiting line",
    "office colleagues",
    "whiteboard"
-  ]
+  ],
+  "question": "भीड़ में किसने आगे बढ़कर आपकी मदद की थी?"
  },
  {
   "id": "social-loafing",
@@ -1373,7 +1423,8 @@
    "team meeting office",
    "rowing team",
    "office colleagues"
-  ]
+  ],
+  "question": "टीम में सबका योगदान बराबर रहे, इसके लिए आप क्या करते हैं?"
  },
  {
   "id": "groupthink",
@@ -1398,7 +1449,8 @@
    "people discussing",
    "brainstorming whiteboard",
    "conference room"
-  ]
+  ],
+  "question": "कब आपने मन में 'नहीं' होते हुए भी 'हाँ' कह दिया था?"
  },
  {
   "id": "asch-conformity",
@@ -1422,7 +1474,8 @@
    "office meeting",
    "classroom",
    "walking forward"
-  ]
+  ],
+  "question": "कब आप भीड़ से अलग खड़े हुए, और सही निकले?"
  },
  {
   "id": "two-pizza-team",
@@ -1446,7 +1499,8 @@
    "workers teamwork",
    "startup office",
    "brainstorming whiteboard"
-  ]
+  ],
+  "question": "आपको छोटी टीम में काम करना पसंद है या बड़ी में, और क्यों?"
  },
  {
   "id": "lean-startup",
@@ -1470,7 +1524,8 @@
    "shop owner",
    "laptop typing",
    "customer review phone"
-  ]
+  ],
+  "question": "आपका कौन सा आइडिया है जिसे आप इस हफ़्ते छोटे रूप में आज़मा सकते हैं?"
  },
  {
   "id": "deep-work",
@@ -1494,7 +1549,8 @@
    "library books",
    "calm work",
    "office desk work"
-  ]
+  ],
+  "question": "दिन का कौन सा घंटा आप बिना फ़ोन के काम को दे सकते हैं?"
  },
  {
   "id": "weak-ties",
@@ -1518,7 +1574,8 @@
    "coffee shop",
    "people discussing",
    "office colleagues"
-  ]
+  ],
+  "question": "किस पुरानी जान-पहचान ने आपको अचानक कोई मौका दिलाया?"
  },
  {
   "id": "first-impressions",
@@ -1542,7 +1599,8 @@
    "office meeting",
    "smiling coworkers",
    "conference networking"
-  ]
+  ],
+  "question": "किसी से पहली बार मिलते ही आप सबसे पहले क्या देखते हैं?"
  },
  {
   "id": "save-more-tomorrow",
@@ -1592,7 +1650,8 @@
   "story_queries": [
    "city evening",
    "sunset clouds"
-  ]
+  ],
+  "question": "अगली बार आमदनी बढ़ी, तो आप कितना हिस्सा बचाएँगे?"
  },
  {
   "id": "hedonic-adaptation",
@@ -1616,7 +1675,8 @@
    "family dinner",
    "sunrise calm",
    "nature calm"
-  ]
+  ],
+  "question": "कौन सी चीज़ मिलने से पहले बहुत खास लगती थी, और अब आम हो गई?"
  },
  {
   "id": "experiences-vs-things",
@@ -1666,7 +1726,8 @@
   "story_queries": [
    "city evening",
    "sunset clouds"
-  ]
+  ],
+  "question": "परिवार के साथ बिताया कौन सा पल किसी भी चीज़ से ज़्यादा कीमती है?"
  },
  {
   "id": "spending-on-others",
@@ -1716,7 +1777,8 @@
   "story_queries": [
    "city evening",
    "sunset clouds"
-  ]
+  ],
+  "question": "किसी और पर खर्च करके आपको सबसे ज़्यादा खुशी कब मिली?"
  },
  {
   "id": "ikea-effect",
@@ -1740,7 +1802,8 @@
    "workers teamwork",
    "potter wheel",
    "carpenter working"
-  ]
+  ],
+  "question": "अपने हाथ से बनाई कौन सी चीज़ आपको सबसे प्यारी है?"
  },
  {
   "id": "decoy-effect",
@@ -1764,7 +1827,8 @@
    "supermarket shopping",
    "popcorn cinema",
    "shopping"
-  ]
+  ],
+  "question": "कब आपने बड़ा पैक सिर्फ़ इसलिए लिया क्योंकि वह 'सस्ता' लगा?"
  },
  {
   "id": "progress-principle",
@@ -1788,7 +1852,8 @@
    "checklist",
    "stairs climbing",
    "smiling coworkers"
-  ]
+  ],
+  "question": "आज आपकी एक छोटी जीत क्या रही?"
  },
  {
   "id": "mere-exposure",
@@ -1812,7 +1877,8 @@
    "shop owner",
    "market india",
    "busy street"
-  ]
+  ],
+  "question": "कौन सा गाना पहले पसंद नहीं था, पर सुनते-सुनते अच्छा लगने लगा?"
  },
  {
   "id": "status-quo-bias",
@@ -1836,7 +1902,8 @@
    "office desk work",
    "walking forward",
    "calendar planning"
-  ]
+  ],
+  "question": "कौन सा खर्च आप सालों से बिना सोचे करते आ रहे हैं?"
  },
  {
   "id": "active-listening",
@@ -1860,7 +1927,8 @@
    "coffee shop",
    "office colleagues",
    "manager talking"
-  ]
+  ],
+  "question": "आपकी बात सबसे ध्यान से कौन सुनता है?"
  },
  {
   "id": "exercise-mind",
@@ -1884,7 +1952,8 @@
    "yoga morning",
    "cycling",
    "running sunrise"
-  ]
+  ],
+  "question": "चलने या कसरत के बाद आपका मन कैसा महसूस करता है?"
  },
  {
   "id": "power-of-small-goals",
@@ -1908,7 +1977,8 @@
    "mountain hiking",
    "checklist",
    "walking forward"
-  ]
+  ],
+  "question": "आपके बड़े सपने का आज का सबसे छोटा कदम क्या है?"
  },
  {
   "id": "muller-lyer-illusion",
@@ -3939,7 +4009,7 @@
    "marketing strategy",
    "puzzle pieces"
   ],
-  "question": "आपका सबसे सही ग्राहक कौन है, एक लाइन में बताइए 👇",
+  "question": "आपका सबसे सही ग्राहक कौन है? एक लाइन में बताइए 👇",
   "category": "strategy",
   "story_queries": [
    "city evening",

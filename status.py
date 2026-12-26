@@ -111,7 +111,7 @@ def fill(now, ahead_h):
         schedule_on_page(now, ahead_h, st)
 
 
-CAPTION = ("{text}\n\n📲 यह फ़ोटो सेव करके अपने WhatsApp Status पर लगाइए और दोस्तों तक पहुँचाइए।\n"
+CAPTION = ("{text}\n\n💬 यह बात आपको किसकी याद दिलाती है? कमेंट में लिखिए और उन्हें टैग कीजिए।\n"
            "रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n#सुविचार #जीवन #मोटिवेशन #हिंदी #Motivation")
 
 

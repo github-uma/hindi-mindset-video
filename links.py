@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+HEAD = "📲 हमारे सभी अकाउंट:"
+YT_DEFAULT = "https://www.youtube.com/@umashanker7834"  # used when the lookup fails
 
 
 @functools.lru_cache(maxsize=1)
@@ -22,14 +24,10 @@ def youtube_link():
                 return r.json()["author_url"]
     except Exception:
         pass
-    return ""
+    return YT_DEFAULT
 
 
 def follow_links():
     fb = os.environ.get("FB_LINK") or "https://www.facebook.com/parivartanshala"
     ig = os.environ.get("IG_LINK") or "https://www.instagram.com/umashanker4340"
-    yt = youtube_link()
-    lines = ["📲 हमें हर जगह फ़ॉलो करें:", f"Facebook: {fb}", f"Instagram: {ig}"]
-    if yt:
-        lines.append(f"YouTube: {yt}")
-    return "\n".join(lines)
+    return "\n".join([HEAD, f"Facebook: {fb}", f"Instagram: {ig}", f"YouTube: {youtube_link()}"])

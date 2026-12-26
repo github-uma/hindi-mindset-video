@@ -72,7 +72,13 @@ def page_name():
     return (os.environ.get("PAGE_NAME") or "").strip() or PAGE_NAME
 
 
-def draw_brand(d, PH):
+def ig_link():
+    import links
+    url = next(x for x in links.follow_links().splitlines() if x.startswith("Instagram: "))
+    return "@" + url.rstrip("/").rsplit("/", 1)[-1]
+
+
+def draw_brand(d, PH, app="facebook"):
     """Page name, big and dark on a white band, on every poster (user's rule,
     Dec 24 2026). Under it a small follow line with the short link, so a poster
     saved to WhatsApp Status still leads here."""
@@ -82,7 +88,7 @@ def draw_brand(d, PH):
         size -= 2
     d.rounded_rectangle((90, PH - 205, PW - 90, PH - 80), 60, fill=(255, 255, 255))
     d.text((PW // 2, PH - 142), name, font=font(size), fill=(30, 30, 40), anchor="mm")
-    link = os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
+    link = ig_link() if app == "instagram" else os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
     nf, lf = font(34), _latin_font(32)
     sep = "  |  "
     parts = [(CTA, nf), (sep, lf), (link, lf)]
@@ -94,7 +100,7 @@ def draw_brand(d, PH):
         x += w
 
 
-def make_poster(q, idx, out, ph=None):
+def make_poster(q, idx, out, ph=None, app="facebook"):
     PH = ph or globals()["PH"]
     """q: {"text", optional "author"/"heading"/"sub"/"source"/"question"/"kind"}."""
     a, b = PALETTES[idx % len(PALETTES)]
@@ -118,6 +124,9 @@ def make_poster(q, idx, out, ph=None):
         kind, hooks.card_label(idx))
     d.text((PW // 2, 105), label, font=font(54), fill=(255, 255, 255), anchor="mm",
            stroke_width=3, stroke_fill=(0, 0, 0))
+    import apps
+    from make_video import type_pill
+    type_pill(d, 172, apps.poster_type(kind), 34)  # what kind of poster this is
     y = 230
     if q.get("heading"):  # card title (rule / explainer)
         hf, hs, hl = _fit(d, [q["heading"]], PW - 200, 62, 44, 220)
@@ -154,7 +163,7 @@ def make_poster(q, idx, out, ph=None):
         qtext = "".join(c for c in q["question"] if ord(c) < 0x2000).strip()  # no emoji in image
         d.text((PW // 2, PH - 290), qtext, font=font(40), fill=(255, 255, 255),
                anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
-    draw_brand(d, PH)
+    draw_brand(d, PH, app)
     img.convert("RGB").save(out, quality=92)
 
 
@@ -233,15 +242,17 @@ def next_card(state):
 
 
 def caption(q):
+    import apps
+    kind = apps.type_line(apps.poster_type(q.get("kind", "truth")), poster=True)
     by = f"\n— {q['author']}" if q.get("author") else ""
     if q.get("heading"):
-        body = f"{q['heading']}\n\n{q['text']}" + (f"\n{q['sub']}" if q.get("sub") else "")
+        body = f"{q['heading']}\n{kind}\n\n{q['text']}" + (f"\n{q['sub']}" if q.get("sub") else "")
         src = f"\n\nस्रोत: {q['source']}" if q.get("source") else ""
         return (f"{body}{src}\n\n{q['question']}\n💬 अपनी राय कमेंट में ज़रूर लिखिए\n"
                 f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
                 f"{follow_links()}\n\n"
                 "#मनोविज्ञान #सुविचार #बिज़नेस #हिंदी #Psychology")
-    head = f"{q['label']} 👇\n\n" if q.get("label") else ""
+    head = f"{q.get('label') or 'आज की सीख'} 👇\n{kind}\n\n"
     return (f"{head}{q['text']}{by}\n\n{open_question(q['text'])}\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"{follow_links()}\n\n"
@@ -249,6 +260,8 @@ def caption(q):
 
 
 def post_photo(path, message):
+    import rules
+    message = rules.finalize(message, "facebook", poster=True)
     url = f"https://graph.facebook.com/{api_version()}/{os.environ['FB_PAGE_ID']}/photos"
     with open(path, "rb") as f:
         return check(requests.post(url, data={"access_token": os.environ["FB_PAGE_TOKEN"],
@@ -256,10 +269,22 @@ def post_photo(path, message):
                                    files={"source": ("poster.jpg", f, "image/jpeg")}, timeout=120))
 
 
-def record_card(state, q, post_id, at):
+def save_instagram(q, idx, at):
+    """The same card with our Instagram name instead of the Facebook link. It is
+    saved in this public repo, where instagram.py lets Instagram fetch it."""
+    folder = ROOT / "share" / "instagram"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in sorted(folder.glob("card_*.jpg"))[:-15]:
+        old.unlink()
+    out = folder / f"card_{at:%Y%m%d_%H%M}.jpg"
+    make_poster(q, idx, out, app="instagram")
+    return out.relative_to(ROOT).as_posix()
+
+
+def record_card(state, q, post_id, at, ig_image=None):
     state["last"] = {"kind": q["kind"], "id": post_id, "at": at}
     state.setdefault("history", []).append({"id": post_id, "kind": q["kind"], "at": at,
-                                            "topic": q.get("topic")})
+                                            "topic": q.get("topic"), "ig_image": ig_image})
     state["history"] = state["history"][-120:]
 
 

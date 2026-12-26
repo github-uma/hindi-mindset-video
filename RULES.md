@@ -23,13 +23,16 @@ Most are enforced by code, so they hold without anyone checking by hand:
 | 11 | **Stop the scroll in 2 seconds.** Every video, Reel, Short, Story, bhakti post and card opens with a strong title and first line: a myth to bust, a surprising number, a direct question, a warning, or a story cut at the exciting moment. No greeting or "आज की वीडियो में" first. The hook must be true to what the video says. | `content/hooks.json` has a title (`t`) and opening line (`o`) for every topic, story and verse; `hooks.py` puts them on the first screen, first spoken words, post title, first caption line and YouTube title. `rules.py` fails if an item has no hook, or a hook is too long or starts slow. |
 | 12 | **Page name on every poster.** "महान लोगों की सीख" in big letters on the white band at the bottom of every card and WhatsApp Status poster. | `poster.draw_brand()` runs for every poster `make_poster()` draws. |
 | 13 | **Story parts stay in order.** The nightly serial (`content/serials.json`, 20:35 IST) never shows a later part before an earlier one, on any app. Only public-domain classics, retold in our own words. | `serial.py` picks the part from what is queued before and after a slot; Instagram and YouTube hold later parts until the missing one is up. `rules.py` checks length (under 60 s), the "अब तक" line, hooks and scenes. |
+| 14 | **Say what it is.** Every caption names its type on the second line ("🏷️ Facebook Reel \| बिज़नेस केस स्टडी", "🏷️ Instagram पोस्टर \| सुविचार"), and the first screen of every video and every poster shows the type as a tag. | Type names live in `apps.py`; `rules.finalize()` swaps the app name when a caption is reused, and `rules.py` fails a caption maker that names no type. |
+| 15 | **Fit the app.** Facebook posts only ask for Facebook things (Page follow, share, all-posts notifications), Instagram posts for Instagram things (follow, Story share, profile bell), YouTube posts for YouTube things (subscribe, bell, playlist, #Shorts). The three account links stay in every post. | `apps.fit()` rewrites or drops asks for another app's features and `rules.finalize()` stops a caption that still has one. YouTube always gets its own cut with a Subscribe ending, never the Facebook video. Instagram gets its own card with our Instagram name. Facebook and Instagram share one video, so its voice and screens only ask for what both have (like, comment, follow, share, notifications). |
+| 16 | **Touch the viewer.** Every video asks one question about the viewer's own life, tied to that script, never just "what do you think?". | `rules.py` fails a topic without its own `question`. |
 
 ## Working rules (keep effort low)
 
 * Posting is fully automatic. Facebook gets posts uploaded ahead as
   *scheduled* posts (72 hours ahead, topped up twice a day), Instagram and
-  YouTube copies follow a few minutes after each Facebook post, and missed ones
-  are caught up later the same day.
+  YouTube posts follow at about the same time. Missed Instagram posts are caught
+  up later the same day, missed Shorts by the next scheduling run.
 * Only four workflows exist: **Prepare and schedule posts**, **Copy posts to
   Instagram and YouTube**, **Daily Story**, and **Make samples** (preview only,
   never posts). **Rules check** only runs on pull requests.

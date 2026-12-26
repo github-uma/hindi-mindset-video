@@ -69,6 +69,52 @@ def font(size):
     return ImageFont.truetype(find_font(), size, layout_engine=layout)
 
 
+def latin_font(size):
+    for p in ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return font(size)
+
+
+def _word_font(word, size):
+    """The Hindi font has no A-Z (it shows empty boxes): UPI, QR and journal
+    names get a Latin font."""
+    return latin_font(int(size * 0.9)) if re.search("[A-Za-z]", word) else font(size)
+
+
+def draw_centered(d, xy, text, size, **kw):
+    """One centred line; English words inside it get a font that has them."""
+    x, y = xy
+    if not re.search("[A-Za-z]", text):
+        d.text(xy, text, font=font(size), anchor="mm", **kw)
+        return
+    words = [(w, _word_font(w, size)) for w in text.split()]
+    widths = [d.textlength(w, font=f) for w, f in words]
+    space = d.textlength(" ", font=font(size))
+    x -= (sum(widths) + space * (len(words) - 1)) / 2
+    for (w, f), n in zip(words, widths):
+        d.text((x, y), w, font=f, anchor="lm", **kw)
+        x += n + space
+
+
+def draw_footer(d, y, text, size):
+    """Small centred lines at the bottom: the Page name or the research source."""
+    lines, cur, width = [], "", 0
+    space = d.textlength(" ", font=font(size))
+    for w in text.split():
+        n = d.textlength(w, font=_word_font(w, size))
+        if cur and width + space + n > W - 160:
+            lines.append(cur)
+            cur, width = "", 0
+        width += n + (space if cur else 0)
+        cur = (cur + " " + w).strip()
+    lines.append(cur)
+    for i, ln in enumerate(lines[:3]):
+        draw_centered(d, (W // 2, y + i * int(size * 1.45)), ln, size, fill=(240, 240, 240),
+                      stroke_width=2, stroke_fill=(0, 0, 0))
+
+
 def wrap(draw, text, fnt, max_w):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -95,7 +141,21 @@ def gradient(top, bottom):
     return img
 
 
-def render_slide(path, theme, header, body, footer, step=None, total=None, big=False):
+def type_pill(d, cy, text, size=38):
+    """Small yellow tag naming the type of video or poster (rule 14)."""
+    f = font(size)
+    w = d.textlength(text, font=f) + size * 1.6
+    d.rounded_rectangle((W / 2 - w / 2, cy - size * 0.85, W / 2 + w / 2, cy + size * 0.85),
+                        int(size * 0.85), fill=(255, 220, 120), outline=(30, 30, 40), width=3)
+    d.text((W // 2, cy), text, font=f, fill=(30, 30, 40), anchor="mm")
+
+
+def video_kind(topic):
+    import apps
+    return apps.video_type(growth.category(topic))
+
+
+def render_slide(path, theme, header, body, footer, step=None, total=None, big=False, kind=None):
     """Draw one slide. If theme is RGBA (video mode) the PNG stays transparent
     so the footage shows through; otherwise it is a solid colour slide."""
     overlay = theme.mode == "RGBA"
@@ -103,9 +163,12 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
     d = ImageDraw.Draw(img)
     # header
     hf = font(46)
-    for i, ln in enumerate(wrap(d, header, hf, W - 160)):
-        d.text((W // 2, 160 + i * 70), ln, font=hf, fill=(255, 220, 120), anchor="mm",
-               stroke_width=3, stroke_fill=(0, 0, 0))
+    head = wrap(d, header, hf, W - 160)
+    for i, ln in enumerate(head):
+        draw_centered(d, (W // 2, 160 + i * 70), ln, 46, fill=(255, 220, 120),
+                      stroke_width=3, stroke_fill=(0, 0, 0))
+    if kind:
+        type_pill(d, 185 + len(head) * 70, kind)
     # body caption, centered vertically
     size = 84 if big else 72
     bf = font(size)
@@ -126,18 +189,15 @@ def render_slide(path, theme, header, body, footer, step=None, total=None, big=F
         img = img.convert("RGB")
     d = ImageDraw.Draw(img)
     for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, y0 + i * lh + lh // 2), ln, size, fill="white",
+                      stroke_width=2, stroke_fill=(0, 0, 0))
     # progress bar
     if step and total:
         bw = int((W - 200) * step / total)
         d.rounded_rectangle((100, H - 300, W - 100, H - 285), radius=8, fill=(80, 80, 100))
         d.rounded_rectangle((100, H - 300, 100 + bw, H - 285), radius=8, fill=(255, 220, 120))
     # footer
-    ff = font(34)
-    for i, ln in enumerate(wrap(d, footer, ff, W - 160)):
-        d.text((W // 2, H - 220 + i * 50), ln, font=ff, fill=(230, 230, 230), anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
+    draw_footer(d, H - 220, footer, 34)
     img.save(path)
 
 
@@ -382,7 +442,7 @@ ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv4
        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 
 
-def caption_overlay(title, caption, footer):
+def caption_overlay(title, caption, footer, kind=None):
     """Transparent overlay for animation: title on top, subtitles at bottom."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -390,8 +450,10 @@ def caption_overlay(title, caption, footer):
     tl = wrap(d, title, hf, W - 120)
     d.rounded_rectangle((40, 70, W - 40, 110 + len(tl) * 72), 30, fill=(0, 0, 0, 120))
     for i, ln in enumerate(tl):
-        d.text((W // 2, 125 + i * 72), ln, font=hf, fill=(255, 220, 120), anchor="mm",
-               stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, 125 + i * 72), ln, 50, fill=(255, 220, 120),
+                      stroke_width=3, stroke_fill=(0, 0, 0))
+    if kind:
+        type_pill(d, 165 + len(tl) * 72, kind)
     size = 64
     bf = font(size)
     lines = wrap(d, caption, bf, W - 120)
@@ -404,11 +466,9 @@ def caption_overlay(title, caption, footer):
     y0 = y1 - len(lines) * lh
     d.rounded_rectangle((30, y0 - 30, W - 30, y1 + 25), 34, fill=(0, 0, 0, 165))
     for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * lh + lh // 2), ln, font=bf, fill="white", anchor="mm",
-               stroke_width=2, stroke_fill=(0, 0, 0))
-    ff = font(32)
-    d.text((W // 2, H - 110), footer, font=ff, fill=(255, 255, 255), anchor="mm",
-           stroke_width=3, stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2, y0 + i * lh + lh // 2), ln, size, fill="white",
+                      stroke_width=2, stroke_fill=(0, 0, 0))
+    draw_footer(d, H - 120, footer, 32)
     return img
 
 
@@ -451,7 +511,7 @@ def outro_text(topic):
         return topic["outro"]
     q = (topic.get("question") or "आप इस बारे में क्या सोचते हैं?").replace("👇", "").strip()
     return (f"{q} कमेंट में ज़रूर बताइए। अच्छा लगा तो लाइक कीजिए, अगला भाग देखने के लिए हमें फ़ॉलो कीजिए, "
-            "घंटी वाला नोटिफ़िकेशन ऑन कीजिए, और शेयर भी कीजिए।")
+            "नोटिफ़िकेशन ऑन कीजिए, और शेयर भी कीजिए।")
 
 
 def build_description(topic):
@@ -556,8 +616,9 @@ STORY_QUERIES = ["window city evening", "balcony sunset", "rain window", "sunset
                  "evening street lights", "tea cup window"]
 
 
-def story_text(path, text, big=False, y=0.30):
-    """Plain white words over the footage, no box: the 'phone story' look."""
+def story_text(path, text, big=False, y=0.30, kind=None):
+    """Plain white words over the footage, no box: the 'phone story' look.
+    kind: name of the video type, shown as a tag above the words."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # The Devanagari font has no emoji (👇 shows as an empty box): leave them out.
@@ -569,11 +630,14 @@ def story_text(path, text, big=False, y=0.30):
         lines += wrap(d, part, f, W - 160)
     lh = int(size * 1.4)
     y0 = int(H * y) - (len(lines) * lh) // 2
+    if kind:
+        y0 = max(y0, 230)  # room for the tag below the app's own top bar
+        type_pill(d, y0 - 50, kind)
     for i, ln in enumerate(lines):
         ly = y0 + i * lh + lh // 2
-        d.text((W // 2 + 4, ly + 4), ln, font=f, fill=(0, 0, 0, 160), anchor="mm")  # soft shadow
-        d.text((W // 2, ly), ln, font=f, fill="white", anchor="mm", stroke_width=2,
-               stroke_fill=(0, 0, 0))
+        draw_centered(d, (W // 2 + 4, ly + 4), ln, size, fill=(0, 0, 0, 160))  # soft shadow
+        draw_centered(d, (W // 2, ly), ln, size, fill="white", stroke_width=2,
+                      stroke_fill=(0, 0, 0))
     img.save(path)
 
 
@@ -677,7 +741,8 @@ def _make_story_video(topic, out_dir, engine, voice):
     print(f"Story creator: {creator}")
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
-        story_text(img, caption, big, y=topic.get("_text_y", 0.30))
+        story_text(img, caption, big, y=topic.get("_text_y", 0.30),
+                   kind=video_kind(topic) if i == 0 else None)
         if not bg:
             base = plain.copy().convert("RGBA")
             base.alpha_composite(Image.open(img))
@@ -792,7 +857,7 @@ def make_video(topic, out_dir, engine, voice):
             word = words[i % len(words)] if words else "?"
             bfont = font(70)
             bubble = lambda dd, x, y, w=word: dd.text((x, y), w, font=bfont, fill=(40, 40, 50), anchor="mm")
-            cap = caption_overlay(topic["title"], caption, footer)
+            cap = caption_overlay(topic["title"], caption, footer, video_kind(topic) if i == 0 else None)
             animate.render_segment(name, duration(audio) + PAUSE_SEC, audio, seg, cap, bubble, i, ENC)
             segs.append(seg)
             if i == 1:
@@ -802,7 +867,7 @@ def make_video(topic, out_dir, engine, voice):
             continue
         bg = backgrounds.fetch(queries[i % len(queries)], used_ids) if use_video else None
         render_slide(img, tint if bg else theme, topic["title"], caption,
-                     footer, step, total, big=big)
+                     footer, step, total, big=big, kind=video_kind(topic) if i == 0 else None)
         audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)
         seg = str(tmp / f"seg{i:02d}.mp4")
         make_segment(img, audio, seg, bg)

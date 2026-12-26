@@ -82,7 +82,7 @@ def topic_for(serial, n, app="facebook", prev_link=""):
     p, total = serial["parts"][n - 1], len(serial["parts"])
     label = f"भाग {n}/{total}"
     ask = ("लाइक और सब्सक्राइब कीजिए, और घंटी दबा दीजिए।" if app == "youtube"
-           else "लाइक और फ़ॉलो कीजिए, और घंटी ऑन कर दीजिए।")
+           else "लाइक और फ़ॉलो कीजिए, और नोटिफ़िकेशन ऑन कर दीजिए।")
     if n < total:
         end = f"{p['question']} कमेंट में बताइए। भाग {n + 1} कल रात। {ask}"
     else:
@@ -130,11 +130,12 @@ def make(topic, out_dir, limit=None):
 # ---------- captions ----------
 
 def caption(topic, links="", notes=(), app="facebook"):
+    import apps
     import captions
     n, total = topic["_part"], topic["_total"]
     follow = ("👍 लाइक करें, 💬 कमेंट में राय लिखें और 🔔 चैनल को सब्सक्राइब करें" if app == "youtube"
               else "रोज़ रात नया भाग देखने के लिए पेज को फ़ॉलो करें ✅ 👍 लाइक और 💬 कमेंट ज़रूर करें")
-    parts = [f"{topic['title']} {topic['_emoji']}", f"📖 {topic['_series']}", ""]
+    parts = [f"{topic['title']} {topic['_emoji']}", apps.type_line(apps.video_type(CATEGORY), app), f"📖 {topic['_series']}", ""]
     if topic["_so_far"]:
         parts.append(topic["_so_far"])
     parts.append(topic["story"][0])

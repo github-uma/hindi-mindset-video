@@ -991,13 +991,77 @@
       "hook": "question",
       "style": "story",
       "slot": "evening"
+    },
+    "1522933579720715": {
+      "id": "bhajan:kabir-jin-khoja",
+      "at": "2026-12-26T00:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1208132638400317": {
+      "id": "budget-50-30-20",
+      "at": "2026-12-26T01:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "money",
+      "hook": "question",
+      "style": "story",
+      "slot": "morning"
+    },
+    "3569976343173824": {
+      "id": "pareto-customers",
+      "at": "2026-12-26T02:05:00+00:00",
+      "score": 0.21,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.9,
+      "category": "strategy",
+      "hook": "question",
+      "style": "explainer",
+      "slot": "morning"
+    },
+    "1967504094621090": {
+      "id": "pratfall-effect",
+      "at": "2026-12-26T08:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "psychology",
+      "hook": "question",
+      "style": "story",
+      "slot": "afternoon"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 10,
-        "avg": 5.44
+        "n": 11,
+        "avg": 4.94
       },
       "people": {
         "n": 2,
@@ -1016,16 +1080,16 @@
         "avg": 3.24
       },
       "money": {
-        "n": 12,
-        "avg": 3.28
+        "n": 13,
+        "avg": 3.03
       },
       "moral": {
         "n": 2,
         "avg": 8.61
       },
       "bhakti": {
-        "n": 10,
-        "avg": 1.79
+        "n": 11,
+        "avg": 1.62
       },
       "maths": {
         "n": 2,
@@ -1040,8 +1104,8 @@
         "avg": 10.1
       },
       "strategy": {
-        "n": 7,
-        "avg": 7.87
+        "n": 8,
+        "avg": 6.91
       },
       "living": {
         "n": 2,
@@ -1082,8 +1146,8 @@
         "avg": 3.67
       },
       "bhajan": {
-        "n": 10,
-        "avg": 1.79
+        "n": 11,
+        "avg": 1.62
       },
       "रुकिए! यह आपके काम की बात है": {
         "n": 16,
@@ -1094,8 +1158,8 @@
         "avg": 0.0
       },
       "question": {
-        "n": 12,
-        "avg": 2.54
+        "n": 15,
+        "avg": 2.04
       },
       "secret": {
         "n": 1,
@@ -1116,16 +1180,16 @@
         "avg": 3.51
       },
       "story": {
-        "n": 30,
-        "avg": 5.2
+        "n": 32,
+        "avg": 4.88
       },
       "bhajan": {
-        "n": 10,
-        "avg": 1.79
+        "n": 11,
+        "avg": 1.62
       },
       "explainer": {
-        "n": 7,
-        "avg": 7.87
+        "n": 8,
+        "avg": 6.91
       }
     },
     "slot": {
@@ -1134,16 +1198,16 @@
         "avg": 3.63
       },
       "afternoon": {
-        "n": 15,
-        "avg": 7.17
+        "n": 16,
+        "avg": 6.72
       },
       "morning": {
-        "n": 28,
-        "avg": 4.13
+        "n": 31,
+        "avg": 3.74
       }
     }
   },
-  "updated": "2026-12-26T11:00:16.999023+00:00",
+  "updated": "2026-12-26T20:10:21.562223+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1165,6 +1229,8 @@
     "card 1516764518178303_122109058341580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058413580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058515580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122109058599580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122109058713580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "fb_reels_total_plays:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_impressions_unique:  (#100) The value must be a valid insights metric",
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
@@ -1238,8 +1304,8 @@
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 77,
-    "views_7d": 1149,
+    "media_count": 79,
+    "views_7d": 1182,
     "daily": {
       "2026-12-19": {
         "reach": 207
@@ -1263,10 +1329,36 @@
         "reach": 108
       },
       "2026-12-26": {
-        "reach": 12
+        "reach": 17
       }
     },
     "posts": [
+      {
+        "id": "17987507259153505",
+        "at": "2026-12-26T18:02:16+0000",
+        "type": "REELS",
+        "title": "सिर्फ़ 23 लोग, और दो का जन्मदिन एक होने का 50% मौका 🔢",
+        "link": "https://www.instagram.com/reel/Dha8woysp3E/",
+        "likes": 0,
+        "comments": 0,
+        "views": 0,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18121987022608060",
+        "at": "2026-12-26T14:51:57+0000",
+        "type": "FEED",
+        "title": "पढ़कर आगे मत बढ़िए 👇",
+        "link": "https://www.instagram.com/p/DhanA76DdZb/",
+        "likes": 0,
+        "comments": 0,
+        "views": 12,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "17964069813014696",
         "at": "2026-12-26T08:11:34+0000",
@@ -1275,8 +1367,8 @@
         "link": "https://www.instagram.com/reel/DhZ5JqIKrmf/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 3,
+        "views": 5,
+        "reach": 4,
         "shares": 0,
         "saved": 0
       },
@@ -1288,8 +1380,8 @@
         "link": "https://www.instagram.com/p/DhZyRw8j1E9/",
         "likes": 0,
         "comments": 0,
-        "views": 10,
-        "reach": 4,
+        "views": 17,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1314,8 +1406,8 @@
         "link": "https://www.instagram.com/reel/DhZaQBfvVVK/",
         "likes": 0,
         "comments": 0,
-        "views": 111,
-        "reach": 101,
+        "views": 112,
+        "reach": 102,
         "shares": 0,
         "saved": 0
       },
@@ -1327,8 +1419,8 @@
         "link": "https://www.instagram.com/reel/DhZJI7EARls/",
         "likes": 0,
         "comments": 0,
-        "views": 12,
-        "reach": 10,
+        "views": 18,
+        "reach": 13,
         "shares": 0,
         "saved": 0
       },
@@ -1340,8 +1432,8 @@
         "link": "https://www.instagram.com/reel/DhZJE5Ugoi-/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 3,
+        "views": 8,
+        "reach": 4,
         "shares": 0,
         "saved": 0
       },
@@ -1379,7 +1471,7 @@
         "link": "https://www.instagram.com/p/DhXsBDEGkzn/",
         "likes": 1,
         "comments": 0,
-        "views": 12,
+        "views": 13,
         "reach": 8,
         "shares": 0,
         "saved": 0
@@ -1483,8 +1575,8 @@
         "link": "https://www.instagram.com/reel/DhVfr6VhzQ3/",
         "likes": 0,
         "comments": 0,
-        "views": 12,
-        "reach": 8,
+        "views": 13,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1535,8 +1627,8 @@
         "link": "https://www.instagram.com/p/DhUQulNFral/",
         "likes": 0,
         "comments": 0,
-        "views": 22,
-        "reach": 8,
+        "views": 24,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1630,32 +1722,6 @@
         "reach": 8,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "17997282987073463",
-        "at": "2026-12-20T08:11:49+0000",
-        "type": "REELS",
-        "title": "आँखों देखा सच | भाग 4",
-        "link": "https://www.instagram.com/reel/DhKcakLqXf2/",
-        "likes": 1,
-        "comments": 0,
-        "views": 127,
-        "reach": 112,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17956241898052314",
-        "at": "2026-12-20T06:08:39+0000",
-        "type": "REELS",
-        "title": "बिज़नेस की रणनीति | भाग 7",
-        "link": "https://www.instagram.com/reel/DhKOU5QBZ0w/",
-        "likes": 0,
-        "comments": 0,
-        "views": 126,
-        "reach": 120,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1673,23 +1739,95 @@
       },
       "2026-12-26": {
         "followers": 29,
-        "views_7d": 1149
+        "views_7d": 1182
       }
     },
-    "updated": "2026-12-26T11:00:16.999023+00:00"
+    "updated": "2026-12-26T20:10:21.562223+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
     "subscribers": 42,
-    "views": 14725,
-    "videos": 392,
+    "views": 14727,
+    "videos": 394,
     "videos_recent": [
+      {
+        "id": "9FgWweOG1jM",
+        "title": "22 साल, एक हथौड़ा, और एक पूरा पहाड़ #Shorts",
+        "at": "2026-12-26T18:56:11Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "UFtTuYAGlrc",
+        "title": "सिर्फ़ 23 लोग, और दो का जन्मदिन एक होने का 50% मौका | पीछे क",
+        "at": "2026-12-26T15:05:03Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "hPMfH4r7z28",
+        "title": "जो सबसे कम जानता है, वही सबसे ज़्यादा बोलता है | पीछे का मनो",
+        "at": "2026-12-26T12:10:09Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "4MSP4LWeYEo",
+        "title": "सबके लिए बनोगे, तो किसी के नहीं बनोगे | पीछे का मनोविज्ञान #",
+        "at": "2026-12-26T12:03:51Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "YM2-zXtWeGM",
+        "title": "बच्चों की फ़ोटो वाले लिफ़ाफ़े ने बचत दोगुनी कर दी | पीछे का ",
+        "at": "2026-12-26T11:45:17Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "tqbR7yC9Czk",
+        "title": "प्रेम न खेत में उगता है, न बाज़ार में बिकता है #Shorts",
+        "at": "2026-12-26T11:25:57Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "xQwRWy14yFs",
+        "title": "4500 साल पहले भारत के शहरों में ढकी नालियाँ थीं | यह बदलाव क",
+        "at": "2026-12-26T11:22:08Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Icwu3b97-RU",
+        "title": "एक झूठी चिट्ठी, और पूरी ज़िंदगी खत्म | भाग 2/21 #Shorts",
+        "at": "2026-12-26T11:08:21Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "QwHy6XFADoo",
         "title": "छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं | पीछे का म",
         "at": "2026-12-26T08:05:24Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1793,15 +1931,6 @@
         "comments": 0
       },
       {
-        "id": "UFtTuYAGlrc",
-        "title": "सिर्फ़ 23 लोग, और दो का जन्मदिन एक होने का 50% मौका | पीछे क",
-        "at": "2026-12-25T11:51:38Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "hHJqtGTzeYk",
         "title": "19 साल का लड़का, सब कुछ मिला, और यही उसका गुनाह बना | भाग 1/",
         "at": "2026-12-25T11:41:43Z",
@@ -1815,7 +1944,7 @@
         "title": "गलत फ़ीडबैक, काम को और खराब कर देता है | पीछे का मनोविज्ञान ",
         "at": "2026-12-25T08:05:05Z",
         "privacy": "public",
-        "views": 2,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1842,7 +1971,7 @@
         "title": "बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए | पीछे का मनोविज्",
         "at": "2026-12-24T15:05:25Z",
         "privacy": "public",
-        "views": 1,
+        "views": 2,
         "likes": 0,
         "comments": 0
       },
@@ -1890,69 +2019,6 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "sAB5m9yTsv0",
-        "title": "ऐसे बोलिए कि सुनने वाले का मन ठंडा हो जाए #Shorts",
-        "at": "2026-12-24T00:35:27Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "hTIlpPe3f_E",
-        "title": "एक छोटा तोहफ़ा, और सामने वाला 'ना' नहीं कह पाता | पीछे का मन",
-        "at": "2026-12-23T15:05:35Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 1,
-        "comments": 0
-      },
-      {
-        "id": "mN8pt4dpDb4",
-        "title": "महान लोगों की सीख: रोज़ एक नई सीख, अभी सब्सक्राइब करें #Shor",
-        "at": "2026-12-23T10:35:40Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "WQo4eIG13ic",
-        "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा #Shorts",
-        "at": "2026-12-23T09:53:25Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "cW59L13kZSA",
-        "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा #Shorts",
-        "at": "2026-12-23T09:53:25Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 1,
-        "comments": 0
-      },
-      {
-        "id": "elW5hQktXUY",
-        "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? #Shorts",
-        "at": "2026-12-23T09:53:20Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "JLl3e_v3W70",
-        "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा #Shorts",
-        "at": "2026-12-23T09:53:16Z",
-        "privacy": "public",
-        "views": 15,
-        "likes": 5,
-        "comments": 0
       }
     ],
     "history": {
@@ -1970,9 +2036,9 @@
       },
       "2026-12-26": {
         "subscribers": 42,
-        "views": 14725
+        "views": 14727
       }
     },
-    "updated": "2026-12-26T11:00:16.999023+00:00"
+    "updated": "2026-12-26T20:10:21.562223+00:00"
   }
 }

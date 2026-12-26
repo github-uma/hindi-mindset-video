@@ -795,7 +795,8 @@
       "scheduled": true,
       "slot": "morning",
       "published": true,
-      "reel_id": "1522933579720715"
+      "reel_id": "1522933579720715",
+      "yt_id": "gmzbEZsMFOo"
     },
     {
       "id": "budget-50-30-20",
@@ -859,7 +860,8 @@
       "style": "bhajan",
       "slot": "morning",
       "published": true,
-      "reel_id": "1204697995578946"
+      "reel_id": "1204697995578946",
+      "yt_id": "snNnPJv1Fo4"
     },
     {
       "id": "card-vs-cash",
@@ -978,7 +980,8 @@
       "style": "bhajan",
       "slot": "morning",
       "published": true,
-      "reel_id": "1506723638193750"
+      "reel_id": "1506723638193750",
+      "yt_id": "xALKggaf7PU"
     },
     {
       "id": "samaj-harappa",
@@ -1060,10 +1063,78 @@
       "published": true,
       "reel_id": "1801633887574479",
       "yt_id": "hPMfH4r7z28"
+    },
+    {
+      "id": "chandrakanta-01",
+      "at": "2026-12-27T16:05:00+00:00",
+      "slot_time": "2026-12-27T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "4725907104403355",
+      "serial": "chandrakanta",
+      "part": 1
+    },
+    {
+      "id": "chandrakanta-02",
+      "at": "2026-12-28T16:05:00+00:00",
+      "slot_time": "2026-12-28T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1479368047722149",
+      "serial": "chandrakanta",
+      "part": 2
+    },
+    {
+      "id": "samaj-writing",
+      "at": "2026-12-29T13:05:00+00:00",
+      "slot_time": "2026-12-29T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "myth",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1811042346675995"
+    },
+    {
+      "id": "monte-cristo-03",
+      "at": "2026-12-29T15:05:00+00:00",
+      "slot_time": "2026-12-29T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1804362093994302",
+      "serial": "monte-cristo",
+      "part": 3
+    },
+    {
+      "id": "chandrakanta-03",
+      "at": "2026-12-29T16:05:00+00:00",
+      "slot_time": "2026-12-29T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1492642502250967",
+      "serial": "chandrakanta",
+      "part": 3
     }
   ],
   "counts": {
-    "hook": 81,
+    "hook": 82,
     "people": 3,
     "business": 2,
     "habits": 12,
@@ -1076,6 +1147,6 @@
     "visual": 5,
     "living": 4,
     "strategy": 12,
-    "samaj": 4
+    "samaj": 5
   }
 }

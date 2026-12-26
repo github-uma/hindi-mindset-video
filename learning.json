@@ -959,13 +959,45 @@
       "hook": "question",
       "style": "story",
       "slot": "afternoon"
+    },
+    "4532861276926488": {
+      "id": "samaj-language",
+      "at": "2026-12-25T13:05:00+00:00",
+      "score": 0.22,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.9,
+      "category": "samaj",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1169842845437030": {
+      "id": "deliberate-practice",
+      "at": "2026-12-25T15:05:00+00:00",
+      "score": 3.21,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 15.9,
+      "category": "psychology",
+      "hook": "question",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
     "category": {
       "psychology": {
-        "n": 9,
-        "avg": 5.68
+        "n": 10,
+        "avg": 5.44
       },
       "people": {
         "n": 2,
@@ -1016,8 +1048,8 @@
         "avg": 5.41
       },
       "samaj": {
-        "n": 1,
-        "avg": 0.0
+        "n": 2,
+        "avg": 0.11
       }
     },
     "hook": {
@@ -1062,8 +1094,8 @@
         "avg": 0.0
       },
       "question": {
-        "n": 10,
-        "avg": 2.7
+        "n": 12,
+        "avg": 2.54
       },
       "secret": {
         "n": 1,
@@ -1084,8 +1116,8 @@
         "avg": 3.51
       },
       "story": {
-        "n": 28,
-        "avg": 5.45
+        "n": 30,
+        "avg": 5.2
       },
       "bhajan": {
         "n": 10,
@@ -1098,8 +1130,8 @@
     },
     "slot": {
       "evening": {
-        "n": 17,
-        "avg": 3.85
+        "n": 19,
+        "avg": 3.63
       },
       "afternoon": {
         "n": 15,
@@ -1111,7 +1143,7 @@
       }
     }
   },
-  "updated": "2026-12-25T21:21:21.027410+00:00",
+  "updated": "2026-12-26T11:00:16.999023+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1132,6 +1164,7 @@
     "card 1516764518178303_122109058251580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058341580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058413580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122109058515580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "fb_reels_total_plays:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_impressions_unique:  (#100) The value must be a valid insights metric",
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
@@ -1153,7 +1186,8 @@
     "2026-12-19": 10,
     "2026-12-23": 19,
     "2026-12-24": 20,
-    "2026-12-25": 20
+    "2026-12-25": 20,
+    "2026-12-26": 20
   },
   "cards": {},
   "card_stats": {},
@@ -1176,7 +1210,8 @@
     "2026-12-21": 18,
     "2026-12-22": 12,
     "2026-12-23": 80,
-    "2026-12-24": 55
+    "2026-12-24": 55,
+    "2026-12-25": 54
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1197,17 +1232,15 @@
     "2026-12-21": 4,
     "2026-12-22": 1,
     "2026-12-23": 3,
-    "2026-12-24": 1
+    "2026-12-24": 1,
+    "2026-12-25": 0
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 71,
-    "views_7d": 1272,
+    "media_count": 77,
+    "views_7d": 1149,
     "daily": {
-      "2026-12-18": {
-        "reach": 122
-      },
       "2026-12-19": {
         "reach": 207
       },
@@ -1227,10 +1260,91 @@
         "reach": 142
       },
       "2026-12-25": {
-        "reach": 14
+        "reach": 108
+      },
+      "2026-12-26": {
+        "reach": 12
       }
     },
     "posts": [
+      {
+        "id": "17964069813014696",
+        "at": "2026-12-26T08:11:34+0000",
+        "type": "REELS",
+        "title": "छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं 🤝",
+        "link": "https://www.instagram.com/reel/DhZ5JqIKrmf/",
+        "likes": 0,
+        "comments": 0,
+        "views": 4,
+        "reach": 3,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18047477519897436",
+        "at": "2026-12-26T07:11:07+0000",
+        "type": "FEED",
+        "title": "यह बात दिल पर लिख लीजिए 👇",
+        "link": "https://www.instagram.com/p/DhZyRw8j1E9/",
+        "likes": 0,
+        "comments": 0,
+        "views": 10,
+        "reach": 4,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18144161926729529",
+        "at": "2026-12-26T03:41:52+0000",
+        "type": "FEED",
+        "title": "काश यह पहले पता होता 👇",
+        "link": "https://www.instagram.com/p/DhZaT0fFlOM/",
+        "likes": 0,
+        "comments": 0,
+        "views": 7,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18042104699894705",
+        "at": "2026-12-26T03:41:29+0000",
+        "type": "REELS",
+        "title": "20% ग्राहक, आपकी 80% कमाई देते हैं 🏪",
+        "link": "https://www.instagram.com/reel/DhZaQBfvVVK/",
+        "likes": 0,
+        "comments": 0,
+        "views": 111,
+        "reach": 101,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18129551803898702",
+        "at": "2026-12-26T01:11:58+0000",
+        "type": "REELS",
+        "title": "बजट का सबसे आसान नियम, सिर्फ़ 3 नंबर 💰",
+        "link": "https://www.instagram.com/reel/DhZJI7EARls/",
+        "likes": 0,
+        "comments": 0,
+        "views": 12,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18177260806415701",
+        "at": "2026-12-26T01:11:25+0000",
+        "type": "REELS",
+        "title": "🙏 जो डरकर किनारे बैठा रहा, उसे कुछ नहीं मिला",
+        "link": "https://www.instagram.com/reel/DhZJE5Ugoi-/",
+        "likes": 0,
+        "comments": 0,
+        "views": 4,
+        "reach": 3,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18150198367723175",
         "at": "2026-12-25T15:40:04+0000",
@@ -1239,8 +1353,8 @@
         "link": "https://www.instagram.com/reel/DhYHsMIhgFb/",
         "likes": 0,
         "comments": 0,
-        "views": 6,
-        "reach": 3,
+        "views": 11,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1265,8 +1379,8 @@
         "link": "https://www.instagram.com/p/DhXsBDEGkzn/",
         "likes": 1,
         "comments": 0,
-        "views": 11,
-        "reach": 7,
+        "views": 12,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1278,8 +1392,8 @@
         "link": "https://www.instagram.com/reel/DhXUWs6zzIA/",
         "likes": 0,
         "comments": 0,
-        "views": 19,
-        "reach": 10,
+        "views": 20,
+        "reach": 11,
         "shares": 0,
         "saved": 0
       },
@@ -1408,7 +1522,7 @@
         "link": "https://www.instagram.com/p/DhUpu2DjRHT/",
         "likes": 0,
         "comments": 0,
-        "views": 18,
+        "views": 20,
         "reach": 8,
         "shares": 0,
         "saved": 0
@@ -1542,84 +1656,6 @@
         "reach": 120,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18037364453884922",
-        "at": "2026-12-20T03:41:40+0000",
-        "type": "FEED",
-        "title": "अप्प दीपो भव। अपना दीपक स्वयं बनो।",
-        "link": "https://www.instagram.com/p/DhJ9iR4D5nS/",
-        "likes": 0,
-        "comments": 0,
-        "views": 17,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17931619944443493",
-        "at": "2026-12-20T01:12:07+0000",
-        "type": "REELS",
-        "title": "पैसे की समझ | भाग 14",
-        "link": "https://www.instagram.com/reel/DhJsYeQqFnh/",
-        "likes": 3,
-        "comments": 0,
-        "views": 146,
-        "reach": 112,
-        "shares": 1,
-        "saved": 2
-      },
-      {
-        "id": "17944726986407227",
-        "at": "2026-12-20T01:11:30+0000",
-        "type": "REELS",
-        "title": "🙏 आज की भक्ति वाणी | संत कबीर दास",
-        "link": "https://www.instagram.com/reel/DhJsT1dKfP2/",
-        "likes": 1,
-        "comments": 0,
-        "views": 11,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18109421558010096",
-        "at": "2026-12-19T17:41:32+0000",
-        "type": "REELS",
-        "title": "गणित का जादू | भाग 4",
-        "link": "https://www.instagram.com/reel/DhI4z9NC2BH/",
-        "likes": 1,
-        "comments": 0,
-        "views": 22,
-        "reach": 19,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17996690744861158",
-        "at": "2026-12-19T08:11:25+0000",
-        "type": "REELS",
-        "title": "जीने का बेहतर तरीका | भाग 4",
-        "link": "https://www.instagram.com/reel/DhH3ky-P1xl/",
-        "likes": 0,
-        "comments": 0,
-        "views": 20,
-        "reach": 14,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17941499847410620",
-        "at": "2026-12-19T03:41:41+0000",
-        "type": "FEED",
-        "title": "भरोसा सालों में बनता है और एक झूठ में टूट जाता है।",
-        "link": "https://www.instagram.com/p/DhHYvq-oFQK/",
-        "likes": 0,
-        "comments": 0,
-        "views": 25,
-        "reach": 11,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1634,22 +1670,53 @@
       "2026-12-25": {
         "followers": 29,
         "views_7d": 1272
+      },
+      "2026-12-26": {
+        "followers": 29,
+        "views_7d": 1149
       }
     },
-    "updated": "2026-12-25T21:21:21.027410+00:00"
+    "updated": "2026-12-26T11:00:16.999023+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
     "subscribers": 42,
-    "views": 14719,
-    "videos": 389,
+    "views": 14725,
+    "videos": 392,
     "videos_recent": [
+      {
+        "id": "QwHy6XFADoo",
+        "title": "छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं | पीछे का म",
+        "at": "2026-12-26T08:05:24Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "UOXtJ-q65gk",
+        "title": "20% ग्राहक, आपकी 80% कमाई देते हैं | पीछे का मनोविज्ञान #Sho",
+        "at": "2026-12-26T02:05:37Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "IcwhC8Yguc8",
+        "title": "बजट का सबसे आसान नियम, सिर्फ़ 3 नंबर | पीछे का मनोविज्ञान #S",
+        "at": "2026-12-26T01:05:17Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "fXH27w5kKBo",
         "title": "10 साल काम करके भी लोग एक्सपर्ट क्यों नहीं बनते? | पीछे का म",
         "at": "2026-12-25T15:05:35Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1735,15 +1802,6 @@
         "comments": 0
       },
       {
-        "id": "QwHy6XFADoo",
-        "title": "छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं | पीछे का म",
-        "at": "2026-12-25T11:44:51Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "hHJqtGTzeYk",
         "title": "19 साल का लड़का, सब कुछ मिला, और यही उसका गुनाह बना | भाग 1/",
         "at": "2026-12-25T11:41:43Z",
@@ -1785,24 +1843,6 @@
         "at": "2026-12-24T15:05:25Z",
         "privacy": "public",
         "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "UOXtJ-q65gk",
-        "title": "20% ग्राहक, आपकी 80% कमाई देते हैं | पीछे का मनोविज्ञान #Sho",
-        "at": "2026-12-24T13:26:26Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "IcwhC8Yguc8",
-        "title": "बजट का सबसे आसान नियम, सिर्फ़ 3 नंबर | पीछे का मनोविज्ञान #S",
-        "at": "2026-12-24T13:07:43Z",
-        "privacy": "private",
-        "views": 0,
         "likes": 0,
         "comments": 0
       },
@@ -1927,8 +1967,12 @@
       "2026-12-25": {
         "subscribers": 42,
         "views": 14719
+      },
+      "2026-12-26": {
+        "subscribers": 42,
+        "views": 14725
       }
     },
-    "updated": "2026-12-25T21:21:21.027410+00:00"
+    "updated": "2026-12-26T11:00:16.999023+00:00"
   }
 }

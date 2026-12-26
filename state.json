@@ -990,7 +990,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "2198573890734324"
+      "reel_id": "2198573890734324",
+      "yt_id": "xQwRWy14yFs"
     },
     {
       "id": "monte-cristo-02",
@@ -1004,23 +1005,77 @@
       "published": true,
       "reel_id": "1520952243268029",
       "serial": "monte-cristo",
-      "part": 2
+      "part": 2,
+      "yt_id": "Icwu3b97-RU",
+      "yt_at": "2026-12-28T20:35:00+05:30"
+    },
+    {
+      "id": "bhajan:kabir-prem-na-badi",
+      "at": "2026-12-29T00:35:00+00:00",
+      "slot_time": "2026-12-29T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1875410123772673",
+      "yt_id": "tqbR7yC9Czk"
+    },
+    {
+      "id": "savings-envelopes",
+      "at": "2026-12-29T01:05:00+00:00",
+      "slot_time": "2026-12-29T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "story",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "4211419275659929",
+      "yt_id": "YM2-zXtWeGM"
+    },
+    {
+      "id": "stp-niche-cakes",
+      "at": "2026-12-29T02:05:00+00:00",
+      "slot_time": "2026-12-29T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1214212784877329",
+      "yt_id": "4MSP4LWeYEo"
+    },
+    {
+      "id": "dunning-kruger",
+      "at": "2026-12-29T08:05:00+00:00",
+      "slot_time": "2026-12-29T13:35:00+05:30",
+      "scheduled": true,
+      "category": "psychology",
+      "hook": "shock",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1801633887574479",
+      "yt_id": "hPMfH4r7z28"
     }
   ],
   "counts": {
-    "hook": 78,
+    "hook": 81,
     "people": 3,
     "business": 2,
     "habits": 12,
     "wellbeing": 6,
-    "money": 18,
-    "psychology": 4,
+    "money": 19,
+    "psychology": 5,
     "moral": 2,
     "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 11,
+    "strategy": 12,
     "samaj": 4
   }
 }

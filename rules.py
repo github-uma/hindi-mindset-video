@@ -200,12 +200,11 @@ def check_videos():
         return []
     import serial
     import story_daily
-    s = serial.serials()[0]
     # Facebook and Instagram get the same file, so its words must fit both.
     said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", story_daily.OUTRO),
             ("youtube", yt_short.SUBSCRIBE), ("youtube", bhajan.YT_CTA), ("youtube", story_daily.YT_OUTRO),
-            ("facebook", serial.topic_for(s, 1)["_slides"][-1][1]),
-            ("youtube", serial.topic_for(s, 1, "youtube")["_slides"][-1][1])]
+            *[(app, serial.topic_for(s, 1, app)["_slides"][-1][1])
+              for s in serial.serials() for app in ("facebook", "youtube")]]
     errors = []
     for app, text in said:
         text = apps.nfc(text)

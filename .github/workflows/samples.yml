@@ -30,6 +30,13 @@ on:
       serial_part:
         description: "part number(s) of the nightly story serial, comma separated, both cuts (leave empty to skip)"
         default: ""
+      serial_id:
+        description: "which story serial for serial_part"
+        default: "monte-cristo"
+      serial_lengths:
+        description: "also measure the spoken length of every part (slow)"
+        type: boolean
+        default: false
       merge_branch:
         description: "also try another open PR branch in this sample run only (nothing is pushed)"
         default: ""
@@ -76,9 +83,11 @@ jobs:
             git merge -q --no-edit FETCH_HEAD
           fi
           if [ -n "${{ github.event.inputs.serial_part }}" ]; then
-            python serial.py --lengths | tee samples/serial_lengths.txt
+            if [ "${{ github.event.inputs.serial_lengths }}" = "true" ]; then
+              python serial.py --serial "${{ github.event.inputs.serial_id }}" --lengths | tee samples/serial_lengths.txt
+            fi
             for n in $(echo "${{ github.event.inputs.serial_part }}" | tr ',' ' '); do
-              python serial.py --part "$n" --out samples/serial
+              python serial.py --serial "${{ github.event.inputs.serial_id }}" --part "$n" --out samples/serial
             done
             exit 0
           fi

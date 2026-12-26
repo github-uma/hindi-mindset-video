@@ -294,6 +294,16 @@ def _ken_burns(img, out, seconds):
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", out], check=True)
 
 
+# Stories whose old pictures are paintings: colours stay, black-and-white
+# drawings get a moonlit tint. Other stories keep the brown old-book look.
+PAINTED = {"chandrakanta": ((12, 16, 38), (232, 212, 168))}
+
+
+def _is_colour(im):
+    small = im.convert("HSV").resize((60, 90))
+    return sum(s for _, s, _ in small.getdata()) / 5400 > 25
+
+
 def art_clip(name, min_seconds=5):
     """Moving clip of a book drawing in assets/serial/ (the nightly story): the
     drawing large in the lower part, room for the words above it, slow zoom; a wide
@@ -311,7 +321,13 @@ def art_clip(name, min_seconds=5):
     w, h, top, secs = 1080, 1920, 560, 12
     im = Image.open(src).convert("RGB")
     im = im.crop((int(im.width * .02), int(im.height * .02), int(im.width * .98), int(im.height * .94)))  # printed caption
-    im = ImageOps.colorize(ImageOps.autocontrast(im.convert("L"), cutoff=1), (24, 16, 12), (240, 220, 184))
+    tint = PAINTED.get(name.split("/")[0])
+    if tint:  # these scans have a wider white edge
+        im = im.crop((int(im.width * .02), int(im.height * .015), int(im.width * .98), im.height))
+    if tint and _is_colour(im):
+        im = ImageEnhance.Color(ImageOps.autocontrast(im, cutoff=1, preserve_tone=True)).enhance(1.15)
+    else:
+        im = ImageOps.colorize(ImageOps.autocontrast(im.convert("L"), cutoff=1), *(tint or ((24, 16, 12), (240, 220, 184))))
     back = ImageOps.fit(im, (w // 4, h // 4)).filter(ImageFilter.GaussianBlur(14))
     back = ImageEnhance.Brightness(back).enhance(.32).resize((w, h))
     scale = max((h - top) / im.height, w / im.width)
@@ -326,8 +342,10 @@ def art_clip(name, min_seconds=5):
     art.save(a)
     extra, n = art.width - w, secs * 30
     glide = f"-{extra}*(0.15+0.7*n/{n})"
+    # painted stories: every second picture slowly pulls back instead of moving in
+    zoom = f"1.10-0.10*on/{n}" if tint and sum(map(ord, name)) % 2 else f"1+0.10*on/{n}"
     vf = (f"[0:v][1:v]overlay=x='{glide}':y={h - art.height}:format=auto,scale=2160:3840,"
-          f"zoompan=z='1+0.10*on/{n}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.62-(ih/zoom*0.62)'"
+          f"zoompan=z='{zoom}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.62-(ih/zoom*0.62)'"
           f":s={w}x{h}:fps=30,format=yuv420p[v]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(b),
                     "-loop", "1", "-framerate", "30", "-i", str(a), "-filter_complex", vf, "-map", "[v]",

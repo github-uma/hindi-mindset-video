@@ -578,5 +578,721 @@
    }
   ],
   "pictures": "Drawings by G. Staal, J.-A. Beaucé and others, from the 1888 Routledge edition (public domain, via Project Gutenberg eBook 1184)"
+ },
+ {
+  "id": "chandrakanta",
+  "name": "चंद्रकांता",
+  "emoji": "🗡️",
+  "slot": "21:35",
+  "type": "भारतीय उपन्यास, रोज़ एक भाग",
+  "drama": true,
+  "source": "देवकीनंदन खत्री, चंद्रकांता (1888), हिंदी का मशहूर क्लासिक उपन्यास",
+  "rights": "Public domain: published 1888, author died 1913. Retold in our own words; communal lines of the original are left out.",
+  "tags": [
+   "#Chandrakanta",
+   "#HindiNovel"
+  ],
+  "pictures": "Old paintings by Warwick Goble (1912-16), M. V. Dhurandhar (1914), Byam Shaw and Ernest Griset (public domain, via Project Gutenberg)",
+  "parts": [
+   {
+    "part": 1,
+    "title": "महल में घुसने की सज़ा मौत थी, फिर भी वह गया",
+    "open": "[thunder]जिस महल में पकड़े जाने की सज़ा मौत थी, उसका दिल वहीं कैद था।",
+    "kind": "shock",
+    "recap": "",
+    "story": [
+     "नौगढ़ के राजकुमार वीरेंद्र सिंह और विजयगढ़ की राजकुमारी चंद्रकांता एक दूसरे से बेहद प्यार करते थे।",
+     "बीच में खड़ा था वज़ीर का बेटा, क्रूर सिंह। {kroor:चंद्रकांता भी मेरी होगी, और यह गद्दी भी!}",
+     "राजकुमार का दोस्त तेजसिंह ऐयार था। ऐयार, यानी ऐसा जासूस जो पल भर में किसी का भी चेहरा बना ले।",
+     "{tej:चिंता मत कीजिए। आपकी चिट्ठी आज रात ही राजकुमारी तक पहुँचेगी।}",
+     "[wind]आधी रात को तेजसिंह महल की दीवार फाँद गया।"
+    ],
+    "cliff": "[steps]पर झाड़ियों के पीछे दो आँखें उसे पहले से देख रही थीं।",
+    "question": "क्या तेजसिंह पकड़ा जाएगा?",
+    "lesson": "सच्चा दोस्त वही है, जो मुश्किल में रास्ता बनकर खड़ा हो जाए।",
+    "mood": "night",
+    "open_scene": "art:chandrakanta/goble-062.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-009.jpg",
+     "art:chandrakanta/shaw-002.jpg",
+     "art:chandrakanta/tales-017.jpg",
+     "art:chandrakanta/tales-018.jpg",
+     "art:chandrakanta/griset-170.jpg",
+     "art:chandrakanta/goble-188.jpg"
+    ]
+   },
+   {
+    "part": 2,
+    "title": "राजकुमारी की सहेली ने जिसे पकड़ा, उसने सब बदल दिया",
+    "open": "राजकुमारी की सहेली फूल तोड़ रही थी। असल में वह शिकार कर रही थी।",
+    "kind": "secret",
+    "recap": "अब तक: वीरेंद्र की चिट्ठी लेकर तेजसिंह दुश्मन के महल में घुस गया।",
+    "story": [
+     "चंद्रकांता की सहेली चपला भी ऐयारा थी। उसने झाड़ी में एक परछाईं देख ली।",
+     "{chapla:राजकुमारी जी, उधर चलिए। वहाँ फूल ज़्यादा अच्छे हैं।}",
+     "[whoosh]अगले ही पल वह पलटी। क्रूर सिंह का जासूस रस्सी में बँधा पड़ा था!",
+     "तभी एक पहरेदार पास आया। {chapla:रुको! कौन हो तुम?}",
+     "पहरेदार मुस्कुराया। {tej:पहचानो चपला! मैं तेजसिंह हूँ, और यह रही वीरेंद्र की चिट्ठी।}"
+    ],
+    "cliff": "चिट्ठी में लिखा था, मैं कल रात बाग में आ रहा हूँ। [heartbeat]और यह बात क्रूर सिंह तक पहुँच चुकी थी।",
+    "question": "क्या वीरेंद्र को बाग में आना चाहिए?",
+    "lesson": "जो चुपचाप देखता है, वह सबसे पहले समझता है।",
+    "mood": "night",
+    "open_scene": "art:chandrakanta/goble-181.jpg",
+    "scenes": [
+     "art:chandrakanta/shaw-002.jpg",
+     "art:chandrakanta/goble-106.jpg",
+     "art:chandrakanta/dhurandhar-032.jpg",
+     "art:chandrakanta/griset-170.jpg",
+     "art:chandrakanta/tales-017.jpg",
+     "art:chandrakanta/tales-018.jpg",
+     "art:chandrakanta/goble-090.jpg"
+    ]
+   },
+   {
+    "part": 3,
+    "title": "प्रेमी मिल ही रहे थे, कि अंधेरे से काला साया कूदा",
+    "open": "[whoosh]दोनों बाग में मिले ही थे, कि अंधेरे से एक काला साया कूदा।",
+    "kind": "shock",
+    "recap": "अब तक: क्रूर सिंह को पता चल गया कि वीरेंद्र आज बाग में आएगा।",
+    "story": [
+     "[payal]चाँदनी रात थी। महीनों बाद वीरेंद्र और चंद्रकांता आमने सामने थे।",
+     "उधर क्रूर सिंह राजा जयसिंह के पास पहुँचा। {kroor:महाराज! वीरेंद्र इस वक्त आपके ही बाग में है!}",
+     "[sword]राजा ने तलवार उठाई और बाग की ओर दौड़े।",
+     "तभी वह काला साया बोला, {shadow:राजा को खबर हो गई है गुरुजी! भागो!}",
+     "तेजसिंह ने वीरेंद्र का हाथ खींचा। [boom]उसी वक्त बाग का दरवाज़ा टूट गया।"
+    ],
+    "cliff": "{king:कहाँ है वह?} राजा की तलवार अब चंद्रकांता के सामने थी।",
+    "question": "चंद्रकांता को क्या जवाब देना चाहिए?",
+    "lesson": "खतरे की खबर देने वाला, सबसे बड़ा दोस्त होता है।",
+    "mood": "tense",
+    "open_scene": "art:chandrakanta/goble-188.jpg",
+    "scenes": [
+     "art:chandrakanta/shaw-002.jpg",
+     "art:chandrakanta/goble-009.jpg",
+     "art:chandrakanta/shaw-003.jpg",
+     "art:chandrakanta/tales-015.jpg",
+     "art:chandrakanta/goble-188.jpg",
+     "art:chandrakanta/tales-017.jpg",
+     "art:chandrakanta/tales-010.jpg"
+    ]
+   },
+   {
+    "part": 4,
+    "title": "झूठ पकड़ा गया, तो उसने पूरी रियासत जलाने की कसम खाई",
+    "open": "एक झूठ पकड़ा गया, और उसने पूरी रियासत मिटाने की कसम खा ली।",
+    "kind": "shock",
+    "recap": "अब तक: राजा तलवार लेकर बाग में पहुँचे, जहाँ वीरेंद्र छिपकर आया था।",
+    "story": [
+     "राजा ने कोना कोना छान मारा। बाग में सिर्फ चंद्रकांता और उसकी सहेलियाँ थीं।",
+     "{ck:पिताजी, यहाँ तो हम फूल चुन रहे हैं। आप तलवार लेकर?}",
+     "राजा शर्म से पलटे और गरजे, {king:क्रूर सिंह! मेरी बेटी पर झूठा इल्ज़ाम? निकल जाओ!}",
+     "[hooves]उसी रात क्रूर सिंह घोड़ा दौड़ाता हुआ चुनारगढ़ पहुँचा, सबसे खतरनाक राजा शिवदत्त के पास।",
+     "{kroor:महाराज, विजयगढ़ में एक राजकुमारी है। वैसी सारे देश में नहीं।}"
+    ],
+    "cliff": "शिवदत्त धीरे से हँसा। {shiv:मेरे सबसे खतरनाक ऐयारों को बुलाओ।}",
+    "question": "अब चंद्रकांता को कौन बचाएगा?",
+    "lesson": "झूठ से मिली इज़्ज़त एक ही सवाल में टूट जाती है।",
+    "mood": "tense",
+    "open_scene": "art:chandrakanta/shaw-009.jpg",
+    "scenes": [
+     "art:chandrakanta/tales-010.jpg",
+     "art:chandrakanta/goble-181.jpg",
+     "art:chandrakanta/tales-007.jpg",
+     "art:chandrakanta/tales-003.jpg",
+     "art:chandrakanta/griset-065.jpg",
+     "art:chandrakanta/shaw-009.jpg",
+     "art:chandrakanta/tales-014.jpg"
+    ]
+   },
+   {
+    "part": 5,
+    "title": "राजकुमार ने फल उठाया ही था, कि दोस्त चिल्लाया",
+    "open": "राजकुमार फल मुँह तक ले ही गया था, कि दोस्त चिल्लाया, खबरदार!",
+    "kind": "shock",
+    "recap": "अब तक: क्रूर सिंह ने राजा शिवदत्त को चंद्रकांता के पीछे लगा दिया।",
+    "story": [
+     "जंगल में थके हुए वीरेंद्र के पास चपला आई। हाथ में कटी हुई नाशपाती थी।",
+     "{chapla:राजकुमारी ने अपने हाथ से काटकर भेजी है। खा लीजिए।}",
+     "वीरेंद्र ने टुकड़ा उठाया। [whoosh]{tej:खबरदार! इसे मत खाना!}",
+     "{tej:चपला बाएँ हाथ से कभी कुछ नहीं देती। बोल, तू कौन है?}",
+     "[sword]नकली चपला ने खंजर निकाल लिया। वह शिवदत्त का ऐयार था, और फल में बेहोशी की दवा थी!"
+    ],
+    "cliff": "पकड़ा गया तो वह हँसने लगा। {spy:मुझे पकड़ लिया? असली खेल तो महल में चल रहा है!}",
+    "question": "आप नकली चपला को पहचान पाते?",
+    "lesson": "जो मीठा बनकर अचानक आए, उसे एक बार परख ज़रूर लीजिए।",
+    "mood": "forest",
+    "open_scene": "art:chandrakanta/goble-266.jpg",
+    "scenes": [
+     "art:chandrakanta/shaw-009.jpg",
+     "art:chandrakanta/goble-145.jpg",
+     "art:chandrakanta/tales-018.jpg",
+     "art:chandrakanta/griset-241.jpg",
+     "art:chandrakanta/tales-001.jpg",
+     "art:chandrakanta/griset-179.jpg",
+     "art:chandrakanta/griset-118.jpg"
+    ]
+   },
+   {
+    "part": 6,
+    "title": "शेर की जीभ खींचो, तो पहाड़ में रास्ता खुलता है",
+    "open": "[stone]पत्थर के शेर की जीभ खींचो, और पहाड़ अपना मुँह खोल देता है।",
+    "kind": "secret",
+    "recap": "अब तक: तेजसिंह ने नकली चपला बने दुश्मन ऐयार को पकड़ लिया।",
+    "story": [
+     "तेजसिंह के पास एक राज़ था। पहाड़ के अंदर एक ऐसी कैद, जिसका रास्ता सिर्फ वही जानता था।",
+     "[stone]उसने पत्थर के शेर की जीभ खींची, और दीवार सरक गई।",
+     "{tej:यहाँ से आज तक कोई भाग नहीं पाया।}",
+     "कैदी को बंद करके वह अकेला लौट रहा था। रास्ते में एक बूढ़ा साधु कराह रहा था।",
+     "{hag:बेटा, ज़रा सहारा दे दे।} तेजसिंह झुका। [whoosh]और आँखों के आगे अंधेरा छा गया।"
+    ],
+    "cliff": "आँख खुली, तो वह चुनारगढ़ की कालकोठरी में था। {shiv:आओ तेजसिंह, तुम्हारा ही इंतज़ार था।}",
+    "question": "तेजसिंह अब कैसे छूटेगा?",
+    "lesson": "होशियार आदमी भी उसी पल हारता है, जब वह बेफिक्र हो जाता है।",
+    "mood": "cave",
+    "open_scene": "art:chandrakanta/tales-013.jpg",
+    "scenes": [
+     "art:chandrakanta/tales-001.jpg",
+     "art:chandrakanta/griset-175.jpg",
+     "art:chandrakanta/tales-013.jpg",
+     "art:chandrakanta/griset-207.jpg",
+     "art:chandrakanta/goble-248.jpg",
+     "art:chandrakanta/griset-118.jpg",
+     "art:chandrakanta/tales-014.jpg"
+    ]
+   },
+   {
+    "part": 7,
+    "title": "दुश्मन के दरबार में गाने वाली लड़की ने आँख मारी",
+    "open": "[payal]दुश्मन के दरबार में नाचती लड़की ने कैदी को आँख मार दी।",
+    "kind": "secret",
+    "recap": "अब तक: तेजसिंह चुनारगढ़ की कैद में है, और उसका राज़ सिर्फ वही जानता है।",
+    "story": [
+     "शिवदत्त के दरबार में रंभा नाम की एक गायिका आई। उसकी आवाज़ सुनकर सब झूम उठे।",
+     "{shiv:कैदी को भी लाओ! वह भी देखे कि राजा कैसे जीते हैं।}",
+     "ज़ंजीरों में तेजसिंह आया। रंभा ने गाते गाते उसे आँख मारी।",
+     "तेजसिंह का दिल धड़क उठा। [heartbeat]वह तो चपला थी!",
+     "उसी रात ब्राह्मण का एक लड़का कालकोठरी में खाना लाया, और धीरे से बोला, {chapla:चुप रहिए। ज़ंजीर काट रही हूँ।}"
+    ],
+    "cliff": "दोनों भाग निकले। [thunder]पर विजयगढ़ पहुँचे, तो वहाँ युद्ध का ऐलान हो चुका था।",
+    "question": "चपला की जगह आप होते तो जाते?",
+    "lesson": "हिम्मत शोर नहीं करती, वह भेष बदलकर भी काम कर जाती है।",
+    "mood": "night",
+    "open_scene": "art:chandrakanta/tales-016.jpg",
+    "scenes": [
+     "prison bars dark|art:chandrakanta/griset-118.jpg",
+     "art:chandrakanta/goble-214.jpg",
+     "art:chandrakanta/shaw-008.jpg",
+     "art:chandrakanta/tales-001.jpg",
+     "art:chandrakanta/griset-241.jpg",
+     "old key dark|art:chandrakanta/dhurandhar-039.jpg",
+     "art:chandrakanta/myth-320.jpg"
+    ]
+   },
+   {
+    "part": 8,
+    "title": "शिवदत्त ने कहा, राजकुमारी दो या राज्य",
+    "open": "{shiv:राजकुमारी दे दो, वरना कल तुम्हारा राज्य नहीं रहेगा!}",
+    "kind": "shock",
+    "recap": "अब तक: चपला ने गायिका बनकर तेजसिंह को दुश्मन की कैद से छुड़ा लिया।",
+    "story": [
+     "विजयगढ़ के राजा जयसिंह ने चिट्ठी पढ़ी और उसके टुकड़े कर दिए। {king:मेरी बेटी कोई इनाम नहीं है!}",
+     "[nagada]शिवदत्त की फौज निकल पड़ी। विजयगढ़ अकेला था।",
+     "तभी धूल उड़ती दिखी। [hooves]वीरेंद्र अपनी सेना लेकर मदद को आ रहा था!",
+     "जो राजा कल उसका नाम तक नहीं सुनना चाहते थे, उन्होंने आज उसे गले लगा लिया।",
+     "वीरेंद्र को लगा, अब सब ठीक हो जाएगा। {hero:कल सुबह मैं चंद्रकांता से मिलूँगा।}"
+    ],
+    "cliff": "पर आधी रात को महल से एक चीख आई। [boom]राजकुमारी का कमरा खाली था।",
+    "question": "राजकुमारी के साथ क्या हुआ होगा?",
+    "lesson": "मुश्किल वक्त बता देता है कि अपना कौन है।",
+    "mood": "battle",
+    "open_scene": "art:chandrakanta/myth-320.jpg",
+    "scenes": [
+     "art:chandrakanta/tales-001.jpg",
+     "art:chandrakanta/shaw-003.jpg",
+     "art:chandrakanta/myth-320.jpg",
+     "art:chandrakanta/goble-237.jpg",
+     "art:chandrakanta/tales-015.jpg",
+     "art:chandrakanta/goble-090.jpg",
+     "art:chandrakanta/goble-043.jpg"
+    ]
+   },
+   {
+    "part": 9,
+    "title": "दो लाशें मिलीं, पर राज़ कुछ और ही निकला",
+    "open": "सबने मान लिया राजकुमारी मर चुकी है। एक आदमी को यकीन नहीं हुआ।",
+    "kind": "shock",
+    "recap": "अब तक: युद्ध की रात चंद्रकांता और चपला महल से गायब हो गईं।",
+    "story": [
+     "सुबह जंगल में दो लाशें मिलीं। चेहरे नहीं पहचाने जाते थे, पर कपड़े चंद्रकांता और चपला के थे।",
+     "वीरेंद्र वहीं गिर पड़ा। {hero:अब मैं किसके लिए जीऊँ?}",
+     "[wind]तभी सिंदूर में रंगा एक अजीब आदमी आया और बोला, {shadow:रोने से पहले, लाश को ठीक से पहचान लो!}",
+     "इतना कहकर वह जंगल में गायब हो गया।",
+     "तेजसिंह ने झुककर लाश को छुआ, और उछल पड़ा। {tej:इसमें तो हड्डी ही नहीं है! ये पुतले हैं!}"
+    ],
+    "cliff": "यानी चंद्रकांता ज़िंदा थी। [heartbeat]पर अब वह थी किसके कब्ज़े में?",
+    "question": "आपको किस पर शक है?",
+    "lesson": "आँखों देखा भी पूरा सच नहीं होता, एक बार परख लीजिए।",
+    "mood": "sad",
+    "open_scene": "art:chandrakanta/goble-266.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-043.jpg",
+     "forest fog dark|art:chandrakanta/goble-162.jpg",
+     "art:chandrakanta/tales-012.jpg",
+     "art:chandrakanta/griset-207.jpg",
+     "art:chandrakanta/griset-118.jpg",
+     "art:chandrakanta/griset-170.jpg",
+     "art:chandrakanta/tales-016.jpg"
+    ]
+   },
+   {
+    "part": 10,
+    "title": "भरे दरबार से उसने राजा का ताज छीन लिया",
+    "open": "हज़ारों सिपाहियों के बीच से, एक आदमी राजा का ताज छीनकर ले गया।",
+    "kind": "shock",
+    "recap": "अब तक: चंद्रकांता की लाश नकली निकली। शक सीधा शिवदत्त पर गया।",
+    "story": [
+     "शिवदत्त का दरबार लगा था। तभी वीरेंद्र का ऐयार देवीसिंह सीना तानकर अंदर आया।",
+     "{tej:राजा शिवदत्त! मैं यह ताज लेने आया हूँ!} सब हँस पड़े।",
+     "[whoosh]पलक झपकी, और ताज देवीसिंह के हाथ में था! सिपाही दौड़ते रह गए।",
+     "अगले दिन भयंकर युद्ध हुआ। [sword]वीरेंद्र चारों ओर से घिर गया।",
+     "[hooves]तभी पाँच सौ नकाबपोश सवार आए, दुश्मन को खदेड़ा, और बिना नाम बताए लौट गए।"
+    ],
+    "cliff": "वीरेंद्र जीत गया। पर शिवदत्त मुस्कुरा रहा था। {shiv:अब मेरे जाल में खुद आएगा।}",
+    "question": "ये नकाबपोश कौन थे?",
+    "lesson": "असली मदद करने वाला अक्सर अपना नाम नहीं बताता।",
+    "mood": "battle",
+    "open_scene": "art:chandrakanta/shaw-008.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-266.jpg",
+     "art:chandrakanta/shaw-008.jpg",
+     "art:chandrakanta/tales-015.jpg",
+     "art:chandrakanta/tales-003.jpg",
+     "art:chandrakanta/griset-277.jpg",
+     "art:chandrakanta/griset-065.jpg",
+     "art:chandrakanta/tales-014.jpg"
+    ]
+   },
+   {
+    "part": 11,
+    "title": "कैद में उसने जो देखा, उससे उसकी ज़ंजीर टूट गई",
+    "open": "उसने चंद्रकांता को दुश्मन के पास मुस्कुराते देखा, और ज़ंजीर तोड़ दी।",
+    "kind": "shock",
+    "recap": "अब तक: वीरेंद्र ने युद्ध जीता, पर शिवदत्त ने नया जाल बिछा दिया।",
+    "story": [
+     "चंद्रकांता को ढूँढते हुए वीरेंद्र अकेला चुनारगढ़ में घुसा, और पकड़ा गया।",
+     "रात को उसकी कोठरी के सामने रोशनी हुई। शिवदत्त बैठा था, और उसके पास, चंद्रकांता!",
+     "{ck:वीरेंद्र? मैं तो उसे कब का भूल चुकी हूँ।}",
+     "वीरेंद्र के अंदर कुछ टूट गया। {hero:नहीं! यह नहीं हो सकता!}",
+     "[boom]उसने पूरी ताकत लगाई, और लोहे की ज़ंजीर टूट गई!"
+    ],
+    "cliff": "वह चंद्रकांता की ओर झपटा। [heartbeat]पर पास से उसका चेहरा देखा, तो रुक गया।",
+    "question": "क्या वह सच में चंद्रकांता थी?",
+    "lesson": "गुस्से में देखा हुआ, हमेशा सच नहीं होता।",
+    "mood": "tense",
+    "open_scene": "art:chandrakanta/goble-077.jpg",
+    "scenes": [
+     "art:chandrakanta/griset-277.jpg",
+     "art:chandrakanta/goble-259.jpg",
+     "art:chandrakanta/goble-077.jpg",
+     "art:chandrakanta/goble-062.jpg",
+     "art:chandrakanta/griset-118.jpg",
+     "chain iron dark|art:chandrakanta/griset-207.jpg",
+     "art:chandrakanta/tales-001.jpg"
+    ]
+   },
+   {
+    "part": 12,
+    "title": "चेहरा वही था, आवाज़ वही थी, पर वह चंद्रकांता नहीं थी",
+    "open": "चेहरा वही, आवाज़ वही, मुस्कान वही। पर वह चंद्रकांता नहीं थी।",
+    "kind": "secret",
+    "recap": "अब तक: वीरेंद्र ने कैद में चंद्रकांता को शिवदत्त के साथ बैठे देखा।",
+    "story": [
+     "वीरेंद्र ने उसका घूँघट खींचा। रंग हाथ में आ गया। वह औरत नहीं, एक ऐयार था!",
+     "{spy:महाराज ने कहा था, राजकुमार का दिल टूटेगा तो वह खुद टूट जाएगा।}",
+     "[stone]तभी दीवार में सेंध लगी। {tej:जल्दी चलिए! हम आ गए!}",
+     "इस बार भागना नहीं था। तेजसिंह ने सोते हुए शिवदत्त को ही गठरी में बाँध लिया!",
+     "[stone]और उसे उसी पहाड़ी कैद में डाल दिया, जहाँ से कोई नहीं भागता।"
+    ],
+    "cliff": "{hero:चंद्रकांता कहाँ है?} शिवदत्त काँप गया। {shiv:कसम से, वह मेरे पास कभी थी ही नहीं!}",
+    "question": "तो फिर चंद्रकांता कहाँ गई?",
+    "lesson": "जो आपका दिल तोड़ना चाहे, वह सबसे पहले आपका भरोसा तोड़ता है।",
+    "mood": "tense",
+    "open_scene": "art:chandrakanta/griset-203.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-077.jpg",
+     "art:chandrakanta/griset-241.jpg",
+     "art:chandrakanta/griset-170.jpg",
+     "stone wall dark|art:chandrakanta/griset-175.jpg",
+     "art:chandrakanta/goble-106.jpg",
+     "art:chandrakanta/tales-013.jpg",
+     "art:chandrakanta/shaw-009.jpg"
+    ]
+   },
+   {
+    "part": 13,
+    "title": "पत्थर का बगुला हिला, और राजकुमारी को निगल गया",
+    "open": "[stone]पत्थर का बगुला हिला, चोंच खोली, और राजकुमारी को निगल गया।",
+    "kind": "shock",
+    "recap": "अब तक: शिवदत्त कैद में है, पर चंद्रकांता उसके पास थी ही नहीं।",
+    "story": [
+     "असल में चंद्रकांता और चपला उस रात दुश्मन के हाथ से खुद भाग निकली थीं।",
+     "[wind]दोनों घने जंगल में भटकती रहीं। फिर एक सुनसान खंडहर दिखा।",
+     "चपला फल लेने गई। चंद्रकांता ने देखा, काले खंभे पर संगमरमर का एक बड़ा सा बगुला बैठा है।",
+     "{ck:कितना सुंदर है! जैसे अभी उड़ जाएगा।}",
+     "वह पास गई। [stone]बगुले ने मुँह खोला। फिर पंख फैलाए।"
+    ],
+    "cliff": "[boom]और जब चपला लौटी, तो वहाँ सिर्फ बगुला था। चंद्रकांता नहीं।",
+    "question": "चपला को अब क्या करना चाहिए?",
+    "lesson": "जो चीज़ बहुत सुंदर लगे, उसके पास भी सोचकर जाइए।",
+    "mood": "wonder",
+    "open_scene": "art:chandrakanta/myth-330.jpg",
+    "scenes": [
+     "art:chandrakanta/shaw-009.jpg",
+     "art:chandrakanta/tales-016.jpg",
+     "art:chandrakanta/goble-162.jpg",
+     "art:chandrakanta/myth-010.jpg",
+     "art:chandrakanta/tales-008.jpg",
+     "art:chandrakanta/myth-330.jpg",
+     "art:chandrakanta/goble-266.jpg"
+    ]
+   },
+   {
+    "part": 14,
+    "title": "चपला भी उसी मुँह में कूद गई, जान बूझकर",
+    "open": "सहेली को बगुला निगल गया। वह भागी नहीं, उसी मुँह में कूद गई।",
+    "kind": "shock",
+    "recap": "अब तक: खंडहर में पत्थर का बगुला चंद्रकांता को निगल गया।",
+    "story": [
+     "{chapla:जहाँ मेरी राजकुमारी, वहाँ मैं!} [stone]बगुले ने चपला को भी निगल लिया।",
+     "अंदर दीवारें अपने आप सरकती थीं। यह एक तिलिस्म था, जादुई कैद।",
+     "दोनों पहाड़ के एक ऊँचे छज्जे पर निकलीं। नीचे जाने का रास्ता नहीं था।",
+     "चंद्रकांता ने नीचे झाँका और चिल्लाई, {ck:वीरेंद्र! वहाँ नीचे वीरेंद्र है!}",
+     "[wind]आवाज़ नहीं पहुँची। उसने एक पत्ते पर कुछ लिखा और नीचे फेंक दिया।"
+    ],
+    "cliff": "वीरेंद्र ने पत्ता उठाया। लिखा था, {ck:हम तिलिस्म में हैं। इसे तोड़े बिना कोई नहीं निकलता।}",
+    "question": "क्या वीरेंद्र तिलिस्म तोड़ पाएगा?",
+    "lesson": "सच्ची दोस्ती रास्ता नहीं पूछती, साथ चल पड़ती है।",
+    "mood": "wonder",
+    "open_scene": "art:chandrakanta/dhurandhar-106.jpg",
+    "scenes": [
+     "art:chandrakanta/myth-330.jpg",
+     "art:chandrakanta/goble-218.jpg",
+     "cave dark light|art:chandrakanta/myth-010.jpg",
+     "mountain cliff fog|art:chandrakanta/goble-248.jpg",
+     "art:chandrakanta/tales-016.jpg",
+     "leaf falling|art:chandrakanta/dhurandhar-022.jpg",
+     "art:chandrakanta/griset-118.jpg"
+    ]
+   },
+   {
+    "part": 15,
+    "title": "जिसने यह किताब छुई, वह ज़िंदा नहीं लौटा",
+    "open": "पत्थर के बूढ़े के हाथ में किताब थी। जिसने छुई, वह लौटा नहीं।",
+    "kind": "secret",
+    "recap": "अब तक: चंद्रकांता तिलिस्म में बंद है, और वीरेंद्र को उसे तोड़ना है।",
+    "story": [
+     "खंडहर की ज़मीन के नीचे एक पत्थर मिला। उस पर लिखा था, बगुले को सिरका पिला दो।",
+     "वीरेंद्र ने सिरका डाला। [water]पत्थर का बगुला मोम की तरह गल गया!",
+     "नीचे सीढ़ियाँ थीं। [steps]एक कमरे में पत्थर का बूढ़ा लेटा था, सीने पर एक किताब लिए।",
+     "वीरेंद्र ने हाथ बढ़ाया। [boom]झटका लगा और वह दूर जा गिरा!",
+     "{tej:रुकिए! पत्थर पर लिखा है, पहले कपूर जलाओ।} धुआँ उठा, और बूढ़ा पिघलने लगा।"
+    ],
+    "cliff": "किताब वीरेंद्र के हाथ में आ गई। [whoosh]पर उसी रात, किताब चोरी हो गई।",
+    "question": "किताब कौन ले गया?",
+    "lesson": "जल्दबाज़ी झटका देती है, समझ रास्ता देती है।",
+    "mood": "cave",
+    "open_scene": "art:chandrakanta/griset-085.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-266.jpg",
+     "art:chandrakanta/griset-175.jpg",
+     "art:chandrakanta/myth-330.jpg",
+     "art:chandrakanta/myth-010.jpg",
+     "art:chandrakanta/griset-118.jpg",
+     "smoke dark|art:chandrakanta/griset-207.jpg",
+     "old book candle|art:chandrakanta/dhurandhar-039.jpg"
+    ]
+   },
+   {
+    "part": 16,
+    "title": "जंगल में एक लड़की रो रही थी, हाथ में मेरा ही चित्र था",
+    "open": "जंगल में एक अनजान लड़की, उसी की तस्वीर सीने से लगाकर रो रही थी।",
+    "kind": "secret",
+    "recap": "अब तक: तिलिस्म तोड़ने वाली किताब मिली, और उसी रात चोरी हो गई।",
+    "story": [
+     "किताब ढूँढते हुए वीरेंद्र जंगल में पहुँचा। वहाँ एक बेहद सुंदर लड़की बैठी थी।",
+     "उसके एक हाथ में वही किताब थी। और दूसरे में, वीरेंद्र की तस्वीर!",
+     "{hero:तुम कौन हो? यह तस्वीर तुम्हें कहाँ से मिली?}",
+     "{van:नाम मत पूछिए। चोरों से आपकी किताब मैंने छीनी है। लीजिए, और उसे बचाइए।}",
+     "[payal]इतना कहकर वह पेड़ों के बीच खो गई। लोग उसे वनकन्या कहने लगे।"
+    ],
+    "cliff": "किताब में एक चिट्ठी दबी थी। {van:मदद का दाम लूँगी। आपको मुझसे भी शादी करनी होगी।}",
+    "question": "वीरेंद्र को हाँ कहना चाहिए या ना?",
+    "lesson": "जो बिना पूछे मदद करे, उसकी कहानी ज़रूर सुनिए।",
+    "mood": "forest",
+    "open_scene": "art:chandrakanta/goble-138.jpg",
+    "scenes": [
+     "art:chandrakanta/dhurandhar-039.jpg",
+     "art:chandrakanta/goble-162.jpg",
+     "art:chandrakanta/goble-138.jpg",
+     "art:chandrakanta/tales-018.jpg",
+     "art:chandrakanta/goble-145.jpg",
+     "art:chandrakanta/tales-019.jpg",
+     "art:chandrakanta/tales-001.jpg"
+    ]
+   },
+   {
+    "part": 17,
+    "title": "एक तरफ प्यार, दूसरी तरफ उसकी जान",
+    "open": "प्यार बचाना है, तो किसी और से शादी का वादा करना होगा।",
+    "kind": "shock",
+    "recap": "अब तक: रहस्यमयी वनकन्या ने किताब लौटाई, पर शादी की शर्त रख दी।",
+    "story": [
+     "वीरेंद्र रात भर नहीं सोया। {hero:चंद्रकांता के सिवा मैं किसी का नहीं हो सकता।}",
+     "{tej:पर उसकी मदद के बिना चंद्रकांता कभी बाहर नहीं आएगी।}",
+     "वीरेंद्र ने भारी मन से लिखा, {hero:चंद्रकांता मिल जाए, तो मुझे सब मंज़ूर है।}",
+     "अगली सुबह एक डरावनी बुढ़िया लाठी टेकती आई। [thunder]",
+     "{hag:मुझसे शादी कर ले राजकुमार! मैं एक दिन में तिलिस्म तोड़ दूँगी!}"
+    ],
+    "cliff": "सब हँस पड़े। पर बुढ़िया ने जाते जाते कहा, {hag:जाकर अपने कैदी को देख, वह भाग चुका है!}",
+    "question": "यह बुढ़िया असल में कौन है?",
+    "lesson": "वादा करने से पहले सोचिए, और करने के बाद निभाइए।",
+    "mood": "sad",
+    "open_scene": "art:chandrakanta/goble-090.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-138.jpg",
+     "art:chandrakanta/griset-170.jpg",
+     "art:chandrakanta/tales-015.jpg",
+     "quill letter candle|art:chandrakanta/tales-010.jpg",
+     "art:chandrakanta/goble-174.jpg",
+     "art:chandrakanta/griset-241.jpg",
+     "art:chandrakanta/tales-013.jpg"
+    ]
+   },
+   {
+    "part": 18,
+    "title": "ताला अंदर से बंद था, और कैदी गायब",
+    "open": "[knock]ताला बाहर से नहीं, अंदर से बंद था। और कैदी गायब था।",
+    "kind": "secret",
+    "recap": "अब तक: एक डरावनी बुढ़िया ने बताया कि शिवदत्त कैद से भाग चुका है।",
+    "story": [
+     "तेजसिंह ने पत्थर के शेर की जीभ खींची। इस बार दरवाज़ा नहीं खुला।",
+     "{tej:यह हो ही नहीं सकता! किसी ने अंदर से बंद किया है।}",
+     "तभी शिवदत्त की चिट्ठी आई। {shiv:मैं सुधर गया हूँ। अब मैं आपका दोस्त हूँ।}",
+     "वीरेंद्र मान भी जाता। पर उसी शाम जंगल में क्रूर सिंह मरा हुआ मिला।",
+     "[sword]पास में एक खंजर पड़ा था। और उस पर एक नाम खुदा था।"
+    ],
+    "cliff": "नाम था, चपला। [heartbeat]वही चपला, जो महीनों से तिलिस्म में बंद थी!",
+    "question": "बंद चपला बाहर कैसे आई?",
+    "lesson": "जो अचानक दोस्त बन जाए, उसे समय देकर परखिए।",
+    "mood": "cave",
+    "open_scene": "art:chandrakanta/tales-013.jpg",
+    "scenes": [
+     "art:chandrakanta/griset-241.jpg",
+     "art:chandrakanta/tales-013.jpg",
+     "art:chandrakanta/griset-175.jpg",
+     "art:chandrakanta/tales-014.jpg",
+     "art:chandrakanta/goble-188.jpg",
+     "art:chandrakanta/griset-118.jpg",
+     "art:chandrakanta/tales-004.jpg"
+    ]
+   },
+   {
+    "part": 19,
+    "title": "उसकी आँख खुली, तो हर दीवार पर चंद्रकांता थी",
+    "open": "वह सोया जंगल में था। जागा, तो हर दीवार पर चंद्रकांता थी।",
+    "kind": "secret",
+    "recap": "अब तक: क्रूर सिंह मरा मिला, और खंजर पर कैद में बंद चपला का नाम था।",
+    "story": [
+     "वीरेंद्र ने किताब पढ़ पढ़कर तिलिस्म तोड़ दिया। [shimmer]अंदर सोने और हीरों का पहाड़ था!",
+     "{hero:मुझे खज़ाना नहीं चाहिए। चंद्रकांता कहाँ है?}",
+     "वह कहीं नहीं थी। थककर वह सो गया। जब जागा, तो एक अनजान महल में था।",
+     "[payal]हर दीवार पर चंद्रकांता की तस्वीर थी। दासियाँ भी उसी की तस्वीर पहने थीं।",
+     "{hero:यह किसका घर है?} एक दासी मुस्कुराई। {maid:जिसका आप ढूँढ रहे हैं।}"
+    ],
+    "cliff": "फिर एक मीठी खुशबू आई। [whoosh]और आँख खुली, तो वह वापस अपने तंबू में था।",
+    "question": "यह सपना था या सच?",
+    "lesson": "जिसके दिल में प्यार हो, उसे खज़ाना भी छोटा लगता है।",
+    "mood": "wonder",
+    "open_scene": "art:chandrakanta/goble-062.jpg",
+    "scenes": [
+     "art:chandrakanta/tales-004.jpg",
+     "gold coins treasure|art:chandrakanta/griset-175.jpg",
+     "art:chandrakanta/goble-001.jpg",
+     "art:chandrakanta/goble-123.jpg",
+     "art:chandrakanta/goble-062.jpg",
+     "art:chandrakanta/goble-238.jpg",
+     "fog night forest|art:chandrakanta/goble-248.jpg"
+    ]
+   },
+   {
+    "part": 20,
+    "title": "चुनारगढ़ का किला एक भी वार के बिना खुल गया",
+    "open": "जिस किले को कोई जीत नहीं पाया, उसका दरवाज़ा अंदर से खुल गया।",
+    "kind": "shock",
+    "recap": "अब तक: तिलिस्म टूट गया, पर चंद्रकांता वहाँ नहीं मिली।",
+    "story": [
+     "दोस्ती का नाटक खत्म हुआ। [nagada]शिवदत्त ने धोखे से हमला किया और राजा जयसिंह को पकड़ लिया।",
+     "{shiv:अब चंद्रकांता भी मेरी, और विजयगढ़ भी मेरा!}",
+     "वीरेंद्र सेना लेकर चुनारगढ़ पहुँचा। [thunder]सामने पहाड़ जैसा ऊँचा किला था।",
+     "तभी किले पर चार पीले झंडे लहराए। [stone]और दरवाज़ा अंदर से खुल गया!",
+     "कोई अपना, भेष बदलकर पहले से किले में बैठा था। शिवदत्त हार गया।"
+    ],
+    "cliff": "वीरेंद्र को ताज मिला, पर वह रो पड़ा। {hero:ताज है, चंद्रकांता नहीं।}",
+    "question": "किले के अंदर कौन छिपा था?",
+    "lesson": "बड़ी जीत के पीछे अक्सर कोई चुपचाप काम करने वाला होता है।",
+    "mood": "battle",
+    "open_scene": "art:chandrakanta/goble-259.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-062.jpg",
+     "art:chandrakanta/griset-277.jpg",
+     "art:chandrakanta/shaw-009.jpg",
+     "art:chandrakanta/goble-259.jpg",
+     "art:chandrakanta/myth-320.jpg",
+     "art:chandrakanta/tales-017.jpg",
+     "art:chandrakanta/tales-015.jpg"
+    ]
+   },
+   {
+    "part": 21,
+    "title": "वह कूदने ही वाला था, कि दीवार फट गई",
+    "open": "[wind]वह पहाड़ के किनारे खड़ा था। एक कदम और, और सब खत्म।",
+    "kind": "shock",
+    "recap": "अब तक: वीरेंद्र ने चुनारगढ़ जीत लिया, पर चंद्रकांता का कुछ पता नहीं।",
+    "story": [
+     "आखिर वीरेंद्र उस ऊँचे छज्जे तक पहुँच गया, जहाँ चंद्रकांता आखिरी बार दिखी थी।",
+     "[wolf]वहाँ भेड़ियों की आवाज़ थी। और ज़मीन पर, दो कंकाल पड़े थे।",
+     "{hero:मुझे देर हो गई, चंद्रकांता।} उसकी दुनिया वहीं रुक गई।",
+     "वह किनारे की ओर बढ़ा। [boom]तभी पीछे की दीवार फट गई!",
+     "अस्सी साल का एक योगी निकला और उसका हाथ पकड़ लिया। {yogi:खबरदार! ज़िंदगी से हारने वाला वीर नहीं होता!}"
+    ],
+    "cliff": "{yogi:गौर से देख मूर्ख, ये कंकाल आदमियों के हैं। तेरी चंद्रकांता ज़िंदा है!}",
+    "question": "यह योगी सब कैसे जानता है?",
+    "lesson": "जब सब खत्म लगे, तब एक पल रुकिए। उम्मीद अक्सर वहीं मिलती है।",
+    "mood": "sad",
+    "open_scene": "art:chandrakanta/griset-118.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-259.jpg",
+     "mountain cliff fog|art:chandrakanta/griset-118.jpg",
+     "wolf forest night|art:chandrakanta/goble-188.jpg",
+     "art:chandrakanta/tales-012.jpg",
+     "art:chandrakanta/goble-248.jpg",
+     "art:chandrakanta/dhurandhar-106.jpg",
+     "art:chandrakanta/griset-207.jpg"
+    ]
+   },
+   {
+    "part": 22,
+    "title": "योगी ने पैर पटका, और ज़मीन फट गई",
+    "open": "[boom]योगी ने ज़मीन पर पैर पटका, और धरती से एक लड़की निकली।",
+    "kind": "secret",
+    "recap": "अब तक: एक योगी ने वीरेंद्र को बचाया और कहा, चंद्रकांता ज़िंदा है।",
+    "story": [
+     "ज़मीन के अंदर से वनकन्या बाहर आई। {van:अपना वादा याद है राजकुमार?}",
+     "{hero:याद है। पर पहले मुझे चंद्रकांता चाहिए।}",
+     "योगी हँसा। {yogi:कल दोनों राजाओं को यहाँ ले आओ। सब मिलेगा।}",
+     "अगले दिन सब पहुँचे। [shimmer]पहाड़ के अंदर एक चमकता हुआ बाग था।",
+     "राजा जयसिंह बेचैन थे। {king:मेरी बेटी कहाँ है?} योगी ने वनकन्या की ओर देखा।"
+    ],
+    "cliff": "{yogi:बेटी, अब मुँह धो लो।} [water]पानी चेहरे पर पड़ा, और रंग बहने लगा।",
+    "question": "रंग के पीछे किसका चेहरा है?",
+    "lesson": "जो सबसे पास होता है, हम उसी को सबसे देर से पहचानते हैं।",
+    "mood": "wonder",
+    "open_scene": "art:chandrakanta/dhurandhar-106.jpg",
+    "scenes": [
+     "art:chandrakanta/griset-118.jpg",
+     "art:chandrakanta/goble-138.jpg",
+     "art:chandrakanta/tales-018.jpg",
+     "art:chandrakanta/dhurandhar-106.jpg",
+     "art:chandrakanta/goble-181.jpg",
+     "art:chandrakanta/shaw-003.jpg",
+     "art:chandrakanta/goble-218.jpg"
+    ]
+   },
+   {
+    "part": 23,
+    "title": "वनकन्या ही चंद्रकांता थी",
+    "open": "वह जिसे दुनिया भर में ढूँढता रहा, वह रोज़ उसके सामने आती थी।",
+    "kind": "secret",
+    "recap": "अब तक: योगी के कहने पर वनकन्या ने सबके सामने अपना चेहरा धोया।",
+    "story": [
+     "रंग उतरा, और वीरेंद्र की साँस रुक गई। [shimmer]सामने चंद्रकांता खड़ी थी!",
+     "{ck:आपने मेरे लिए खज़ाना छोड़ दिया। मैं हर बार बस आपको देखने आती थी।}",
+     "दोनों कुछ बोल नहीं पाए। बस आँसू बहते रहे।",
+     "तभी वह डरावनी बुढ़िया आई और लाठी फेंक दी। {hag:मुझसे शादी नहीं करोगे राजकुमार?}",
+     "चेहरा उतरा, तो अंदर से चपला निकली! {chapla:इस बार भी नहीं पहचाना न?}"
+    ],
+    "cliff": "सब हँस रहे थे। पर एक सवाल बाकी था। {king:योगी जी, आखिर आप कौन हैं?}",
+    "question": "सोचिए, योगी कौन हो सकता है?",
+    "lesson": "सच्चा प्यार चेहरा नहीं, इरादा देखता है।",
+    "mood": "tender",
+    "open_scene": "art:chandrakanta/goble-062.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-218.jpg",
+     "art:chandrakanta/goble-062.jpg",
+     "art:chandrakanta/goble-009.jpg",
+     "art:chandrakanta/goble-145.jpg",
+     "art:chandrakanta/griset-241.jpg",
+     "art:chandrakanta/dhurandhar-032.jpg",
+     "art:chandrakanta/shaw-003.jpg"
+    ]
+   },
+   {
+    "part": 24,
+    "title": "योगी ने दाढ़ी उतारी, और बेटे के होश उड़ गए",
+    "open": "योगी ने अपनी दाढ़ी उतारी, और तेजसिंह चीख पड़ा, पिताजी!",
+    "kind": "shock",
+    "recap": "अब तक: वनकन्या ही चंद्रकांता निकली। पर उसे बचाने वाला योगी कौन था?",
+    "story": [
+     "वह योगी नहीं, तेजसिंह के पिता जीतसिंह थे। देश के सबसे बड़े ऐयार!",
+     "{yogi:तुम सब मुझे ढूँढ रहे थे, और मैं हर कदम पर तुम्हारे साथ था।}",
+     "तिलिस्म से चंद्रकांता को उन्होंने ही निकाला था। वे नकाबपोश सवार भी उन्हीं के थे।",
+     "{tej:पिताजी! आपने मुझे भी नहीं बताया?}",
+     "{yogi:बता देता, तो वीरेंद्र को कौन परखता? राजकुमारी के हाथ से तिलिस्म का खज़ाना भी तो टूटना था।}"
+    ],
+    "cliff": "[nagada]शादी की तारीख तय हुई। पर बारात के दिन, वहाँ दो शिवदत्त खड़े थे।",
+    "question": "असली शिवदत्त को कैसे पहचानेंगे?",
+    "lesson": "जो सच में आपका भला चाहे, वह पीछे रहकर भी साथ चलता है।",
+    "mood": "wonder",
+    "open_scene": "art:chandrakanta/dhurandhar-106.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-062.jpg",
+     "art:chandrakanta/dhurandhar-106.jpg",
+     "art:chandrakanta/goble-248.jpg",
+     "art:chandrakanta/griset-065.jpg",
+     "art:chandrakanta/tales-015.jpg",
+     "art:chandrakanta/goble-095.jpg",
+     "art:chandrakanta/myth-320.jpg"
+    ]
+   },
+   {
+    "part": 25,
+    "title": "दो शिवदत्त, एक बारात, और आखिरी चाल",
+    "open": "बारात में दो शिवदत्त लड़ रहे थे। चेहरा एक, इरादे अलग।",
+    "kind": "shock",
+    "recap": "अब तक: सारे राज़ खुल गए, और वीरेंद्र की बारात निकल पड़ी।",
+    "story": [
+     "[nagada]हाथी, घोड़े, मशालें। सबसे आगे झंडा लेकर एक शिवदत्त चल रहा था!",
+     "तभी भीड़ से दूसरा शिवदत्त कूदा। {shiv:यह कौन है, जो मेरा चेहरा पहनकर घूम रहा है?}",
+     "[sword]तलवारें टकराईं। आगे वाले ने रस्सी फेंकी और दूसरे को खंभे से बाँध दिया।",
+     "फिर उसने गुलाबजल से मुँह पोंछा। {tej:असली वाला बँधा है महाराज! मैं तो तेजसिंह हूँ!}",
+     "सब हँसते हँसते लोट गए। शिवदत्त के हाथ में मशाल थमा दी गई।"
+    ],
+    "cliff": "[shimmer]उसी मशाल की रोशनी में वीरेंद्र और चंद्रकांता एक हो गए। {ck:अब कोई तिलिस्म नहीं, बस हम।}",
+    "question": "आपका सबसे पसंदीदा किरदार कौन सा रहा?",
+    "lesson": "धोखा कितना भी बड़ा हो, सच्चा साथ उससे जीत जाता है।",
+    "mood": "tender",
+    "open_scene": "art:chandrakanta/myth-336.jpg",
+    "scenes": [
+     "art:chandrakanta/goble-095.jpg",
+     "art:chandrakanta/myth-320.jpg",
+     "art:chandrakanta/tales-014.jpg",
+     "art:chandrakanta/griset-179.jpg",
+     "art:chandrakanta/tales-003.jpg",
+     "art:chandrakanta/shaw-008.jpg",
+     "art:chandrakanta/myth-336.jpg"
+    ]
+   }
+  ]
  }
 ]

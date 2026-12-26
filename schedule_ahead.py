@@ -8,7 +8,7 @@ minute, so a late GitHub run can't delay a post.
     python schedule_ahead.py            # prepare and schedule
     python schedule_ahead.py --plan     # only list the slots that need work
 
-Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · business strategy case 07:35 (STRATEGY_SLOTS) · society-change history 18:35 (SAMAJ_SLOTS) · videos 13:35, 20:35 (20:35 = nightly story part while a serial runs, serial.py) · poster 09:05 (cut from ~10 posts/day on Dec 12:
+Slots (IST): bhakti verse 06:05 (BHAJAN_SLOTS, bhajan.py) · finance story 06:35 (FINANCE_SLOTS) · business strategy case 07:35 (STRATEGY_SLOTS) · society-change history 18:35 (SAMAJ_SLOTS) · videos 13:35, 20:35 (20:35 = nightly story part while that serial runs, serial.py) · second story serial 21:35 (only while it has parts left) · poster 09:05 (cut from ~10 posts/day on Dec 12:
 each post reached about 1 person, so volume was only diluting the Page). Change with
 VIDEO_SLOTS / POSTER_SLOTS (comma list of HH:MM). Stories can't be scheduled
 by Facebook, so this mode posts Reels and photos only.
@@ -41,6 +41,7 @@ def slots(kind, now, ahead_h):
         # growth only (stdlib): this also runs in the plan step, before numpy is installed
         times += (growth.finance_slots() + growth.strategy_slots() + growth.bhajan_slots()
                   + growth.samaj_slots())
+        times += [t for t in serial.slot_times() if t not in times]
     start, end = now + MIN_LEAD, now + timedelta(hours=ahead_h)
     day = start.astimezone(IST).date()
     out = []
@@ -62,13 +63,19 @@ def _read(name, default):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else default
 
 
+def _normal(slot_time):
+    """False for a time that exists only for a serial (21:35): nothing else goes there."""
+    return slot_time.strftime("%H:%M") in _allowed_times(serials=False)
+
+
 def todo(now, ahead_h):
     """Stdlib only, so the workflow can check before installing video tools."""
     state = _read("state.json", {"posted": []})
     done_v = {p.get("slot_time") for p in state["posted"]}
     pstate = _read("poster_state.json", {})
     done_p = set(pstate.get("scheduled", []))
-    return ([s for s in slots("video", now, ahead_h) if s.isoformat() not in done_v],
+    return ([s for s in slots("video", now, ahead_h) if s.isoformat() not in done_v
+             and (_normal(s) or serial.has_part(state["posted"], s))],
             [s for s in slots("poster", now, ahead_h) if s.isoformat() not in done_p])
 
 
@@ -84,6 +91,8 @@ def schedule_video(slot_time):
         part = serial.facebook_topic(state["posted"], slot_time)
         if part:
             return schedule_serial(part, slot_time)
+        if not _normal(slot_time):
+            return print(f"[{slot_time:%a %d %b %H:%M} IST] the story is finished, nothing to post")
     done = {p["id"] for p in state["posted"] if p.get("published", True)}
     finance = growth.is_finance_slot(slot_time)
     strategy = growth.is_strategy_slot(slot_time)
@@ -236,12 +245,13 @@ def _allowed(t):
     return hm in _allowed_times() or hm in EXTRA_POSTERS.get(t.date().isoformat(), [])
 
 
-def _allowed_times():
+def _allowed_times(serials=True):
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
     ps = os.environ.get("POSTER_SLOTS", "09:05")
     return ({t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
             | set(growth.finance_slots()) | set(growth.strategy_slots())
-            | set(growth.bhajan_slots()) | set(growth.samaj_slots()))
+            | set(growth.bhajan_slots()) | set(growth.samaj_slots())
+            | set(serial.slot_times() if serials else []))
 
 
 def prune_queue(now):

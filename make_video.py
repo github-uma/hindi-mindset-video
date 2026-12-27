@@ -616,9 +616,10 @@ STORY_QUERIES = ["window city evening", "balcony sunset", "rain window", "sunset
                  "evening street lights", "tea cup window"]
 
 
-def story_text(path, text, big=False, y=0.30, kind=None):
+def story_text(path, text, big=False, y=0.30, kind=None, source=None):
     """Plain white words over the footage, no box: the 'phone story' look.
-    kind: name of the video type, shown as a tag above the words."""
+    kind: name of the video type, shown as a tag above the words.
+    source: citation kept small near the bottom (court cases)."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # The Devanagari font has no emoji (👇 shows as an empty box): leave them out.
@@ -638,6 +639,8 @@ def story_text(path, text, big=False, y=0.30, kind=None):
         draw_centered(d, (W // 2 + 4, ly + 4), ln, size, fill=(0, 0, 0, 160))  # soft shadow
         draw_centered(d, (W // 2, ly), ln, size, fill="white", stroke_width=2,
                       stroke_fill=(0, 0, 0))
+    if source:
+        draw_footer(d, H - 480, source, 34)  # above the app's own caption area
     img.save(path)
 
 
@@ -674,13 +677,13 @@ def make_story_video(topic, out_dir, engine, voice):
     bricks, trains), not a person: so no people-first search and no one-creator
     lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
     cat = growth.category(topic)
-    if cat not in ("samaj", "serial"):
+    if cat not in ("samaj", "serial", "law"):
         return _make_story_video(topic, out_dir, engine, voice)
     backgrounds.CREDITS.clear()
     saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR", "PLACES_CHECK", "ERA_CHECK")}
     os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
     # no Colosseum in a Harappa story; no phones or cars in an 1815 one
-    os.environ["PLACES_CHECK" if cat == "samaj" else "ERA_CHECK"] = "on"
+    os.environ["ERA_CHECK" if cat == "serial" else "PLACES_CHECK"] = "on"
     try:
         return _make_story_video(topic, out_dir, engine, voice)
     finally:
@@ -697,7 +700,7 @@ def _make_story_video(topic, out_dir, engine, voice):
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
     topic = hinglish(topic)
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
-    part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
+    part = (topic.get("_series") or growth.series_title(topic, 1)).split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
     outro = outro_text(topic)
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])
@@ -747,7 +750,7 @@ def _make_story_video(topic, out_dir, engine, voice):
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
         story_text(img, caption, big, y=topic.get("_text_y", 0.30),
-                   kind=video_kind(topic) if i == 0 else None)
+                   kind=video_kind(topic) if i == 0 else None, source=topic.get("screen_source"))
         if not bg:
             base = plain.copy().convert("RGBA")
             base.alpha_composite(Image.open(img))

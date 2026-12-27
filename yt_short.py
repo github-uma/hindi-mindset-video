@@ -31,7 +31,13 @@ def _is_history(topic):
     return bool(topic.get("why")) or mv.growth.category(topic) == "samaj"
 
 
+def _is_law(topic):
+    return mv.growth.category(topic) == "law"
+
+
 def _label(topic):
+    if _is_law(topic):
+        return "कानून क्या कहता है?"
     return WHY_TITLE if _is_history(topic) else PSY_TITLE
 
 # Nothing that could hurt a community, religion, caste, region or person (safety.py).
@@ -58,6 +64,8 @@ def parts(topic):
     """(story lines, psychology lines, lesson)."""
     lines = topic["lines"]
     lesson = topic.get("recap") or lines[-1]
+    if _is_law(topic):  # the law is already told first, inside the story
+        return topic.get("short_story") or topic["story"], lines[:2], lesson
     if topic.get("why"):  # history: years are the story itself, keep every line
         return topic["story"], topic["why"][:2], lesson
     if topic.get("story"):
@@ -78,8 +86,9 @@ def slides(topic, drop=0):
     hook = topic.get("_hook")
     s = [(hook or topic["title"], __import__("hooks").spoken_open(topic), True)]
     s += [(ln, ln, False) for ln in story]
-    s += [(WHY_TITLE, WHY_SPOKEN, True) if _is_history(topic) else (PSY_TITLE, PSY_SPOKEN, True)]
-    s += [(ln, ln, False) for ln in psy]
+    if not _is_law(topic):
+        s += [(WHY_TITLE, WHY_SPOKEN, True) if _is_history(topic) else (PSY_TITLE, PSY_SPOKEN, True)]
+        s += [(ln, ln, False) for ln in psy]
     s += [("सीख: " + lesson, "सीख: " + lesson, True), (SUBSCRIBE, SUB_SPOKEN, False)]
     return s
 
@@ -94,16 +103,18 @@ def description(topic):
     q = topic.get("question") or "आपको इससे क्या सीख मिली? कमेंट में ज़रूर बताइए 👇"
     tags = " ".join(mv.growth.hashtags(topic))
     from captions import standalone
-    label = _label(topic) if _is_history(topic) else _label(topic) + ":"
+    label = _label(topic) if _is_history(topic) or _is_law(topic) else _label(topic) + ":"
     psy = [standalone(psy[0]), *psy[1:]]
     import apps
     kind = apps.type_line(apps.video_type(mv.growth.category(topic)), "youtube")
-    return (f"{topic['title']}\n{kind}\n\n{story[0]}\n\n{'🔍' if _is_history(topic) else '🧠'} {label} {' '.join(psy)}\n"
+    return (f"{topic['title']}\n{kind}\n\n{story[0]}\n\n{'🔍' if _is_history(topic) else '⚖️' if _is_law(topic) else '🧠'} {label} {' '.join(psy)}\n"
             f"✅ सीख: {lesson}\n\n{q}\n"
             f"👍 अच्छा लगा तो लाइक कीजिए, 💬 कमेंट में अपनी राय लिखिए।\n"
             f"🔔 रोज़ एक नई सीख के लिए चैनल को सब्सक्राइब करें।\n"
             f"🙏 दोस्तों और परिवार के साथ शेयर कीजिए।\n\n"
-            f"स्रोत (Source): {topic['source']}\nVideo footage: Pixabay\n"
+            f"स्रोत (Source): {topic['source']}\n"
+            + (f"🔗 कोर्ट का पूरा फ़ैसला पढ़ें: {topic['source_url']}\n" if topic.get("source_url") else "")
+            + f"Video footage: Pixabay\n"
             + ("Photos: Wikimedia Commons: " + "; ".join(dict.fromkeys(mv.backgrounds.CREDITS)) + "\n"
                if mv.backgrounds.CREDITS else "") +
             f"{mv.AI_NOTE}\n\n{mv.follow_links()}\n\n{tags} #Shorts").replace("<", "").replace(">", "")
@@ -135,7 +146,8 @@ def make_short(topic, out_dir, engine=None, voice=None):
         import yt_trends  # aim for the length of this group's trending Shorts
         aim = yt_trends.target_seconds(topic, LIMIT)
         for drop in range(4):
-            mp4 = mv.make_story_video(dict(topic, _slides=slides(topic, drop)), out_dir, engine, voice)
+            mp4 = mv.make_story_video(dict(topic, _slides=slides(topic, drop),
+                                              story_scenes=topic.get("short_scenes") or topic.get("story_scenes")), out_dir, engine, voice)
             dur = mv.duration(str(mp4))
             print(f"YouTube Short ({drop} lines dropped): {dur:.1f}s (aim {aim:.0f}s)")
             if dur <= aim:

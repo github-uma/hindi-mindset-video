@@ -48,6 +48,7 @@ SERIES = {
     "kahani": "सुनहरी कहानियाँ",
     "living": "जीने का बेहतर तरीका",
     "samaj": "बदलता समाज",
+    "law": "कानून की कहानी",
     "serial": "महाकथा",
 }
 
@@ -309,6 +310,8 @@ def hook(topic, n):
 
 
 def series_title(topic, part):
+    if topic.get("single"):  # a one-off video promises no next part
+        return SERIES[category(topic)]
     return f"{SERIES[category(topic)]} | भाग {part}"
 
 

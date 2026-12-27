@@ -19,16 +19,16 @@ BRAND_TAG = os.environ.get("BRAND_TAG") or "#Parivartanshala"
 
 EMOJI = {"strategy": "🏪", "money": "💰", "psychology": "🧠", "habits": "⏳", "people": "🤝",
          "business": "📈", "wellbeing": "🌿", "visual": "👀", "maths": "🔢", "science": "🔬",
-         "moral": "📖", "kahani": "📖", "living": "🌱", "samaj": "🌍"}
+         "moral": "📖", "kahani": "📖", "living": "🌱", "samaj": "🌍", "law": "⚖️"}
 
 CATEGORY_TAG = {"strategy": "#MarketingTips", "money": "#MoneyTips", "psychology": "#PsychologyFacts",
                 "habits": "#HabitScience", "people": "#PeopleSkills", "business": "#BusinessMindset",
                 "wellbeing": "#MentalStrength", "visual": "#BrainFacts", "maths": "#MathsMagic",
                 "science": "#ScienceFacts", "moral": "#MoralStory", "kahani": "#HindiKahani",
-                "living": "#LifeLessons", "samaj": "#BadaltaSamaj", "serial": "#HindiKahani"}
+                "living": "#LifeLessons", "law": "#IndianLaw", "samaj": "#BadaltaSamaj", "serial": "#HindiKahani"}
 
 AUDIENCE_TAG = {"strategy": "#SmallBusinessIndia", "money": "#FinanceHindi",
-                "business": "#SmallBusinessIndia", "samaj": "#HistoryInHindi",
+                "business": "#SmallBusinessIndia", "samaj": "#HistoryInHindi", "law": "#LawStudent",
                 "serial": "#KahaniSeries"}
 DEFAULT_AUDIENCE = "#HindiMotivation"
 
@@ -83,6 +83,9 @@ TOPIC_TAG = {
 
 FICTION_NOTE = "📝 कहानी काल्पनिक है, concept रिसर्च पर based है।"
 # "बदलता समाज" episodes are real history, not made-up stories.
+# Law episodes retell a decided case from its judgment.
+LAW_NOTE = ("📝 असली केस, कोर्ट के फ़ैसले पर आधारित। यह जानकारी सिर्फ़ सीखने के लिए है, कानूनी सलाह नहीं। "
+            "साइबर ठगी की शिकायत: 1930 या cybercrime.gov.in")
 HISTORY_NOTE = "📝 असली इतिहास, आसान भाषा में। साल और आँकड़े ऊपर दिए स्रोत से हैं।"
 
 
@@ -173,9 +176,11 @@ def build(topic, links="", notes=()):
         parts.append(topic["_series"])
     parts += ["", intro, ""]
     if topic.get("source"):
-        parts.append(f"📚 {'स्रोत' if cat == 'samaj' else 'रिसर्च'}: {topic['source']}")
+        parts.append(f"📚 {'स्रोत' if cat in ('samaj', 'law') else 'रिसर्च'}: {topic['source']}")
+    if topic.get("source_url"):
+        parts.append(f"🔗 कोर्ट का पूरा फ़ैसला पढ़ें: {topic['source_url']}")
     label = ("✅ 3 स्टेप में समझिए:" if cat in ("strategy", "money")
-             else "✅ बदलाव कैसे आया:" if cat == "samaj" else "✅ याद रखने वाली 3 बातें:")
+             else "✅ बदलाव कैसे आया:" if cat == "samaj" else "⚖️ कानून की 3 बातें:" if cat == "law" else "✅ याद रखने वाली 3 बातें:")
     parts.append(label)
     parts += [f"{nums[i]} {s}" for i, s in enumerate(steps)]
     outcome = _result(topic, steps) if cat in ("strategy", "money", "samaj") else ""
@@ -191,6 +196,8 @@ def build(topic, links="", notes=()):
         if topic.get("why"):
             parts.insert(parts.index(label), "🔍 बदलाव क्यों आया: " + " ".join(topic["why"]))
         parts.append(HISTORY_NOTE)
+    elif cat == "law":
+        parts.append(LAW_NOTE)
     elif cat in ("strategy", "money", "kahani", "moral") or topic.get("story"):
         parts.append(FICTION_NOTE)
     parts += [n for n in notes if n]

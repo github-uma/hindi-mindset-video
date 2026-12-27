@@ -7,13 +7,14 @@ Guitar, santoor, violin, strings and bass are real recorded instruments from
 the MIT-licensed FluidR3 sound bank; the tabla is synthesised here.
 
     apt-get install fluidsynth fluid-soundfont-gm && pip install mido
-    python tools/make_ghazal_music.py
+    python tools/make_ghazal_music.py [tune]
 
 Two files, so the voice always stays clear:
   <tune>_bed.m4a   guitar, bass, strings, tabla: stays under the voice
-  <tune>_lead.m4a  violin and santoor: come forward only between the lines
+  <tune>_lead.m4a  violin and santoor (sukoon: harmonium and bansuri): come forward only between the lines
 """
 import subprocess
+import sys
 import tempfile
 import wave
 from pathlib import Path
@@ -36,15 +37,24 @@ CHORDS = {"Dm": (38, [50, 57, 62, 65]), "Bb": (34, [46, 58, 62, 65]), "Gm": (43,
 # matra: seconds per beat; dadra taal has 6 to a bar.
 HARMONY = {"yearning": {"A": ["Dm", "Bb", "Gm", "A", "Dm", "C", "A", "Dm"],
            "B": ["Dm", "Gm", "C", "F", "Gm", "Dm", "A", "Dm"]},
+           "sukoon": {"A": ["Dm", "Dm", "Gm", "Dm", "Bb", "Gm", "A", "Dm"],
+                      "B": ["F", "C", "Gm", "Dm", "Bb", "Gm", "A", "Dm"]},
            "hopeful": {"A": ["D", "G", "D", "A", "Bm", "G", "A", "D"],
                        "B": ["G", "D", "Em", "A", "Bm", "G", "A", "D"]}}
-MATRA = {"yearning": .36, "hopeful": .33}
+MATRA = {"yearning": .36, "hopeful": .33, "sukoon": .43}
+# sukoon: the slowest one, close to a mehfil: the harmonium sings the line with
+# small turns (murki), the bansuri answers, the tabla plays almost by itself.
 # melody: (note, matras) per bar; 0 = rest
 MELODY = {"yearning": {
     "A": [[(69, 3), (74, 2), (76, 1)], [(77, 4), (76, 1), (74, 1)], [(79, 3), (77, 2), (76, 1)], [(76, 5), (0, 1)],
           [(77, 2), (79, 1), (81, 3)], [(79, 2), (77, 1), (76, 3)], [(77, 1), (76, 2), (73, 2), (76, 1)], [(74, 5), (0, 1)]],
     "B": [[(81, 4), (82, 1), (81, 1)], [(82, 3), (81, 2), (79, 1)], [(79, 3), (77, 1), (76, 1), (79, 1)], [(77, 2), (81, 4)],
           [(86, 3), (84, 2), (82, 1)], [(81, 4), (79, 1), (77, 1)], [(76, 2), (77, 1), (76, 1), (74, 1), (73, 1)], [(74, 5), (0, 1)]],
+}, "sukoon": {
+    "A": [[(62, 2), (64, 1), (65, 3)], [(69, 4), (67, 1), (65, 1)], [(70, 3), (69, 1), (67, 2)], [(69, 5), (0, 1)],
+          [(74, 3), (73, 1), (74, 2)], [(70, 2), (69, 1), (67, 3)], [(65, 1), (64, 2), (61, 1), (64, 2)], [(62, 5), (0, 1)]],
+    "B": [[(69, 2), (72, 1), (77, 3)], [(76, 3), (74, 1), (72, 2)], [(74, 3), (70, 1), (74, 2)], [(69, 5), (0, 1)],
+          [(77, 2), (76, 1), (74, 3)], [(74, 1), (70, 2), (69, 1), (67, 2)], [(69, 2), (67, 1), (65, 1), (64, 1), (61, 1)], [(62, 5), (0, 1)]],
 }, "hopeful": {
     "A": [[(78, 3), (76, 1), (78, 2)], [(79, 3), (78, 2), (76, 1)], [(78, 2), (81, 4)], [(76, 5), (0, 1)],
           [(78, 2), (79, 1), (83, 3)], [(83, 2), (81, 1), (79, 3)], [(76, 2), (78, 1), (76, 2), (73, 1)], [(74, 5), (0, 1)]],
@@ -53,6 +63,7 @@ MELODY = {"yearning": {
 }}
 # santoor answers where the violin holds its last note
 FILL = {"yearning": {3: [81, 79, 77, 76, 77, 76, 74, 73], 7: [86, 84, 82, 81, 79, 77, 76, 74]},
+        "sukoon": {3: [81, 82, 81, 79, 77, 76, 77, 74], 7: [74, 76, 77, 81, 79, 77, 76, 74]},
         "hopeful": {3: [81, 79, 78, 76, 78, 76, 74, 73], 7: [86, 85, 83, 81, 79, 78, 76, 74]}}
 
 
@@ -104,7 +115,7 @@ def compose(rng, tune):
             t = t0
             for n, d in MELODY[tune][sec][b]:
                 if n:
-                    if d >= 3:   # meend: slide up into the long notes
+                    if d >= 3 and tune != "sukoon":   # meend: slide up into the long notes
                         for s in range(9):
                             violin.append((t + s * 12, mido.Message("pitchwheel", pitch=int(-4096 * (1 - s / 8)))))
                         for s in range(12):   # vibrato grows in slowly
@@ -113,6 +124,10 @@ def compose(rng, tune):
                         violin.append((t, mido.Message("pitchwheel", pitch=0)))
                         violin.append((t, mido.Message("control_change", control=1, value=0)))
                     note(violin, t + 1, n, d * T8 + 25, 70 + (6 if d >= 3 else 0) + hum(3))
+                    if tune == "sukoon" and d >= 3:   # murki: a quick turn from the scale note above
+                        up = next(x for x in range(n + 1, n + 4) if x % 12 in (2, 4, 5, 7, 9, 10, 1))
+                        note(violin, t + 1 + d * T8 // 2, up, T8 // 5, 64)
+                        note(violin, t + 1 + d * T8 // 2 + T8 // 5, n, d * T8 // 2 - T8 // 5, 68)
                 t += d * T8
             if b in FILL[tune]:
                 for i, n in enumerate(FILL[tune][b]):
@@ -183,8 +198,10 @@ def make(tune):
     fit = lambda a: np.pad(a, ((0, max(0, n - len(a))), (0, 0)))[:n]
     with tempfile.TemporaryDirectory() as tmp:
         bed = fit(render([(24, 110, 50, 45, guitar), (32, 88, 64, 15, bass), (49, 52, 74, 70, strings)], tmp, "bed", matra))
-        lead = fit(render([(40, 100, 60, 75, violin), (15, 74, 84, 75, santoor)], tmp, "lead", matra))
-    bed = bed / np.abs(bed).max() + room(tabla(n, rng, matra), rng) * .38
+        voices = [(20, 92, 58, 70, violin), (73, 84, 80, 95, santoor)] if tune == "sukoon" else \
+                 [(40, 100, 60, 75, violin), (15, 74, 84, 75, santoor)]
+        lead = fit(render(voices, tmp, "lead", matra))
+    bed = bed / np.abs(bed).max() + room(tabla(n, rng, matra), rng) * (.46 if tune == "sukoon" else .38)
     save(bed / np.abs(bed).max() * .9, f"{tune}_bed.m4a")
     save(lead / np.abs(lead).max() * .9, f"{tune}_lead.m4a")
     print(f"{n / SR:.0f}s of {tune} saved in {OUT}")
@@ -192,7 +209,7 @@ def make(tune):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for tune in MATRA:
+    for tune in sys.argv[1:] or MATRA:
         make(tune)
 
 

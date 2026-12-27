@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HEAD = "📲 हमारे सभी अकाउंट:"
+HEAD = "📲 महान लोगों की सीख के सभी अकाउंट:"  # the Page name is in every caption this way
 FB_USERNAME = "mahanlogonkiseekh"  # the Page's username
 OLD_FB_USERNAMES = ("parivartanshala",)  # until Dec 27 2026; this address no longer opens
 YT_DEFAULT = "https://www.youtube.com/@umashanker7834"  # used when the lookup fails

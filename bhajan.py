@@ -278,7 +278,8 @@ def text_layer(path, header, body, footer="", big=True, body_color=GOLD):
         for i, ln in enumerate(_wrap(d, footer, ff, W - 180)):
             d.text((W // 2, int(H * 0.72) + i * 54), ln, font=ff, fill=CREAM, anchor="mm",
                    stroke_width=2, stroke_fill=(40, 8, 8))
-    page = os.environ.get("PAGE_NAME", "").strip()
+    import poster
+    page = poster.page_name()
     if page:
         pf = _font(34, serif=False)
         if page.isascii() and Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf").exists():

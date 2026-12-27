@@ -1,5 +1,6 @@
 """A poster you can hear: a classic sher recited over our own ghazal music,
-with a matching line from Hindi literature and a short thought.
+with a matching line from Hindi literature, a true and little-known fact about
+the writer, and a short thought.
 
 Photo posts carry no sound on Facebook or Instagram, so the poster is a
 9:16 video: one card that stays on screen while its lines light up with the
@@ -57,14 +58,14 @@ def load():
 
 def _credit(g):
     lit = g["literature"]
-    verse = lit["work"] in ("दोहा", "कुंडलिया")
+    verse = lit["work"] in ("दोहा", "कुंडलिया", "उक्ति")
     return f"{lit['by']} ({lit['work']})" if verse else f"{lit['by']}, ‘{lit['work']}’"
 
 
 def _body(g):
     lit = g["literature"]
     return (f"{g['title']}\n{apps.type_line(TYPE_NAME)}\n\n" + "\n".join(g["sher"]) + f"\n— {g['poet']}\n\n"
-            f"“{lit['text']}”\n— {_credit(g)}\n\n{g['thought']}\n\n"
+            f"“{lit['text']}”\n— {_credit(g)}\n\n💡 क्या आप जानते हैं? {g['fact']}\n\n{g['thought']}\n\n"
             f"{g['question']} कमेंट में लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
             f"स्रोत: {g['source']}\n{mv.AI_NOTE}")
@@ -94,10 +95,13 @@ def record_id(g):
     return "ghazal:" + g["id"]
 
 
-def pick(posted):
-    """Never-posted ones first (file order), then the one posted longest ago."""
+def pick(posted, when):
+    """Never-posted ones first (file order), then the one posted longest ago.
+    "from" (a date) holds back the wider themes until the business test is over."""
+    from growth import IST
+    day = when.astimezone(IST).date().isoformat()
     last = {p.get("id"): i for i, p in enumerate(posted)}
-    return min(load(), key=lambda g: last.get(record_id(g), -1))
+    return min((g for g in load() if g.get("from", "") <= day), key=lambda g: last.get(record_id(g), -1))
 
 
 def problems():
@@ -118,6 +122,8 @@ def problems():
             bad.append("opening line or title is too long or starts slow")
         if "?" not in g["question"]:
             bad.append("no question for the viewers")
+        if not g.get("fact") or len(g["fact"]) > 130:
+            bad.append("needs one short fact about the writer")
         if not g.get("source"):
             bad.append("no source")
         if safety.problems(json.dumps(g, ensure_ascii=False)):
@@ -168,6 +174,7 @@ def script(g, reciter, cut="fb"):
             ("sher2", b, reciter, say, 3.4),
             ("lit", lit["intro"], NARRATOR, "-6%", 0.35),
             ("lit", lit["text"].replace("\n", " ").replace("॥", "।"), NARRATOR, "-10%", 1.5),
+            ("fact", f"क्या आप जानते हैं? {g['fact']}", NARRATOR, "-4%", 1.2),
             ("thought", g["thought"], NARRATOR, "-10%", 1.8),
             ("ask", f"{g['question']} कमेंट में लिखिए। {YT_CTA if cut == 'yt' else CTA}", NARRATOR, "-2%", 2.2)]
 
@@ -341,11 +348,18 @@ def card(g, stage, cut="fb"):
         text, by, color, size = g["thought"], "", CREAM if stage != "thought" else GOLD, 48
     elif stage == "ask":
         text, by, color, size = g["question"], f"लाइक, कमेंट, शेयर, {'सब्सक्राइब' if cut == 'yt' else 'फ़ॉलो'} और बेल आइकन", GOLD, 52
+    elif stage == "fact":
+        text, size = g["fact"], 44
     if stage in ("sher1", "sher2"):   # only the hard words, so the sher is understood
         text, color, size = "\n".join(g["words"]), DIM, 42
     lines = sum(len(mv.wrap(d, part, _font(size), 850)) for part in text.split("\n"))
     room, need = 1440 - y, lines * int(size * 1.5) + (50 if by else 0)
-    yy = _block(d, text, y + max((room - need) // 2, 6), size, color, 850)
+    if stage == "fact":
+        by, need = "", need + 16
+        y = _block(d, "क्या आप जानते हैं?", y + max((room - need) // 2, 6), 44, GOLD, 850)
+        _block(d, text, y, size, color, 850)
+    else:
+        yy = _block(d, text, y + max((room - need) // 2, 6), size, color, 850)
     if by:
         d.text((W // 2, yy + 24), by, font=_font(36), fill=DIM, anchor="mm")
     name = poster.page_name()   # page name on every poster (rule 12)
@@ -448,7 +462,7 @@ def schedule(slot_time):
     from post_facebook import _rupload, mark_ai
     from run_daily import STATE, load_state
     state = load_state()
-    g = pick(state["posted"])
+    g = pick(state["posted"], slot_time)
     print(f"[{slot_time:%a %d %b %H:%M} IST] ghazal {g['id']}", flush=True)
     mp4 = render(g, ROOT / "output" / "ghazal")
     r = _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_reels", str(mp4),

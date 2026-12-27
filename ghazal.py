@@ -425,6 +425,18 @@ def still(g, path, feed=False):
     im.save(path, quality=90)
 
 
+def by_hand(g, out_dir):
+    """The poster for posting from the phone with a famous ghazal. Meta offers such
+    songs only in its phone apps (checked Dec 27 2026: not in the publishing API,
+    Business Suite, facebook.com or instagram.com), so a person has to add it."""
+    import rules
+    out_dir = Path(out_dir)
+    still(g, out_dir / "song_poster.jpg", feed=True)
+    words = caption(g).replace(apps.type_line(TYPE_NAME) + "\n", "").replace(mv.AI_NOTE + "\n", "").replace(mv.AI_NOTE, "")
+    (out_dir / "song_poster.txt").write_text(
+        f"गाना (ऐप में Music में खोजिए): {g['song']}\n\n{rules.finalize(words, 'facebook', TYPE_NAME, poster=True)}\n", encoding="utf-8")
+
+
 # ---------------------------------------------------------------- schedule
 
 def schedule_short(g, publish_at):
@@ -463,6 +475,7 @@ def schedule(slot_time):
     try:
         mark_ai(r["video_id"])
         still(g, ROOT / "share" / "latest_poster.jpg")
+        by_hand(g, ROOT / "share")
     except Exception as exc:
         print(f"  AI label or share picture skipped: {exc}")
     try:
@@ -489,6 +502,7 @@ def main():
     if g is None:
         raise SystemExit(f"no ghazal with id {a.id}")
     render(g, a.out, a.reciter, a.tag, a.cut)
+    by_hand(g, a.out)
     import rules
     Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")
 

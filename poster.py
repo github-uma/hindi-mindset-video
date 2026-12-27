@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 from make_video import HINDI_BLOCKED, ROOT, font, load_env, wrap
 from post_facebook import api_version, check
-from links import follow_links
+from links import FB_USERNAME, follow_links
 
 PW, PH = 1080, 1350
 STATE = ROOT / "poster_state.json"
@@ -88,7 +88,7 @@ def draw_brand(d, PH, app="facebook"):
         size -= 2
     d.rounded_rectangle((90, PH - 205, PW - 90, PH - 80), 60, fill=(255, 255, 255))
     d.text((PW // 2, PH - 142), name, font=font(size), fill=(30, 30, 40), anchor="mm")
-    link = ig_link() if app == "instagram" else os.environ.get("PAGE_LINK") or "fb.com/parivartanshala"
+    link = ig_link() if app == "instagram" else os.environ.get("PAGE_LINK") or f"fb.com/{FB_USERNAME}"
     nf, lf = font(34), _latin_font(32)
     sep = "  |  "
     parts = [(CTA, nf), (sep, lf), (link, lf)]

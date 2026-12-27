@@ -6496,8 +6496,7 @@
   ],
   "short_story": [
    "IT Act की धारा 66D कहती है, कंप्यूटर से किसी और का रूप लेकर ठगने पर तीन साल तक की जेल।",
-   "पर 2005 में यह धारा थी ही नहीं।",
-   "तब नैसकॉम के नाम से, लोगों की निजी जानकारी के लिए नकली ईमेल भेजे गए।",
+   "2005 में यह धारा नहीं थी। तब नैसकॉम के नाम से, लोगों की निजी जानकारी के लिए नकली ईमेल भेजे गए।",
    "दिल्ली हाई कोर्ट के आदेश पर हार्ड डिस्क ज़ब्त हुईं, और ईमेल मिल गए।",
    "समझौते में 16 लाख रुपये देना तय हुआ, और ऐसे ईमेल पर रोक लगी।"
   ],
@@ -6506,7 +6505,7 @@
    "gavel|judge",
    "law books|library books",
    "software developer|office computer",
-   "job application|office meeting",
+   "office meeting|business meeting",
    "hard drive|computer hardware",
    "computer code|programming",
    "signing document|contract",
@@ -6515,9 +6514,8 @@
    "using smartphone|people phone"
   ],
   "short_scenes": [
-   "typing laptop|hacker computer",
    "law books|library books",
-   "reading email|laptop office",
+   "laptop keyboard|typing laptop",
    "hard drive|computer hardware",
    "handshake|signing document",
    "checking phone|smartphone",

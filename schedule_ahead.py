@@ -33,6 +33,17 @@ EXTRA_POSTERS = {
     "2026-12-26": ["12:05", "17:05"],
 }
 
+# Tricky questions (riddle.py): (riddle id, is this the answer poster?).
+# One trial pair; the user picked these two days on Dec 27 2026.
+RIDDLES = {
+    ("2026-12-29", "12:05"): ("watch-bought-twice", False),
+    ("2026-12-30", "12:05"): ("watch-bought-twice", True),
+}
+
+
+def extra_times(day):
+    return EXTRA_POSTERS.get(day, []) + [hm for d, hm in RIDDLES if d == day]
+
 
 def slots(kind, now, ahead_h):
     env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
@@ -46,7 +57,7 @@ def slots(kind, now, ahead_h):
     day = start.astimezone(IST).date()
     out = []
     while True:
-        extra = EXTRA_POSTERS.get(day.isoformat(), []) if kind == "poster" else []
+        extra = extra_times(day.isoformat()) if kind == "poster" else []
         for t in times + extra:
             h, m = map(int, t.split(":"))
             dt = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
@@ -254,7 +265,7 @@ def _allowed(t):
     """Is this moment one of the current slots (or an extra card on its day)?"""
     t = t.astimezone(IST)
     hm = t.strftime("%H:%M")
-    return hm in _allowed_times() or hm in EXTRA_POSTERS.get(t.date().isoformat(), [])
+    return hm in _allowed_times() or hm in extra_times(t.date().isoformat())
 
 
 def _allowed_times(serials=True):
@@ -365,8 +376,13 @@ def schedule_poster(slot_time):
     import requests
     import poster
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
-    q, idx = poster.next_card(st, slot_time)
-    out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d}.jpg"
+    asked = RIDDLES.get((f"{slot_time:%Y-%m-%d}", f"{slot_time:%H:%M}"))
+    if asked:  # leaves the daily card's own counters alone
+        import riddle
+        q, idx = riddle.card(*asked), 0
+    else:
+        q, idx = poster.next_card(st, slot_time)
+    out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d_%H%M}.jpg"
     out.parent.mkdir(exist_ok=True)
     poster.make_poster(q, idx, out)
     from post_facebook import schedule_photo

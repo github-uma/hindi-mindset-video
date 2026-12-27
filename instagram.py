@@ -196,6 +196,22 @@ def already_on_ig(ig, caption):
     return next((m["id"] for m in recent if (m.get("caption") or "")[:160] == head), None)
 
 
+def card_container(ig, own, fb_url, caption, poll=None):
+    """Card with our Instagram name (own), else the Facebook card. A poll
+    (riddle.py) is tried first; if Instagram refuses it the card goes without."""
+    tries = [(own, poll)] if own and poll else []
+    tries += [(own, None)] if own else []
+    for image, buttons in tries:
+        try:
+            extra = {"poll_attachment": buttons} if buttons else {}
+            c = _post(f"{ig}/media", image_url=image, caption=caption, **extra)
+            _wait_ready(c["id"], "card")
+            return c
+        except Exception as exc:
+            print(f"  card {'with poll ' if buttons else ''}failed, trying the next way: {exc}")
+    return _post(f"{ig}/media", image_url=fb_url, caption=caption)
+
+
 def post_one(ig, kind, fid):
     m = media_for(kind, fid)
     if not m:
@@ -213,17 +229,12 @@ def post_one(ig, kind, fid):
     if kind == "reel":
         c = upload_reel(ig, url, caption)
     else:
-        own = own_card(fid)  # the card with our Instagram name on it
-        try:
-            if not own:
-                raise RuntimeError("no Instagram version saved")
-            c = _post(f"{ig}/media", image_url=own, caption=caption)
-            _wait_ready(c["id"], kind)
-        except Exception as exc:
-            print(f"  using the Facebook card: {exc}")
-            c = _post(f"{ig}/media", image_url=url, caption=caption)
+        c = card_container(ig, own_card(fid), url, caption, rec.get("poll"))
     _wait_ready(c["id"], kind)
-    return _post(f"{ig}/media_publish", creation_id=c["id"])["id"]
+    res = _post(f"{ig}/media_publish", creation_id=c["id"])
+    if res.get("caption_add_on_attachment_status"):  # only sent when the poll did not attach
+        print(f"::warning::Instagram posted {fid} without its poll: {res['caption_add_on_attachment_status']}")
+    return res["id"]
 
 
 def sync(now=None, check=False):

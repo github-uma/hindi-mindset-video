@@ -43,7 +43,7 @@ VIDEO_TYPES = {
     "ghazal": "शेर और साहित्य",
 }
 POSTER_TYPES = {"truth": "सुविचार पोस्टर", "rule": "काम का नियम पोस्टर",
-                "explainer": "मन का विज्ञान पोस्टर"}
+                "explainer": "मन का विज्ञान पोस्टर", "riddle": "दिमागी सवाल पोस्टर"}
 DEFAULT_VIDEO, DEFAULT_POSTER = "सीख का वीडियो", "सीख का पोस्टर"
 
 MARK = "🏷️"

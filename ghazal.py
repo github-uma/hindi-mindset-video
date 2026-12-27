@@ -17,6 +17,7 @@ of the picture card. GHAZAL=off brings the card back.
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import math
 import os
@@ -131,19 +132,30 @@ def problems():
 
 # ---------------------------------------------------------------- sound
 
-def speak(text, tmp, voice, rate, pitch="+0Hz"):
+TAKES = Path(tempfile.gettempdir()) / "ghazal_takes"   # the YouTube cut reuses the Facebook cut's recordings
+
+
+def speak(text, voice, rate):
     """Real neural voice or nothing: no robotic fallback."""
     import edge_tts
-    out = str(Path(tmp) / f"{abs(hash((text, voice)))}.mp3")
-    for attempt in range(5):
+    text = mv.spoken(text) if voice.startswith("hi-") else text
+    TAKES.mkdir(exist_ok=True)
+    take = TAKES / (hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest() + ".mp3")
+    tries = 12   # the free voice service drops many requests; a later try mostly works
+    for attempt in range(tries):
+        if take.exists():
+            break
+        part = take.with_suffix(".part")
         try:
-            asyncio.run(edge_tts.Communicate(mv.spoken(text) if voice.startswith("hi-") else text, voice, rate=rate, pitch=pitch).save(out))
-            a = _trim_silence(_read_wav(out))
-            return a / (np.abs(a).max() + 1e-9) * 0.85
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(str(part)))
+            part.rename(take)
         except Exception as exc:
             print(f"{voice} attempt {attempt + 1} failed: {str(exc)[:90]}", flush=True)
-            time.sleep(min(30, 3 * (attempt + 1) ** 2))
-    raise RuntimeError(f"{voice} is not available")
+            if attempt == tries - 1:
+                raise RuntimeError(f"{voice} is not available") from exc
+            time.sleep(min(30, 3 * (attempt + 1)))
+    a = _trim_silence(_read_wav(str(take)))
+    return a / (np.abs(a).max() + 1e-9) * 0.85
 
 
 def script(g, reciter, cut="fb"):
@@ -160,11 +172,11 @@ def script(g, reciter, cut="fb"):
             ("ask", f"{g['question']} कमेंट में लिखिए। {YT_CTA if cut == 'yt' else CTA}", NARRATOR, "-2%", 2.2)]
 
 
-def timeline(g, tmp, reciter, cut="fb"):
+def timeline(g, reciter, cut="fb"):
     """(voice track, [(stage, start, end)])"""
     t, parts, marks = 0.5, [np.zeros(int(0.5 * SR), np.float32)], []
     for stage, text, voice, rate, gap in script(g, reciter, cut):
-        a = speak(text, tmp, voice, rate)
+        a = speak(text, voice, rate)
         marks.append((stage, t, t + len(a) / SR))
         parts += [a, np.zeros(int(gap * SR), np.float32)]
         t += (len(a) + int(gap * SR)) / SR
@@ -366,7 +378,7 @@ def render(g, out_dir, reciter=None, tag="", cut="fb"):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
-    voice, marks = timeline(g, tmp, reciter, cut)
+    voice, marks = timeline(g, reciter, cut)
     total = len(voice) / SR
     if total > LIMIT:
         raise RuntimeError(f"ghazal {g['id']} is {total:.0f} s, over {LIMIT:.0f} s")

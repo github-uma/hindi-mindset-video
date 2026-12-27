@@ -136,6 +136,9 @@ def _captions():
         yield f"stories/{t['id']}", "video", text, text
     for b in _load("bhajans.json"):
         yield f"bhajans/{b['id']}", "video", bhajan.caption(b), bhajan.yt_description(b)
+    import ghazal
+    for g in ghazal.load():
+        yield f"ghazals/{g['id']}", "video", ghazal.caption(g), ghazal.yt_description(g)
     for s in serial.serials():
         for n in range(1, len(s["parts"]) + 1):
             link = "https://www.facebook.com/reel/1" if n > 1 else ""
@@ -196,6 +199,7 @@ def check_videos():
     """What the videos say and show at the end, per app."""
     try:
         import bhajan
+        import ghazal
         import make_video as mv
         import yt_short
     except ImportError:
@@ -203,7 +207,7 @@ def check_videos():
     import serial
     import story_daily
     # Facebook and Instagram get the same file, so its words must fit both.
-    said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", story_daily.OUTRO),
+    said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", ghazal.CTA), ("youtube", ghazal.YT_CTA), ("facebook", story_daily.OUTRO),
             ("youtube", yt_short.SUBSCRIBE), ("youtube", bhajan.YT_CTA), ("youtube", story_daily.YT_OUTRO),
             *[(app, serial.topic_for(s, 1, app)["_slides"][-1][1])
               for s in serial.serials() for app in ("facebook", "youtube")]]
@@ -254,6 +258,11 @@ def check_content():
     errors += serial.problems()
     import hooks  # rule 11: every item opens with a short, strong hook
     errors += [f"hooks: {p}" for p in hooks.problems()]
+    try:
+        import ghazal
+        errors += ghazal.problems()
+    except ImportError as exc:  # needs Pillow; the quick check runs without it
+        print(f"Sher check skipped ({exc})")
     errors += check_captions() + check_videos()
     for app in CTA:  # the caption gate itself
         out = finalize("टेस्ट #Test", app)

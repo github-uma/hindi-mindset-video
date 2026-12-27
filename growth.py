@@ -113,6 +113,18 @@ def bhajan_slots():
     return [t.strip() for t in os.environ.get("BHAJAN_SLOTS", "06:05").split(",") if t.strip()]
 
 
+# Sher-and-literature poster video (ghazal.py) at the poster time, instead of the
+# picture card, from this date on (user's choice, Dec 27 2026). GHAZAL=off ends it.
+GHAZAL_FROM = "2026-12-31"
+
+
+def is_ghazal_slot(when):
+    when = when.astimezone(IST)
+    times = [t.strip() for t in os.environ.get("POSTER_SLOTS", "09:05").split(",")]
+    return (os.environ.get("GHAZAL", "on") != "off" and when.date().isoformat() >= GHAZAL_FROM
+            and when.strftime("%H:%M") in times)
+
+
 # Daily business strategy case ("बिज़नेस की रणनीति"): one shop/business scenario
 # a day, worked out with a finance + a marketing idea. Its own slot, IST.
 def strategy_slots():

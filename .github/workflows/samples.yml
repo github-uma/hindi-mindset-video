@@ -18,7 +18,7 @@ on:
         description: "bhakti verse id(s), comma separated, for bhajan samples (leave empty to skip)"
         default: ""
       ghazal_id:
-        description: "sher poster video id(s) from content/ghazals.json, comma separated, both cuts (leave empty to skip)"
+        description: "sher poster video id(s), content/ghazals.json plus -sher, -thought, -lit or -fact, comma separated, both cuts (leave empty to skip)"
         default: ""
       songs:
         description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NAME,NAME to have an open-source model sing Ghalib (leave empty to skip)"

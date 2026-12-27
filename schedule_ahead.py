@@ -234,7 +234,7 @@ def fill_shorts(now):
         return
     topics = {t["id"]: t for t in load_topics()}
     verses = {bhajan.record_id(b): b for b in bhajan.load()}
-    shers = {ghazal.record_id(g): g for g in ghazal.load()}
+    shers = {ghazal.record_id(g): g for g in ghazal.posters()}
     state = load_state()
     by_reel = {p.get("reel_id"): p for p in state["posted"]}
     for todo in missing_shorts(now):

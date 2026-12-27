@@ -15,7 +15,7 @@ relevant tags beat many broad ones):
 import os
 import re
 
-BRAND_TAG = os.environ.get("BRAND_TAG") or "#Parivartanshala"
+BRAND_TAG = os.environ.get("BRAND_TAG") or "#MahanLogonKiSeekh"
 
 EMOJI = {"strategy": "🏪", "money": "💰", "psychology": "🧠", "habits": "⏳", "people": "🤝",
          "business": "📈", "wellbeing": "🌿", "visual": "👀", "maths": "🔢", "science": "🔬",

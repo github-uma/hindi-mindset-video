@@ -261,6 +261,37 @@ def fill_shorts(now):
                 return
 
 
+def missing_riddle_shorts(now):
+    """Queued tricky questions that still lack their YouTube Short."""
+    if os.environ.get("YT_CUSTOM", "off") != "on" or os.environ.get("YT_POST", "on") == "off":
+        return []
+    return [h for h in _read("poster_state.json", {}).get("history", [])
+            if h.get("kind") == "riddle" and not h.get("yt_id")
+            and datetime.fromisoformat(h["at"]) > now + MIN_LEAD]
+
+
+def fill_riddle_shorts(now):
+    import poster
+    import riddle
+    import riddle_short
+    import youtube
+    if not youtube.enabled():
+        return
+    riddles = {r["id"]: r for r in riddle.load()}
+    for todo_ in missing_riddle_shorts(now):
+        when = datetime.fromisoformat(todo_["at"])
+        rid, answer = RIDDLES[(f"{when:%Y-%m-%d}", f"{when:%H:%M}")]
+        try:
+            vid = riddle_short.schedule(riddles[rid], answer, when)
+        except Exception as exc:  # the next run tries again
+            print(f"  YouTube Short for the question at {when:%d %b %H:%M} skipped: {exc}", flush=True)
+            continue
+        st = json.loads(poster.STATE.read_text(encoding="utf-8"))
+        next(h for h in st["history"] if h["id"] == todo_["id"])["yt_id"] = vid
+        poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"  YouTube Short for the question at {when:%d %b %H:%M}: {vid}", flush=True)
+
+
 def _allowed(t):
     """Is this moment one of the current slots (or an extra card on its day)?"""
     t = t.astimezone(IST)
@@ -477,7 +508,7 @@ def main():
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 import status
                 need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
-                need_yt = bool(missing_shorts(datetime.now(timezone.utc))
+                need_yt = bool(missing_shorts(datetime.now(timezone.utc)) or missing_riddle_shorts(datetime.now(timezone.utc))
                                or serial.youtube_due(_read("state.json", {}).get("posted", [])))
                 f.write(f"work={'yes' if vids or posters or redo or need_status or need_yt else 'no'}\n")
         return
@@ -525,6 +556,10 @@ def main():
         except Exception as exc:
             failed += 1
             print(f"Poster for {s} failed: {exc}")
+    try:
+        fill_riddle_shorts(datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"Question Shorts failed: {exc}")
     for s in vids:
         try:
             schedule_video(s)

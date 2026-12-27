@@ -1164,7 +1164,8 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "955048597695346"
+      "reel_id": "955048597695346",
+      "yt_id": "Lh0H4BBzFMM"
     },
     {
       "id": "decoy-menu-pricing",
@@ -1190,10 +1191,23 @@
       "published": true,
       "reel_id": "2416466899177055",
       "yt_id": "X7gqZtUg5YM"
+    },
+    {
+      "id": "samaj-coins",
+      "at": "2026-12-30T13:05:00+00:00",
+      "slot_time": "2026-12-30T18:35:00+05:30",
+      "scheduled": true,
+      "category": "samaj",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "3344908222381142",
+      "yt_id": "pVdCaPK4A3s"
     }
   ],
   "counts": {
-    "hook": 85,
+    "hook": 86,
     "people": 3,
     "business": 2,
     "habits": 12,
@@ -1206,7 +1220,7 @@
     "visual": 5,
     "living": 4,
     "strategy": 13,
-    "samaj": 5,
+    "samaj": 6,
     "law": 1
   }
 }

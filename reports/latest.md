@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 29** · views in last 7 days: 1071
+**Instagram followers: 29** · views in last 7 days: 1087
 
-12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 6, +0 followers
+12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 9, +0 followers
 
 Top recent Instagram posts:
 
@@ -21,26 +21,26 @@ Top recent Instagram posts:
 | 130 | 115 | 1 | 0 | 0 | 0 | अलमारी में पड़ा माल, आपका पैसा खा रहा है 🏪 |
 | 119 | 108 | 0 | 0 | 0 | 0 | बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से 🏪 |
 | 114 | 103 | 0 | 0 | 0 | 0 | 20% ग्राहक, आपकी 80% कमाई देते हैं 🏪 |
-| 67 | 64 | 1 | 0 | 0 | 0 | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪 |
+| 68 | 65 | 1 | 0 | 0 | 0 | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪 |
 | 24 | 9 | 0 | 0 | 0 | 0 | काश यह पहले पता होता 👇 |
 
-## YouTube (#It's KASHVI )
+## YouTube (महान लोगों की सीख)
 
-**YouTube subscribers: 42** · total views 14733 · videos 399
+**YouTube subscribers: 42** · total views 14733 · videos 400
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
-| 3 | 0 | 0 | public | बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए | पीछे का मनोविज् |
 | 1 | 0 | 0 | public | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है | पीछे का मनोविज् |
+| 1 | 0 | 0 | public | आपकी बुराई करने वाले को अपने पास रखिए #Shorts |
 | 1 | 0 | 0 | public | जो डरकर किनारे बैठा रहा, उसे कुछ नहीं मिला #Shorts |
 | 1 | 0 | 0 | public | सिर्फ़ 23 लोग, और दो का जन्मदिन एक होने का 50% मौका | पीछे क |
 | 1 | 0 | 0 | public | छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं | पीछे का म |
 
 ## Facebook posts
 
-Posts scored: 67 · reach 167 · non-follower reach 167 · follows gained 0 · shares 6
+Posts scored: 70 · reach 173 · non-follower reach 173 · follows gained 0 · shares 6
 
 ## Top posts
 
@@ -58,15 +58,15 @@ Posts scored: 67 · reach 167 · non-follower reach 167 · follows gained 0 · s
 - moral: avg 8.61 over 2 posts
 - science: avg 8.11 over 2 posts
 - people: avg 7.13 over 2 posts
-- strategy: avg 6.91 over 8 posts
+- strategy: avg 6.18 over 9 posts
 - habits: avg 5.53 over 3 posts
 - living: avg 5.41 over 2 posts
 - psychology: avg 4.94 over 11 posts
 - wellbeing: avg 3.24 over 3 posts
-- money: avg 3.03 over 13 posts
+- money: avg 2.98 over 14 posts
 - maths: avg 2.31 over 3 posts
 - business: avg 1.83 over 2 posts
-- bhakti: avg 1.62 over 11 posts
+- bhakti: avg 1.53 over 12 posts
 - samaj: avg 0.11 over 2 posts
 
 ## By hook
@@ -82,22 +82,22 @@ Posts scored: 67 · reach 167 · non-follower reach 167 · follows gained 0 · s
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
 - question: avg 2.04 over 15 posts
 - secret: avg 1.87 over 1 posts
-- bhajan: avg 1.62 over 11 posts
-- shock: avg 0.51 over 1 posts
-- warning: avg 0.0 over 1 posts
+- bhajan: avg 1.53 over 12 posts
+- shock: avg 1.42 over 2 posts
+- warning: avg 0.17 over 2 posts
 
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- explainer: avg 6.91 over 8 posts
-- story: avg 4.75 over 33 posts
+- explainer: avg 6.18 over 9 posts
+- story: avg 4.68 over 34 posts
 - animation: avg 3.51 over 12 posts
-- bhajan: avg 1.62 over 11 posts
+- bhajan: avg 1.53 over 12 posts
 
 ## By slot
 
 - afternoon: avg 6.72 over 16 posts
-- morning: avg 3.74 over 31 posts
+- morning: avg 3.5 over 34 posts
 - evening: avg 3.47 over 20 posts
 
 ## What the pipeline does with this

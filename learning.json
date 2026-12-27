@@ -1071,6 +1071,54 @@
       "hook": "shock",
       "style": "story",
       "slot": "evening"
+    },
+    "1204697995578946": {
+      "id": "bhajan:kabir-nindak-niyare",
+      "at": "2026-12-27T00:35:00+00:00",
+      "score": 0.53,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.5,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1211995934832667": {
+      "id": "card-vs-cash",
+      "at": "2026-12-27T01:05:00+00:00",
+      "score": 2.34,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 11.1,
+      "category": "money",
+      "hook": "shock",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1216863254122918": {
+      "id": "porter-stuck-in-middle",
+      "at": "2026-12-27T02:05:00+00:00",
+      "score": 0.35,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 1.3,
+      "category": "strategy",
+      "hook": "warning",
+      "style": "explainer",
+      "slot": "morning"
     }
   },
   "stats": {
@@ -1096,16 +1144,16 @@
         "avg": 3.24
       },
       "money": {
-        "n": 13,
-        "avg": 3.03
+        "n": 14,
+        "avg": 2.98
       },
       "moral": {
         "n": 2,
         "avg": 8.61
       },
       "bhakti": {
-        "n": 11,
-        "avg": 1.62
+        "n": 12,
+        "avg": 1.53
       },
       "maths": {
         "n": 3,
@@ -1120,8 +1168,8 @@
         "avg": 10.1
       },
       "strategy": {
-        "n": 8,
-        "avg": 6.91
+        "n": 9,
+        "avg": 6.18
       },
       "living": {
         "n": 2,
@@ -1162,16 +1210,16 @@
         "avg": 3.67
       },
       "bhajan": {
-        "n": 11,
-        "avg": 1.62
+        "n": 12,
+        "avg": 1.53
       },
       "रुकिए! यह आपके काम की बात है": {
         "n": 16,
         "avg": 8.11
       },
       "warning": {
-        "n": 1,
-        "avg": 0.0
+        "n": 2,
+        "avg": 0.17
       },
       "question": {
         "n": 15,
@@ -1186,8 +1234,8 @@
         "avg": 4.96
       },
       "shock": {
-        "n": 1,
-        "avg": 0.51
+        "n": 2,
+        "avg": 1.42
       }
     },
     "style": {
@@ -1200,16 +1248,16 @@
         "avg": 3.51
       },
       "story": {
-        "n": 33,
-        "avg": 4.75
+        "n": 34,
+        "avg": 4.68
       },
       "bhajan": {
-        "n": 11,
-        "avg": 1.62
+        "n": 12,
+        "avg": 1.53
       },
       "explainer": {
-        "n": 8,
-        "avg": 6.91
+        "n": 9,
+        "avg": 6.18
       }
     },
     "slot": {
@@ -1222,12 +1270,12 @@
         "avg": 6.72
       },
       "morning": {
-        "n": 31,
-        "avg": 3.74
+        "n": 34,
+        "avg": 3.5
       }
     }
   },
-  "updated": "2026-12-27T11:12:02.828563+00:00",
+  "updated": "2026-12-27T14:36:16.686454+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1329,7 +1377,7 @@
     "username": "umashanker4340",
     "followers": 29,
     "media_count": 84,
-    "views_7d": 1071,
+    "views_7d": 1087,
     "daily": {
       "2026-12-20": {
         "reach": 143
@@ -1353,7 +1401,7 @@
         "reach": 83
       },
       "2026-12-27": {
-        "reach": 6
+        "reach": 9
       }
     },
     "posts": [
@@ -1365,8 +1413,8 @@
         "link": "https://www.instagram.com/reel/Dhchii7iQAs/",
         "likes": 0,
         "comments": 0,
-        "views": 2,
-        "reach": 3,
+        "views": 11,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1378,7 +1426,7 @@
         "link": "https://www.instagram.com/p/Dhb_HPlm6J1/",
         "likes": 0,
         "comments": 0,
-        "views": 9,
+        "views": 10,
         "reach": 6,
         "shares": 0,
         "saved": 0
@@ -1391,8 +1439,8 @@
         "link": "https://www.instagram.com/reel/Dhb_C4QhsRn/",
         "likes": 1,
         "comments": 0,
-        "views": 67,
-        "reach": 64,
+        "views": 68,
+        "reach": 65,
         "shares": 0,
         "saved": 0
       },
@@ -1404,8 +1452,8 @@
         "link": "https://www.instagram.com/reel/Dhbt8wSvZyq/",
         "likes": 1,
         "comments": 0,
-        "views": 6,
-        "reach": 5,
+        "views": 7,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1417,8 +1465,8 @@
         "link": "https://www.instagram.com/reel/Dhbt4oyMA-G/",
         "likes": 1,
         "comments": 0,
-        "views": 5,
-        "reach": 5,
+        "views": 8,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1430,8 +1478,8 @@
         "link": "https://www.instagram.com/reel/Dha8woysp3E/",
         "likes": 0,
         "comments": 0,
-        "views": 6,
-        "reach": 4,
+        "views": 7,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1767,17 +1815,89 @@
       },
       "2026-12-27": {
         "followers": 29,
-        "views_7d": 1071
+        "views_7d": 1087
       }
     },
-    "updated": "2026-12-27T11:12:02.828563+00:00"
+    "updated": "2026-12-27T14:36:16.686454+00:00"
   },
   "youtube": {
-    "channel": "#It's KASHVI ",
+    "channel": "महान लोगों की सीख",
     "subscribers": 42,
     "views": 14733,
-    "videos": 399,
+    "videos": 400,
     "videos_recent": [
+      {
+        "id": "vj0LkmF2oLI",
+        "title": "एक बीज ने इंसान का घूमना हमेशा के लिए रोक दिया | यह बदलाव क्",
+        "at": "2026-12-27T13:05:00Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "X7gqZtUg5YM",
+        "title": "बड़ी कंपनी के नाम से ईमेल? रुकिए, पहले यह केस देखिए | कानून ",
+        "at": "2026-12-27T12:23:27Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "pUkn7tTdbp0",
+        "title": "मीठे शब्द, जो चारों तरफ़ सुख फैला दें #Shorts",
+        "at": "2026-12-27T11:46:52Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "62fjygIBJM0",
+        "title": "दुनिया का पहला लिखा शब्द कोई कविता नहीं था | यह बदलाव क्यों ",
+        "at": "2026-12-27T11:43:02Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "FA5IXa-nR5I",
+        "title": "प्रेमी मिल ही रहे थे, कि अंधेरे से काला साया कूदा | भाग 3/25",
+        "at": "2026-12-27T11:32:38Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Pj8afR0dBeY",
+        "title": "वकील जानता था वह बेकसूर है, फिर भी कैद में डाल दिया | भाग 3/",
+        "at": "2026-12-27T11:28:38Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "p9ixA5amsEw",
+        "title": "राजकुमारी की सहेली ने जिसे पकड़ा, उसने सब बदल दिया | भाग 2/2",
+        "at": "2026-12-27T11:23:58Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "sAdHkunu1PM",
+        "title": "महल में घुसने की सज़ा मौत थी, फिर भी वह गया | भाग 1/25 #hind",
+        "at": "2026-12-27T11:20:24Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "AFTsTwt_Kyc",
         "title": "टैलेंट वाले पीछे रह जाते हैं, अगर उनमें यह नहीं | पीछे का मन",
@@ -1810,7 +1930,7 @@
         "title": "आपकी बुराई करने वाले को अपने पास रखिए #Shorts",
         "at": "2026-12-27T00:35:21Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -1975,78 +2095,6 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "vj0LkmF2oLI",
-        "title": "एक बीज ने इंसान का घूमना हमेशा के लिए रोक दिया | यह बदलाव क्",
-        "at": "2026-12-25T12:29:10Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "hHJqtGTzeYk",
-        "title": "19 साल का लड़का, सब कुछ मिला, और यही उसका गुनाह बना | भाग 1/",
-        "at": "2026-12-25T11:41:43Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "5SMA5EcAa-I",
-        "title": "गलत फ़ीडबैक, काम को और खराब कर देता है | पीछे का मनोविज्ञान ",
-        "at": "2026-12-25T08:05:05Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "6PcYyZpdI5M",
-        "title": "अलमारी में पड़ा माल, आपका पैसा खा रहा है | पीछे का मनोविज्ञा",
-        "at": "2026-12-25T02:05:32Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "mIFOuLsh5oA",
-        "title": "'एक महीने में पैसा दोगुना'? भागिए वहाँ से | पीछे का मनोविज्ञ",
-        "at": "2026-12-25T01:05:39Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "WiQBvHenR6k",
-        "title": "बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए | पीछे का मनोविज्",
-        "at": "2026-12-24T15:05:25Z",
-        "privacy": "public",
-        "views": 3,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "uXGj4NsQ-GI",
-        "title": "क्या आग ने इंसान का दिमाग बड़ा किया? | यह बदलाव क्यों आया #S",
-        "at": "2026-12-24T13:05:34Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "dbO8HtG2rPg",
-        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? #Shorts",
-        "at": "2026-12-24T10:55:23Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2071,6 +2119,6 @@
         "views": 14733
       }
     },
-    "updated": "2026-12-27T11:12:02.828563+00:00"
+    "updated": "2026-12-27T14:36:16.686454+00:00"
   }
 }

@@ -315,6 +315,8 @@ def fill_riddle_shorts(now):
             vid = riddle_short.schedule(riddles[rid], answer, when)
         except Exception as exc:  # the next run tries again
             print(f"  YouTube Short for the question at {when:%d %b %H:%M} skipped: {exc}", flush=True)
+            if "uploadLimitExceeded" in str(exc) or "quotaExceeded" in str(exc):
+                return
             continue
         st = json.loads(poster.STATE.read_text(encoding="utf-8"))
         next(h for h in st["history"] if h["id"] == todo_["id"])["yt_id"] = vid
@@ -572,7 +574,11 @@ def main():
         refresh_captions()
     except Exception as exc:
         print(f"Caption refresh failed: {exc}")
-    try:  # first in line for YouTube's daily upload limit
+    try:  # date-bound, so ahead of everything else in YouTube's daily upload limit
+        fill_riddle_shorts(datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"Question Shorts failed: {exc}")
+    try:  # next in line for that limit
         serial.fill_youtube(datetime.now(timezone.utc))
     except Exception as exc:
         print(f"Serial YouTube catch-up failed: {exc}")

@@ -214,20 +214,34 @@ def pick_kind(state):
     return CARD_TYPES[state.get("cards_made", 0) % len(CARD_TYPES)]
 
 
-def next_card(state):
+def _focus_topic(state):
+    """Business case for a card during the business-and-money test: one that has
+    had no card yet, else the one whose card is oldest."""
+    import growth
+    pool = [t for t in _topics_for_cards() if growth.is_strategy_story(t)]
+    last = {h.get("topic"): i for i, h in enumerate(state.get("history", []))}
+    return min(pool, key=lambda t: last.get(t["id"], -1))
+
+
+def next_card(state, when=None):
     """Return (card, colour index). Updates the counters in state."""
+    import growth
     import hooks
-    kind = pick_kind(state)
+    focus = growth.in_focus(when or datetime.now(timezone.utc))
+    kind = "rule" if focus else pick_kind(state)
     if kind == "truth":
         quotes = json.loads((ROOT / "content" / "quotes.json").read_text(encoding="utf-8"))
         idx = state.get("next", 0) % len(quotes)
         state["next"] = idx + 1
         card = dict(quotes[idx], kind="truth", label=hooks.card_label(idx))
     else:
-        topics = _topics_for_cards()
-        idx = state.get("topic_card_next", 0) % len(topics)
-        state["topic_card_next"] = idx + 1
-        t = topics[idx]
+        if focus:
+            t, idx = _focus_topic(state), state.get("cards_made", 0)
+        else:
+            topics = _topics_for_cards()
+            idx = state.get("topic_card_next", 0) % len(topics)
+            state["topic_card_next"] = idx + 1
+            t = topics[idx]
         if kind == "rule":
             tip = clean_tip(t["lines"][-1])
             card = {"heading": hooks.title(t), "text": tip}

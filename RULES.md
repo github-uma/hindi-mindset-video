@@ -27,6 +27,14 @@ Most are enforced by code, so they hold without anyone checking by hand:
 | 15 | **Fit the app, and always ask for the bell.** Facebook and Instagram: like, follow and the bell icon notification. YouTube: like, subscribe and the bell icon. Said in every video and written in every caption. Facebook posts only ask for Facebook things (Page follow, share, all-posts notifications), Instagram posts for Instagram things (follow, Story share, profile bell), YouTube posts for YouTube things (subscribe, bell, playlist, #Shorts). The three account links stay in every post. | `apps.fit()` rewrites or drops asks for another app's features and `rules.finalize()` stops a caption that still has one. YouTube always gets its own cut with a Subscribe ending, never the Facebook video. Instagram gets its own card with our Instagram name. Facebook and Instagram share one video, so its voice and screens only ask for what both have (like, comment, follow, share, bell notifications). |
 | 16 | **Touch the viewer.** Every video asks one question about the viewer's own life, tied to that script, never just "what do you think?". | `rules.py` fails a topic without its own `question`. |
 
+## Business-and-money test (Dec 31 2026 to Jan 13 2027)
+
+For two weeks every app gets only business and money content plus the two
+nightly serials: 06:35 money story, 07:35 business case, 09:05 business rule
+card, 13:35 business video, 20:35 and 21:35 serials. Bhakti (06:05), बदलता समाज
+(18:35), the 19:30 kahani and other topics pause. The dates are in `growth.py`
+(`FOCUS_FROM`, `FOCUS_UNTIL`); the normal schedule returns by itself on Jan 14.
+
 ## Working rules (keep effort low)
 
 * Posting is fully automatic. Facebook gets posts uploaded ahead as

@@ -150,6 +150,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    import growth
+    if growth.in_focus(datetime.now(timezone.utc)) and not a.dry_run and not os.environ.get("STORY_ID"):
+        return print(f"Paused until {growth.FOCUS_UNTIL}: business-and-money test (growth.py)")
     stories, state = load(STORIES, []), load(STATE, {"posted": [], "round": 1})
     story = pick(stories, state)
     n = len(state["posted"]) + 1 + (state.get("round", 1) - 1) * len(stories)

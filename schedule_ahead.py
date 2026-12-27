@@ -50,7 +50,7 @@ def slots(kind, now, ahead_h):
         for t in times + extra:
             h, m = map(int, t.split(":"))
             dt = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
-            if start <= dt <= end:
+            if start <= dt <= end and not (kind == "video" and growth.paused(dt)):
                 out.append(dt)
         if datetime(day.year, day.month, day.day, tzinfo=IST) > end:
             return sorted(out)
@@ -109,7 +109,13 @@ def schedule_video(slot_time):
         left = [t for t in rest if t["id"] not in done] or rest
         # "first": a script the user asked for takes the next free slot, once
         first = [t for t in left if t.get("first") and t["id"] not in done]
-        topic = first[0] if first else growth.pick_topic(left, now=slot_time)
+        if first:
+            topic = first[0]
+        elif growth.in_focus(slot_time):  # two-week business-and-money test
+            topic = growth.pick_focus(topics, state["posted"])
+            strategy = growth.is_strategy_story(topic)  # same look and pace as at 07:35
+        else:
+            topic = growth.pick_topic(left, now=slot_time)
     counts = state.setdefault("counts", {})
     cat = growth.category(topic)
     topic = dict(growth.with_hook(topic, counts.get("hook", 0)),
@@ -352,7 +358,7 @@ def schedule_poster(slot_time):
     import requests
     import poster
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
-    q, idx = poster.next_card(st)
+    q, idx = poster.next_card(st, slot_time)
     out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d}.jpg"
     out.parent.mkdir(exist_ok=True)
     poster.make_poster(q, idx, out)

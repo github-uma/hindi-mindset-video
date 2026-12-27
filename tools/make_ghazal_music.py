@@ -10,8 +10,8 @@ the MIT-licensed FluidR3 sound bank; the tabla is synthesised here.
     python tools/make_ghazal_music.py
 
 Two files, so the voice always stays clear:
-  yearning_bed.m4a   guitar, bass, strings, tabla: stays under the voice
-  yearning_lead.m4a  violin and santoor: come forward only between the lines
+  <tune>_bed.m4a   guitar, bass, strings, tabla: stays under the voice
+  <tune>_lead.m4a  violin and santoor: come forward only between the lines
 """
 import subprocess
 import tempfile
@@ -26,27 +26,37 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "ghazal"
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 T8 = 240                 # ticks per matra (eighth note), 480 per quarter
-MATRA = 0.36             # seconds; dadra taal, 6 matras to a bar
-BAR = 6 * MATRA
 SECTIONS = "AABAABA"     # 8 bars each, about two minutes
 
 # chord: (bass, arpeggio notes low to high)
 CHORDS = {"Dm": (38, [50, 57, 62, 65]), "Bb": (34, [46, 58, 62, 65]), "Gm": (43, [55, 58, 62, 67]),
-          "A": (33, [45, 57, 61, 64]), "C": (36, [48, 55, 60, 64]), "F": (41, [53, 57, 60, 65])}
-HARMONY = {"A": ["Dm", "Bb", "Gm", "A", "Dm", "C", "A", "Dm"],
-           "B": ["Dm", "Gm", "C", "F", "Gm", "Dm", "A", "Dm"]}
+          "A": (33, [45, 57, 61, 64]), "C": (36, [48, 55, 60, 64]), "F": (41, [53, 57, 60, 65]),
+          "D": (38, [50, 57, 62, 66]), "G": (43, [55, 59, 62, 67]), "Bm": (35, [47, 59, 62, 66]), "Em": (40, [52, 59, 64, 67])}
+# yearning: minor, slow. hopeful: major, a little quicker, for shers about effort.
+# matra: seconds per beat; dadra taal has 6 to a bar.
+HARMONY = {"yearning": {"A": ["Dm", "Bb", "Gm", "A", "Dm", "C", "A", "Dm"],
+           "B": ["Dm", "Gm", "C", "F", "Gm", "Dm", "A", "Dm"]},
+           "hopeful": {"A": ["D", "G", "D", "A", "Bm", "G", "A", "D"],
+                       "B": ["G", "D", "Em", "A", "Bm", "G", "A", "D"]}}
+MATRA = {"yearning": .36, "hopeful": .33}
 # melody: (note, matras) per bar; 0 = rest
-MELODY = {
+MELODY = {"yearning": {
     "A": [[(69, 3), (74, 2), (76, 1)], [(77, 4), (76, 1), (74, 1)], [(79, 3), (77, 2), (76, 1)], [(76, 5), (0, 1)],
           [(77, 2), (79, 1), (81, 3)], [(79, 2), (77, 1), (76, 3)], [(77, 1), (76, 2), (73, 2), (76, 1)], [(74, 5), (0, 1)]],
     "B": [[(81, 4), (82, 1), (81, 1)], [(82, 3), (81, 2), (79, 1)], [(79, 3), (77, 1), (76, 1), (79, 1)], [(77, 2), (81, 4)],
           [(86, 3), (84, 2), (82, 1)], [(81, 4), (79, 1), (77, 1)], [(76, 2), (77, 1), (76, 1), (74, 1), (73, 1)], [(74, 5), (0, 1)]],
-}
+}, "hopeful": {
+    "A": [[(78, 3), (76, 1), (78, 2)], [(79, 3), (78, 2), (76, 1)], [(78, 2), (81, 4)], [(76, 5), (0, 1)],
+          [(78, 2), (79, 1), (83, 3)], [(83, 2), (81, 1), (79, 3)], [(76, 2), (78, 1), (76, 2), (73, 1)], [(74, 5), (0, 1)]],
+    "B": [[(83, 4), (81, 1), (79, 1)], [(81, 3), (78, 3)], [(79, 3), (78, 1), (76, 2)], [(81, 5), (0, 1)],
+          [(86, 3), (85, 1), (83, 2)], [(83, 3), (81, 2), (79, 1)], [(76, 2), (78, 1), (76, 1), (74, 1), (73, 1)], [(74, 5), (0, 1)]],
+}}
 # santoor answers where the violin holds its last note
-FILL = {3: [81, 79, 77, 76, 77, 76, 74, 73], 7: [86, 84, 82, 81, 79, 77, 76, 74]}
+FILL = {"yearning": {3: [81, 79, 77, 76, 77, 76, 74, 73], 7: [86, 84, 82, 81, 79, 77, 76, 74]},
+        "hopeful": {3: [81, 79, 78, 76, 78, 76, 74, 73], 7: [86, 85, 83, 81, 79, 78, 76, 74]}}
 
 
-def render(tracks, tmp, name):
+def render(tracks, tmp, name, matra):
     """tracks: [(program, volume, pan, reverb, [(tick, message)])] -> stereo float array"""
     mid = mido.MidiFile(ticks_per_beat=480)
     for ch, (prog, vol, pan, rev, events) in enumerate(tracks):
@@ -54,7 +64,7 @@ def render(tracks, tmp, name):
         tr = mido.MidiTrack()
         mid.tracks.append(tr)
         if ch == 0:
-            tr.append(mido.MetaMessage("set_tempo", tempo=int(MATRA * 2 * 1e6)))
+            tr.append(mido.MetaMessage("set_tempo", tempo=int(matra * 2 * 1e6)))
         tr.append(mido.Message("program_change", channel=ch, program=prog))
         for cc, v in ((7, vol), (10, pan), (91, rev)):
             tr.append(mido.Message("control_change", channel=ch, control=cc, value=v))
@@ -76,14 +86,14 @@ def note(events, tick, n, length, vel):
     events.append((tick + length, mido.Message("note_off", note=n, velocity=0)))
 
 
-def compose(rng):
+def compose(rng, tune):
     guitar, bass, strings, violin, santoor = [], [], [], [], []
     hum = lambda s=6: int(rng.normal(0, s))
     bar = 0
     for si, sec in enumerate(SECTIONS):
         for b in range(8):
             t0 = bar * 6 * T8
-            low, arp = CHORDS[HARMONY[sec][b]]
+            low, arp = CHORDS[HARMONY[tune][sec][b]]
             for i, k in enumerate((0, 1, 2, 3, 2, 1)):   # rolling dadra arpeggio
                 note(guitar, max(t0 + i * T8 + hum(), 0), arp[k], T8 * (5 - i if i < 3 else 2),
                      (74 if i == 0 else 62 if i == 3 else 52) + hum(4))
@@ -92,7 +102,7 @@ def compose(rng):
             for n in arp[1:]:
                 note(strings, t0, n, 6 * T8 + 40, 46)
             t = t0
-            for n, d in MELODY[sec][b]:
+            for n, d in MELODY[tune][sec][b]:
                 if n:
                     if d >= 3:   # meend: slide up into the long notes
                         for s in range(9):
@@ -104,8 +114,8 @@ def compose(rng):
                         violin.append((t, mido.Message("control_change", control=1, value=0)))
                     note(violin, t + 1, n, d * T8 + 25, 70 + (6 if d >= 3 else 0) + hum(3))
                 t += d * T8
-            if b in FILL:
-                for i, n in enumerate(FILL[b]):
+            if b in FILL[tune]:
+                for i, n in enumerate(FILL[tune][b]):
                     note(santoor, t0 + 2 * T8 + i * T8 // 2 + hum(4), n, T8, 66 - i * 2 + hum(4))
             elif b % 2 == 0:
                 note(santoor, t0 + hum(4), arp[3] + 12, T8 * 2, 48)
@@ -123,7 +133,7 @@ def hit(dur, f0, f1, glide, partials, decay, click, rng):
     return (s / np.abs(s).max()).astype(np.float32)
 
 
-def tabla(n, rng):
+def tabla(n, rng, matra):
     """Dadra theka: dha dhin na | dha tin na. The loaded tabla skin rings in
     near-harmonic partials, which is what makes it sound tuned (to Sa, D)."""
     sa = 293.66
@@ -138,15 +148,15 @@ def tabla(n, rng):
             e = min(s + len(sound), len(out))
             out[s:e] += sound[:e - s, None] * gain * np.array([1 - pan, pan])
     bar = 1   # one bar of guitar alone, then the tabla enters
-    while bar * BAR < n / SR:
-        t = bar * BAR
+    while bar * 6 * matra < n / SR:
+        t = bar * 6 * matra
         for i, (l, r, g) in enumerate([(ge, na, 1), (ge, tin, .75), (None, na, .6), (ge, na, .8), (None, tin, .7), (None, na, .6)]):
             if l is not None:
-                put(l, t + i * MATRA, .8 * g, .42)
-            put(r, t + i * MATRA, .5 * g, .58)
+                put(l, t + i * matra, .8 * g, .42)
+            put(r, t + i * matra, .5 * g, .58)
         if bar % 4 == 3:    # small turn at the end of a phrase
             for j in range(3):
-                put(na, t + (4.5 + j * .5) * MATRA, .3, .58)
+                put(na, t + (4.5 + j * .5) * matra, .3, .58)
         bar += 1
     return out[:n]
 
@@ -165,19 +175,25 @@ def save(a, name):
                     "-c:a", "aac", "-b:a", "192k", str(OUT / name)], input=raw, check=True)
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+def make(tune):
+    matra = MATRA[tune]
     rng = np.random.default_rng(7)
-    guitar, bass, strings, violin, santoor, bars = compose(rng)
-    n = int((bars * BAR + 3) * SR)
+    guitar, bass, strings, violin, santoor, bars = compose(rng, tune)
+    n = int((bars * 6 * matra + 3) * SR)
     fit = lambda a: np.pad(a, ((0, max(0, n - len(a))), (0, 0)))[:n]
     with tempfile.TemporaryDirectory() as tmp:
-        bed = fit(render([(24, 110, 50, 45, guitar), (32, 88, 64, 15, bass), (49, 52, 74, 70, strings)], tmp, "bed"))
-        lead = fit(render([(40, 100, 60, 75, violin), (15, 74, 84, 75, santoor)], tmp, "lead"))
-    bed = bed / np.abs(bed).max() + room(tabla(n, rng), rng) * .38
-    save(bed / np.abs(bed).max() * .9, "yearning_bed.m4a")
-    save(lead / np.abs(lead).max() * .9, "yearning_lead.m4a")
-    print(f"{n / SR:.0f}s saved in {OUT}")
+        bed = fit(render([(24, 110, 50, 45, guitar), (32, 88, 64, 15, bass), (49, 52, 74, 70, strings)], tmp, "bed", matra))
+        lead = fit(render([(40, 100, 60, 75, violin), (15, 74, 84, 75, santoor)], tmp, "lead", matra))
+    bed = bed / np.abs(bed).max() + room(tabla(n, rng, matra), rng) * .38
+    save(bed / np.abs(bed).max() * .9, f"{tune}_bed.m4a")
+    save(lead / np.abs(lead).max() * .9, f"{tune}_lead.m4a")
+    print(f"{n / SR:.0f}s of {tune} saved in {OUT}")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for tune in MATRA:
+        make(tune)
 
 
 if __name__ == "__main__":

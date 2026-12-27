@@ -10,6 +10,9 @@ voice. Everything is free to use:
   * music   our own tune, assets/ghazal/ (made by tools/make_ghazal_music.py)
   * voice   edge-tts; the sher by an Urdu voice for the right pronunciation
 
+Goes out at the poster time (09:05 IST) from growth.GHAZAL_FROM on, instead
+of the picture card. GHAZAL=off brings the card back.
+
     python ghazal.py --id ghalib-hazaron-khwahishen --out samples/ghazal   # nothing is posted
 """
 import argparse
@@ -20,6 +23,7 @@ import os
 import subprocess
 import tempfile
 import time
+from datetime import timezone
 from pathlib import Path
 
 import numpy as np
@@ -34,11 +38,14 @@ ROOT = Path(__file__).resolve().parent
 W, H, FPS = 1080, 1920, 30
 GOLD, CREAM, DIM = (255, 214, 120), (255, 246, 225), (206, 200, 218)
 TYPE_NAME = apps.video_type("ghazal")
+YT_CTA = ("दिल को छुआ हो तो लाइक कीजिए, शेयर कीजिए, चैनल को सब्सक्राइब कीजिए, "
+          "और बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए।")
 NARRATOR = "hi-IN-MadhurNeural"
 RECITER = "ur-IN-SalmanNeural"
 LIMIT = 89.0
 CTA = ("दिल को छुआ हो तो लाइक कीजिए, शेयर कीजिए, हमें फ़ॉलो कीजिए, "
        "और बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए।")
+SKIES = [((10, 12, 38), (46, 34, 88)), ((6, 26, 40), (20, 70, 92)), ((26, 10, 34), (92, 34, 76)), ((14, 18, 30), (78, 52, 60))]
 MOON, MOON_R = (540, 560), 118
 FLAME = (540, 1735)
 
@@ -47,14 +54,79 @@ def load():
     return json.loads((ROOT / "content" / "ghazals.json").read_text(encoding="utf-8"))
 
 
-def caption(g):
+def _credit(g):
+    lit = g["literature"]
+    verse = lit["work"] in ("दोहा", "कुंडलिया")
+    return f"{lit['by']} ({lit['work']})" if verse else f"{lit['by']}, ‘{lit['work']}’"
+
+
+def _body(g):
     lit = g["literature"]
     return (f"{g['title']}\n{apps.type_line(TYPE_NAME)}\n\n" + "\n".join(g["sher"]) + f"\n— {g['poet']}\n\n"
-            f"“{lit['text']}”\n— {lit['by']}, '{lit['work']}'\n\n{g['thought']}\n\n"
+            f"“{lit['text']}”\n— {_credit(g)}\n\n{g['thought']}\n\n"
             f"{g['question']} कमेंट में लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत: {g['source']}\n{mv.AI_NOTE}\n\n{mv.follow_links()}\n\n"
-            "#शायरी #ग़ालिब #प्रेमचंद #हिंदीसाहित्य #सुविचार")
+            f"स्रोत: {g['source']}\n{mv.AI_NOTE}")
+
+
+def _tail(g):
+    return (f"\n\n{mv.follow_links()}\n\n"
+            f"#शायरी {g['tag']} #हिंदीसाहित्य #बिज़नेस #सुविचार")
+
+
+def caption(g):
+    return _body(g) + _tail(g)
+
+
+def yt_title(g):
+    return f"{g['title']} | {g['poet']} का शेर #Shorts"[:100]
+
+
+def yt_description(g):
+    """The same words with YouTube's own type line and asks."""
+    return apps.fit(apps.with_type(_body(g), "youtube"), "youtube") + _tail(g) + " #Shorts"
+
+
+# ---------------------------------------------------------------- choice
+
+def record_id(g):
+    return "ghazal:" + g["id"]
+
+
+def pick(posted):
+    """Never-posted ones first (file order), then the one posted longest ago."""
+    last = {p.get("id"): i for i, p in enumerate(posted)}
+    return min(load(), key=lambda g: last.get(record_id(g), -1))
+
+
+def problems():
+    """Checked by rules.py on every pull request."""
+    import safety
+    from hooks import BANNED_OPENERS
+    out, seen = [], set()
+    for g in load():
+        bad = []
+        if g["id"] in seen:
+            bad.append("id used twice")
+        seen.add(g["id"])
+        if len(g["sher"]) != 2 or len(g["sher_urdu"]) != 2:
+            bad.append("a sher has exactly two lines, in Hindi and in Urdu")
+        elif len(g["breath"]) != 2 or any(not 0 < n < len(ln.split()) for n, ln in zip(g["breath"], g["sher"])):
+            bad.append("breath must name a word inside each line")
+        if len(g["hook"]) > 75 or len(g["title"]) > 70 or any(b in g["hook"] for b in BANNED_OPENERS):
+            bad.append("opening line or title is too long or starts slow")
+        if "?" not in g["question"]:
+            bad.append("no question for the viewers")
+        if not g.get("source"):
+            bad.append("no source")
+        if safety.problems(json.dumps(g, ensure_ascii=False)):
+            bad.append(f"not family-safe {safety.problems(json.dumps(g, ensure_ascii=False))}")
+        if g["moon"] not in ("wane", "wax", "full"):
+            bad.append("unknown moon")
+        if any(not (ROOT / "assets" / "ghazal" / f"{g['music']}_{s}.m4a").exists() for s in ("bed", "lead")):
+            bad.append("music file is missing")
+        out += [f"ghazals/{g['id']}: {b}" for b in bad]
+    return out
 
 
 # ---------------------------------------------------------------- sound
@@ -74,7 +146,7 @@ def speak(text, tmp, voice, rate, pitch="+0Hz"):
     raise RuntimeError(f"{voice} is not available")
 
 
-def script(g, reciter):
+def script(g, reciter, cut="fb"):
     """[(stage, spoken text, voice, rate, silence after)]. Stages light up the card."""
     urdu = reciter.startswith("ur-")
     a, b = g["sher_urdu"] if urdu else g["sher"]
@@ -83,15 +155,15 @@ def script(g, reciter):
             ("sher1", a, reciter, say, 1.5),
             ("sher2", b, reciter, say, 3.4),
             ("lit", lit["intro"], NARRATOR, "-6%", 0.35),
-            ("lit", lit["text"], NARRATOR, "-10%", 1.5),
+            ("lit", lit["text"].replace("\n", " ").replace("॥", "।"), NARRATOR, "-10%", 1.5),
             ("thought", g["thought"], NARRATOR, "-10%", 1.8),
-            ("ask", f"{g['question']} कमेंट में लिखिए। {CTA}", NARRATOR, "-2%", 2.2)]
+            ("ask", f"{g['question']} कमेंट में लिखिए। {YT_CTA if cut == 'yt' else CTA}", NARRATOR, "-2%", 2.2)]
 
 
-def timeline(g, tmp, reciter):
+def timeline(g, tmp, reciter, cut="fb"):
     """(voice track, [(stage, start, end)])"""
     t, parts, marks = 0.5, [np.zeros(int(0.5 * SR), np.float32)], []
-    for stage, text, voice, rate, gap in script(g, reciter):
+    for stage, text, voice, rate, gap in script(g, reciter, cut):
         a = speak(text, tmp, voice, rate)
         marks.append((stage, t, t + len(a) / SR))
         parts += [a, np.zeros(int(gap * SR), np.float32)]
@@ -123,10 +195,10 @@ def mix(voice, marks, music):
 
 # ---------------------------------------------------------------- picture
 
-def scene():
+def scene(tone=0):
     """Night seen through a carved arch: stars, rooftops, still water."""
     y = np.linspace(0, 1, H)[:, None, None]
-    top, mid, low = np.array([10, 12, 38]), np.array([46, 34, 88]), np.array([18, 12, 34])
+    (top, mid), low = map(np.array, SKIES[tone % len(SKIES)]), np.array([18, 12, 34])
     sky = np.where(y < .62, top + (mid - top) * (y / .62), mid + (low - mid) * ((y - .62) / .38))
     im = Image.fromarray(np.broadcast_to(sky, (H, W, 3)).astype(np.uint8))
     d = ImageDraw.Draw(im)
@@ -210,9 +282,17 @@ def flame_patch(i, cache={}):
     return cache[k]
 
 
+def _wrap(d, text, f, width):
+    """Lines of even length, so no single word is left alone on the last one."""
+    lines = mv.wrap(d, text, f, width)
+    while len(lines) > 1 and width > 300 and len(tighter := mv.wrap(d, text, f, width - 20)) == len(lines):
+        lines, width = tighter, width - 20
+    return lines
+
+
 def _block(d, text, y, size, color, width, lh=1.5):
     f = _font(size)
-    for ln in [x for part in text.split("\n") for x in mv.wrap(d, part, f, width)]:
+    for ln in [x for part in text.split("\n") for x in _wrap(d, part, f, width)]:
         d.text((W // 2, y + size * lh / 2), ln, font=f, fill=color, anchor="mm", stroke_width=3, stroke_fill=(20, 12, 34))
         y += int(size * lh)
     return y
@@ -226,7 +306,7 @@ def split_line(d, line, size):
     return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
 
 
-def card(g, stage):
+def card(g, stage, cut="fb"):
     """The poster's words. The sher stays; the lower part follows the voice."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((84, 715, W - 84, 1448), 44, fill=(16, 10, 32, 178),
@@ -237,17 +317,18 @@ def card(g, stage):
     y, size = 738, 60
     for i, line in enumerate(g["sher"], 1):
         on = stage == f"sher{i}" or stage in ("still", "hook")
-        y = _block(d, split_line(d, line, size), y, size, GOLD if on else DIM, 880, 1.42) + 6
+        words, pause = line.split(), g["breath"][i - 1]   # where a reciter pauses
+        y = _block(d, " ".join(words[:pause]) + "\n" + " ".join(words[pause:]), y, size, GOLD if on else DIM, 880, 1.42) + 6
     f = _font(42)
     d.text((W // 2, y + 26), f"— {g['poet']} —", font=f, fill=CREAM, anchor="mm")
     y += 72
     d.line([(W // 2 - 150, y), (W // 2 + 150, y)], fill=(196, 150, 80), width=3)
     lit = g["literature"]
-    text, by, color, size = f"“{lit['text']}”", f"{lit['by']}, ‘{lit['work']}’", CREAM, 40
+    text, by, color, size = f"“{lit['text']}”", _credit(g), CREAM, 40
     if stage in ("still", "hook", "sher1", "sher2", "thought"):
         text, by, color, size = g["thought"], "", CREAM if stage != "thought" else GOLD, 48
     elif stage == "ask":
-        text, by, color, size = g["question"], "लाइक, कमेंट, शेयर, फ़ॉलो और बेल आइकन", GOLD, 52
+        text, by, color, size = g["question"], f"लाइक, कमेंट, शेयर, {'सब्सक्राइब' if cut == 'yt' else 'फ़ॉलो'} और बेल आइकन", GOLD, 52
     if stage in ("sher1", "sher2"):   # only the hard words, so the sher is understood
         text, color, size = "\n".join(g["words"]), DIM, 42
     lines = sum(len(mv.wrap(d, part, _font(size), 850)) for part in text.split("\n"))
@@ -261,8 +342,13 @@ def card(g, stage):
     return im
 
 
-def moon_light(t, marks):
-    """Wanes with Premchand's line, then comes back full for the thought."""
+def moon_light(t, marks, moon):
+    """wane: shrinks while the literature line is read and is full again for the
+    thought. wax: grows from a crescent through the sher, like slow hard work."""
+    if moon == "full":
+        return 1.0
+    if moon == "wax":
+        return .18 + .82 * min(1.0, t / next(a for st, a, _ in marks if st == "thought"))
     s, e = [(a, b) for st, a, b in marks if st == "lit"][-1]
     if t < s:
         return 1.0
@@ -271,23 +357,24 @@ def moon_light(t, marks):
     return min(1.0, .07 + .93 * (t - e) / 4)
 
 
-def render(g, out_dir, reciter=RECITER, tag=""):
+def render(g, out_dir, reciter=None, tag="", cut="fb"):
     import safety
+    reciter = reciter or os.environ.get("GHAZAL_VOICE") or RECITER
     text = json.dumps(g, ensure_ascii=False)
     if not safety.is_clean(text):
         raise RuntimeError(f"ghazal {g['id']} failed the family-safe check: {safety.problems(text)}")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
-    voice, marks = timeline(g, tmp, reciter)
+    voice, marks = timeline(g, tmp, reciter, cut)
     total = len(voice) / SR
     if total > LIMIT:
         raise RuntimeError(f"ghazal {g['id']} is {total:.0f} s, over {LIMIT:.0f} s")
     sound = mix(voice, marks, g["music"])
     wav = tmp / "mix.f32"
     sound.astype(np.float32).tofile(wav)
-    base = scene()
-    cards = {s: card(g, s) for s, _, _ in marks}
+    base = scene(next((i for i, x in enumerate(load()) if x["id"] == g["id"]), 0))
+    cards = {s: card(g, s, cut) for s, _, _ in marks}
     starts = [(s, max(a - .25, 0) if i else 0) for i, (s, a, _) in enumerate(marks) if i == 0 or marks[i - 1][0] != s]
     out = out_dir / f"{g['id']}{tag}.mp4"
     ff = subprocess.Popen(
@@ -300,7 +387,7 @@ def render(g, out_dir, reciter=RECITER, tag=""):
     for i in range(int(total * FPS)):
         t = i / FPS
         frame = base.copy()
-        p = moon_patch(moon_light(t, marks))
+        p = moon_patch(moon_light(t, marks, g["moon"]))
         frame.paste(p, (MOON[0] - 230, MOON[1] - 230), p)
         p = flame_patch(i)
         frame.paste(p, (FLAME[0] - 160, FLAME[1] - 160), p)
@@ -314,23 +401,83 @@ def render(g, out_dir, reciter=RECITER, tag=""):
     ff.stdin.close()
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
-    print(f"ghazal {g['id']} ({reciter}): {total:.1f}s -> {out}", flush=True)
+    print(f"ghazal {g['id']} ({reciter}, {cut}): {total:.1f}s -> {out}", flush=True)
     return out
+
+
+def still(g, path):
+    """The poster as a picture, for sharing on WhatsApp by hand."""
+    im = scene()
+    for p, (x, y) in ((moon_patch(1), (MOON[0] - 230, MOON[1] - 230)), (flame_patch(0), (FLAME[0] - 160, FLAME[1] - 160)),
+                      (card(g, "still"), (0, 0))):
+        im.paste(p, (x, y), p)
+    im.save(path, quality=85)
+
+
+# ---------------------------------------------------------------- schedule
+
+def schedule_short(g, publish_at):
+    """YouTube's own cut (Subscribe ending), public at publish_at."""
+    import youtube
+    yt = render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
+    meta = youtube.metadata(record_id(g), "")
+    meta["snippet"].update(title=yt_title(g), description=yt_description(g)[:4900],
+                           tags=["शायरी", g["tag"].lstrip("#"), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
+    meta["status"].update(privacyStatus="private",
+                          publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+    return youtube.upload(youtube.access_token(), yt, meta)[0]
+
+
+def schedule(slot_time):
+    """Queue the next one as a Facebook Reel and record it in state.json.
+    Instagram copies it from Facebook like every other Reel."""
+    import growth
+    import rules
+    from post_facebook import _rupload, mark_ai
+    from run_daily import STATE, load_state
+    state = load_state()
+    g = pick(state["posted"])
+    print(f"[{slot_time:%a %d %b %H:%M} IST] ghazal {g['id']}", flush=True)
+    mp4 = render(g, ROOT / "output" / "ghazal")
+    r = _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_reels", str(mp4),
+                 {"video_state": "SCHEDULED", "description": rules.finalize(caption(g), "facebook"),
+                  "scheduled_publish_time": str(int(slot_time.timestamp()))})
+    print(f"  scheduled reel {r['video_id']}: {r.get('message', r)}", flush=True)
+    rec = {"id": record_id(g), "at": slot_time.astimezone(timezone.utc).isoformat(),
+           "slot_time": slot_time.isoformat(), "scheduled": True, "category": "ghazal", "hook": "ghazal",
+           "style": "ghazal", "slot": growth.slot(slot_time), "published": True, "reel_id": r["video_id"]}
+    state["posted"].append(rec)
+    save = lambda: STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    save()   # first of all: a later hiccup must not queue this slot twice
+    try:
+        mark_ai(r["video_id"])
+        still(g, ROOT / "share" / "latest_poster.jpg")
+    except Exception as exc:
+        print(f"  AI label or share picture skipped: {exc}")
+    try:
+        import youtube
+        if youtube.enabled():
+            rec["yt_id"] = schedule_short(g, slot_time)
+            save()
+            print(f"  scheduled YouTube Short {rec['yt_id']}", flush=True)
+    except Exception as exc:  # schedule_ahead.fill_shorts() tries again on the next run
+        print(f"  YouTube Short skipped: {exc}", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="id from content/ghazals.json (default: the first)")
     ap.add_argument("--out", default="output/ghazal")
-    ap.add_argument("--reciter", default=os.environ.get("GHAZAL_VOICE") or RECITER)
+    ap.add_argument("--reciter", help="voice for the sher (default: GHAZAL_VOICE or the Urdu voice)")
     ap.add_argument("--tag", default="", help="added to the file name")
+    ap.add_argument("--cut", choices=["fb", "yt"], default="fb")
     a = ap.parse_args()
     mv.load_env()
     items = load()
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
         raise SystemExit(f"no ghazal with id {a.id}")
-    render(g, a.out, a.reciter, a.tag)
+    render(g, a.out, a.reciter, a.tag, a.cut)
     import rules
     Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")
 

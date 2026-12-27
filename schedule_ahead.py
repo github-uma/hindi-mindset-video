@@ -73,7 +73,7 @@ def todo(now, ahead_h):
     state = _read("state.json", {"posted": []})
     done_v = {p.get("slot_time") for p in state["posted"]}
     pstate = _read("poster_state.json", {})
-    done_p = set(pstate.get("scheduled", []))
+    done_p = set(pstate.get("scheduled", [])) | done_v  # sher posters are Reels, kept in state.json
     return ([s for s in slots("video", now, ahead_h) if s.isoformat() not in done_v
              and (_normal(s) or serial.has_part(state["posted"], s))],
             [s for s in slots("poster", now, ahead_h) if s.isoformat() not in done_p])
@@ -214,6 +214,7 @@ def fill_shorts(now):
     """Give every Reel without one its YouTube cut (Subscribe ending). YouTube
     never gets the Facebook video, because that one asks people to follow."""
     import bhajan
+    import ghazal
     import youtube
     import yt_short
     from make_video import ROOT, load_topics
@@ -222,17 +223,20 @@ def fill_shorts(now):
         return
     topics = {t["id"]: t for t in load_topics()}
     verses = {bhajan.record_id(b): b for b in bhajan.load()}
+    shers = {ghazal.record_id(g): g for g in ghazal.load()}
     state = load_state()
     by_reel = {p.get("reel_id"): p for p in state["posted"]}
     for todo in missing_shorts(now):
         p = by_reel[todo["reel_id"]]
-        if p.get("id") not in topics and p.get("id") not in verses:
+        if all(p.get("id") not in known for known in (topics, verses, shers)):
             continue
         # its own slot, or soon if that has passed
         when = max(datetime.fromisoformat(p["slot_time"]), datetime.now(timezone.utc) + timedelta(minutes=20))
         try:
             if p["id"] in verses:
                 p["yt_id"] = bhajan.schedule_short(verses[p["id"]], when)
+            elif p["id"] in shers:
+                p["yt_id"] = ghazal.schedule_short(shers[p["id"]], when)
             else:
                 t = growth.with_hook(topics[p["id"]], 0)
                 short = yt_short.make_short(t, ROOT / "output" / "yt")
@@ -355,6 +359,9 @@ def redo_videos(now, ahead_h):
 
 
 def schedule_poster(slot_time):
+    if growth.is_ghazal_slot(slot_time):  # the poster with sound
+        import ghazal
+        return ghazal.schedule(slot_time)
     import requests
     import poster
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}

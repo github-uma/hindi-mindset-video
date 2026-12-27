@@ -256,6 +256,38 @@ def _trend_pick(candidates):
     return _best_trend_match([t for t in candidates if category(t) == pick])
 
 
+# Two-week test (user's choice, Dec 27 2026): only business and money content
+# plus the two nightly serials. Bhakti, बदलता समाज, the 7:30 PM kahani and the
+# other topics pause. It is decided by each post's own date, so the normal
+# schedule comes back by itself. Both dates are included. FOCUS=off ends it early.
+FOCUS_FROM, FOCUS_UNTIL = "2026-12-31", "2027-01-13"
+FOCUS_CATEGORIES = ("business", "strategy", "money")
+
+
+def in_focus(when):
+    """Does a post at this time belong to the business-and-money test?"""
+    if os.environ.get("FOCUS", "on") == "off":
+        return False
+    return FOCUS_FROM <= when.astimezone(IST).date().isoformat() <= FOCUS_UNTIL
+
+
+def paused(when):
+    """A bhakti or बदलता समाज slot that stays empty during the test."""
+    return in_focus(when) and when.astimezone(IST).strftime("%H:%M") in bhajan_slots() + samaj_slots()
+
+
+def pick_focus(topics, posted):
+    """The normal video slots during the test: business topics never posted,
+    then business cases never posted, then whichever was posted longest ago."""
+    last = {p.get("id"): i for i, p in enumerate(posted)}
+    pool = [t for t in topics if category(t) in FOCUS_CATEGORIES]
+    for cat in ("business", "strategy"):
+        fresh = [t for t in pool if category(t) == cat and t["id"] not in last]
+        if fresh:
+            return _best_trend_match(fresh)
+    return min(pool, key=lambda t: last.get(t["id"], -1))
+
+
 def is_story_slot(now=None):
     now = now or now_ist()
     return slot(now) == "evening" or now.weekday() >= 5

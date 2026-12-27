@@ -9,7 +9,7 @@ import sys
 def search(ig, query):
     from instagram import _get
     r = _get("ig_audio", audio_type="music", user_id=ig, search_query=query)
-    return r.get("data") or []
+    return r.get("audio") or r.get("data") or []
 
 
 def main():

@@ -1055,6 +1055,22 @@
       "hook": "question",
       "style": "story",
       "slot": "afternoon"
+    },
+    "1176623261787969": {
+      "id": "birthday-paradox",
+      "at": "2026-12-26T15:05:00+00:00",
+      "score": 0.51,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.1,
+      "category": "maths",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -1092,8 +1108,8 @@
         "avg": 1.62
       },
       "maths": {
-        "n": 2,
-        "avg": 3.21
+        "n": 3,
+        "avg": 2.31
       },
       "science": {
         "n": 2,
@@ -1168,6 +1184,10 @@
       "story": {
         "n": 1,
         "avg": 4.96
+      },
+      "shock": {
+        "n": 1,
+        "avg": 0.51
       }
     },
     "style": {
@@ -1180,8 +1200,8 @@
         "avg": 3.51
       },
       "story": {
-        "n": 32,
-        "avg": 4.88
+        "n": 33,
+        "avg": 4.75
       },
       "bhajan": {
         "n": 11,
@@ -1194,8 +1214,8 @@
     },
     "slot": {
       "evening": {
-        "n": 19,
-        "avg": 3.63
+        "n": 20,
+        "avg": 3.47
       },
       "afternoon": {
         "n": 16,
@@ -1207,7 +1227,7 @@
       }
     }
   },
-  "updated": "2026-12-26T20:10:21.562223+00:00",
+  "updated": "2026-12-27T11:12:02.828563+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1231,6 +1251,7 @@
     "card 1516764518178303_122109058515580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058599580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "card 1516764518178303_122109058713580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
+    "card 1516764518178303_122109058785580277: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Pa",
     "fb_reels_total_plays:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_impressions_unique:  (#100) The value must be a valid insights metric",
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
@@ -1253,7 +1274,8 @@
     "2026-12-23": 19,
     "2026-12-24": 20,
     "2026-12-25": 20,
-    "2026-12-26": 20
+    "2026-12-26": 20,
+    "2026-12-27": 20
   },
   "cards": {},
   "card_stats": {},
@@ -1277,7 +1299,8 @@
     "2026-12-22": 12,
     "2026-12-23": 80,
     "2026-12-24": 55,
-    "2026-12-25": 54
+    "2026-12-25": 54,
+    "2026-12-26": 44
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1299,17 +1322,15 @@
     "2026-12-22": 1,
     "2026-12-23": 3,
     "2026-12-24": 1,
-    "2026-12-25": 0
+    "2026-12-25": 0,
+    "2026-12-26": 0
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 79,
-    "views_7d": 1182,
+    "media_count": 84,
+    "views_7d": 1071,
     "daily": {
-      "2026-12-19": {
-        "reach": 207
-      },
       "2026-12-20": {
         "reach": 143
       },
@@ -1329,10 +1350,78 @@
         "reach": 108
       },
       "2026-12-26": {
-        "reach": 17
+        "reach": 83
+      },
+      "2026-12-27": {
+        "reach": 6
       }
     },
     "posts": [
+      {
+        "id": "18116282429184312",
+        "at": "2026-12-27T08:42:58+0000",
+        "type": "REELS",
+        "title": "टैलेंट वाले पीछे रह जाते हैं, अगर उनमें यह नहीं ⏳",
+        "link": "https://www.instagram.com/reel/Dhchii7iQAs/",
+        "likes": 0,
+        "comments": 0,
+        "views": 2,
+        "reach": 3,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18140708821667673",
+        "at": "2026-12-27T03:41:47+0000",
+        "type": "FEED",
+        "title": "ज़िंदगी का कड़वा सच 👇",
+        "link": "https://www.instagram.com/p/Dhb_HPlm6J1/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 6,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18247414852317198",
+        "at": "2026-12-27T03:41:33+0000",
+        "type": "REELS",
+        "title": "न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪",
+        "link": "https://www.instagram.com/reel/Dhb_C4QhsRn/",
+        "likes": 1,
+        "comments": 0,
+        "views": 67,
+        "reach": 64,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18118904975179268",
+        "at": "2026-12-27T01:12:06+0000",
+        "type": "REELS",
+        "title": "कार्ड से हम ज़्यादा खर्च क्यों कर देते हैं? 💰",
+        "link": "https://www.instagram.com/reel/Dhbt8wSvZyq/",
+        "likes": 1,
+        "comments": 0,
+        "views": 6,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17943247839410655",
+        "at": "2026-12-27T01:11:32+0000",
+        "type": "REELS",
+        "title": "🙏 आपकी बुराई करने वाले को अपने पास रखिए",
+        "link": "https://www.instagram.com/reel/Dhbt4oyMA-G/",
+        "likes": 1,
+        "comments": 0,
+        "views": 5,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "17987507259153505",
         "at": "2026-12-26T18:02:16+0000",
@@ -1341,8 +1430,8 @@
         "link": "https://www.instagram.com/reel/Dha8woysp3E/",
         "likes": 0,
         "comments": 0,
-        "views": 0,
-        "reach": 0,
+        "views": 6,
+        "reach": 4,
         "shares": 0,
         "saved": 0
       },
@@ -1354,8 +1443,8 @@
         "link": "https://www.instagram.com/p/DhanA76DdZb/",
         "likes": 0,
         "comments": 0,
-        "views": 12,
-        "reach": 5,
+        "views": 14,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1367,8 +1456,8 @@
         "link": "https://www.instagram.com/reel/DhZ5JqIKrmf/",
         "likes": 0,
         "comments": 0,
-        "views": 5,
-        "reach": 4,
+        "views": 6,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1380,8 +1469,8 @@
         "link": "https://www.instagram.com/p/DhZyRw8j1E9/",
         "likes": 0,
         "comments": 0,
-        "views": 17,
-        "reach": 5,
+        "views": 19,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1393,8 +1482,8 @@
         "link": "https://www.instagram.com/p/DhZaT0fFlOM/",
         "likes": 0,
         "comments": 0,
-        "views": 7,
-        "reach": 5,
+        "views": 8,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1406,8 +1495,8 @@
         "link": "https://www.instagram.com/reel/DhZaQBfvVVK/",
         "likes": 0,
         "comments": 0,
-        "views": 112,
-        "reach": 102,
+        "views": 114,
+        "reach": 103,
         "shares": 0,
         "saved": 0
       },
@@ -1419,8 +1508,8 @@
         "link": "https://www.instagram.com/reel/DhZJI7EARls/",
         "likes": 0,
         "comments": 0,
-        "views": 18,
-        "reach": 13,
+        "views": 19,
+        "reach": 14,
         "shares": 0,
         "saved": 0
       },
@@ -1432,8 +1521,8 @@
         "link": "https://www.instagram.com/reel/DhZJE5Ugoi-/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "reach": 4,
+        "views": 9,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1562,8 +1651,8 @@
         "link": "https://www.instagram.com/reel/DhVwyDwgmW2/",
         "likes": 1,
         "comments": 0,
-        "views": 6,
-        "reach": 6,
+        "views": 7,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1657,71 +1746,6 @@
         "reach": 9,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "17964653196015521",
-        "at": "2026-12-23T09:52:52+0000",
-        "type": "REELS",
-        "title": "आशावादी सेल्समैन ने 37% ज़्यादा बेचा 🌿",
-        "link": "https://www.instagram.com/reel/DhSWXbXNkOE/",
-        "likes": 1,
-        "comments": 0,
-        "views": 39,
-        "reach": 37,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17919408165564769",
-        "at": "2026-12-23T09:52:21+0000",
-        "type": "FEED",
-        "title": "एक बार ज़रूर पढ़िए 👇",
-        "link": "https://www.instagram.com/p/DhSWWHbFLmf/",
-        "likes": 0,
-        "comments": 0,
-        "views": 23,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18482945590140901",
-        "at": "2026-12-23T09:52:10+0000",
-        "type": "REELS",
-        "title": "एक ग्राहक की असली कीमत, आपकी सोच से कहीं ज़्यादा 🏪",
-        "link": "https://www.instagram.com/reel/DhSWSeLtnf0/",
-        "likes": 0,
-        "comments": 0,
-        "views": 125,
-        "reach": 118,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18109356308154606",
-        "at": "2026-12-23T09:51:39+0000",
-        "type": "REELS",
-        "title": "बोनस का पैसा इतनी जल्दी क्यों उड़ जाता है? 💰",
-        "link": "https://www.instagram.com/reel/DhSWOrRtZT5/",
-        "likes": 0,
-        "comments": 0,
-        "views": 12,
-        "reach": 10,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18105482504538578",
-        "at": "2026-12-23T09:51:07+0000",
-        "type": "REELS",
-        "title": "🙏 जो कल पर टाला, वह कभी नहीं होगा",
-        "link": "https://www.instagram.com/reel/DhSWKsXN3vM/",
-        "likes": 1,
-        "comments": 0,
-        "views": 10,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1740,16 +1764,74 @@
       "2026-12-26": {
         "followers": 29,
         "views_7d": 1182
+      },
+      "2026-12-27": {
+        "followers": 29,
+        "views_7d": 1071
       }
     },
-    "updated": "2026-12-26T20:10:21.562223+00:00"
+    "updated": "2026-12-27T11:12:02.828563+00:00"
   },
   "youtube": {
     "channel": "#It's KASHVI ",
     "subscribers": 42,
-    "views": 14727,
-    "videos": 394,
+    "views": 14733,
+    "videos": 399,
     "videos_recent": [
+      {
+        "id": "AFTsTwt_Kyc",
+        "title": "टैलेंट वाले पीछे रह जाते हैं, अगर उनमें यह नहीं | पीछे का मन",
+        "at": "2026-12-27T08:05:03Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "ZQeR-05ubPE",
+        "title": "न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है | पीछे का मनोविज्",
+        "at": "2026-12-27T02:05:34Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "lscFL2cc1Z8",
+        "title": "कार्ड से हम ज़्यादा खर्च क्यों कर देते हैं? | पीछे का मनोविज",
+        "at": "2026-12-27T01:05:26Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "snNnPJv1Fo4",
+        "title": "आपकी बुराई करने वाले को अपने पास रखिए #Shorts",
+        "at": "2026-12-27T00:35:21Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "gmzbEZsMFOo",
+        "title": "जो डरकर किनारे बैठा रहा, उसे कुछ नहीं मिला #Shorts",
+        "at": "2026-12-26T20:35:32Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "xALKggaf7PU",
+        "title": "प्रेम की गली इतनी पतली, इसमें दो नहीं समा सकते #Shorts",
+        "at": "2026-12-26T20:14:52Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "9FgWweOG1jM",
         "title": "22 साल, एक हथौड़ा, और एक पूरा पहाड़ #Shorts",
@@ -1904,33 +1986,6 @@
         "comments": 0
       },
       {
-        "id": "AFTsTwt_Kyc",
-        "title": "टैलेंट वाले पीछे रह जाते हैं, अगर उनमें यह नहीं | पीछे का मन",
-        "at": "2026-12-25T12:14:41Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "ZQeR-05ubPE",
-        "title": "न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है | पीछे का मनोविज्",
-        "at": "2026-12-25T12:12:18Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "lscFL2cc1Z8",
-        "title": "कार्ड से हम ज़्यादा खर्च क्यों कर देते हैं? | पीछे का मनोविज",
-        "at": "2026-12-25T12:00:20Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "hHJqtGTzeYk",
         "title": "19 साल का लड़का, सब कुछ मिला, और यही उसका गुनाह बना | भाग 1/",
         "at": "2026-12-25T11:41:43Z",
@@ -1971,7 +2026,7 @@
         "title": "बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए | पीछे का मनोविज्",
         "at": "2026-12-24T15:05:25Z",
         "privacy": "public",
-        "views": 2,
+        "views": 3,
         "likes": 0,
         "comments": 0
       },
@@ -1992,33 +2047,6 @@
         "views": 1,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "Y3UeKfVczqQ",
-        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? | पीछे ",
-        "at": "2026-12-24T08:05:22Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "Zb96DYpd6_w",
-        "title": "बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से | पीछे का मन",
-        "at": "2026-12-24T02:05:12Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "EQ7Fgmc4Doc",
-        "title": "रोज़ के छोटे खर्च, साल में हज़ारों का छेद | पीछे का मनोविज्ञ",
-        "at": "2026-12-24T01:05:12Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2037,8 +2065,12 @@
       "2026-12-26": {
         "subscribers": 42,
         "views": 14727
+      },
+      "2026-12-27": {
+        "subscribers": 42,
+        "views": 14733
       }
     },
-    "updated": "2026-12-26T20:10:21.562223+00:00"
+    "updated": "2026-12-27T11:12:02.828563+00:00"
   }
 }

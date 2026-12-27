@@ -1076,7 +1076,9 @@
       "published": true,
       "reel_id": "4725907104403355",
       "serial": "chandrakanta",
-      "part": 1
+      "part": 1,
+      "yt_id": "sAdHkunu1PM",
+      "yt_at": "2026-12-27T21:35:00+05:30"
     },
     {
       "id": "chandrakanta-02",
@@ -1090,7 +1092,9 @@
       "published": true,
       "reel_id": "1479368047722149",
       "serial": "chandrakanta",
-      "part": 2
+      "part": 2,
+      "yt_id": "p9ixA5amsEw",
+      "yt_at": "2026-12-28T21:35:00+05:30"
     },
     {
       "id": "samaj-writing",
@@ -1102,7 +1106,8 @@
       "style": "story",
       "slot": "evening",
       "published": true,
-      "reel_id": "1811042346675995"
+      "reel_id": "1811042346675995",
+      "yt_id": "62fjygIBJM0"
     },
     {
       "id": "monte-cristo-03",
@@ -1116,7 +1121,9 @@
       "published": true,
       "reel_id": "1804362093994302",
       "serial": "monte-cristo",
-      "part": 3
+      "part": 3,
+      "yt_id": "Pj8afR0dBeY",
+      "yt_at": "2026-12-29T20:35:00+05:30"
     },
     {
       "id": "chandrakanta-03",
@@ -1130,23 +1137,76 @@
       "published": true,
       "reel_id": "1492642502250967",
       "serial": "chandrakanta",
-      "part": 3
+      "part": 3,
+      "yt_id": "FA5IXa-nR5I",
+      "yt_at": "2026-12-29T21:35:00+05:30"
+    },
+    {
+      "id": "bhajan:tulsi-meethe-bachan",
+      "at": "2026-12-30T00:35:00+00:00",
+      "slot_time": "2026-12-30T06:05:00+05:30",
+      "scheduled": true,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2272522183679518",
+      "yt_id": "pUkn7tTdbp0"
+    },
+    {
+      "id": "big-three-questions",
+      "at": "2026-12-30T01:05:00+00:00",
+      "slot_time": "2026-12-30T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "question",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "955048597695346"
+    },
+    {
+      "id": "decoy-menu-pricing",
+      "at": "2026-12-30T02:05:00+00:00",
+      "slot_time": "2026-12-30T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1213218011127397"
+    },
+    {
+      "id": "law-nasscom-phishing",
+      "at": "2026-12-30T08:05:00+00:00",
+      "slot_time": "2026-12-30T13:35:00+05:30",
+      "scheduled": true,
+      "category": "law",
+      "hook": "warning",
+      "style": "story",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "2416466899177055",
+      "yt_id": "X7gqZtUg5YM"
     }
   ],
   "counts": {
-    "hook": 82,
+    "hook": 85,
     "people": 3,
     "business": 2,
     "habits": 12,
     "wellbeing": 6,
-    "money": 19,
+    "money": 20,
     "psychology": 5,
     "moral": 2,
     "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 12,
-    "samaj": 5
+    "strategy": 13,
+    "samaj": 5,
+    "law": 1
   }
 }

@@ -324,11 +324,12 @@ def badges(img, ep, brand):
     tag = apps.video_type("strategy")
     _pill(d, (tx, 48, tx + d.textlength(tag, font=font(30)) + 36, 98), YELLOW)
     d.text((tx + 18, 73), tag, font=font(30), fill=INK, anchor="lm")
-    bw = d.textlength(brand, font=f) + 110
+    bf = font_for(brand, 36)
+    bw = d.textlength(brand, font=bf) + 110
     _pill(d, (W - 34 - bw, 40, W - 34, 104), (20, 20, 30, 210))
     d.ellipse((W - 34 - bw + 10, 48, W - 34 - bw + 58, 96), fill=YELLOW)
-    d.text((W - 34 - bw + 34, 72), brand[:1].upper(), font=latin(32), fill=INK, anchor="mm")
-    d.text((W - 34 - bw + 72, 72), brand, font=f, fill="white", anchor="lm")
+    d.text((W - 34 - bw + 34, 72), brand[:1].upper(), font=font_for(brand, 32), fill=INK, anchor="mm")
+    d.text((W - 34 - bw + 72, 72), brand, font=bf, fill="white", anchor="lm")
 
 
 def highlight_word(words):
@@ -471,8 +472,8 @@ def follow_card(brand, t):
     d.rounded_rectangle((cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2), 46, fill=(255, 255, 255, 255))
     if k > 0.9:
         d.ellipse((cx - 380, cy - 170, cx - 230, cy - 20), fill=YELLOW, outline=(240, 150, 30), width=8)
-        d.text((cx - 305, cy - 95), brand[:1].upper(), font=latin(80), fill=INK, anchor="mm")
-        d.text((cx - 200, cy - 125), brand, font=latin(54), fill=INK, anchor="lm")
+        d.text((cx - 305, cy - 95), brand[:1].upper(), font=font_for(brand, 80), fill=INK, anchor="mm")
+        d.text((cx - 200, cy - 125), brand, font=font_for(brand, 54), fill=INK, anchor="lm")
         d.text((cx - 200, cy - 55), "रोज़ एक बिज़नेस सीख", font=font(36), fill=(90, 90, 110), anchor="lm")
         tapped = t > 1.6
         bx0, by0, bx1, by1 = cx - 380, cy + 30, cx + 380, cy + 150
@@ -577,7 +578,7 @@ def make(topic, out_dir, engine, voice):
     parts = m.narrate([sp for _, _, sp in slides], tmp, voice) if engine == "edge" else None
     pad = 0.0 if parts else m.PAUSE_SEC
     part = re.findall(r"\d+", topic.get("_series") or "") or ["1"]
-    ctx = {"ep": part[-1], "brand": os.environ.get("BRAND_NAME") or "Parivartanshala",
+    ctx = {"ep": part[-1], "brand": os.environ.get("BRAND_NAME") or __import__("poster").page_name(),
            "owner": owner_name(topic), "progress": 0.0}
     base = street(f"{ctx['owner']} की दुकान")
     segs = []

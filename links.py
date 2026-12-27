@@ -3,10 +3,13 @@ find the others. Override with repo variables FB_LINK / IG_LINK / YT_LINK."""
 import functools
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 HEAD = "📲 हमारे सभी अकाउंट:"
+FB_USERNAME = "mahanlogonkiseekh"  # the Page's username
+OLD_FB_USERNAMES = ("parivartanshala",)  # until Dec 27 2026; this address no longer opens
 YT_DEFAULT = "https://www.youtube.com/@umashanker7834"  # used when the lookup fails
 
 
@@ -27,7 +30,15 @@ def youtube_link():
     return YT_DEFAULT
 
 
+def current(text):
+    """Point any old address of our Page in a caption at the current one, and
+    swap the old brand hashtag for the new one."""
+    text = re.sub(r"#Parivartanshala\b", "#MahanLogonKiSeekh", text)
+    old = "|".join(map(re.escape, OLD_FB_USERNAMES))
+    return re.sub(rf"((?:facebook|fb)\.com/)(?:{old})(?![\w.-])", rf"\g<1>{FB_USERNAME}", text)
+
+
 def follow_links():
-    fb = os.environ.get("FB_LINK") or "https://www.facebook.com/parivartanshala"
+    fb = os.environ.get("FB_LINK") or f"https://www.facebook.com/{FB_USERNAME}"
     ig = os.environ.get("IG_LINK") or "https://www.instagram.com/umashanker4340"
     return "\n".join([HEAD, f"Facebook: {fb}", f"Instagram: {ig}", f"YouTube: {youtube_link()}"])

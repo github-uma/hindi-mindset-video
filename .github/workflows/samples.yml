@@ -21,7 +21,7 @@ on:
         description: "sher poster video id(s) from content/ghazals.json, comma separated, both cuts (leave empty to skip)"
         default: ""
       songs:
-        description: "only search Instagram's free music library: words separated by | (leave empty to skip)"
+        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are (leave empty to skip)"
         default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
@@ -85,6 +85,10 @@ jobs:
         run: |
           mkdir -p samples
           if [ -n "$SONGS" ]; then
+            case "$SONGS" in rate:*)
+              pip install -q librosa faster-whisper
+              python tools/rate_songs.py "${SONGS#rate:}" | tee samples/songs.txt; exit 0;;
+            esac
             IFS='|' read -ra words <<< "$SONGS"
             python ig_audio.py "${words[@]}" | tee samples/songs.txt
             exit 0

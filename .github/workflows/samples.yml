@@ -20,6 +20,9 @@ on:
       ghazal_id:
         description: "sher poster video id(s) from content/ghazals.json, comma separated, both cuts (leave empty to skip)"
         default: ""
+      riddle_id:
+        description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
+        default: ""
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
         default: ""
@@ -113,6 +116,11 @@ jobs:
               python ghazal.py --id "$id" --out samples/ghazal --tag _yt --cut yt
             done
             ls -la samples/ghazal
+            exit 0
+          fi
+          if [ -n "${{ github.event.inputs.riddle_id }}" ]; then
+            python riddle.py --id "${{ github.event.inputs.riddle_id }}" --out samples/riddle
+            python riddle_short.py --id "${{ github.event.inputs.riddle_id }}" --out samples/riddle
             exit 0
           fi
           if [ -n "${{ github.event.inputs.yt_topic }}" ]; then

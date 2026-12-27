@@ -103,8 +103,11 @@ def draw(r, out, app="facebook", answer=False):
     img.save(out, quality=92)
 
 
-def caption(r, app="facebook", answer=False):
-    kind = apps.type_line(apps.poster_type("riddle"), app, poster=True)
+def caption(r, app="facebook", answer=False, kind="poster", note=""):
+    """kind "video": the YouTube Shorts (riddle_short.py)."""
+    is_poster = kind == "poster"
+    name = apps.poster_type("riddle") if is_poster else apps.video_type("riddle")
+    kind = apps.type_line(name, app, poster=is_poster)
     steps = "\n".join(f"{i}. {label}: ₹{amount}" for i, (label, amount) in enumerate(r["steps"], 1))
     if answer:
         body = (f"{r['ask']} सही जवाब: {r['options'][r['answer']]}\n{kind}\n\n{steps}\n\n"
@@ -112,8 +115,10 @@ def caption(r, app="facebook", answer=False):
                 "क्या आपकी दुकान या घर के हिसाब में भी कभी ऐसी उलझन हुई है?")
     else:
         body = (f"{r['hook']} {r['ask']} 🤔\n{kind}\n\n{r['intro']}\n{steps}\n\n{r['question']}\n"
-                f"सही जवाब कल के पोस्टर में।\n\n📚 {r['source']}")
-    return rules.finalize(f"{body}\n\n{r['tags']}", app, poster=True)
+                f"सही जवाब कल के {'पोस्टर' if is_poster else 'वीडियो'} में।\n\n📚 {r['source']}")
+    if note:
+        body += f"\n\n{note}"
+    return rules.finalize(f"{body}\n\n{r['tags']}", app, poster=is_poster)
 
 
 def main():

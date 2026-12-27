@@ -237,6 +237,8 @@ def check_content():
             hits = safety.sensitive(" ".join([t["title"], *t["lines"], *(t.get("story") or [])]))
             if hits:
                 errors.append(f"topics/{tid}: {cat} script uses sensitive words {hits}")
+        if cat == "law" and not (t.get("source_url") or "").startswith("https://"):
+            errors.append(f"topics/{tid}: law case has no link to the judgment")
         if not t.get("source"):
             errors.append(f"topics/{tid}: no research source")
         if "?" not in (t.get("question") or ""):

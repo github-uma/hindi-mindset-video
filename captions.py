@@ -177,6 +177,8 @@ def build(topic, links="", notes=()):
     parts += ["", intro, ""]
     if topic.get("source"):
         parts.append(f"📚 {'स्रोत' if cat in ('samaj', 'law') else 'रिसर्च'}: {topic['source']}")
+    if topic.get("source_url"):
+        parts.append(f"🔗 कोर्ट का पूरा फ़ैसला पढ़ें: {topic['source_url']}")
     label = ("✅ 3 स्टेप में समझिए:" if cat in ("strategy", "money")
              else "✅ बदलाव कैसे आया:" if cat == "samaj" else "⚖️ कानून की 3 बातें:" if cat == "law" else "✅ याद रखने वाली 3 बातें:")
     parts.append(label)

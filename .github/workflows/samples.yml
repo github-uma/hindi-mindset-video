@@ -17,6 +17,9 @@ on:
       bhajan_id:
         description: "bhakti verse id(s), comma separated, for bhajan samples (leave empty to skip)"
         default: ""
+      ghazal_id:
+        description: "sher-and-literature poster video id (content/ghazals.json), with both voices (leave empty to skip)"
+        default: ""
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
         default: ""
@@ -102,6 +105,12 @@ jobs:
               python bhajan.py --id "$id" --cut fb --out samples/bhajan
             done
             ls -la samples/bhajan
+            exit 0
+          fi
+          if [ -n "${{ github.event.inputs.ghazal_id }}" ]; then
+            python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _urdu_voice
+            python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _hindi_voice --reciter hi-IN-MadhurNeural
+            ls -la samples/ghazal
             exit 0
           fi
           if [ -n "${{ github.event.inputs.yt_topic }}" ]; then

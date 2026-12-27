@@ -1,0 +1,339 @@
+"""A poster you can hear: a classic sher recited over our own ghazal music,
+with a matching line from Hindi literature and a short thought.
+
+Photo posts carry no sound on Facebook or Instagram, so the poster is a
+9:16 video: one card that stays on screen while its lines light up with the
+voice. Everything is free to use:
+  * words   only poets and writers whose work is in the public domain
+            (content/ghazals.json). Recordings and modern lyrics by ghazal
+            singers are copyrighted, so they are never used or imitated.
+  * music   our own tune, assets/ghazal/ (made by tools/make_ghazal_music.py)
+  * voice   edge-tts; the sher by an Urdu voice for the right pronunciation
+
+    python ghazal.py --id ghalib-hazaron-khwahishen --out samples/ghazal   # nothing is posted
+"""
+import argparse
+import asyncio
+import json
+import math
+import os
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import apps
+import make_video as mv
+import poster
+from bhajan import SR, _font, _read_wav, _trim_silence
+
+ROOT = Path(__file__).resolve().parent
+W, H, FPS = 1080, 1920, 30
+GOLD, CREAM, DIM = (255, 214, 120), (255, 246, 225), (206, 200, 218)
+TYPE_NAME = apps.video_type("ghazal")
+NARRATOR = "hi-IN-MadhurNeural"
+RECITER = "ur-IN-SalmanNeural"
+LIMIT = 89.0
+CTA = ("दिल को छुआ हो तो लाइक कीजिए, शेयर कीजिए, हमें फ़ॉलो कीजिए, "
+       "और बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए।")
+MOON, MOON_R = (540, 560), 118
+FLAME = (540, 1735)
+
+
+def load():
+    return json.loads((ROOT / "content" / "ghazals.json").read_text(encoding="utf-8"))
+
+
+def caption(g):
+    lit = g["literature"]
+    return (f"{g['title']}\n{apps.type_line(TYPE_NAME)}\n\n" + "\n".join(g["sher"]) + f"\n— {g['poet']}\n\n"
+            f"“{lit['text']}”\n— {lit['by']}, '{lit['work']}'\n\n{g['thought']}\n\n"
+            f"{g['question']} कमेंट में लिखिए 👇\n"
+            f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
+            f"स्रोत: {g['source']}\n{mv.AI_NOTE}\n\n{mv.follow_links()}\n\n"
+            "#शायरी #ग़ालिब #प्रेमचंद #हिंदीसाहित्य #सुविचार")
+
+
+# ---------------------------------------------------------------- sound
+
+def speak(text, tmp, voice, rate, pitch="+0Hz"):
+    """Real neural voice or nothing: no robotic fallback."""
+    import edge_tts
+    out = str(Path(tmp) / f"{abs(hash((text, voice)))}.mp3")
+    for attempt in range(4):
+        try:
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(out))
+            a = _trim_silence(_read_wav(out))
+            return a / (np.abs(a).max() + 1e-9) * 0.85
+        except Exception as exc:
+            print(f"voice attempt {attempt + 1} failed: {exc}")
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError("no clear voice available")
+
+
+def script(g, reciter):
+    """[(stage, spoken text, voice, rate, silence after)]. Stages light up the card."""
+    urdu = reciter.startswith("ur-")
+    a, b = g["sher_urdu"] if urdu else g["sher"]
+    say, lit = "-18%", g["literature"]
+    return [("hook", g["hook"], NARRATOR, "-4%", 2.6),
+            ("sher1", a, reciter, say, 1.5),
+            ("sher2", b, reciter, say, 3.4),
+            ("lit", lit["intro"], NARRATOR, "-6%", 0.35),
+            ("lit", lit["text"], NARRATOR, "-10%", 1.5),
+            ("thought", g["thought"], NARRATOR, "-10%", 1.8),
+            ("ask", f"{g['question']} कमेंट में लिखिए। {CTA}", NARRATOR, "-2%", 2.2)]
+
+
+def timeline(g, tmp, reciter):
+    """(voice track, [(stage, start, end)])"""
+    t, parts, marks = 0.5, [np.zeros(int(0.5 * SR), np.float32)], []
+    for stage, text, voice, rate, gap in script(g, reciter):
+        a = speak(text, tmp, voice, rate)
+        marks.append((stage, t, t + len(a) / SR))
+        parts += [a, np.zeros(int(gap * SR), np.float32)]
+        t += (len(a) + int(gap * SR)) / SR
+    return np.concatenate(parts).astype(np.float32), marks
+
+
+def _stem(name, n):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ROOT / "assets" / "ghazal" / name),
+                          "-f", "f32le", "-ar", str(SR), "-ac", "2", "-"], check=True, capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    return a[:n] if len(a) >= n else np.pad(a, ((0, n - len(a)), (0, 0)))
+
+
+def mix(voice, marks, music):
+    """Violin sings only between the lines; guitar and tabla drop under the voice."""
+    n = len(voice)
+    t = np.arange(0, n, 480) / SR
+    talk = np.zeros(len(t))
+    for _, s, e in marks:   # 0.35 s to step back, 0.7 s to return
+        talk = np.maximum(talk, np.clip(np.minimum((t - s) / .35 + 1, 1 - (t - e) / .7), 0, 1))
+    talk = np.interp(np.arange(n), t * SR, talk)[:, None].astype(np.float32)
+    bed, lead = _stem(f"{music}_bed.m4a", n), _stem(f"{music}_lead.m4a", n)
+    out = voice[:, None] + bed * .42 * (1 - .62 * talk) + lead * .34 * (1 - .9 * talk)
+    fade = int(2.0 * SR)
+    out[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    return out
+
+
+# ---------------------------------------------------------------- picture
+
+def scene():
+    """Night seen through a carved arch: stars, rooftops, still water."""
+    y = np.linspace(0, 1, H)[:, None, None]
+    top, mid, low = np.array([10, 12, 38]), np.array([46, 34, 88]), np.array([18, 12, 34])
+    sky = np.where(y < .62, top + (mid - top) * (y / .62), mid + (low - mid) * ((y - .62) / .38))
+    im = Image.fromarray(np.broadcast_to(sky, (H, W, 3)).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    rng = np.random.default_rng(5)
+    for _ in range(260):
+        x, yy, b = rng.integers(80, W - 80), rng.integers(60, 1150), int(rng.integers(90, 230))
+        r = 1 if b < 190 else 2
+        if 200 < yy < 430 or yy > 700:   # a star beside a letter reads as a matra
+            continue
+        d.ellipse((x - r, yy - r, x + r, yy + r), fill=(b, b, min(b + 20, 255)))
+    x = 0
+    while x < W:   # old-town rooftops with a few lit windows
+        w, h = int(rng.integers(70, 150)), int(rng.integers(40, 130))
+        d.rectangle((x, 1700 - h, x + w, 1920), fill=(17, 13, 34))
+        for wx in range(x + 16, x + w - 20, 34):
+            if rng.random() < .3:
+                d.rectangle((wx, 1722 - h, wx + 11, 1740 - h), fill=(214, 150, 70))
+        x += w
+    # arch: dark frame with a pointed opening and a gold edge
+    m = Image.new("L", (W, H), 255)
+    md = ImageDraw.Draw(m)
+    pts = []
+    for i in range(61):
+        k = i / 60
+        px = 46 + k * (W / 2 - 46)
+        pts.append((px, 330 - 270 * math.sin(k * math.pi / 2) ** .9 - 26 * abs(math.sin(k * math.pi * 4))))
+    pts += [(W - p, q) for p, q in reversed(pts)]
+    pts = pts + [(W - 46, H), (46, H)]
+    md.polygon(pts, fill=0)
+    im.paste((24, 14, 30), (0, 0), m)
+    d = ImageDraw.Draw(im)
+    d.line(pts[:-2], fill=(196, 150, 80), width=6, joint="curve")
+    for xx in (46, W - 46):
+        d.line([(xx, 330), (xx, H)], fill=(196, 150, 80), width=6)
+    # candle under the card
+    fx, fy = FLAME
+    d.rounded_rectangle((fx - 26, fy + 34, fx + 26, fy + 140), 8, fill=(238, 226, 200))
+    d.ellipse((fx - 90, fy + 128, fx + 90, fy + 160), fill=(150, 104, 50))
+    d.line([(fx, fy + 36), (fx, fy + 22)], fill=(40, 30, 30), width=4)
+    return im
+
+
+def moon_patch(light, cache={}):
+    """light 1 = full moon, 0 = gone. Shown waning while the line about it is read."""
+    key = round(light * 60)
+    if key not in cache:
+        light, r, s = key / 60, MOON_R, 460
+        yy, xx = np.mgrid[0:s, 0:s].astype(np.float32) - s / 2
+        dist = np.hypot(xx, yy)
+        edge = np.sqrt(np.clip(r * r - yy * yy, 0, None))
+        lit = np.clip((edge * (2 * light - 1) - xx) / 5 + .5, 0, 1) * np.clip(r - dist + .5, 0, 1)
+        rng = np.random.default_rng(2)
+        face = np.ones((s, s), np.float32)
+        for _ in range(12):
+            a, q, cr = rng.uniform(0, 6.3), rng.uniform(0, r * .8), rng.uniform(10, 34)
+            face -= .09 * np.exp(-((xx - q * np.cos(a)) ** 2 + (yy - q * np.sin(a)) ** 2) / cr ** 2)
+        halo = np.exp(-(dist / 125) ** 2) * .42 * light * np.clip((s / 2 - dist) / 50, 0, 1)
+        dark = np.clip(r - dist + .5, 0, 1) * .10
+        alpha = np.clip(np.maximum(lit, np.maximum(halo, dark)), 0, 1)
+        rgb = np.array([255, 243, 208], np.float32) * face[..., None]
+        cache[key] = Image.fromarray(np.dstack([rgb, alpha * 255]).clip(0, 255).astype(np.uint8), "RGBA")
+    return cache[key]
+
+
+def flame_patch(i, cache={}):
+    k = i % 48
+    if k not in cache:
+        a = 2 * math.pi * k / 48
+        sway, tall = 5 * math.sin(a) + 2 * math.sin(3 * a), 1 + .07 * math.sin(2 * a + 1)
+        im = Image.new("RGBA", (320, 320), (255, 170, 60, 0))
+        g = Image.new("L", (80, 80), 0)
+        ImageDraw.Draw(g).ellipse((16, 14, 64, 66), fill=int(86 + 14 * math.sin(3 * a)))
+        im.putalpha(g.filter(ImageFilter.GaussianBlur(9)).resize((320, 320)))
+        d = ImageDraw.Draw(im)
+        for w, h, c in ((19, 74, (255, 168, 50, 255)), (11, 46, (255, 240, 190, 255))):
+            h *= tall
+            p = [(160 + sway, 182 - h)] + [(160 + sway * (1 - q) + s * w * math.sin(math.pi * q ** .8), 182 - h * (1 - q))
+                                           for s, qs in ((1, np.linspace(.05, 1, 16)), (-1, np.linspace(1, .05, 16))) for q in qs]
+            d.polygon(p, fill=c)
+        cache[k] = im
+    return cache[k]
+
+
+def _block(d, text, y, size, color, width, lh=1.5):
+    f = _font(size)
+    for ln in [x for part in text.split("\n") for x in mv.wrap(d, part, f, width)]:
+        d.text((W // 2, y + size * lh / 2), ln, font=f, fill=color, anchor="mm", stroke_width=3, stroke_fill=(20, 12, 34))
+        y += int(size * lh)
+    return y
+
+
+def split_line(d, line, size):
+    """Break a line where the two halves are most even."""
+    f, words = _font(size), line.split()
+    cut = min(range(1, len(words)), key=lambda i: abs(d.textlength(" ".join(words[:i]), font=f)
+                                                      - d.textlength(" ".join(words[i:]), font=f)))
+    return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
+
+
+def card(g, stage):
+    """The poster's words. The sher stays; the lower part follows the voice."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((84, 715, W - 84, 1448), 44, fill=(16, 10, 32, 178),
+                                         outline=(196, 150, 80, 255), width=3)
+    d = ImageDraw.Draw(im)
+    mv.type_pill(d, 178, TYPE_NAME, 36)
+    _block(d, split_line(d, g["title"], 60), 238, 60, CREAM, 860, 1.4)
+    y, size = 738, 60
+    for i, line in enumerate(g["sher"], 1):
+        on = stage == f"sher{i}" or stage in ("still", "hook")
+        y = _block(d, split_line(d, line, size), y, size, GOLD if on else DIM, 880, 1.42) + 6
+    f = _font(42)
+    d.text((W // 2, y + 26), f"— {g['poet']} —", font=f, fill=CREAM, anchor="mm")
+    y += 72
+    d.line([(W // 2 - 150, y), (W // 2 + 150, y)], fill=(196, 150, 80), width=3)
+    lit = g["literature"]
+    text, by, color, size = f"“{lit['text']}”", f"{lit['by']}, ‘{lit['work']}’", CREAM, 40
+    if stage in ("still", "hook", "sher1", "sher2", "thought"):
+        text, by, color, size = g["thought"], "", CREAM if stage != "thought" else GOLD, 48
+    elif stage == "ask":
+        text, by, color, size = g["question"], "लाइक, कमेंट, शेयर, फ़ॉलो और बेल आइकन", GOLD, 52
+    if stage in ("sher1", "sher2"):   # only the hard words, so the sher is understood
+        text, color, size = "\n".join(g["words"]), DIM, 42
+    lines = sum(len(mv.wrap(d, part, _font(size), 850)) for part in text.split("\n"))
+    room, need = 1440 - y, lines * int(size * 1.5) + (50 if by else 0)
+    yy = _block(d, text, y + max((room - need) // 2, 6), size, color, 850)
+    if by:
+        d.text((W // 2, yy + 24), by, font=_font(36), fill=DIM, anchor="mm")
+    name = poster.page_name()   # page name on every poster (rule 12)
+    d.rounded_rectangle((170, 1474, W - 170, 1576), 50, fill=(255, 255, 255))
+    d.text((W // 2, 1525), name, font=mv.font(62), fill=(30, 30, 40), anchor="mm")
+    return im
+
+
+def moon_light(t, marks):
+    """Wanes with Premchand's line, then comes back full for the thought."""
+    s, e = [(a, b) for st, a, b in marks if st == "lit"][-1]
+    if t < s:
+        return 1.0
+    if t < e:
+        return 1 - .93 * (t - s) / (e - s)
+    return min(1.0, .07 + .93 * (t - e) / 4)
+
+
+def render(g, out_dir, reciter=RECITER, tag=""):
+    import safety
+    text = json.dumps(g, ensure_ascii=False)
+    if not safety.is_clean(text):
+        raise RuntimeError(f"ghazal {g['id']} failed the family-safe check: {safety.problems(text)}")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
+    voice, marks = timeline(g, tmp, reciter)
+    total = len(voice) / SR
+    if total > LIMIT:
+        raise RuntimeError(f"ghazal {g['id']} is {total:.0f} s, over {LIMIT:.0f} s")
+    sound = mix(voice, marks, g["music"])
+    wav = tmp / "mix.f32"
+    sound.astype(np.float32).tofile(wav)
+    base = scene()
+    cards = {s: card(g, s) for s, _, _ in marks}
+    starts = [(s, max(a - .25, 0) if i else 0) for i, (s, a, _) in enumerate(marks) if i == 0 or marks[i - 1][0] != s]
+    out = out_dir / f"{g['id']}{tag}.mp4"
+    ff = subprocess.Popen(
+        ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+         "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(wav),
+         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
+         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(out)], stdin=subprocess.PIPE)
+    fade = 0.5
+    for i in range(int(total * FPS)):
+        t = i / FPS
+        frame = base.copy()
+        p = moon_patch(moon_light(t, marks))
+        frame.paste(p, (MOON[0] - 230, MOON[1] - 230), p)
+        p = flame_patch(i)
+        frame.paste(p, (FLAME[0] - 160, FLAME[1] - 160), p)
+        k = max(j for j, (_, a) in enumerate(starts) if t >= a)
+        layer = cards[starts[k][0]]
+        x = (t - starts[k][1]) / fade
+        if k and x < 1:
+            layer = Image.blend(cards[starts[k - 1][0]], layer, x)
+        frame.paste(layer, (0, 0), layer)
+        ff.stdin.write(frame.tobytes())
+    ff.stdin.close()
+    if ff.wait():
+        raise RuntimeError("ffmpeg failed")
+    print(f"ghazal {g['id']} ({reciter}): {total:.1f}s -> {out}", flush=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", help="id from content/ghazals.json (default: the first)")
+    ap.add_argument("--out", default="output/ghazal")
+    ap.add_argument("--reciter", default=os.environ.get("GHAZAL_VOICE") or RECITER)
+    ap.add_argument("--tag", default="", help="added to the file name")
+    a = ap.parse_args()
+    mv.load_env()
+    items = load()
+    g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
+    if g is None:
+        raise SystemExit(f"no ghazal with id {a.id}")
+    render(g, a.out, a.reciter, a.tag)
+    import rules
+    Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

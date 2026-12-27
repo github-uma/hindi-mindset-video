@@ -102,6 +102,9 @@ def draw_brand(d, PH, app="facebook"):
 
 def make_poster(q, idx, out, ph=None, app="facebook"):
     PH = ph or globals()["PH"]
+    if q.get("riddle"):
+        import riddle
+        return riddle.draw(q["riddle"], out, app, q["answer"])
     """q: {"text", optional "author"/"heading"/"sub"/"source"/"question"/"kind"}."""
     a, b = PALETTES[idx % len(PALETTES)]
     img = Image.new("RGB", (PW, PH))
@@ -260,6 +263,9 @@ def next_card(state, when=None):
 
 
 def caption(q):
+    if q.get("riddle"):
+        import riddle
+        return riddle.caption(q["riddle"], "facebook", q["answer"])
     import apps
     kind = apps.type_line(apps.poster_type(q.get("kind", "truth")), poster=True)
     by = f"\n— {q['author']}" if q.get("author") else ""
@@ -302,7 +308,8 @@ def save_instagram(q, idx, at):
 def record_card(state, q, post_id, at, ig_image=None):
     state["last"] = {"kind": q["kind"], "id": post_id, "at": at}
     state.setdefault("history", []).append({"id": post_id, "kind": q["kind"], "at": at,
-                                            "topic": q.get("topic"), "ig_image": ig_image})
+                                            "topic": q.get("topic"), "ig_image": ig_image,
+                                            **({"poll": q["poll"]} if q.get("poll") else {})})
     state["history"] = state["history"][-120:]
 
 

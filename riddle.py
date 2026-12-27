@@ -48,6 +48,15 @@ def poll(r):
                       ensure_ascii=False, separators=(",", ":"))
 
 
+def card(riddle_id, answer=False):
+    """Card for poster.py. Only the question gets the poll."""
+    r = next(x for x in load() if x["id"] == riddle_id)
+    if problems(r):
+        raise RuntimeError(f"Riddle {riddle_id}: {problems(r)}")
+    c = {"kind": "riddle", "topic": r["id"], "riddle": r, "answer": answer}
+    return c if answer else dict(c, poll=poll(r))
+
+
 def _center(d, y, text, size, fill="white", width=W - 160):
     f = font(size)
     for line in wrap(d, text, f, width):

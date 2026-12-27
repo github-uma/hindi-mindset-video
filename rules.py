@@ -146,6 +146,10 @@ def _captions():
                    serial.youtube_text(serial.topic_for(s, n, "youtube"))[1])
     for i, q in enumerate(_load("quotes.json")):
         yield f"quotes/{i}", "poster", poster.caption(dict(q, kind="truth", label=hooks.card_label(i))), None
+    import riddle
+    for r in riddle.load():
+        for part in (False, True):
+            yield f"riddles/{r['id']}/{'answer' if part else 'question'}", "poster", riddle.caption(r, answer=part), None
 
 
 def check_captions():
@@ -263,6 +267,11 @@ def check_content():
         errors += ghazal.problems()
     except ImportError as exc:  # needs Pillow; the quick check runs without it
         print(f"Sher check skipped ({exc})")
+    try:
+        import riddle
+        errors += [f"riddles/{r['id']}: {p}" for r in riddle.load() for p in riddle.problems(r)]
+    except ImportError as exc:  # needs Pillow
+        print(f"Riddle check skipped ({exc})")
     errors += check_captions() + check_videos()
     for app in CTA:  # the caption gate itself
         out = finalize("टेस्ट #Test", app)

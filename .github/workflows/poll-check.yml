@@ -1,0 +1,37 @@
+name: Instagram poll check (one-off, publishes nothing)
+on:
+  push:
+    branches: [claude/project-thread-joffr9]
+    paths: [.github/workflows/poll-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          pip install -q requests
+          python - <<'PY'
+          # Creates media containers only. Never calls media_publish.
+          import json, os, requests, instagram as ig
+          user = ig.ig_user_id()
+          url = f"https://raw.githubusercontent.com/github-uma/hindi-mindset-video/{os.environ['GITHUB_SHA']}/share/riddle_sample/question_instagram.jpg"
+          good = json.dumps({"option_a": "₹100", "option_b": "₹200", "option_c": "₹300", "option_d": "कोई फ़ायदा नहीं"}, ensure_ascii=False)
+          for v in ("v26.0", "v27.0"):
+              for name, poll in (("one option only (should be refused)", '{"option_a":"x"}'), ("real poll", good)):
+                  r = requests.post(f"https://graph.facebook.com/{v}/{user}/media", timeout=120, data={
+                      "image_url": url, "caption": "रमेश को कुल कितना फ़ायदा हुआ?",
+                      "poll_attachment": poll, "access_token": os.environ["FB_PAGE_TOKEN"]}).json()
+                  e = r.get("error")
+                  print("RESULT", v, name, "->", {k: e.get(k) for k in ("code", "error_subcode", "message", "error_user_msg")} if e else "container created")
+                  if r.get("id"):
+                      try:
+                          ig._wait_ready(r["id"], "card"); print("RESULT", v, "container FINISHED")
+                      except Exception as x:
+                          print("RESULT", v, "container", x)
+          PY

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import apps
 import safety
-from links import HEAD, follow_links
+from links import HEAD, current, follow_links
 
 ROOT = Path(__file__).resolve().parent
 
@@ -77,7 +77,7 @@ def _split(text):
 def finalize(text, app, kind=None, poster=False):
     """Return the caption with every rule applied, or raise RuleBroken.
     kind / poster: the type to name if the caption doesn't say it yet."""
-    text = apps.nfc(text).strip()
+    text = current(apps.nfc(text).strip())  # queued posts may carry an old Page link
     bad = safety.problems(text)
     if bad:
         raise RuleBroken(f"{app} caption failed the family-safe check: {bad}")

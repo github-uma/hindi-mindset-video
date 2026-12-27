@@ -20,6 +20,9 @@ on:
       ghazal_id:
         description: "sher poster video id(s) from content/ghazals.json, comma separated, both cuts (leave empty to skip)"
         default: ""
+      songs:
+        description: "only list which songs Instagram's library offers (ig_audio.py): all, or one search"
+        default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
         default: ""
@@ -66,6 +69,10 @@ jobs:
           pip install -r requirements.txt
       - name: Render samples
         env:
+          SONGS: ${{ github.event.inputs.songs }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
           TTS_ENGINE: edge
           TTS_VOICE: hi-IN-MadhurNeural
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -77,6 +84,10 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           mkdir -p samples
+          if [ -n "$SONGS" ]; then
+            if [ "$SONGS" = "all" ]; then python ig_audio.py | tee samples/songs.txt; else python ig_audio.py "$SONGS" | tee samples/songs.txt; fi
+            exit 0
+          fi
           if [ "${{ github.event.inputs.trends }}" = "true" ]; then
             python yt_trends.py --force || true
             mkdir -p samples/trends

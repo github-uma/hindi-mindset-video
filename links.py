@@ -31,7 +31,9 @@ def youtube_link():
 
 
 def current(text):
-    """Point any old address of our Page in a caption at the current one."""
+    """Point any old address of our Page in a caption at the current one, and
+    swap the old brand hashtag for the new one."""
+    text = re.sub(r"#Parivartanshala\b", "#MahanLogonKiSeekh", text)
     old = "|".join(map(re.escape, OLD_FB_USERNAMES))
     return re.sub(rf"((?:facebook|fb)\.com/)(?:{old})(?![\w.-])", rf"\g<1>{FB_USERNAME}", text)
 

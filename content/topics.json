@@ -6502,15 +6502,15 @@
    "समझौते में 16 लाख रुपये देना तय हुआ, और ऐसे ईमेल पर रोक लगी।"
   ],
   "story_scenes": [
-   "typing laptop|hacker computer",
+   "laptop keyboard|typing laptop",
    "gavel|judge",
    "law books|library books",
-   "office building|modern office",
-   "job interview|resume",
+   "software developer|office computer",
+   "job application|office meeting",
    "hard drive|computer hardware",
    "computer code|programming",
-   "lawyer|signing document",
-   "handshake|indian rupee",
+   "signing document|contract",
+   "handshake|business agreement",
    "checking phone|smartphone",
    "using smartphone|people phone"
   ],
@@ -6531,7 +6531,7 @@
   ],
   "source": "NASSCOM v. Ajay Sood & Ors., 119 (2005) DLT 596, Delhi High Court, 23 March 2005; IT Act 2000, s. 66D; BNS 2023, s. 319",
   "source_url": "https://indiankanoon.org/doc/1804384/",
-  "screen_source": "NASSCOM केस, दिल्ली हाई कोर्ट, 23 मार्च 2005 | 119 (2005) DLT 596",
+  "screen_source": "NASSCOM केस, दिल्ली हाई कोर्ट, 119 (2005) DLT 596",
   "tags": [
    "#CyberLaw",
    "#Phishing"
@@ -6552,6 +6552,8 @@
   ],
   "question": "क्या आपको कभी किसी बड़ी कंपनी के नाम से नकली ईमेल या मैसेज आया है? 👇",
   "category": "law",
-  "first": true
+  "first": true,
+  "single": true,
+  "outro": "क्या आपको कभी किसी बड़ी कंपनी के नाम से नकली ईमेल आया है? कमेंट में ज़रूर बताइए। अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, हमें फ़ॉलो कीजिए, और बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए।"
  }
 ]

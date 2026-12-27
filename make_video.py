@@ -700,7 +700,7 @@ def _make_story_video(topic, out_dir, engine, voice):
     Uses topic["story"] (first-person lines) when present, else topic["lines"]."""
     topic = hinglish(topic)
     tmp = Path(tempfile.mkdtemp(prefix="hs_"))
-    part = (topic.get("_series") or "भाग 1").split("|")[-1].strip()
+    part = (topic.get("_series") or growth.series_title(topic, 1)).split("|")[-1].strip()
     lines = topic.get("story") or topic["lines"]
     outro = outro_text(topic)
     recap = "सीख: " + (topic.get("recap") or topic["lines"][-1])

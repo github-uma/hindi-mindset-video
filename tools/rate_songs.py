@@ -34,7 +34,7 @@ def main():
                 Path(raw).write_bytes(requests.get(a["download_url"], timeout=60).content)
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-i", raw, "-t", "20", "-ac", "1", "-ar", "22050", wav], check=True)
                 y, sr = librosa.load(wav, sr=None)
-                segs, info = model.transcribe(wav, vad_filter=True)
+                segs, info = model.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), vad_filter=True)
                 sung = sum(s.end - s.start for s in segs) / 20
             y = y / (np.abs(y).max() + 1e-9)
             harm, perc = librosa.effects.hpss(y)

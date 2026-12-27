@@ -20,6 +20,8 @@ from make_video import ROOT, font, type_pill, wrap
 W, H = poster.PW, poster.PH
 CREAM, INK = (255, 230, 150), (30, 30, 40)
 GREEN = (120, 235, 160)
+MORE = "ऐसे ही दिमागी सवालों के लिए"  # the follow / subscribe ask is tied to the riddles
+LOOK = 2  # raise it to have already queued riddle posters made again (schedule_ahead.py)
 
 
 def load():
@@ -53,8 +55,15 @@ def card(riddle_id, answer=False):
     r = next(x for x in load() if x["id"] == riddle_id)
     if problems(r):
         raise RuntimeError(f"Riddle {riddle_id}: {problems(r)}")
-    c = {"kind": "riddle", "topic": r["id"], "riddle": r, "answer": answer}
+    c = {"kind": "riddle", "topic": r["id"], "riddle": r, "answer": answer, "look": LOOK}
     return c if answer else dict(c, poll=poll(r))
+
+
+def ask_pill(d, cy, text, size):
+    f = font(size)
+    w = d.textlength(text, font=f) / 2 + size
+    d.rounded_rectangle((W / 2 - w, cy - size * .82, W / 2 + w, cy + size * .82), int(size * .82), fill=(255, 214, 70))
+    d.text((W // 2, cy), text, font=f, fill=INK, anchor="mm")
 
 
 def _center(d, y, text, size, fill="white", width=W - 160):
@@ -76,29 +85,30 @@ def draw(r, out, app="facebook", answer=False):
     if not answer:
         y = _center(d, 262, r["intro"], 40)
     else:
-        y = _center(d, 268, r["ask"], 46)
+        y = _center(d, 250, r["ask"], 46)
     y += 5
     for i, (label, amount) in enumerate(r["steps"]):
-        d.rounded_rectangle((90, y, W - 90, y + 92), 26, fill=(255, 255, 255))
-        d.ellipse((112, y + 18, 168, y + 74), fill=INK)
-        d.text((140, y + 46), str(i + 1), font=font(34), fill="white", anchor="mm")
-        d.text((195, y + 46), label, font=font(42), fill=INK, anchor="lm")
-        d.text((W - 125, y + 46), f"₹{amount}", font=font(52),
+        d.rounded_rectangle((90, y, W - 90, y + 84), 26, fill=(255, 255, 255))
+        d.ellipse((112, y + 14, 168, y + 70), fill=INK)
+        d.text((140, y + 42), str(i + 1), font=font(34), fill="white", anchor="mm")
+        d.text((195, y + 42), label, font=font(42), fill=INK, anchor="lm")
+        d.text((W - 125, y + 42), f"₹{amount}", font=font(52),
                fill=(20, 130, 70) if i % 2 else (190, 50, 40), anchor="rm")
-        y += 106
+        y += 95
     if not answer:
         y = _center(d, y + 45, r["ask"], 54, CREAM)
         for i, o in enumerate(r["options"]):
             x, yy = 90 + (i % 2) * 460, y - 15 + (i // 2) * 100
             d.rounded_rectangle((x, yy, x + 440, yy + 84), 42, outline="white", width=4)
             d.text((x + 220, yy + 42), o, font=font(42), fill="white", anchor="mm")
-        _center(d, H - 238, "सही जवाब कल के पोस्टर में", 36, CREAM)
+        _center(d, H - 312, "सही जवाब कल के पोस्टर में", 36, CREAM)
     else:
-        y += 40
+        y += 34
         for line in r["why"]:
             y = _center(d, y, line, 42)
         y = _center(d, y + 30, f"कुल फ़ायदा {r['options'][r['answer']]}", 72, GREEN)
-        _center(d, y + 5, r["lesson"], 38, CREAM)
+        _center(d, y - 12, r["lesson"], 38, CREAM)
+    ask_pill(d, H - 248, MORE + " फ़ॉलो करें", 42)
     poster.draw_brand(d, H, app)
     img.save(out, quality=92)
 
@@ -116,6 +126,7 @@ def caption(r, app="facebook", answer=False, kind="poster", note=""):
     else:
         body = (f"{r['hook']} {r['ask']} 🤔\n{kind}\n\n{r['intro']}\n{steps}\n\n{r['question']}\n"
                 f"सही जवाब कल के {'पोस्टर' if is_poster else 'वीडियो'} में।\n\n📚 {r['source']}")
+    body += f"\n\n🧠 {MORE} {'चैनल को सब्सक्राइब' if app == 'youtube' else 'पेज को फ़ॉलो'} करें"
     if note:
         body += f"\n\n{note}"
     return rules.finalize(f"{body}\n\n{r['tags']}", app, poster=is_poster)

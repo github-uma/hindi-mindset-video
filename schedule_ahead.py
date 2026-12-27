@@ -261,6 +261,36 @@ def fill_shorts(now):
                 return
 
 
+def old_riddles(now):
+    """Queued riddle posters made before the current look (riddle.LOOK)."""
+    import re
+    from pathlib import Path
+    src = (Path(__file__).resolve().parent / "riddle.py").read_text(encoding="utf-8")
+    look = int(re.search(r"^LOOK = (\d+)", src, re.M).group(1))  # riddle.py needs Pillow, the plan step has none
+    return [h for h in _read("poster_state.json", {}).get("history", [])
+            if h.get("kind") == "riddle" and h.get("look", 1) != look
+            and datetime.fromisoformat(h["at"]) > now + timedelta(minutes=60)]
+
+
+def remake_riddles(now):
+    """Take old-look riddle posters off Facebook's queue so this run makes them
+    again for the same time. One that can't be removed stays, never doubled."""
+    import requests
+    import poster
+    from post_facebook import api_version
+    for h in old_riddles(now):
+        r = requests.delete(f"https://graph.facebook.com/{api_version()}/{h['id']}",
+                            params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+        print(f"  old riddle poster for {h['at']} removed: {r.status_code} {r.text[:120]}", flush=True)
+        if not r.ok:
+            continue
+        _drop_yt(h)
+        st = json.loads(poster.STATE.read_text(encoding="utf-8"))
+        st["history"] = [x for x in st["history"] if x["id"] != h["id"]]
+        st["scheduled"] = [t for t in st.get("scheduled", []) if t != h["at"]]
+        poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def missing_riddle_shorts(now):
     """Queued tricky questions that still lack their YouTube Short."""
     if os.environ.get("YT_CUSTOM", "off") != "on" or os.environ.get("YT_POST", "on") == "off":
@@ -510,13 +540,19 @@ def main():
                 need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
                 need_yt = bool(missing_shorts(datetime.now(timezone.utc)) or missing_riddle_shorts(datetime.now(timezone.utc))
                                or serial.youtube_due(_read("state.json", {}).get("posted", [])))
-                f.write(f"work={'yes' if vids or posters or redo or need_status or need_yt else 'no'}\n")
+                f.write(f"work={'yes' if vids or posters or redo or old_riddles(datetime.now(timezone.utc)) or need_status or need_yt else 'no'}\n")
         return
     from make_video import load_env
     load_env()
     if os.environ.get("REDO_VIDEOS") == "1":
         redo_videos(datetime.now(timezone.utc), ahead)
         vids, posters = todo(datetime.now(timezone.utc), ahead)
+    try:
+        if old_riddles(datetime.now(timezone.utc)):
+            remake_riddles(datetime.now(timezone.utc))
+            vids, posters = todo(datetime.now(timezone.utc), ahead)
+    except Exception as exc:
+        print(f"Riddle posters not remade: {exc}")
     try:
         queued = queued_times()
         skip = [x for x in vids + posters if int(x.timestamp()) in queued]

@@ -193,9 +193,14 @@ def _stem(name, n):
     return a[:n] if len(a) >= n else np.pad(a, ((0, n - len(a)), (0, 0)))
 
 
-def mix(secs, music):
+def mix(secs, music, song=None, start=0.0):
+    """Our own tune, or (from start seconds on) a sung track."""
     n = int(secs * SR)
-    out = _stem(f"{music}_bed.m4a", n) * .5 + _stem(f"{music}_lead.m4a", n) * .42
+    if song:
+        out = _stem(Path(song).resolve(), n + int(start * SR))[int(start * SR):].copy()
+        out[:SR // 2] *= np.linspace(0, 1, SR // 2)[:, None]
+    else:
+        out = _stem(f"{music}_bed.m4a", n) * .5 + _stem(f"{music}_lead.m4a", n) * .42
     fade = int(2.5 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     return out
@@ -330,7 +335,7 @@ def mark(plain, lit, boxes, k):
     return im
 
 
-def render(g, out_dir, tag="", cut="fb"):
+def render(g, out_dir, tag="", cut="fb", song=None, start=0.0, secs=None):
     import safety
     text = json.dumps(g, ensure_ascii=False)
     if not safety.is_clean(text):
@@ -338,8 +343,8 @@ def render(g, out_dir, tag="", cut="fb"):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
-    total = length(g)
-    sound = mix(total, g["music"])
+    total = secs or length(g)
+    sound = mix(total, g["music"], song, start)
     wav = tmp / "mix.f32"
     sound.astype(np.float32).tofile(wav)
     plain, lit, boxes = page(g, scene(sketch_file(g)), cut)
@@ -443,13 +448,16 @@ def main():
     ap.add_argument("--out", default="output/ghazal")
     ap.add_argument("--tag", default="", help="added to the file name")
     ap.add_argument("--cut", choices=["fb", "yt"], default="fb")
+    ap.add_argument("--song", help="try this sung track instead of our own tune")
+    ap.add_argument("--start", type=float, default=0.0, help="where in the song to begin")
+    ap.add_argument("--secs", type=float, help="length of the video")
     a = ap.parse_args()
     mv.load_env()
     items = posters()
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
         raise SystemExit(f"no poster with id {a.id}")
-    render(g, a.out, a.tag, a.cut)
+    render(g, a.out, a.tag, a.cut, a.song, a.start, a.secs)
     by_hand(g, a.out)
     import rules
     Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")

@@ -6473,5 +6473,83 @@
    "time lapse",
    "sunrise landscape"
   ]
+ },
+ {
+  "id": "law-nasscom-phishing",
+  "title": "नकली ईमेल पर भारत का कानून क्या कहता है?",
+  "lines": [
+   "कंप्यूटर या फ़ोन से किसी और का रूप लेकर ठगना, IT Act की धारा 66D में अपराध है।",
+   "सज़ा है, तीन साल तक की जेल, और एक लाख रुपये तक का जुर्माना।",
+   "2005 में यह धारा नहीं थी, फिर भी दिल्ली हाई कोर्ट ने नकली ईमेल पर रोक लगाई।",
+   "नाम देखकर नहीं, भेजने वाले का पूरा पता जाँचकर भरोसा कीजिए।"
+  ],
+  "story": [
+   "पहले कानून। कंप्यूटर या फ़ोन से किसी और का रूप लेकर ठगना, IT Act की धारा 66D में अपराध है।",
+   "सज़ा है, तीन साल तक की जेल, और एक लाख रुपये तक का जुर्माना।",
+   "पर 2005 में यह धारा थी ही नहीं। तब दिल्ली हाई कोर्ट में यह केस आया।",
+   "IT कंपनियों की संस्था नैसकॉम के नाम से, लोगों को नकली ईमेल भेजे गए थे।",
+   "मकसद था, भर्ती के काम के लिए लोगों की निजी जानकारी निकालना।",
+   "कोर्ट के आदेश पर दो हार्ड डिस्क ज़ब्त हुईं, और उनमें वही ईमेल मिले।",
+   "ईमेल भेजने वाले दो नाम भी फ़र्ज़ी निकले।",
+   "कोर्ट ने कहा, फ़िशिंग पर अलग कानून नहीं है, पर किसी के नाम का ऐसा इस्तेमाल गलत है।",
+   "समझौते में 16 लाख रुपये देना तय हुआ, और ऐसे ईमेल पर रोक लगी।"
+  ],
+  "short_story": [
+   "IT Act की धारा 66D कहती है, कंप्यूटर से किसी और का रूप लेकर ठगने पर तीन साल तक की जेल।",
+   "पर 2005 में यह धारा थी ही नहीं।",
+   "तब नैसकॉम के नाम से, लोगों की निजी जानकारी के लिए नकली ईमेल भेजे गए।",
+   "दिल्ली हाई कोर्ट के आदेश पर हार्ड डिस्क ज़ब्त हुईं, और ईमेल मिल गए।",
+   "समझौते में 16 लाख रुपये देना तय हुआ, और ऐसे ईमेल पर रोक लगी।"
+  ],
+  "story_scenes": [
+   "typing laptop|hacker computer",
+   "gavel|judge",
+   "law books|library books",
+   "office building|modern office",
+   "job interview|resume",
+   "hard drive|computer hardware",
+   "computer code|programming",
+   "lawyer|signing document",
+   "handshake|indian rupee",
+   "checking phone|smartphone",
+   "using smartphone|people phone"
+  ],
+  "short_scenes": [
+   "typing laptop|hacker computer",
+   "law books|library books",
+   "reading email|laptop office",
+   "hard drive|computer hardware",
+   "handshake|signing document",
+   "checking phone|smartphone",
+   "using smartphone|people phone"
+  ],
+  "recap": "नाम देखकर नहीं, भेजने वाले का पूरा पता जाँचकर भरोसा कीजिए। ठगी हो तो 1930 पर कॉल कीजिए।",
+  "cap_steps": [
+   "आज का कानून: IT Act 2000 की धारा 66D (सज़ा 3 साल तक जेल और 1 लाख रुपये तक जुर्माना) और BNS 2023 की धारा 319",
+   "2005 में फ़िशिंग पर अलग कानून नहीं था। कोर्ट ने इसे व्यापार में गलत पहचान बताना और 'पासिंग ऑफ़' (दूसरे के नाम का गलत इस्तेमाल) माना",
+   "केस समझौते पर ख़त्म हुआ: 16 लाख रुपये, हार्ड डिस्क नैसकॉम को, और ऐसे ईमेल पर रोक"
+  ],
+  "source": "NASSCOM v. Ajay Sood & Ors., 119 (2005) DLT 596, Delhi High Court, 23 March 2005; IT Act 2000, s. 66D; BNS 2023, s. 319",
+  "tags": [
+   "#CyberLaw",
+   "#Phishing"
+  ],
+  "hashtags": [
+   "#CyberLaw",
+   "#Phishing"
+  ],
+  "video_queries": [
+   "typing laptop",
+   "law books",
+   "gavel",
+   "smartphone"
+  ],
+  "story_queries": [
+   "typing laptop",
+   "library books"
+  ],
+  "question": "क्या आपको कभी किसी बड़ी कंपनी के नाम से नकली ईमेल या मैसेज आया है? 👇",
+  "category": "law",
+  "first": true
  }
 ]

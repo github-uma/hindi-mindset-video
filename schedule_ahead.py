@@ -107,7 +107,9 @@ def schedule_video(slot_time):
         rest = [t for t in topics if not growth.is_finance_story(t)
                 and not growth.is_strategy_story(t) and not growth.is_samaj_story(t)]
         left = [t for t in rest if t["id"] not in done] or rest
-        topic = growth.pick_topic(left, now=slot_time)
+        # "first": a script the user asked for takes the next free slot, once
+        first = [t for t in left if t.get("first") and t["id"] not in done]
+        topic = first[0] if first else growth.pick_topic(left, now=slot_time)
     counts = state.setdefault("counts", {})
     cat = growth.category(topic)
     topic = dict(growth.with_hook(topic, counts.get("hook", 0)),
@@ -122,7 +124,7 @@ def schedule_video(slot_time):
         # Business cases: flat-cartoon shop explainer (the user's Dec 17 sample look).
         # STRATEGY_STYLE=story (env) brings back the real-footage version.
         os.environ["STYLE"], os.environ["BACKGROUND"] = "explainer", "slides"
-    elif finance or strategy or samaj:
+    elif finance or strategy or samaj or growth.category(topic) == "law":
         os.environ["STYLE"], os.environ["BACKGROUND"] = "story", "video"
     elif os.environ.get("MIX", "on") != "off":
         os.environ["STYLE"], os.environ["BACKGROUND"] = growth.mix_for(slot_time)

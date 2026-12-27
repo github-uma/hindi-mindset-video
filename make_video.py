@@ -674,13 +674,13 @@ def make_story_video(topic, out_dir, engine, voice):
     bricks, trains), not a person: so no people-first search and no one-creator
     lock for them, which picked a man with a phone for "ढकी नालियाँ"."""
     cat = growth.category(topic)
-    if cat not in ("samaj", "serial"):
+    if cat not in ("samaj", "serial", "law"):
         return _make_story_video(topic, out_dir, engine, voice)
     backgrounds.CREDITS.clear()
     saved = {k: os.environ.get(k) for k in ("PEOPLE_FIRST", "SAME_CREATOR", "PLACES_CHECK", "ERA_CHECK")}
     os.environ["PEOPLE_FIRST"], os.environ["SAME_CREATOR"] = "off", "off"
     # no Colosseum in a Harappa story; no phones or cars in an 1815 one
-    os.environ["PLACES_CHECK" if cat == "samaj" else "ERA_CHECK"] = "on"
+    os.environ["ERA_CHECK" if cat == "serial" else "PLACES_CHECK"] = "on"
     try:
         return _make_story_video(topic, out_dir, engine, voice)
     finally:

@@ -53,6 +53,7 @@ GROUPS = {
     "strategy": ("बिज़नेस की रणनीति", "business case study hindi"),
     "kahani": ("कहानियाँ", "hindi kahani motivational"),
     "bhakti": ("भक्ति", "bhajan shorts"),
+    "law": ("कानून की कहानी", "indian law case hindi"),
     "samaj": ("बदलता समाज", "bharat itihas facts hindi"),
 }
 

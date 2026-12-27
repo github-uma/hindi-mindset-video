@@ -231,12 +231,12 @@ def check_content():
             errors.append(f"topics/{tid}: {cat} story must be third person "
                           f"(found '{FIRST_PERSON.search(spoken).group(0)}')")
         spoken_len = len("".join((t.get("story") or []) + (t.get("why") or [])))
-        if cat in ("strategy", "samaj") and spoken_len > STRATEGY_MAX_CHARS:
+        if cat in ("strategy", "samaj", "law") and spoken_len > STRATEGY_MAX_CHARS:
             errors.append(f"topics/{tid}: {cat} story is over {STRATEGY_MAX_CHARS} characters")
-        if cat == "samaj":  # history stays neutral: nothing that could hurt any community
+        if cat in ("samaj", "law"):  # history and court cases stay neutral: nothing that could hurt any community
             hits = safety.sensitive(" ".join([t["title"], *t["lines"], *(t.get("story") or [])]))
             if hits:
-                errors.append(f"topics/{tid}: history script uses sensitive words {hits}")
+                errors.append(f"topics/{tid}: {cat} script uses sensitive words {hits}")
         if not t.get("source"):
             errors.append(f"topics/{tid}: no research source")
         if "?" not in (t.get("question") or ""):

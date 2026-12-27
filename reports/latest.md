@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 29** · views in last 7 days: 1087
+**Instagram followers: 29** · views in last 7 days: 1103
 
-12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 9, +0 followers
+12-21: reach 6, +0 followers · 12-22: reach 4, +0 followers · 12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 11, +0 followers
 
 Top recent Instagram posts:
 
@@ -21,12 +21,12 @@ Top recent Instagram posts:
 | 130 | 115 | 1 | 0 | 0 | 0 | अलमारी में पड़ा माल, आपका पैसा खा रहा है 🏪 |
 | 119 | 108 | 0 | 0 | 0 | 0 | बिक्री अच्छी, फिर भी दुकान डूबी, उधार की वजह से 🏪 |
 | 114 | 103 | 0 | 0 | 0 | 0 | 20% ग्राहक, आपकी 80% कमाई देते हैं 🏪 |
-| 68 | 65 | 1 | 0 | 0 | 0 | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪 |
+| 69 | 67 | 1 | 0 | 0 | 0 | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪 |
 | 24 | 9 | 0 | 0 | 0 | 0 | काश यह पहले पता होता 👇 |
 
 ## YouTube (महान लोगों की सीख)
 
-**YouTube subscribers: 42** · total views 14733 · videos 400
+**YouTube subscribers: 42** · total views 14736 · videos 402
 
 Top recent Shorts:
 

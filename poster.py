@@ -157,7 +157,11 @@ def make_poster(q, idx, out, ph=None, app="facebook"):
                anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
     elif q.get("source"):  # small research line (Latin text needs a Latin font)
         lf = _latin_font(28)
-        for i, ln in enumerate(wrap(d, "Source: " + q["source"], lf, PW - 240)[:2]):
+        src = wrap(d, "Source: " + q["source"], lf, PW - 240)
+        if len(src) > 2:  # too long: names only here, the caption has the full source
+            import re
+            src = wrap(d, "Source: " + re.sub(r"\s*\([^)]*\)", "", q["source"]), lf, PW - 240)
+        for i, ln in enumerate(src[:2]):
             d.text((PW // 2, yy + i * 38), ln, font=lf, fill=(255, 230, 150), anchor="mm")
     if q.get("question"):
         qtext = "".join(c for c in q["question"] if ord(c) < 0x2000).strip()  # no emoji in image

@@ -63,15 +63,15 @@ def speak(text, tmp, voice, rate, pitch="+0Hz"):
     """Real neural voice or nothing: no robotic fallback."""
     import edge_tts
     out = str(Path(tmp) / f"{abs(hash((text, voice)))}.mp3")
-    for attempt in range(4):
+    for attempt in range(5):
         try:
-            asyncio.run(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(out))
+            asyncio.run(edge_tts.Communicate(mv.spoken(text) if voice.startswith("hi-") else text, voice, rate=rate, pitch=pitch).save(out))
             a = _trim_silence(_read_wav(out))
             return a / (np.abs(a).max() + 1e-9) * 0.85
         except Exception as exc:
-            print(f"voice attempt {attempt + 1} failed: {exc}")
-            time.sleep(3 * (attempt + 1))
-    raise RuntimeError("no clear voice available")
+            print(f"{voice} attempt {attempt + 1} failed: {str(exc)[:90]}", flush=True)
+            time.sleep(min(30, 3 * (attempt + 1) ** 2))
+    raise RuntimeError(f"{voice} is not available")
 
 
 def script(g, reciter):

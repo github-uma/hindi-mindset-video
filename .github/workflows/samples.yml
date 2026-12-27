@@ -108,8 +108,9 @@ jobs:
             exit 0
           fi
           if [ -n "${{ github.event.inputs.ghazal_id }}" ]; then
-            python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _urdu_voice
             python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _hindi_voice --reciter hi-IN-MadhurNeural
+            python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _urdu_voice || \
+              python ghazal.py --id "${{ github.event.inputs.ghazal_id }}" --out samples/ghazal --tag _urdu_voice --reciter ur-PK-AsadNeural || true
             ls -la samples/ghazal
             exit 0
           fi

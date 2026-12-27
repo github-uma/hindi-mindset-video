@@ -21,7 +21,7 @@ on:
         description: "sher poster video id(s), content/ghazals.json plus -sher, -thought, -lit or -fact, comma separated, both cuts (leave empty to skip)"
         default: ""
       songs:
-        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NAME,NAME to have an open-source model sing Ghalib (leave empty to skip)"
+        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries from that seed on (leave empty to skip)"
         default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
@@ -58,9 +58,14 @@ jobs:
     # Runs someone else's code, so it gets no secrets and a read-only token.
     if: startsWith(github.event.inputs.songs, 'sing:')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        song: [hazaron, dil-e-nadaan, aah, har-ek-baat]
+        turn: [0, 1, 2]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -87,16 +92,17 @@ jobs:
         env:
           SONGS: ${{ github.event.inputs.songs }}
         run: |
-          IFS=' ' read -ra args <<< "${SONGS#sing:}"
-          PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py "${args[@]}" --models "$PWD/../ace/checkpoints"
+          first=$(printf '%s' "${SONGS#sing:}" | tr -cd 0-9)
+          PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py ${{ matrix.song }} --seeds $((10#${first:-1} + ${{ matrix.turn }})) --models "$PWD/../ace/checkpoints"
           rm -rf samples/songs/raw
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: songs
-          path: samples/songs
+          name: songs-${{ matrix.song }}-${{ matrix.turn }}
+          path: samples/songs/*.*
   samples:
     needs: sing
-    if: always() && (needs.sing.result == 'success' || needs.sing.result == 'skipped')
+    if: always() && needs.sing.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -110,9 +116,10 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 espeak-ng
           pip install -r requirements.txt
       - uses: actions/download-artifact@v4
-        if: needs.sing.result == 'success'
+        if: needs.sing.result != 'skipped'
         with:
-          name: songs
+          pattern: songs-*
+          merge-multiple: true
           path: samples/songs
       - name: Render samples
         env:

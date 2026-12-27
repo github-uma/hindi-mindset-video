@@ -6,7 +6,7 @@ model's own. Never name a singer in STYLE and never pass a recording in.
 
     python tools/make_ghazal_song.py hazaron,dil-e-nadaan --seeds 11,12
 
-Writes <song>_<seed>.mp3 and a line in songs.txt that says how much of the
+Writes <song>_<seed>.mp3 and a .txt beside it that says how much of the
 verse a speech recogniser understood (heard, 0 to 1). That is only a check of
 the words. Whether the singing is good enough is for a person to decide.
 """
@@ -40,7 +40,10 @@ def plain(text):
 
 
 def heard(model, path, lines):
-    segs = list(model.transcribe(str(path), language="hi")[0])
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         check=True, capture_output=True).stdout
+    segs = list(model.transcribe(np.frombuffer(raw, np.float32), language="hi")[0])
     said = " ".join(s.text.strip() for s in segs)
     goal, got = plain("".join(lines)), plain(said)
     same = sum(b.size for b in difflib.SequenceMatcher(None, goal, got, autojunk=False).get_matching_blocks())
@@ -86,16 +89,15 @@ def main():
             made.append((path, name, seed))
             print("made", path, flush=True)
     del dit, llm
-    from faster_whisper import WhisperModel
-    model = WhisperModel("large-v3", compute_type="int8")
-    with open(out / "songs.txt", "w", encoding="utf-8") as f:
-        for path, name, seed in made:
-            score, start, said = heard(model, path, SONGS[name])
-            line = json.dumps({"song": name, "seed": seed, "heard": score, "starts": start, "said": said}, ensure_ascii=False)
-            print(line, flush=True)
-            f.write(line + "\n")
     if not made:
         raise SystemExit("no song was made")
+    from faster_whisper import WhisperModel
+    model = WhisperModel("large-v3", compute_type="int8")
+    for path, name, seed in made:
+        score, start, said = heard(model, path, SONGS[name])
+        line = json.dumps({"song": name, "seed": seed, "heard": score, "starts": start, "said": said}, ensure_ascii=False)
+        print(line, flush=True)
+        path.with_suffix(".txt").write_text(line + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

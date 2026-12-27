@@ -641,6 +641,8 @@ def story_text(path, text, big=False, y=0.30, kind=None, source=None):
                       stroke_fill=(0, 0, 0))
     if source:
         draw_footer(d, H - 480, source, 34)  # above the app's own caption area
+    import poster  # the Page name on every screen of every video (user's rule, Dec 27 2026)
+    draw_footer(d, H - 420, poster.page_name(), 36)
     img.save(path)
 
 
@@ -841,7 +843,7 @@ def make_video(topic, out_dir, engine, voice):
     queries = topic.get("video_queries") or ["business office", "city sunrise", "nature calm"]
     used_ids = set()
     preview_done = False
-    page_name = os.environ.get("PAGE_NAME", "")
+    page_name = __import__("poster").page_name()
     source_line = "स्रोत: " + topic["source"]
 
     hook_line = topic.get("_hook") or "क्या आप जानते हैं?"
@@ -859,7 +861,7 @@ def make_video(topic, out_dir, engine, voice):
     total = len(topic["lines"])
     for i, (caption, speech, big) in enumerate(slides):
         img = str(tmp / f"s{i:02d}.png")
-        footer = source_line if i == len(slides) - 1 else (page_name or "मन और व्यापार")
+        footer = source_line if i == len(slides) - 1 else page_name
         step = i if 0 < i <= total else None
         if animated:
             audio = tts(speech.strip(), str(tmp / f"a{i:02d}"), engine, voice)

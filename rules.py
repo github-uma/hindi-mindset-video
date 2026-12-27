@@ -45,7 +45,7 @@ SHARE = {
     "instagram": "🔁 Story में शेयर करें या दोस्तों को भेजें, और 🔔 प्रोफ़ाइल पर बेल आइकन दबाकर पोस्ट और रील के नोटिफ़िकेशन ऑन करें",
     "youtube": "🔁 दोस्तों को शेयर करें और 🔔 बेल आइकन दबाकर 'सभी' नोटिफ़िकेशन ऑन करें, ताकि हर नया वीडियो आपको मिले",
 }
-LINKS_HEADS = (HEAD, "📲 हमें हर जगह फ़ॉलो करें:")  # the second one: posts queued before Dec 25
+LINKS_HEADS = (HEAD, "📲 हमारे सभी अकाउंट:", "📲 हमें हर जगह फ़ॉलो करें:")  # older ones: posts already queued
 
 # Business and money stories are told about a named owner or shop, never "I".
 FIRST_PERSON = re.compile(r"(?<![\u0900-\u097F])(मैं|मैंने|मेरा|मेरी|मेरे|मुझे|मुझसे)(?![\u0900-\u097F])")

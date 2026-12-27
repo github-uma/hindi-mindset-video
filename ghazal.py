@@ -1,15 +1,15 @@
-"""A poster you can hear: a classic sher recited over our own ghazal music,
-with a matching line from Hindi literature, a true and little-known fact about
-the writer, and a short thought.
+"""A poster you can hear and read: a classic sher on a page of an old diary, with
+a matching line from Hindi literature, a true and little-known fact about the
+writer, and a short thought, over calm Indian music. Nobody speaks (user's
+choice, Dec 27 2026): every page stays up long enough to be read.
 
-Photo posts carry no sound on Facebook or Instagram, so the poster is a
-9:16 video: a page of an old diary whose lines are marked with a yellow pen as
-the voice reads them, over a pencil sketch. Everything is free to use:
+Photo posts carry no sound on Facebook or Instagram, so the poster is a 9:16
+video. A yellow marker moves along the lines at reading speed, over a pencil
+sketch. Everything is free to use:
   * words   only poets and writers whose work is in the public domain
             (content/ghazals.json). Recordings and modern lyrics by ghazal
             singers are copyrighted, so they are never used or imitated.
-  * music   our own tune, assets/ghazal/ (made by tools/make_ghazal_music.py)
-  * voice   edge-tts, a natural Hindi voice
+  * music   our own tunes, assets/ghazal/ (made by tools/make_ghazal_music.py)
   * sketch  J. L. Kipling's "Beast and Man in India" (1891), public domain
 
 Goes out at the poster time (09:05 IST) from growth.GHAZAL_FROM on, instead
@@ -18,13 +18,10 @@ of the picture card. GHAZAL=off brings the card back.
     python ghazal.py --id ghalib-hazaron-khwahishen --out samples/ghazal   # nothing is posted
 """
 import argparse
-import asyncio
-import hashlib
 import json
 import os
 import subprocess
 import tempfile
-import time
 from datetime import timezone
 from pathlib import Path
 
@@ -34,19 +31,18 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import apps
 import make_video as mv
 import poster
-from bhajan import SR, _font, _read_wav, _trim_silence
+from bhajan import SR, _font
 
 ROOT = Path(__file__).resolve().parent
 W, H, FPS = 1080, 1920, 30
 INK, RED, SEPIA = (43, 32, 27), (134, 32, 28), (112, 88, 62)
 TYPE_NAME = apps.video_type("ghazal")
-YT_CTA = ("दिल को छुआ हो तो लाइक कीजिए, शेयर कीजिए, चैनल को सब्सक्राइब कीजिए, "
-          "और बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए।")
-NARRATOR = "hi-IN-MadhurNeural"
-RECITER = NARRATOR   # Hindi voice, as the user asked; GHAZAL_VOICE=ur-IN-SalmanNeural reads the Urdu text
-LIMIT = 89.0
-CTA = ("दिल को छुआ हो तो लाइक कीजिए, शेयर कीजिए, हमें फ़ॉलो कीजिए, "
-       "और बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए।")
+# the asks, written on the last page
+CTA = "लाइक, शेयर और फ़ॉलो कीजिए\nबेल आइकन से नोटिफ़िकेशन ऑन कीजिए"
+YT_CTA = "लाइक, शेयर और सब्सक्राइब कीजिए\nबेल आइकन से नोटिफ़िकेशन ऑन कीजिए"
+AI_NOTE = "ℹ️ AI की मदद से बनाया गया वीडियो (made with AI help)"
+STAGES = ("hook", "sher1", "sher2", "lit", "fact", "thought", "ask")
+READ = 16   # letters a second: an easy pace on a phone
 
 
 def load():
@@ -65,7 +61,7 @@ def _body(g):
             f"“{lit['text']}”\n— {_credit(g)}\n\n💡 क्या आप जानते हैं? {g['fact']}\n\n{g['thought']}\n\n"
             f"{g['question']} कमेंट में लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत: {g['source']}\n{mv.AI_NOTE}")
+            f"स्रोत: {g['source']}\n{AI_NOTE}")
 
 
 def _tail(g):
@@ -111,8 +107,8 @@ def problems():
         if g["id"] in seen:
             bad.append("id used twice")
         seen.add(g["id"])
-        if len(g["sher"]) != 2 or len(g["sher_urdu"]) != 2:
-            bad.append("a sher has exactly two lines, in Hindi and in Urdu")
+        if len(g["sher"]) != 2:
+            bad.append("a sher has exactly two lines")
         elif len(g["breath"]) != 2 or any(not 0 < n < len(ln.split()) for n, ln in zip(g["breath"], g["sher"])):
             bad.append("breath must name a word inside each line")
         if len(g["hook"]) > 75 or len(g["title"]) > 70 or any(b in g["hook"] for b in BANNED_OPENERS):
@@ -135,56 +131,19 @@ def problems():
 
 # ---------------------------------------------------------------- sound
 
-TAKES = Path(tempfile.gettempdir()) / "ghazal_takes"   # the YouTube cut reuses the Facebook cut's recordings
-
-
-def speak(text, voice, rate):
-    """Real neural voice or nothing: no robotic fallback."""
-    import edge_tts
-    text = mv.spoken(text) if voice.startswith("hi-") else text
-    TAKES.mkdir(exist_ok=True)
-    take = TAKES / (hashlib.md5(f"{text}|{voice}|{rate}".encode()).hexdigest() + ".mp3")
-    tries = 12   # the free voice service drops many requests; a later try mostly works
-    for attempt in range(tries):
-        if take.exists():
-            break
-        part = take.with_suffix(".part")
-        try:
-            asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(str(part)))
-            part.rename(take)
-        except Exception as exc:
-            print(f"{voice} attempt {attempt + 1} failed: {str(exc)[:90]}", flush=True)
-            if attempt == tries - 1:
-                raise RuntimeError(f"{voice} is not available") from exc
-            time.sleep(min(30, 3 * (attempt + 1)))
-    a = _trim_silence(_read_wav(str(take)))
-    return a / (np.abs(a).max() + 1e-9) * 0.85
-
-
-def script(g, reciter, cut="fb"):
-    """[(stage, spoken text, voice, rate, silence after)]. Stages light up the card."""
-    urdu = reciter.startswith("ur-")
-    a, b = g["sher_urdu"] if urdu else g["sher"]
-    say, lit = "-18%", g["literature"]
-    return [("hook", g["hook"], NARRATOR, "-4%", 2.6),
-            ("sher1", a, reciter, say, 1.5),
-            ("sher2", b, reciter, say, 3.4),
-            ("lit", lit["intro"], NARRATOR, "-6%", 0.35),
-            ("lit", lit["text"].replace("\n", " ").replace("॥", "।"), NARRATOR, "-10%", 1.5),
-            ("fact", f"क्या आप जानते हैं? {g['fact']}", NARRATOR, "-4%", 1.2),
-            ("thought", g["thought"], NARRATOR, "-10%", 1.8),
-            ("ask", f"{g['question']} कमेंट में लिखिए। {YT_CTA if cut == 'yt' else CTA}", NARRATOR, "-2%", 2.2)]
-
-
-def timeline(g, reciter, cut="fb"):
-    """(voice track, [(stage, start, end)])"""
-    t, parts, marks = 0.5, [np.zeros(int(0.5 * SR), np.float32)], []
-    for stage, text, voice, rate, gap in script(g, reciter, cut):
-        a = speak(text, voice, rate)
-        marks.append((stage, t, t + len(a) / SR))
-        parts += [a, np.zeros(int(gap * SR), np.float32)]
-        t += (len(a) + int(gap * SR)) / SR
-    return np.concatenate(parts).astype(np.float32), marks
+def timeline(g, cut="fb"):
+    """[(stage, start, end)]: each page stays as long as reading it takes."""
+    t, marks = 0.0, []
+    for stage in STAGES:
+        if stage == "hook":
+            secs = 3.0
+        else:
+            on = [w for w in words_on(g, stage, cut) if w[3] or not stage.startswith("sher")]
+            letters = sum(len(text) for text, *_ in on) + (len(" ".join(g["words"])) if stage == "sher2" else 0)
+            secs = letters / READ + (.6 if stage == "sher1" else 1.8)
+        marks.append((stage, t, t + secs))
+        t += secs
+    return marks
 
 
 def _stem(name, n):
@@ -194,18 +153,11 @@ def _stem(name, n):
     return a[:n] if len(a) >= n else np.pad(a, ((0, n - len(a)), (0, 0)))
 
 
-def mix(voice, marks, music):
-    """Violin sings only between the lines; guitar and tabla drop under the voice."""
-    n = len(voice)
-    t = np.arange(0, n, 480) / SR
-    talk = np.zeros(len(t))
-    for _, s, e in marks:   # 0.35 s to step back, 0.7 s to return
-        talk = np.maximum(talk, np.clip(np.minimum((t - s) / .35 + 1, 1 - (t - e) / .7), 0, 1))
-    talk = np.interp(np.arange(n), t * SR, talk)[:, None].astype(np.float32)
-    bed, lead = _stem(f"{music}_bed.m4a", n), _stem(f"{music}_lead.m4a", n)
-    out = voice[:, None] + bed * .42 * (1 - .62 * talk) + lead * .34 * (1 - .9 * talk)
-    fade = int(2.0 * SR)
-    out[-fade:] *= np.linspace(1, 0, fade)[:, None]
+def mix(secs, music):
+    n = int(secs * SR)
+    out = _stem(f"{music}_bed.m4a", n) * .5 + _stem(f"{music}_lead.m4a", n) * .42
+    fade = int(2.5 * SR)
+    out[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     return out
 
 
@@ -284,7 +236,7 @@ def words_on(g, stage, cut="fb"):
     if stage in ("still", "hook", "sher1", "sher2"):
         out = []
         for i, line in enumerate(g["sher"], 1):
-            w, pause = line.split(), g["breath"][i - 1]   # where a reciter pauses
+            w, pause = line.split(), g["breath"][i - 1]   # where a reader pauses
             marked = stage in ("still", "hook") and i == 2 or stage == f"sher{i}"
             out.append((" ".join(w[:pause]) + "\n" + " ".join(w[pause:]), 62, INK, marked))
         out.append((f"— {g['poet']} —", 42, RED, False))
@@ -297,9 +249,8 @@ def words_on(g, stage, cut="fb"):
         return [("क्या आप जानते हैं?", 50, RED, False), (g["fact"], 52, INK, True)]
     if stage == "thought":
         return [(g["thought"], 58, INK, True)]
-    follow = "सब्सक्राइब" if cut == "yt" else "फ़ॉलो"
     return [(g["question"], 62, INK, True), ("कमेंट में लिखिए", 46, RED, False),
-            (f"लाइक, शेयर, {follow} और बेल आइकन", 38, SEPIA, False)]
+            (YT_CTA if cut == "yt" else CTA, 42, SEPIA, False)]
 
 
 def page(g, base, stage, cut="fb"):
@@ -362,32 +313,28 @@ def mark(plain, lit, boxes, k):
     return im
 
 
-def render(g, out_dir, reciter=None, tag="", cut="fb"):
+def render(g, out_dir, tag="", cut="fb"):
     import safety
-    reciter = reciter or os.environ.get("GHAZAL_VOICE") or RECITER
     text = json.dumps(g, ensure_ascii=False)
     if not safety.is_clean(text):
         raise RuntimeError(f"ghazal {g['id']} failed the family-safe check: {safety.problems(text)}")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
-    voice, marks = timeline(g, reciter, cut)
-    total = len(voice) / SR
-    if total > LIMIT:
-        raise RuntimeError(f"ghazal {g['id']} is {total:.0f} s, over {LIMIT:.0f} s")
-    sound = mix(voice, marks, g["music"])
+    marks = timeline(g, cut)
+    total = marks[-1][2]
+    sound = mix(total, g["music"])
     wav = tmp / "mix.f32"
     sound.astype(np.float32).tofile(wav)
     base = scene(sketch_file(g))
     pages = {s: page(g, base, s, cut) for s, _, _ in marks}
-    spoken = {s: (a, b) for s, a, b in marks}   # the last take of a stage is the marked one
-    starts = [(s, max(a - .25, 0) if i else 0) for i, (s, a, _) in enumerate(marks) if i == 0 or marks[i - 1][0] != s]
+    spans = {s: (a, b) for s, a, b in marks}
 
     def at(stage, t):
-        a, b = spoken[stage]
-        plain, lit, boxes = pages[stage]
-        k = 1.0 if stage == "hook" else min(max((t - a) / (.92 * (b - a)), 0), 1)
-        return mark(plain, lit, boxes, k)
+        a, b = spans[stage]
+        pen = len(g["question"]) / READ if stage == "ask" else .8 * (b - a)   # seconds the marker takes
+        k = 1.0 if stage == "hook" else min(max((t - a - .4) / pen, 0), 1)
+        return mark(*pages[stage], k)
 
     out = out_dir / f"{g['id']}{tag}.mp4"
     ff = subprocess.Popen(
@@ -395,20 +342,20 @@ def render(g, out_dir, reciter=None, tag="", cut="fb"):
          "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(wav),
          "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
-         "-metadata", "comment=AI-generated content (AI voice and visuals)", str(out)], stdin=subprocess.PIPE)
+         "-metadata", "comment=Made with AI help", str(out)], stdin=subprocess.PIPE)
     fade = 0.5
     for i in range(int(total * FPS)):
         t = i / FPS
-        k = max(j for j, (_, a) in enumerate(starts) if t >= a)
-        frame = at(starts[k][0], t)
-        x = (t - starts[k][1]) / fade
+        k = max(j for j, (_, a, _) in enumerate(marks) if t >= a)
+        frame = at(marks[k][0], t)
+        x = (t - marks[k][1]) / fade
         if k and x < 1:
-            frame = Image.blend(at(starts[k - 1][0], t), frame, x)
+            frame = Image.blend(at(marks[k - 1][0], t), frame, x)
         ff.stdin.write(frame.tobytes())
     ff.stdin.close()
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
-    print(f"ghazal {g['id']} ({reciter}, {cut}): {total:.1f}s -> {out}", flush=True)
+    print(f"ghazal {g['id']} ({cut}): {total:.1f}s -> {out}", flush=True)
     return out
 
 
@@ -432,7 +379,7 @@ def by_hand(g, out_dir):
     import rules
     out_dir = Path(out_dir)
     still(g, out_dir / "song_poster.jpg", feed=True)
-    words = caption(g).replace(apps.type_line(TYPE_NAME) + "\n", "").replace(mv.AI_NOTE + "\n", "").replace(mv.AI_NOTE, "")
+    words = caption(g).replace(apps.type_line(TYPE_NAME) + "\n", "").replace(AI_NOTE + "\n", "").replace(AI_NOTE, "")
     (out_dir / "song_poster.txt").write_text(
         f"गाना (ऐप में Music में खोजिए): {g['song']}\n\n{rules.finalize(words, 'facebook', TYPE_NAME, poster=True)}\n", encoding="utf-8")
 
@@ -492,7 +439,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="id from content/ghazals.json (default: the first)")
     ap.add_argument("--out", default="output/ghazal")
-    ap.add_argument("--reciter", help="voice for the sher (default: GHAZAL_VOICE or the Urdu voice)")
     ap.add_argument("--tag", default="", help="added to the file name")
     ap.add_argument("--cut", choices=["fb", "yt"], default="fb")
     a = ap.parse_args()
@@ -501,7 +447,7 @@ def main():
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
         raise SystemExit(f"no ghazal with id {a.id}")
-    render(g, a.out, a.reciter, a.tag, a.cut)
+    render(g, a.out, a.tag, a.cut)
     by_hand(g, a.out)
     import rules
     Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")

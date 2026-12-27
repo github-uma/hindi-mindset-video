@@ -67,9 +67,8 @@ hindi india indian facts fact tips part day
 
 def _safe(word):
     import safety
-    import yt_short
     w = word.lower()
-    return (safety.is_clean(word) and not any(s in word for s in yt_short.SENSITIVE)
+    return (safety.is_clean(word) and not any(s in word for s in safety.SENSITIVE)
             and not any(s in w for s in ("modi", "rahul", "bjp", "congress", "hindu", "muslim",
                                          "islam", "pakistan", "caste", "politic", "gaali")))
 

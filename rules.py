@@ -41,9 +41,9 @@ NEEDS = {
 # (no app lets a Page force it), and shares by viewers are the biggest free
 # reach lever, so every caption asks for both in the way that app works.
 SHARE = {
-    "facebook": "🔁 अपनों को शेयर करें और 🔔 पेज पर फ़ॉलो के बाद 'सभी पोस्ट' नोटिफ़िकेशन ऑन करें, ताकि कोई वीडियो न छूटे",
-    "instagram": "🔁 Story में शेयर करें या दोस्तों को भेजें, और 🔔 प्रोफ़ाइल पर घंटी दबाकर पोस्ट/रील नोटिफ़िकेशन ऑन करें",
-    "youtube": "🔁 दोस्तों को शेयर करें और 🔔 घंटी दबाकर 'सभी' चुनें, ताकि हर नया वीडियो आपको मिले",
+    "facebook": "🔁 अपनों को शेयर करें और 🔔 पेज को फ़ॉलो करके बेल आइकन वाला नोटिफ़िकेशन ऑन करें ('सभी पोस्ट' चुनें), ताकि कोई वीडियो न छूटे",
+    "instagram": "🔁 Story में शेयर करें या दोस्तों को भेजें, और 🔔 प्रोफ़ाइल पर बेल आइकन दबाकर पोस्ट और रील के नोटिफ़िकेशन ऑन करें",
+    "youtube": "🔁 दोस्तों को शेयर करें और 🔔 बेल आइकन दबाकर 'सभी' नोटिफ़िकेशन ऑन करें, ताकि हर नया वीडियो आपको मिले",
 }
 LINKS_HEADS = (HEAD, "📲 हमें हर जगह फ़ॉलो करें:")  # the second one: posts queued before Dec 25
 
@@ -87,7 +87,7 @@ def finalize(text, app, kind=None, poster=False):
         tags = " ".join(t for t in tags.split() if t.lower() != "#shorts")
     if not all(w in body for w in NEEDS[app]):
         body = (body + "\n\n" + CTA[app]).strip()
-    if "शेयर" not in body or "नोटिफ़िकेशन" not in body and "घंटी" not in body:
+    if "शेयर" not in body or "बेल आइकन" not in body:
         body = (body + "\n" + SHARE[app]).strip()
     wrong = apps.problems(body, app)
     if wrong:
@@ -181,6 +181,8 @@ def caption_problems(raw, app, fmt="video"):
         bad.append("a link to one of our accounts is missing")
     if not all(w in body for w in NEEDS[app]):
         bad.append(f"must ask for {', '.join(NEEDS[app])}")
+    if "बेल आइकन" not in body or "नोटिफ़िकेशन" not in body:
+        bad.append("does not ask for bell notifications")
     if "?" not in body:
         bad.append("asks viewers no question")
     if not tags:
@@ -211,8 +213,8 @@ def check_videos():
         for a in (("facebook", "instagram") if app == "facebook" else ("youtube",)):
             if apps.FOREIGN[a].search(text) or NEEDS[a][-1] not in text or NEEDS[a][0] not in text:
                 errors.append(f"video ending does not fit {a}: {text}")
-        if app == "facebook" and "घंटी" in text:
-            errors.append(f"video ending on Facebook/Instagram mentions the YouTube bell: {text}")
+        if "बेल आइकन" not in text or "नोटिफ़िकेशन ऑन" not in text:
+            errors.append(f"video ending does not ask for bell notifications ({app}): {text}")
     return errors
 
 

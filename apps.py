@@ -13,7 +13,7 @@ App words   Each app only gets asks for things that exist there:
             apart, so viewers can still move between the apps.
 
 Facebook and Instagram share one video file, so its voice and screens only ask
-for what both have: like, comment, follow, share, notifications.
+for what both have: like, comment, follow, share, bell notifications.
 Stdlib only: the copy workflow uses it without the video tools.
 """
 import re
@@ -49,7 +49,7 @@ _LINE = re.compile(rf"^{MARK} (?:{'|'.join(map(re.escape, [*VIDEO.values(), *POS
 
 # Asks that belong to another app. Checked in the caption without its links block.
 FOREIGN = {
-    "facebook": re.compile(r"सब्सक्राइब|चैनल को|प्लेलिस्ट|#Shorts\b|Instagram पर|youtu\.?be|instagram\.com|घंटी दबा"),
+    "facebook": re.compile(r"सब्सक्राइब|चैनल को|प्लेलिस्ट|#Shorts\b|Instagram पर|youtu\.?be|instagram\.com|घंटी दबा|बेल आइकन दबा"),
     "instagram": re.compile(r"सब्सक्राइब|चैनल को|प्लेलिस्ट|#Shorts\b|पेज को|पेज पर|Facebook पर|youtu\.?be|facebook\.com|fb\.com"),
     "youtube": re.compile(r"फ़ॉलो|पेज को|पेज पर|Story में|Instagram पर|Facebook पर|instagram\.com|facebook\.com|fb\.com"),
 }

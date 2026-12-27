@@ -31,8 +31,8 @@ from make_video import ROOT, load_env, make_video, story_version
 STATE = ROOT / "story_state.json"
 STORIES = ROOT / "content" / "stories.json"
 # Facebook and Instagram share one video; YouTube gets its own ending.
-OUTRO = "कहानी अच्छी लगी तो लाइक और फ़ॉलो कीजिए, नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"
-YT_OUTRO = "कहानी अच्छी लगी तो लाइक और सब्सक्राइब कीजिए, घंटी दबाइए, रोज़ एक नई कहानी आएगी।"
+OUTRO = "कहानी अच्छी लगी तो लाइक और फ़ॉलो कीजिए, बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"
+YT_OUTRO = "कहानी अच्छी लगी तो लाइक और सब्सक्राइब कीजिए, बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए, रोज़ एक नई कहानी आएगी।"
 
 
 def load(path, default):
@@ -93,24 +93,35 @@ def post_reels(story, mp4, record):
         except Exception as exc:
             print(f"fb Reel failed: {exc}")
     if "ig" in apps:
-        try:
-            import instagram
-            import rules
-            ig = instagram.ig_user_id()
-            c = instagram._post(f"{ig}/media", media_type="REELS", upload_type="resumable",
-                                caption=rules.finalize(instagram.ig_caption(desc), "instagram"), share_to_feed="true")
-            size = Path(mp4).stat().st_size
-            with open(mp4, "rb") as f:
-                up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
-                                   headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
-                                            "offset": "0", "file_size": str(size)}, data=f, timeout=600)
-            if not up.ok:
-                raise RuntimeError(f"upload {up.status_code} {up.text[:200]}")
-            instagram._wait_ready(c["id"], "reel")
-            record["ig_reel_id"] = instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
-            print(f"ig Reel posted: {record['ig_reel_id']}")
-        except Exception as exc:
-            print(f"ig Reel failed: {exc}")
+        for attempt in range(2):  # Instagram sometimes refuses an upload, then takes it
+            try:
+                record["ig_reel_id"] = _ig_reel(mp4, desc)
+                print(f"ig Reel posted: {record['ig_reel_id']}")
+                break
+            except Exception as exc:
+                print(f"ig Reel failed (try {attempt + 1}): {exc}")
+                time.sleep(20)
+
+
+def _ig_reel(mp4, desc):
+    import instagram
+    import rules
+    ig = instagram.ig_user_id()
+    caption = rules.finalize(instagram.ig_caption(desc), "instagram")
+    done = instagram.already_on_ig(ig, caption)  # a first try that went through after all
+    if done:
+        return done
+    c = instagram._post(f"{ig}/media", media_type="REELS", upload_type="resumable",
+                        caption=caption, share_to_feed="true")
+    with open(mp4, "rb") as f:
+        up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{instagram.V}/{c['id']}",
+                           headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",
+                                    "offset": "0", "file_size": str(Path(mp4).stat().st_size)},
+                           data=f, timeout=600)
+    if not up.ok:
+        raise RuntimeError(f"upload {up.status_code} {up.text[:200]}")
+    instagram._wait_ready(c["id"], "reel")
+    return instagram._post(f"{ig}/media_publish", creation_id=c["id"])["id"]
 
 
 def post_short(story, record):

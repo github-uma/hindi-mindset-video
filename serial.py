@@ -109,8 +109,8 @@ def topic_for(serial, n, app="facebook", prev_link=""):
     """A normal topic dict, so make_video, the captions and the analyser work as usual."""
     p, total = serial["parts"][n - 1], len(serial["parts"])
     label = f"भाग {n}/{total}"
-    ask = ("लाइक और सब्सक्राइब कीजिए, और घंटी दबा दीजिए।" if app == "youtube"
-           else "लाइक और फ़ॉलो कीजिए, और नोटिफ़िकेशन ऑन कर दीजिए।")
+    ask = ("लाइक और सब्सक्राइब कीजिए, और बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए।" if app == "youtube"
+           else "लाइक और फ़ॉलो कीजिए, और बेल आइकन वाला नोटिफ़िकेशन ऑन कीजिए।")
     if n < total:
         end = f"{p['question']} कमेंट में बताइए। भाग {n + 1} कल रात। {ask}"
     else:

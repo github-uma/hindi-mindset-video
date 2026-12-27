@@ -27,7 +27,7 @@ from bhajan import SR, _read_wav
 W, H, FPS = 1080, 1920, 30
 COUNTDOWN, GAP, FADE = 5, 0.3, 0.25
 LIMIT = 58.5
-CTA = "अच्छा लगा तो लाइक और कमेंट कीजिए, चैनल को सब्सक्राइब कीजिए, और बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए।"
+CTA = "ऐसे ही दिमागी सवालों के लिए चैनल को सब्सक्राइब कीजिए। अच्छा लगा तो लाइक और कमेंट कीजिए, और बेल आइकन दबाकर नोटिफ़िकेशन ऑन कीजिए।"
 WATCH, R = (W // 2, 440), 125
 
 
@@ -43,7 +43,10 @@ def frame(r, stage, answer):
     a, b = (24, 60, 110), (12, 120, 120)
     for y in range(H):
         d.line([(0, y), (W, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * y / H) for i in range(3)))
-    riddle._center(d, 140, "सही जवाब" if answer else r["hook"], 64, riddle.CREAM)
+    if stage == "cta":  # at the top, clear of YouTube's own buttons
+        riddle.ask_pill(d, 140, riddle.MORE + " सब्सक्राइब करें", 46)
+    else:
+        riddle._center(d, 140, "सही जवाब" if answer else r["hook"], 64, riddle.CREAM)
     mv.type_pill(d, 240, apps.video_type("riddle"), 38)
     order = [s for s, _ in script(r, answer)]
     now = order.index(stage)

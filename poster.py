@@ -309,7 +309,7 @@ def record_card(state, q, post_id, at, ig_image=None):
     state["last"] = {"kind": q["kind"], "id": post_id, "at": at}
     state.setdefault("history", []).append({"id": post_id, "kind": q["kind"], "at": at,
                                             "topic": q.get("topic"), "ig_image": ig_image,
-                                            **({"poll": q["poll"]} if q.get("poll") else {})})
+                                            **{k: q[k] for k in ("poll", "look") if q.get(k)}})
     state["history"] = state["history"][-120:]
 
 

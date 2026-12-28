@@ -70,7 +70,7 @@ jobs:
       matrix:
         song: [hazaron, dil-e-nadaan, aah]
         voice: [male, female]
-        model: [sft, xl-turbo]
+        model: [xl-sft, xl-turbo]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -97,6 +97,7 @@ jobs:
         env:
           SONGS: ${{ github.event.inputs.songs }}
         run: |
+          export ACESTEP_GENERATION_TIMEOUT=12000   # seconds; this machine has no graphics card
           first=$(printf '%s' "${SONGS#sing:}" | tr -cd 0-9)
           PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py ${{ matrix.song }} --seeds $((10#${first:-1})) --voice ${{ matrix.voice }} --model acestep-v15-${{ matrix.model }} --models "$PWD/../ace/checkpoints"
           rm -rf samples/songs/raw

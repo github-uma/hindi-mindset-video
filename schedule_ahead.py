@@ -34,10 +34,10 @@ EXTRA_POSTERS = {
 }
 
 # Tricky questions (riddle.py): (riddle id, is this the answer poster?).
-# One trial pair; the user picked these two days on Dec 27 2026.
+# One trial pair; the user moved it to Monday evening on Dec 28 2026.
 RIDDLES = {
-    ("2026-12-29", "12:05"): ("watch-bought-twice", False),
-    ("2026-12-30", "12:05"): ("watch-bought-twice", True),
+    ("2026-12-28", "20:05"): ("watch-bought-twice", False),
+    ("2026-12-29", "20:05"): ("watch-bought-twice", True),
 }
 
 
@@ -292,12 +292,13 @@ def remake_riddles(now):
 
 
 def missing_riddle_shorts(now):
-    """Queued tricky questions that still lack their YouTube Short."""
+    """Tricky questions that still lack their YouTube Short. When YouTube's daily
+    limit was closed, one may still follow up to 12 hours after its posters."""
     if os.environ.get("YT_CUSTOM", "off") != "on" or os.environ.get("YT_POST", "on") == "off":
         return []
     return [h for h in _read("poster_state.json", {}).get("history", [])
             if h.get("kind") == "riddle" and not h.get("yt_id")
-            and datetime.fromisoformat(h["at"]) > now + MIN_LEAD]
+            and datetime.fromisoformat(h["at"]) > now - timedelta(hours=12)]
 
 
 def fill_riddle_shorts(now):
@@ -312,7 +313,7 @@ def fill_riddle_shorts(now):
         when = datetime.fromisoformat(todo_["at"])
         rid, answer = RIDDLES[(f"{when:%Y-%m-%d}", f"{when:%H:%M}")]
         try:
-            vid = riddle_short.schedule(riddles[rid], answer, when)
+            vid = riddle_short.schedule(riddles[rid], answer, max(when, datetime.now(timezone.utc) + MIN_LEAD))
         except Exception as exc:  # the next run tries again
             print(f"  YouTube Short for the question at {when:%d %b %H:%M} skipped: {exc}", flush=True)
             if "uploadLimitExceeded" in str(exc) or "quotaExceeded" in str(exc):

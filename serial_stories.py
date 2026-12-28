@@ -1,4 +1,4 @@
-"""Tonight's part of a story serial, also as a Facebook and an Instagram Story
+"""Tonight's part of each story serial, also as a Facebook and an Instagram Story
 (user ask, Dec 27 2026).
 
 Runs in the copy job (instagram.yml), because Stories can't be scheduled: a few
@@ -10,6 +10,10 @@ one after the other, cut in the quietest moment near the middle.
 
     python serial_stories.py --due       # list what is due, post nothing (exit 1 = nothing)
     python serial_stories.py             # post
+    python serial_stories.py --next      # when to look again (unix time), or nothing
+
+The copy job passes --next to story-timer.yml, which starts the copy job again right
+after the next part goes live. GitHub's own timers often run hours late.
 
 SERIAL_STORY=off turns it off. serial_story_state.json remembers what went out.
 """
@@ -32,6 +36,7 @@ FRESH = timedelta(hours=20)  # an older part is not put in Stories any more
 PART_MAX = 29.5
 APPS = ("fb", "ig")
 TRIES = 4
+LOOK_AHEAD = timedelta(minutes=80)  # how long story-timer.yml may wait
 
 
 def _read(path, default):
@@ -58,6 +63,18 @@ def due(posted, st, now):
         if apps:
             out.append((p, apps))
     return sorted(out, key=lambda x: x[0]["slot_time"])
+
+
+def next_look(posted, st, now):
+    """When the copy job should run again for a story part: soon if tonight's part is
+    not out yet, else just after the next part goes live. None = nothing near."""
+    late = [p for p, _ in due(posted, st, now)
+            if datetime.fromisoformat(p["slot_time"]) > now - timedelta(minutes=40)]
+    if late:
+        return now + timedelta(minutes=5)
+    live = [datetime.fromisoformat(p["slot_time"]) + timedelta(minutes=3) for p in posted
+            if p.get("serial") and p.get("reel_id") and p.get("slot_time")]
+    return min((t for t in live if now < t <= now + LOOK_AHEAD), default=None)
 
 
 def _seconds(mp4):
@@ -147,9 +164,14 @@ POST = {"fb": post_fb, "ig": post_ig}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--due", action="store_true")
+    ap.add_argument("--next", action="store_true")
     a = ap.parse_args()
-    st = _read(STATE, {})
-    todo = due(_read(ROOT / "state.json", {}).get("posted", []), st, datetime.now(timezone.utc))
+    st, now = _read(STATE, {}), datetime.now(timezone.utc)
+    posted = _read(ROOT / "state.json", {}).get("posted", [])
+    if a.next:
+        t = next_look(posted, st, now)
+        return print(int(t.timestamp())) if t else None
+    todo = due(posted, st, now)
     print(f"Serial Stories: {[(p['id'], apps) for p, apps in todo]}")
     if a.due:
         sys.exit(0 if todo else 1)

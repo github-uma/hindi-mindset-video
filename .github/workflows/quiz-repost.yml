@@ -1,0 +1,74 @@
+name: Repost tonight's quiz with the song (one-off)
+on:
+  push:
+    branches: [claude/project-thread-joffr9]
+    paths: [.github/workflows/quiz-repost.yml]
+permissions:
+  contents: write
+concurrency:
+  group: state-commits
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-core libraqm0
+          pip install -q -r requirements.txt
+      - env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          PAGE_NAME: ${{ vars.PAGE_NAME }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CUSTOM: "on"
+        run: |
+          python - <<'PY'
+          import json, time
+          from datetime import datetime, timezone
+          import instagram as ig
+          import riddle
+          import schedule_ahead as s
+          from growth import IST
+          from post_facebook import mark_ai, post_reel
+          from run_daily import STATE, load_state
+          when = datetime(2026, 12, 28, 20, 5, tzinfo=IST)
+          state = load_state()
+          rec = next((p for p in state["posted"] if p.get("category") == "riddle" and p["slot_time"] == when.isoformat()), None)
+          if not rec:
+              r, prev = s.quiz_for(when)
+              mp4 = riddle.render(r, "output/riddle", when.date(), prev)
+              rec = riddle.record(r, when, post_reel(str(mp4), riddle.caption(r, when.date(), prev=prev))["video_id"])
+              rec["scheduled"] = False
+              state["posted"].append(rec)
+              STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+              mark_ai(rec["reel_id"])
+          print("FACEBOOK", rec["reel_id"], flush=True)
+          for _ in range(30):
+              if ig.media_for("reel", rec["reel_id"]):
+                  break
+              time.sleep(10)
+          ig.sync()
+          mid = ig.load_state()["done"].get(rec["reel_id"])
+          print("INSTAGRAM", mid, mid and ig._get(mid, fields="permalink,media_type"), flush=True)
+          try:
+              print("POLL", mid and ig._get(mid, fields="poll_attachment"))
+          except Exception as exc:
+              print("POLL not readable:", exc)
+          print("FACEBOOK", ig._get(rec["reel_id"], fields="permalink_url,status"))
+          every = s.missing_riddle_shorts
+          s.missing_riddle_shorts = lambda now: every(now)[:1]
+          s.fill_riddle_shorts(datetime.now(timezone.utc))
+          PY
+      - if: always()
+        run: |
+          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add state.json ig_state.json; git diff --cached --quiet || (git commit -qm "Record the reposted quiz" && git pull -q --rebase && git push -q)
+# try 1

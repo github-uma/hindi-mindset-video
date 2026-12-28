@@ -1,9 +1,8 @@
-"""The tricky question (riddle.py) as two YouTube Shorts: the question with a
-5-second countdown, and the answer the next day.
+"""The daily quiz (riddle.py) as a YouTube Short: the question, a 5-second
+countdown, then the answer to yesterday's question.
 
-YouTube's API can't make quiz posts, so these Shorts go out by themselves
-instead. The picture is the poster's own table: each deal appears as the voice
-says it, next to a watch whose hand runs the countdown.
+YouTube's API can't make quiz posts, so the Short goes out by itself instead.
+Each step appears as the voice says it, next to a watch that runs the countdown.
 
     python riddle_short.py --id watch-bought-twice --out samples/riddle   # nothing is posted
 """
@@ -31,13 +30,17 @@ CTA = "ऐसे ही दिमागी सवालों के लिए �
 WATCH, R = (W // 2, 440), 125
 
 
-def script(r, answer):
+def script(r, prev=None):
     """[(stage, spoken line)]; "count" is the silent countdown."""
-    lines = [tuple(x) for x in r["say_answer" if answer else "say"]]
+    lines = [("hook", r["hook"])] + [(f"step{i}", x[2]) for i, x in enumerate(r["steps"], 1)]
+    lines += [("ask", f"{r['ask']} सोचिए, पाँच सेकंड हैं।"), ("count", ""),
+              ("tell", "कमेंट में अपना जवाब और हिसाब बताइए। सही जवाब कल के वीडियो में।")]
+    if prev:
+        lines.append(("prev", f"और कल के सवाल का सही जवाब था, {prev['answer_say']}।"))
     return lines + [("cta", CTA)]
 
 
-def frame(r, stage, answer):
+def frame(r, stage, prev=None):
     im = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(im)
     a, b = (24, 60, 110), (12, 120, 120)
@@ -45,37 +48,22 @@ def frame(r, stage, answer):
         d.line([(0, y), (W, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * y / H) for i in range(3)))
     if stage == "cta":  # at the top, clear of YouTube's own buttons
         riddle.ask_pill(d, 140, riddle.MORE + " सब्सक्राइब करें", 46)
+    elif stage == "prev":
+        text = f"कल का सही जवाब: {riddle.answer_text(prev)}"
+        riddle.ask_pill(d, 140, text, riddle.fit(d, text, 56, 860))
     else:
-        riddle._center(d, 140, "सही जवाब" if answer else r["hook"], 64, riddle.CREAM)
+        riddle._center(d, 140, r["hook"], riddle.fit(d, r["hook"], 64, W - 120), riddle.CREAM)
     mv.type_pill(d, 240, apps.video_type("riddle"), 38)
-    order = [s for s, _ in script(r, answer)]
+    order = [s for s, _ in script(r, prev)]
     now = order.index(stage)
-    # steps are shown once said; the answer video starts with all of them
-    shown = 4 if answer else sum(s.startswith("step") for s in order[:now + 1])
-    lit = {"deal1": (0, 1), "deal2": (2, 3)}.get(stage, (int(stage[4:]) - 1,) if stage.startswith("step") else ())
-    y = 610
-    for i, (label, amount) in enumerate(r["steps"][:shown]):
-        d.rounded_rectangle((90, y, W - 90, y + 108), 28, fill=riddle.CREAM if i in lit else (255, 255, 255))
-        d.ellipse((114, y + 24, 174, y + 84), fill=riddle.INK)
-        d.text((144, y + 54), str(i + 1), font=mv.font(36), fill="white", anchor="mm")
-        d.text((200, y + 54), label, font=mv.font(48), fill=riddle.INK, anchor="lm")
-        d.text((W - 125, y + 54), f"₹{amount}", font=mv.font(60),
-               fill=(20, 130, 70) if i % 2 else (190, 50, 40), anchor="rm")
-        y += 124
-    if not answer and "ask" in order[:now + 1]:
-        riddle._center(d, 1160, r["ask"], 58, riddle.CREAM)
-        for i, o in enumerate(r["options"]):
-            x, yy = 90 + (i % 2) * 460, 1222 + (i // 2) * 108
-            d.rounded_rectangle((x, yy, x + 440, yy + 92), 46, outline="white", width=4)
-            d.text((x + 220, yy + 46), o, font=mv.font(46), fill="white", anchor="mm")
-    if answer:
-        for i, need in enumerate(("deal1", "deal2")):
-            if need in order[:now + 1]:
-                riddle._center(d, 1160 + i * 66, r["why"][i], 46)
-        if "total" in order[:now + 1]:
-            riddle._center(d, 1318, f"कुल फ़ायदा {r['options'][r['answer']]}", 80, riddle.GREEN)
-        if "lesson" in order[:now + 1]:
-            riddle._center(d, 1424, r["lesson"], 40, riddle.CREAM)
+    n = len(r["steps"])
+    pitch = min(496 / n, 150)
+    y = 610 + (496 - pitch * n) / 2
+    for i in range(sum(s.startswith("step") for s in order[:now + 1])):
+        riddle.row(d, r, i, y + i * pitch, pitch - 14, lit=stage == f"step{i + 1}")
+    if "ask" in order[:now + 1]:
+        riddle._center(d, 1160, r["ask"], riddle.fit(d, r["ask"], 58, W - 120), riddle.CREAM)
+        riddle.choices(d, r, 1222, 108, 92)
     d.rounded_rectangle((170, 1484, W - 170, 1586), 50, fill=(255, 255, 255))
     d.text((W // 2, 1535), poster.page_name(), font=mv.font(62), fill=(30, 30, 40), anchor="mm")
     if stage == "cta":
@@ -115,8 +103,8 @@ def tick(n):
     return (.22 * np.sin(2 * math.pi * 1400 * t) * np.exp(-t * 70)).astype(np.float32)
 
 
-def timeline(r, answer, voice, tmp):
-    lines = script(r, answer)
+def timeline(r, prev, voice, tmp):
+    lines = script(r, prev)
     files = mv.narrate([x for s, x in lines if s != "count"], tmp, voice)
     if not files:
         raise RuntimeError("the voice service gave no narration")
@@ -134,17 +122,19 @@ def timeline(r, answer, voice, tmp):
     return np.concatenate(parts).astype(np.float32), marks
 
 
-def render(r, out_dir, answer=False):
+def render(r, out_dir, prev=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="riddle_"))
-    sound, marks = timeline(r, answer, os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural"), tmp)
+    sound, marks = timeline(r, prev, os.environ.get("TTS_VOICE", "hi-IN-MadhurNeural"), tmp)
     total = len(sound) / SR
+    if total > LIMIT and prev:  # too long for a Short: yesterday's answer stays in the description
+        return render(r, out_dir)
     if total > LIMIT:
         raise RuntimeError(f"riddle {r['id']} is {total:.0f} s, over {LIMIT:.0f} s")
     sound.tofile(tmp / "voice.f32")
-    cards = {s: frame(r, s, answer) for s, _, _ in marks}
-    out = out_dir / f"{r['id']}_{'answer' if answer else 'question'}_yt.mp4"
+    cards = {s: frame(r, s, prev) for s, _, _ in marks}
+    out = out_dir / f"{r['id']}_yt.mp4"
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", str(tmp / "voice.f32"),
@@ -165,26 +155,25 @@ def render(r, out_dir, answer=False):
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
     mv.add_music(out)
-    print(f"riddle {r['id']} {'answer' if answer else 'question'}: {total:.1f}s -> {out}", flush=True)
+    print(f"riddle {r['id']}: {total:.1f}s -> {out}", flush=True)
     return out
 
 
-def title(r, answer=False):
-    return f"{r['yt_title_answer' if answer else 'yt_title']} #Shorts"[:100]
+def title(r):
+    return f"{r['hook']} {r['ask']} #Shorts"[:100]
 
 
-def description(r, answer=False):
-    text = riddle.caption(r, "youtube", answer, kind="video", note=mv.AI_NOTE)
-    return text + " #Shorts"
+def description(r, prev=None):
+    return riddle.caption(r, "youtube", prev, video=True, note=mv.AI_NOTE) + " #Shorts"
 
 
-def schedule(r, answer, publish_at):
+def schedule(r, prev, publish_at):
     """Upload now, public at publish_at. Returns the YouTube id."""
     import youtube
-    mp4 = render(r, mv.ROOT / "output" / "riddle", answer)
+    mp4 = render(r, mv.ROOT / "output" / "riddle", prev)
     meta = youtube.metadata("riddle:" + r["id"], "")
-    meta["snippet"].update(title=title(r, answer), description=description(r, answer),
-                           tags=["पहेली", "दिमागी सवाल", "paheli", "riddle in hindi", "maths riddle", "business", "Shorts"])
+    meta["snippet"].update(title=title(r), description=description(r, prev),
+                           tags=["पहेली", "दिमागी सवाल", "paheli", "riddle in hindi", "maths riddle", "quiz", "business", "Shorts"])
     meta["status"].update(privacyStatus="private",
                           publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     return youtube.upload(youtube.access_token(), mp4, meta)[0]
@@ -196,10 +185,10 @@ def main():
     ap.add_argument("--id", required=True)
     ap.add_argument("--out", default="output/riddle")
     a = ap.parse_args()
-    r = next(x for x in riddle.load() if x["id"] == a.id)
-    for answer in (False, True):
-        mp4 = render(r, a.out, answer)
-        mp4.with_suffix(".txt").write_text(title(r, answer) + "\n\n" + description(r, answer), encoding="utf-8")
+    every = riddle.load()
+    i = next(i for i, x in enumerate(every) if x["id"] == a.id)
+    mp4 = render(every[i], a.out, every[i - 1])
+    mp4.with_suffix(".txt").write_text(title(every[i]) + "\n\n" + description(every[i], every[i - 1]), encoding="utf-8")
 
 
 if __name__ == "__main__":

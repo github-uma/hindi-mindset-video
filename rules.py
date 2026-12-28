@@ -148,10 +148,10 @@ def _captions():
         yield f"quotes/{i}", "poster", poster.caption(dict(q, kind="truth", label=hooks.card_label(i))), None
     import riddle
     import riddle_short
-    for r in riddle.load():
-        for part in (False, True):
-            yield f"riddles/{r['id']}/{'answer' if part else 'question'}", "poster", riddle.caption(r, answer=part), None
-            yield f"riddle_shorts/{r['id']}/{part}", "video", None, riddle_short.description(r, part)
+    every = riddle.load()
+    for i, r in enumerate(every):
+        yield f"riddles/{r['id']}", "poster", riddle.caption(r, prev=every[i - 1]), None
+        yield f"riddle_shorts/{r['id']}", "video", None, riddle_short.description(r, every[i - 1])
 
 
 def check_captions():

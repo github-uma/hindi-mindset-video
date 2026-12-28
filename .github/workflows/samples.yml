@@ -25,7 +25,7 @@ on:
         description: "PUBLISHES this one sher poster video now on Facebook and Instagram (id as above; leave empty)"
         default: ""
       songs:
-        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries from that seed on (leave empty to skip)"
+        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"
         default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
@@ -62,14 +62,15 @@ jobs:
     # Runs someone else's code, so it gets no secrets and a read-only token.
     if: startsWith(github.event.inputs.songs, 'sing:')
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        song: [hazaron, dil-e-nadaan, aah, har-ek-baat]
-        turn: [0, 1, 2]
+        song: [hazaron, dil-e-nadaan, aah]
+        voice: [male, female]
+        model: [sft, xl-turbo]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -80,7 +81,7 @@ jobs:
       - name: Install the open-source singer (ACE-Step 1.5, MIT)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
-          sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
+          sudo fallocate -l 24G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
           sudo apt-get update && sudo apt-get install -y ffmpeg
           mkdir ../ace && curl -sfL https://codeload.github.com/ace-step/ACE-Step-1.5/tar.gz/2e59c9d00d62c86ddb3d3b779203a20663f001f7 | tar xz --strip 1 -C ../ace
           pip install -q torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
@@ -97,12 +98,12 @@ jobs:
           SONGS: ${{ github.event.inputs.songs }}
         run: |
           first=$(printf '%s' "${SONGS#sing:}" | tr -cd 0-9)
-          PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py ${{ matrix.song }} --seeds $((10#${first:-1} + ${{ matrix.turn }})) --models "$PWD/../ace/checkpoints"
+          PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py ${{ matrix.song }} --seeds $((10#${first:-1})) --voice ${{ matrix.voice }} --model acestep-v15-${{ matrix.model }} --models "$PWD/../ace/checkpoints"
           rm -rf samples/songs/raw
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: songs-${{ matrix.song }}-${{ matrix.turn }}
+          name: songs-${{ matrix.song }}-${{ matrix.voice }}-${{ matrix.model }}
           path: samples/songs/*.*
   samples:
     needs: sing

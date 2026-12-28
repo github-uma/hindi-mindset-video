@@ -383,31 +383,39 @@ def render(g, out_dir, tag="", cut="fb", song=None, start=0.0, secs=None):
         raise RuntimeError(f"ghazal {g['id']} failed the family-safe check: {safety.problems(text)}")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
     clip = g.get("clip")
     if clip and not song:   # the user's own song, on every app
         song, start, secs = ROOT / "assets" / "songs" / f"{clip['song']}.m4a", clip["from"], clip["to"] - clip["from"]
     total = secs or length(g)
     sound = mix(total, g["music"], song, start)
-    wav = tmp / "mix.f32"
-    sound.astype(np.float32).tofile(wav)
     plain, lit, boxes = page(g, scene(sketch_file(g)), cut)
     out = out_dir / f"{g['id']}{tag}.mp4"
+    done = lit.tobytes()
+
+    def frames():
+        for i in range(int(total * FPS)):
+            k = (i / FPS - .8) / 2.2   # the marker takes about two seconds
+            yield done if k >= 1 else mark(plain, lit, boxes, max(k, 0)).tobytes()
+    film(frames(), sound, out)
+    print(f"ghazal {g['id']} ({cut}): {total:.1f}s -> {out}", flush=True)
+    return out
+
+
+def film(frames, sound, out):
+    """Raw W x H pictures and a stereo sound -> an mp4. Also used by riddle.py."""
+    wav = Path(tempfile.mkdtemp(prefix="film_")) / "mix.f32"
+    sound.astype(np.float32).tofile(wav)
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(wav),
          "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
          "-metadata", "comment=Made with AI help", str(out)], stdin=subprocess.PIPE)
-    done = lit.tobytes()
-    for i in range(int(total * FPS)):
-        k = (i / FPS - .8) / 2.2   # the marker takes about two seconds
-        ff.stdin.write(done if k >= 1 else mark(plain, lit, boxes, max(k, 0)).tobytes())
+    for frame in frames:
+        ff.stdin.write(frame)
     ff.stdin.close()
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
-    print(f"ghazal {g['id']} ({cut}): {total:.1f}s -> {out}", flush=True)
-    return out
 
 
 def sketch_file(g):

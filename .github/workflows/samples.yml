@@ -28,7 +28,7 @@ on:
         description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, time to see when each line of our own songs is sung, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"
         default: ""
       riddle_id:
-        description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
+        description: "tricky question id from content/riddles.json: the poster video for Facebook/Instagram and for YouTube (leave empty to skip)"
         default: ""
       yt_topic:
         description: "topic for the YouTube Short sample (leave empty to skip)"
@@ -204,7 +204,6 @@ jobs:
           fi
           if [ -n "${{ github.event.inputs.riddle_id }}" ]; then
             python riddle.py --id "${{ github.event.inputs.riddle_id }}" --out samples/riddle
-            python riddle_short.py --id "${{ github.event.inputs.riddle_id }}" --out samples/riddle
             exit 0
           fi
           if [ -n "${{ github.event.inputs.yt_topic }}" ]; then

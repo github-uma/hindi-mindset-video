@@ -147,11 +147,12 @@ def _captions():
     for i, q in enumerate(_load("quotes.json")):
         yield f"quotes/{i}", "poster", poster.caption(dict(q, kind="truth", label=hooks.card_label(i))), None
     import riddle
-    import riddle_short
+    from datetime import date, timedelta
     every = riddle.load()
     for i, r in enumerate(every):
-        yield f"riddles/{r['id']}", "poster", riddle.caption(r, prev=every[i - 1]), None
-        yield f"riddle_shorts/{r['id']}", "video", None, riddle_short.description(r, every[i - 1])
+        day = date(2026, 12, 28) + timedelta(days=i)
+        yield (f"riddles/{r['id']}", "video", riddle.caption(r, day, prev=every[i - 1]),
+               riddle.description(r, day, every[i - 1]))
 
 
 def check_captions():
@@ -207,14 +208,14 @@ def check_videos():
         import bhajan
         import ghazal
         import make_video as mv
-        import riddle_short
+        import riddle
         import yt_short
     except ImportError:
         return []
     import serial
     import story_daily
     # Facebook and Instagram get the same file, so its words must fit both.
-    said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", ghazal.CTA), ("youtube", ghazal.YT_CTA), ("youtube", riddle_short.CTA), ("facebook", story_daily.OUTRO),
+    said = [("facebook", mv.outro_text({})), ("facebook", bhajan.FB_CTA), ("facebook", ghazal.CTA), ("youtube", ghazal.YT_CTA), *[(app, f"{riddle.ASKS} {riddle.JOIN[cut]}") for app, cut in (("facebook", "fb"), ("youtube", "yt"))], ("facebook", story_daily.OUTRO),
             ("youtube", yt_short.SUBSCRIBE), ("youtube", bhajan.YT_CTA), ("youtube", story_daily.YT_OUTRO),
             *[(app, serial.topic_for(s, 1, app)["_slides"][-1][1])
               for s in serial.serials() for app in ("facebook", "youtube")]]

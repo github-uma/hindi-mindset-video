@@ -1,7 +1,11 @@
 """The daily quiz (20:05 IST): one tricky shop question with four choices, and
 the answer to yesterday's. schedule_ahead.py picks the day's question.
 
-    python riddle.py --out output/riddle    # every question's posters, nothing is posted
+A 9:16 poster with one of the Page owner's songs under it, on all three apps.
+Nobody speaks: everything is written, so people read, listen and work it out
+(user's choice, Dec 28 2026). It is a video because photo posts carry no sound.
+
+    python riddle.py --id raise-then-cut --out samples/riddle    # nothing is posted
 
 The poster shows the choices but never tells people what to comment: Meta ranks
 posts lower when they openly ask for comments or votes. On Instagram poll()
@@ -9,23 +13,29 @@ gives the same choices as tappable poll buttons (a vote, not a comment).
 """
 import argparse
 import json
+import os
 import re
+from datetime import date, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 import apps
+import ghazal
 import poster
 import rules
-from make_video import ROOT, font, type_pill, wrap
+from make_video import ROOT, font, load_env, type_pill, wrap
 
-W, H = poster.PW, poster.PH
+W, H, FPS = ghazal.W, ghazal.H, ghazal.FPS
 CREAM, INK = (255, 230, 150), (30, 30, 40)
-GREEN = (120, 235, 160)
 QUESTION = "आपका जवाब क्या है, और हिसाब कैसे लगाया?"
 TAGS = "#MahanLogonKiSeekh #MathsMagic #SmallBusinessIndia #Paheli #DimagiSawal"
 MORE = "ऐसे ही दिमागी सवालों के लिए"  # the follow / subscribe ask is tied to the riddles
-LOOK = 3  # raise it to have already queued riddle posters made again (schedule_ahead.py)
+ASKS = "लाइक और कमेंट कीजिए, बेल आइकन से नोटिफ़िकेशन ऑन कीजिए"
+JOIN = {"fb": "फ़ॉलो करें", "yt": "सब्सक्राइब करें"}  # Facebook and Instagram share one video
+MOODS = {"karm", "samay", "baantna"}  # songs about work, time and money suit a shop question
+STYLE = "quiz-song"  # style name in state.json
+LOOK = 4  # raise it to have already queued quiz posts made again (schedule_ahead.py)
 
 
 def load():
@@ -65,11 +75,16 @@ def answer_text(r):
     return r["options"][r["answer"]]
 
 
-def card(r, prev=None):
-    """Card for poster.py. prev: yesterday's question, whose answer is shown."""
-    if problems(r):
-        raise RuntimeError(f"Riddle {r['id']}: {problems(r)}")
-    return {"kind": "riddle", "topic": r["id"], "riddle": r, "prev": prev, "look": LOOK, "poll": poll(r)}
+def clip_for(day):
+    """The part of the user's songs for this date: they take turns, so two days
+    running never sound the same."""
+    fit = [c for c in ghazal.load_songs()["clips"] if MOODS & set(c["moods"])]
+    order = [c for pair in zip(fit[::2], fit[1::2]) for c in pair[::-1]] + fit[len(fit) // 2 * 2:]
+    return order[day.toordinal() % len(order)]
+
+
+def credit(clip):
+    return f"🎵 गीत: {clip['title']} ({ghazal.load_songs()['credit']})"
 
 
 def ask_pill(d, cy, text, size):
@@ -114,62 +129,132 @@ def choices(d, r, y, gap, h):
         d.text((x + 220, yy + h // 2), o, font=font(fit(d, o, 44, 390)), fill="white", anchor="mm")
 
 
-def draw(r, out, app="facebook", prev=None):
+def draw(r, prev=None, cut="fb", lit=None):
+    """The whole poster. lit: the step that is marked right now."""
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     a, b = (24, 60, 110), (12, 120, 120)
     for y in range(H):
         d.line([(0, y), (W, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * y / H) for i in range(3)))
-    _center(d, 85, r["hook"], fit(d, r["hook"], 62, W - 120), CREAM)
-    type_pill(d, 178, apps.poster_type("riddle"), 34)
-    _center(d, 262, r["intro"], fit(d, r["intro"], 40, W - 120))
+    _center(d, 200, r["hook"], fit(d, r["hook"], 66, W - 120), CREAM)
+    type_pill(d, 300, apps.video_type("riddle"), 38)
+    _center(d, 392, r["intro"], fit(d, r["intro"], 44, W - 120))
     n = len(r["steps"])
-    pitch = min(380 / n, 135)
-    y = 322 + (380 - pitch * n) / 2
+    pitch = min(530 / n, 150)
+    y = 455 + (530 - pitch * n) / 2
     for i in range(n):
-        row(d, r, i, y, pitch - 11)
+        row(d, r, i, y, pitch - 13, lit=i == lit)
         y += pitch
-    _center(d, 745, r["ask"], fit(d, r["ask"], 54, W - 120), CREAM)
-    choices(d, r, 800, 100, 84)
-    note = "सही जवाब कल के पोस्टर में"
+    _center(d, 1055, r["ask"], fit(d, r["ask"], 62, W - 120), CREAM)
+    choices(d, r, 1115, 112, 96)
     if prev:
-        note = f"कल का सही जवाब: {answer_text(prev)}  |  आज का जवाब कल"
-    _center(d, H - 312, note, fit(d, note, 36, W - 120), CREAM)
-    ask_pill(d, H - 248, MORE + " फ़ॉलो करें", 42)
-    poster.draw_brand(d, H, app)
-    img.save(out, quality=92)
+        note = f"कल का सही जवाब: {answer_text(prev)}"
+        _center(d, 1385, note, fit(d, note, 44, W - 120), CREAM)
+    _center(d, 1442 if prev else 1410, "आज का सही जवाब कल", 36)
+    d.rounded_rectangle((170, 1494, W - 170, 1594), 50, fill=(255, 255, 255))   # page name on every poster (rule 12)
+    d.text((W // 2, 1544), poster.page_name(), font=font(62), fill=INK, anchor="mm")
+    ask_pill(d, 1648, f"{MORE} {JOIN[cut]}", 40)
+    _center(d, 1716, ASKS, fit(d, ASKS, 32, W - 200))
+    return img
 
 
-def caption(r, app="facebook", prev=None, video=False, note=""):
-    """video: the YouTube Short (riddle_short.py)."""
-    name = apps.video_type("riddle") if video else apps.poster_type("riddle")
+def render(r, out_dir, day, prev=None, cut="fb"):
+    """Poster video for this date, as long as its part of the song."""
+    if problems(r):
+        raise RuntimeError(f"Riddle {r['id']}: {problems(r)}")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clip = clip_for(day)
+    secs = clip["to"] - clip["from"]
+    n = len(r["steps"])
+    # all is readable from the first moment; the steps light up once, one by one
+    marked = [draw(r, prev, cut, i).tobytes() for i in range(n)]
+    still = draw(r, prev, cut).tobytes()
+
+    def frames():
+        for i in range(int(secs * FPS)):
+            k = int((i / FPS - 1) // 1.5) if i >= FPS else n
+            yield marked[k] if k < n else still
+    out = out_dir / f"{r['id']}_{cut}.mp4"
+    ghazal.film(frames(), ghazal.mix(secs, None, ROOT / "assets" / "songs" / f"{clip['song']}.m4a", clip["from"]), out)
+    print(f"riddle {r['id']} ({cut}): {secs:.1f}s, song {clip['id']} -> {out}", flush=True)
+    return out
+
+
+def caption(r, day, app="facebook", prev=None):
     steps = "\n".join(f"{i}. {s[0]}: {s[1]}" for i, s in enumerate(r["steps"], 1))
-    parts = [f"{r['hook']} {r['ask']} 🤔\n{apps.type_line(name, app, poster=not video)}", f"{r['intro']}\n{steps}",
-             f"{QUESTION}\nसही जवाब कल के {'वीडियो' if video else 'पोस्टर'} में।"]
+    parts = [f"{r['hook']} {r['ask']} 🤔\n{apps.type_line(apps.video_type('riddle'), app)}", f"{r['intro']}\n{steps}",
+             f"{QUESTION}\nसही जवाब कल।"]
     if prev:
         parts.append(f"✅ कल का सवाल ({prev['name']}): {prev['ask']}\nसही जवाब: {answer_text(prev)}\n"
                      + "\n".join(prev["why"]) + f"\n🎯 सीख: {prev['lesson']}")
     parts.append(f"🧠 {MORE} {'चैनल को सब्सक्राइब' if app == 'youtube' else 'पेज को फ़ॉलो'} करें")
-    parts += [x for x in (f"📚 {r['source']}" if r.get("source") else "", note) if x]
-    return rules.finalize("\n\n".join(parts) + f"\n\n{TAGS}", app, poster=not video)
+    parts += [x for x in (f"📚 {r['source']}" if r.get("source") else "", credit(clip_for(day)) + "\n" + ghazal.AI_NOTE) if x]
+    return rules.finalize("\n\n".join(parts) + f"\n\n{TAGS}", app)
+
+
+def title(r):
+    return f"{r['hook']} {r['ask']} #Shorts"[:100]
+
+
+def description(r, day, prev=None):
+    return caption(r, day, "youtube", prev) + " #Shorts"
+
+
+# ---------------------------------------------------------------- schedule
+
+def record(r, slot_time, reel_id):
+    import growth
+    return {"id": "riddle:" + r["id"], "at": slot_time.astimezone(timezone.utc).isoformat(),
+            "slot_time": slot_time.isoformat(), "scheduled": True, "category": "riddle", "hook": "riddle",
+            "style": STYLE, "slot": growth.slot(slot_time), "published": True, "reel_id": reel_id,
+            "look": LOOK, "poll": poll(r)}
+
+
+def schedule(r, prev, slot_time):
+    """Queue it as a Facebook Reel and record it in state.json. Instagram copies
+    it from Facebook (with the poll), schedule_ahead.fill_riddle_shorts() gives
+    YouTube its own cut."""
+    from post_facebook import _rupload, mark_ai
+    from run_daily import STATE, load_state
+    day = slot_time.date()
+    print(f"[{slot_time:%a %d %b %H:%M} IST] riddle {r['id']}", flush=True)
+    mp4 = render(r, ROOT / "output" / "riddle", day, prev)
+    res = _rupload(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "video_reels", str(mp4),
+                   {"video_state": "SCHEDULED", "description": caption(r, day, prev=prev),
+                    "scheduled_publish_time": str(int(slot_time.timestamp()))})
+    print(f"  scheduled reel {res['video_id']}: {res.get('message', res)}", flush=True)
+    state = load_state()
+    state["posted"].append(record(r, slot_time, res["video_id"]))
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    mark_ai(res["video_id"])
+
+
+def schedule_short(r, prev, slot_time, publish_at):
+    """YouTube's cut (Subscribe on it), public at publish_at. Returns the YouTube id."""
+    import youtube
+    day = slot_time.date()
+    mp4 = render(r, ROOT / "output" / "riddle", day, prev, "yt")
+    meta = youtube.metadata("riddle:" + r["id"], "")
+    meta["snippet"].update(title=title(r), description=description(r, day, prev),
+                           tags=["पहेली", "दिमागी सवाल", "paheli", "riddle in hindi", "maths riddle", "quiz", "business", "Shorts"])
+    meta["status"].update(privacyStatus="private",
+                          publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+    return youtube.upload(youtube.access_token(), mp4, meta)[0]
 
 
 def main():
+    load_env()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--id", help="only this question")
+    ap.add_argument("--id", required=True)
+    ap.add_argument("--day", type=date.fromisoformat, default=date.today(), help="picks the song, YYYY-MM-DD")
     ap.add_argument("--out", default="output/riddle")
     a = ap.parse_args()
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     every = load()
-    for i, r in enumerate(every):
-        if a.id not in (None, r["id"]):
-            continue
-        if problems(r):
-            raise SystemExit(f"{r['id']}: {problems(r)}")
-        for app in ("facebook", "instagram"):
-            draw(r, out / f"{r['id']}_{app}.jpg", app, every[i - 1])
-            (out / f"{r['id']}_{app}.txt").write_text(caption(r, app, every[i - 1]), encoding="utf-8")
+    i = next(i for i, x in enumerate(every) if x["id"] == a.id)
+    for cut, app in (("fb", "facebook"), ("yt", "youtube")):
+        mp4 = render(every[i], a.out, a.day, every[i - 1], cut)
+        mp4.with_suffix(".txt").write_text(caption(every[i], a.day, app, every[i - 1]), encoding="utf-8")
 
 
 if __name__ == "__main__":

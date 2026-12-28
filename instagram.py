@@ -151,7 +151,7 @@ def media_for(kind, fid):
     return (url, r.get("message", "")) if url else None
 
 
-def upload_reel(ig, url, caption):
+def upload_reel(ig, url, caption, poll=None):
     """Download the Reel from Facebook, then send the bytes to Instagram
     (resumable upload). Asking Instagram to fetch Facebook's own video URL
     fails with error 2207076."""
@@ -162,13 +162,20 @@ def upload_reel(ig, url, caption):
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
+    if poll:  # the quiz (riddle.py): choices as buttons. Refused? Then it goes without them.
+        try:
+            c = send_reel(ig, tmp, caption, poll_attachment=poll)
+            _wait_ready(c["id"], "reel")
+            return c
+        except Exception as exc:
+            print(f"  reel with poll failed, sending it without: {exc}")
     return send_reel(ig, tmp, caption)
 
 
-def send_reel(ig, tmp, caption):
+def send_reel(ig, tmp, caption, **extra):
     """A video file on this machine -> an Instagram container, not public yet."""
     c = _post(f"{ig}/media", media_type="REELS", upload_type="resumable",
-              caption=caption, share_to_feed="true")
+              caption=caption, share_to_feed="true", **extra)
     size = Path(tmp).stat().st_size
     with open(tmp, "rb") as f:
         up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}",
@@ -201,19 +208,15 @@ def already_on_ig(ig, caption):
     return next((m["id"] for m in recent if (m.get("caption") or "")[:160] == head), None)
 
 
-def card_container(ig, own, fb_url, caption, poll=None):
-    """Card with our Instagram name (own), else the Facebook card. A poll
-    (riddle.py) is tried first; if Instagram refuses it the card goes without."""
-    tries = [(own, poll)] if own and poll else []
-    tries += [(own, None)] if own else []
-    for image, buttons in tries:
+def card_container(ig, own, fb_url, caption):
+    """Card with our Instagram name (own), else the Facebook card."""
+    if own:
         try:
-            extra = {"poll_attachment": buttons} if buttons else {}
-            c = _post(f"{ig}/media", image_url=image, caption=caption, **extra)
+            c = _post(f"{ig}/media", image_url=own, caption=caption)
             _wait_ready(c["id"], "card")
             return c
         except Exception as exc:
-            print(f"  card {'with poll ' if buttons else ''}failed, trying the next way: {exc}")
+            print(f"  own card failed, using the Facebook one: {exc}")
     return _post(f"{ig}/media", image_url=fb_url, caption=caption)
 
 
@@ -232,9 +235,9 @@ def post_one(ig, kind, fid):
         print(f"  {kind} {fid}: same caption already on Instagram ({dup}), not posting again")
         return dup
     if kind == "reel":
-        c = upload_reel(ig, url, caption)
+        c = upload_reel(ig, url, caption, rec.get("poll"))
     else:
-        c = card_container(ig, own_card(fid), url, caption, rec.get("poll"))
+        c = card_container(ig, own_card(fid), url, caption)
     _wait_ready(c["id"], kind)
     res = _post(f"{ig}/media_publish", creation_id=c["id"])
     if res.get("caption_add_on_attachment_status"):  # only sent when the poll did not attach

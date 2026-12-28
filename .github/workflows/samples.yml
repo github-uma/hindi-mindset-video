@@ -25,7 +25,7 @@ on:
         description: "PUBLISHES this one sher poster video now on Facebook and Instagram (id as above; leave empty)"
         default: ""
       songs:
-        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"
+        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, time to see when each line of our own songs is sung, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"
         default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
@@ -150,7 +150,10 @@ jobs:
             exit 0
           fi
           if [ -n "$SONGS" ]; then
-            case "$SONGS" in sing:*) exit 0;; rate:*)
+            case "$SONGS" in sing:*) exit 0;; time)
+              pip install -q faster-whisper
+              python tools/time_songs.py assets/songs/*.m4a | tee samples/song_lines.txt; exit 0;;
+            rate:*)
               pip install -q librosa faster-whisper
               python tools/rate_songs.py "${SONGS#rate:}" | tee samples/songs.txt; exit 0;;
             esac

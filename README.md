@@ -14,16 +14,17 @@ rules every post follows, and how the code enforces them.
 | 1:35 PM | Mindset Reel (real footage) | FB, IG, YT |
 | 6:35 PM | बदलता समाज (how society changed, why and how: 30 real-history episodes, fire to UPI) Reel | FB, IG, YT |
 | 7:30 PM | Daily kahani Story + Reel | FB, IG, YT |
-| 8:35 PM | Story serial, one part a day (The Count of Monte Cristo), then the mindset Reel again | FB, IG, YT |
+| 8:35 PM | Story serial, one part a day (The Count of Monte Cristo; also as a Story), then the mindset Reel again | FB, IG, YT |
 | 9:35 PM | Second story serial, one part a day (चंद्रकांता, a radio drama), only while it has parts left; also as a Story | FB, IG, YT |
 
-Only four workflows, nothing to do by hand:
+Four workflows and a timer, nothing to do by hand:
 
 | Workflow | Job |
 |---|---|
 | **Prepare and schedule posts** (`schedule-ahead.yml`) | Twice a day: learns from results (`analyze.py`), checks the rules, renders the next 72 hours of posts and uploads them to Facebook as scheduled posts (they go live on the minute). |
 | **Copy posts to Instagram and YouTube** (`instagram.yml`) | A few minutes after each Facebook post, copies it to Instagram and YouTube Shorts; 11:10 PM catch-up. |
 | **Daily Story** (`stories.yml`) | 7:30 PM kahani as FB + IG Story (Stories can't be scheduled), also as Reels + Short. |
+| Story timer (`story-timer.yml`) | Started by the copy job: waits for the next story part, then runs the copy job right after it goes live. |
 | **Make samples** (`samples.yml`) | Preview any content type on the `samples` branch. Never posts. |
 | Rules check (`rules-check.yml`) | Runs on pull requests only: `python rules.py`. |
 

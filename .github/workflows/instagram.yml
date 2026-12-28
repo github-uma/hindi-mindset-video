@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # to start story-timer.yml
 
 concurrency:
   group: state-commits
@@ -72,3 +73,11 @@ jobs:
           git config user.email "daily-bot@users.noreply.github.com"
           git add ig_state.json yt_state.json serial_story_state.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record Instagram/YouTube posts" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)
+      - name: Run again right after the next story part
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          at=$(python serial_stories.py --next)
+          if [ -n "$at" ]; then gh workflow run story-timer.yml -f at="$at"; fi

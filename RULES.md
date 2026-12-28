@@ -43,7 +43,7 @@ thought posters, 13:35 business video, 20:35 and 21:35 serials. Bhakti (06:05), 
   *scheduled* posts (72 hours ahead, topped up twice a day), Instagram and
   YouTube posts follow at about the same time. Missed Instagram posts are caught
   up later the same day, missed Shorts by the next scheduling run.
-* Only four workflows exist: **Prepare and schedule posts**, **Copy posts to
+* Only four workflows exist (plus a small timer, `story-timer.yml`, that the copy job starts): **Prepare and schedule posts**, **Copy posts to
   Instagram and YouTube**, **Daily Story**, and **Make samples** (preview only,
   never posts). **Rules check** only runs on pull requests.
 * New scripts: write them in everyday Hinglish, in third person for business

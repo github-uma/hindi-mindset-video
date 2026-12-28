@@ -1,0 +1,30 @@
+name: Story timer
+# Waits until a nightly story part is live, then starts the copy job, so Instagram
+# and Stories follow the Facebook Reel within minutes. Started by instagram.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      at:
+        description: "unix time to start the copy job"
+        required: true
+
+permissions:
+  actions: write
+
+concurrency:
+  group: story-timer
+  cancel-in-progress: true  # the newest timer is the right one
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Wait, then start the copy job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AT: ${{ github.event.inputs.at }}
+        run: |
+          s=$(( ${AT//[^0-9]/} - $(date +%s) ))
+          if [ "$s" -gt 0 ]; then sleep "$s"; fi
+          gh workflow run instagram.yml --repo "$GITHUB_REPOSITORY" --ref main

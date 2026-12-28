@@ -1,0 +1,17 @@
+{
+  "credit": "Suno AI की मदद से बनाया",
+  "clips": [
+    {"id": "mitti-1-mukhda", "song": "mitti-1", "title": "एक दिन मिट्टी में", "from": 26.6, "to": 53.2, "moods": ["abhimaan"]},
+    {"id": "mitti-2-shuruaat", "song": "mitti-2", "title": "एक दिन मिट्टी में", "from": 11.5, "to": 35.2, "moods": ["abhimaan", "samay"]},
+    {"id": "raja-ho-ya-bhikhari", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 146.1, "to": 172.4, "moods": ["abhimaan", "samay"]},
+    {"id": "khali-haath", "song": "khali-haath", "title": "खाली हाथ लौटें", "from": 34.0, "to": 60.0, "moods": ["baantna", "abhimaan"]},
+    {"id": "waqt-ke-saath", "song": "khali-haath", "title": "खाली हाथ लौटें", "from": 19.2, "to": 47.3, "moods": ["samay", "karm"]},
+    {"id": "jis-dhan-ko", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 68.7, "to": 92.8, "moods": ["baantna"]},
+    {"id": "kuchh-aisa-kar-ja", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 186.5, "to": 213.0, "moods": ["karm", "baantna"]},
+    {"id": "kisi-ke-kaam", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 200.0, "to": 224.5, "moods": ["karm", "baantna"]},
+    {"id": "teri-yaad", "song": "teri-yaad", "title": "तेरी याद का मौसम", "from": 15.0, "to": 39.2, "moods": ["rishte"]},
+    {"id": "rishte-daulat-se-nahin", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 120.7, "to": 146.3, "moods": ["rishte"]},
+    {"id": "prem-se-sajana", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 212.5, "to": 236.9, "moods": ["rishte"]},
+    {"id": "bachpan-beeta", "song": "mitti", "title": "एक दिन मिट्टी में", "from": 55.6, "to": 81.7, "moods": ["samay"]}
+  ]
+}

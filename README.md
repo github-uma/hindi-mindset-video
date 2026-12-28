@@ -10,7 +10,7 @@ rules every post follows, and how the code enforces them.
 | 6:05 AM | Bhakti verse Reel | FB, IG, YT |
 | 6:35 AM | पैसे की समझ (money story) Reel | FB, IG, YT |
 | 7:35 AM | बिज़नेस की रणनीति (business case) Reel | FB, IG, YT |
-| 9:05 AM | Life-lesson card | FB, IG |
+| 9:05 AM and 7:05 PM | One-thought poster video with a song | FB, IG, YT |
 | 1:35 PM | Mindset Reel (real footage) | FB, IG, YT |
 | 6:35 PM | बदलता समाज (how society changed, why and how: 30 real-history episodes, fire to UPI) Reel | FB, IG, YT |
 | 7:30 PM | Daily kahani Story + Reel | FB, IG, YT |

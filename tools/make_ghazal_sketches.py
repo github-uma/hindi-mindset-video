@@ -18,16 +18,17 @@ OUT = ROOT / "assets" / "ghazal" / "sketch"
 W, H = 820, 520
 # sher id: (picture in the book, shape). "round" pictures carry English verses
 # in their corners, "frame" ones a printed border: both are cut away.
+# Never use a picture with an unclothed child in it (021, 040).
 PICK = {
     "ghalib-hazaron-khwahishen": ("062", "frame"), "hali-mehnat": ("031", "frame"),
     "iqbal-sitaron-se-aage": ("069", "open"), "ghalib-har-ek-baat": ("074", "open"),
     "akbar-kharidar-nahin": ("050", "frame"), "ghalib-ranj-se-khugar": ("032", "round"),
     "hali-faraghat": ("038", "open"), "zauq-takalluf": ("045", "open"), "iqbal-shaheen": ("09", "frame"),
-    "ghalib-aah-ko-chahiye": ("033", "round"), "iqbal-amal": ("014", "open"), "mir-yaad-raho": ("021", "round"),
+    "ghalib-aah-ko-chahiye": ("033", "round"), "iqbal-amal": ("014", "open"), "mir-yaad-raho": ("08a", "open"),
     "hali-khoob-tar": ("052", "frame"), "ghalib-dushwar": ("064", "open"), "iqbal-khudi": ("047", "open"),
     "zauq-shamma": ("039", "open"), "iqbal-dhoondta": ("051", "round"), "ghalib-taalluq": ("072", "frame"),
     "zafar-burai": ("053", "open"), "iqbal-dil-se": ("04", "frame"), "mir-insaan": ("030", "frame"),
-    "iqbal-umeed": ("035", "frame"), "mir-raah": ("028", "open"), "ghalib-qatra": ("040", "frame"),
+    "iqbal-umeed": ("035", "frame"), "mir-raah": ("028", "open"), "ghalib-qatra": ("078", "open"),
 }
 
 

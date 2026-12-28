@@ -137,7 +137,7 @@ def _captions():
     for b in _load("bhajans.json"):
         yield f"bhajans/{b['id']}", "video", bhajan.caption(b), bhajan.yt_description(b)
     import ghazal
-    for g in ghazal.load():
+    for g in ghazal.posters():
         yield f"ghazals/{g['id']}", "video", ghazal.caption(g), ghazal.yt_description(g)
     for s in serial.serials():
         for n in range(1, len(s["parts"]) + 1):

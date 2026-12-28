@@ -1,7 +1,8 @@
 name: Make samples (not posted)
 
 # Renders one of each content type and saves them on the "samples" branch,
-# so you can check them before they go out. Nothing is posted to Facebook.
+# so you can check them before they go out. Nothing is posted,
+# except the one poster named in post_ghazal.
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +19,13 @@ on:
         description: "bhakti verse id(s), comma separated, for bhajan samples (leave empty to skip)"
         default: ""
       ghazal_id:
-        description: "sher poster video id(s) from content/ghazals.json, comma separated, both cuts (leave empty to skip)"
+        description: "sher poster video id(s), content/ghazals.json plus -sher, -thought, -lit or -fact, comma separated, both cuts (leave empty to skip)"
+        default: ""
+      post_ghazal:
+        description: "PUBLISHES this one sher poster video now on Facebook, Instagram and YouTube (id as above; leave empty)"
+        default: ""
+      songs:
+        description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, time to see when each line of our own songs is sung, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"
         default: ""
       riddle_id:
         description: "tricky question id from content/riddles.json: posters and both YouTube Shorts (leave empty to skip)"
@@ -51,7 +58,57 @@ permissions:
   contents: write
 
 jobs:
+  sing:
+    # Runs someone else's code, so it gets no secrets and a read-only token.
+    if: startsWith(github.event.inputs.songs, 'sing:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        song: [hazaron, dil-e-nadaan, aah]
+        voice: [male, female]
+        model: [xl-sft, xl-turbo]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the open-source singer (ACE-Step 1.5, MIT)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo fallocate -l 24G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir ../ace && curl -sfL https://codeload.github.com/ace-step/ACE-Step-1.5/tar.gz/2e59c9d00d62c86ddb3d3b779203a20663f001f7 | tar xz --strip 1 -C ../ace
+          pip install -q torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python - <<'PY' > ../ace-req.txt
+          import tomllib
+          skip = ("torch==", "torchvision", "torchaudio", "nano-vllm", "mlx", "tensorboard", "lightning", "lycoris")
+          for d in tomllib.load(open("../ace/pyproject.toml", "rb"))["project"]["dependencies"]:
+              if not d.startswith(skip):
+                  print(d)
+          PY
+          pip install -q -r ../ace-req.txt faster-whisper requests
+      - name: Sing
+        env:
+          SONGS: ${{ github.event.inputs.songs }}
+        run: |
+          export ACESTEP_GENERATION_TIMEOUT=12000   # seconds; this machine has no graphics card
+          first=$(printf '%s' "${SONGS#sing:}" | tr -cd 0-9)
+          PYTHONPATH="$PWD/../ace" python tools/make_ghazal_song.py ${{ matrix.song }} --seeds $((10#${first:-1})) --voice ${{ matrix.voice }} --model acestep-v15-${{ matrix.model }} --models "$PWD/../ace/checkpoints"
+          rm -rf samples/songs/raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: songs-${{ matrix.song }}-${{ matrix.voice }}-${{ matrix.model }}
+          path: samples/songs/*.*
   samples:
+    needs: sing
+    if: always() && needs.sing.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -64,8 +121,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 espeak-ng
           pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        if: needs.sing.result != 'skipped'
+        with:
+          pattern: songs-*
+          merge-multiple: true
+          path: samples/songs
       - name: Render samples
         env:
+          SONGS: ${{ github.event.inputs.songs }}
+          POST_GHAZAL: ${{ github.event.inputs.post_ghazal }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
           TTS_ENGINE: edge
           TTS_VOICE: hi-IN-MadhurNeural
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -77,6 +145,22 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           mkdir -p samples
+          if [ -n "$POST_GHAZAL" ]; then
+            python ghazal.py --id "$POST_GHAZAL" --post-now --out samples/posted
+            exit 0
+          fi
+          if [ -n "$SONGS" ]; then
+            case "$SONGS" in sing:*) exit 0;; time)
+              pip install -q faster-whisper
+              python tools/time_songs.py assets/songs/*.m4a | tee samples/song_lines.txt; exit 0;;
+            rate:*)
+              pip install -q librosa faster-whisper
+              python tools/rate_songs.py "${SONGS#rate:}" | tee samples/songs.txt; exit 0;;
+            esac
+            IFS='|' read -ra words <<< "$SONGS"
+            python ig_audio.py "${words[@]}" | tee samples/songs.txt
+            exit 0
+          fi
           if [ "${{ github.event.inputs.trends }}" = "true" ]; then
             python yt_trends.py --force || true
             mkdir -p samples/trends

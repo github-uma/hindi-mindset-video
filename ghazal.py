@@ -1,21 +1,22 @@
-"""A poster you can hear and read: a classic sher on a page of an old diary, with
-a matching line from Hindi literature, a true and little-known fact about the
-writer, and a short thought, over calm Indian music. Nobody speaks (user's
-choice, Dec 27 2026): every page stays up long enough to be read.
+"""One thought on a page of an old diary, with calm Indian music: a classic sher,
+a line from Hindi literature, a short thought, or a true little-known fact.
+Never two of them on one poster (user's choice, Dec 27 2026), so it is read at a
+glance. Nobody speaks.
 
 Photo posts carry no sound on Facebook or Instagram, so the poster is a 9:16
-video. A yellow marker moves along the lines at reading speed, over a pencil
-sketch. Everything is free to use:
+video. A yellow marker goes over the key line, above a pencil sketch. Everything is free to use:
   * words   only poets and writers whose work is in the public domain
             (content/ghazals.json). Recordings and modern lyrics by ghazal
             singers are copyrighted, so they are never used or imitated.
-  * music   our own tunes, assets/ghazal/ (made by tools/make_ghazal_music.py)
+  * music   the Page owner's own songs, assets/songs/, made on Suno's free plan:
+            allowed only while the Page and channels earn no money. Which part
+            suits which mood is in content/songs.json (timed by tools/time_songs.py)
   * sketch  J. L. Kipling's "Beast and Man in India" (1891), public domain
 
-Goes out at the poster time (09:05 IST) from growth.GHAZAL_FROM on, instead
-of the picture card. GHAZAL=off brings the card back.
+Goes out twice a day, at growth.poster_times() (09:05 and 19:05 IST), on
+Facebook, Instagram and YouTube. GHAZAL=off brings the 09:05 picture card back.
 
-    python ghazal.py --id ghalib-hazaron-khwahishen --out samples/ghazal   # nothing is posted
+    python ghazal.py --id ghalib-hazaron-khwahishen-sher --out samples/ghazal   # nothing is posted
 """
 import argparse
 import json
@@ -37,16 +38,51 @@ ROOT = Path(__file__).resolve().parent
 W, H, FPS = 1080, 1920, 30
 INK, RED, SEPIA = (43, 32, 27), (134, 32, 28), (112, 88, 62)
 TYPE_NAME = apps.video_type("ghazal")
-# the asks, written on the last page
+# the asks, small under the sketch
 CTA = "लाइक, शेयर और फ़ॉलो कीजिए\nबेल आइकन से नोटिफ़िकेशन ऑन कीजिए"
 YT_CTA = "लाइक, शेयर और सब्सक्राइब कीजिए\nबेल आइकन से नोटिफ़िकेशन ऑन कीजिए"
 AI_NOTE = "ℹ️ AI की मदद से बनाया गया वीडियो (made with AI help)"
-STAGES = ("hook", "sher1", "sher2", "lit", "fact", "thought", "ask")
 READ = 16   # letters a second: an easy pace on a phone
+KINDS = ("sher", "thought", "lit", "fact")   # one poster each
 
 
 def load():
     return json.loads((ROOT / "content" / "ghazals.json").read_text(encoding="utf-8"))
+
+
+def load_songs():
+    """The user's own songs (assets/songs/) and the parts of them that posters use."""
+    return json.loads((ROOT / "content" / "songs.json").read_text(encoding="utf-8"))
+
+
+def posters():
+    """Thoughts first: our own, in everyday words, about what the sketch shows.
+    That is what people watch most on Pages like this (साहित्य प्रकाश's 32
+    most-viewed Reels, checked Dec 27 2026). There are two for every sketch, one
+    in ghazals.json and one in thoughts.json. After them come a sher, a classic
+    line and a fact for each, in turns. Never two of these on one poster."""
+    items = load()
+    by_id = {g["id"]: g for g in items}
+    one = lambda g, kind: {**g, "id": f"{g['id']}-{kind}", "base": g["id"], "kind": kind}
+    own = [one(g, "thought") for g in items]
+    more = [{**{k: v for k, v in by_id[t["base"]].items() if k not in ("from", "thought_title", "thought_question")},
+             **t, "kind": "thought"}
+            for t in json.loads((ROOT / "content" / "thoughts.json").read_text(encoding="utf-8"))]
+    rest = [one(g, ("sher", "lit", "fact")[(i + turn) % 3]) for turn in range(3) for i, g in enumerate(items)]
+    return _with_songs([p for pair in zip(more, own[5:] + own[:5]) for p in pair] + rest)
+
+
+def _with_songs(items):
+    """Each poster gets a part of a song that suits its mood: the one unused for
+    longest. Another song than the one before counts like four posters' rest."""
+    songs = load_songs()
+    last, before = {}, None
+    for i, p in enumerate(items):
+        fit = [c for c in songs["clips"] if p["mood"] in c["moods"]]
+        clip = min(fit, key=lambda c: last.get(c["id"], -9) + 4 * (c["song"] == before))
+        last[clip["id"]], before = i, clip["song"]
+        p["clip"], p["credit"] = clip, f"🎵 गीत: {clip['title']} ({songs['credit']})"
+    return items
 
 
 def _credit(g):
@@ -55,18 +91,53 @@ def _credit(g):
     return f"{lit['by']} ({lit['work']})" if verse else f"{lit['by']}, ‘{lit['work']}’"
 
 
-def _body(g):
-    lit = g["literature"]
-    return (f"{g['title']}\n{apps.type_line(TYPE_NAME)}\n\n" + "\n".join(g["sher"]) + f"\n— {g['poet']}\n\n"
-            f"“{lit['text']}”\n— {_credit(g)}\n\n💡 क्या आप जानते हैं? {g['fact']}\n\n{g['thought']}\n\n"
-            f"{g['question']} कमेंट में लिखिए 👇\n"
+def said(p):
+    """(the one thought on this poster, who said it)"""
+    if p["kind"] == "sher":
+        return "\n".join(p["sher"]), p["poet"]
+    if p["kind"] == "lit":
+        return p["literature"]["text"], _credit(p)
+    return p[p["kind"]], ""
+
+
+def key_line(text):
+    """(start, the part to mark): the last line of a verse, the last sentence, or
+    what follows the last comma."""
+    for sep in ("\n", "। ", "? ", ", "):
+        if sep in text:
+            i = text.rindex(sep) + len(sep)
+            return text[:i].strip(), text[i:]
+    return "", text
+
+
+def heading(p):
+    return "साहित्य की एक कम सुनी बात" if p["kind"] == "fact" else p.get(f"{p['kind']}_title", p["title"])
+
+
+def question(p):
+    return "क्या यह बात आपको पहले से पता थी?" if p["kind"] == "fact" else p.get(f"{p['kind']}_question", p["question"])
+
+
+def _source(p):
+    """The item's sources are listed as: sher; literature; fact."""
+    parts = [s.strip() for s in p["source"].split(";")]
+    return {"sher": parts[0], "lit": parts[1], "fact": parts[2].split(":")[-1].strip()}.get(p["kind"], "")
+
+
+def _body(p):
+    text, who = said(p)
+    words = "\n\n" + "\n".join(p["words"]) if p["kind"] == "sher" and p["words"] else ""
+    source = f"स्रोत: {_source(p)}\n" if _source(p) else ""
+    return (f"{heading(p)}\n{apps.type_line(TYPE_NAME)}\n\n{text}" + (f"\n— {who}" if who else "") + words
+            + f"\n\n{question(p)} कमेंट में लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"स्रोत: {g['source']}\n{AI_NOTE}")
+            f"{source}" + (p["credit"] + "\n" if p.get("credit") else "") + AI_NOTE)
 
 
 def _tail(g):
     return (f"\n\n{mv.follow_links()}\n\n"
-            f"#शायरी {g['tag']} #हिंदीसाहित्य #बिज़नेस #सुविचार")
+            + (f"#शायरी {g['tag']} #हिंदीसाहित्य #बिज़नेस #सुविचार" if g["kind"] == "sher" else
+               "#सुविचार #ज़िंदगी #हिंदीसाहित्य #जीवनकीसीख #सीख"))
 
 
 def caption(g):
@@ -74,7 +145,8 @@ def caption(g):
 
 
 def yt_title(g):
-    return f"{g['title']} | {g['poet']} का शेर #Shorts"[:100]
+    end = {"sher": f"{g['poet']} का शेर", "lit": g["literature"]["by"]}.get(g["kind"], "हिंदी सुविचार")
+    return f"{heading(g)} | {end} #Shorts"[:100]
 
 
 def yt_description(g):
@@ -94,7 +166,7 @@ def pick(posted, when):
     from growth import IST
     day = when.astimezone(IST).date().isoformat()
     last = {p.get("id"): i for i, p in enumerate(posted)}
-    return min((g for g in load() if g.get("from", "") <= day), key=lambda g: last.get(record_id(g), -1))
+    return min((g for g in posters() if g.get("from", "") <= day), key=lambda g: last.get(record_id(g), -1))
 
 
 def problems():
@@ -116,34 +188,43 @@ def problems():
         if "?" not in g["question"]:
             bad.append("no question for the viewers")
         if not g.get("fact") or len(g["fact"]) > 130:
-            bad.append("needs one short fact about the writer")
+            bad.append("needs one short fact about a writer")
         if not g.get("source"):
             bad.append("no source")
         if safety.problems(json.dumps(g, ensure_ascii=False)):
             bad.append(f"not family-safe {safety.problems(json.dumps(g, ensure_ascii=False))}")
+        if len(g["thought"]) > 100:
+            bad.append("the thought is too long to read at a glance")
+        if len(g.get("source", "").split(";")) != 3:
+            bad.append("source must be: sher; literature; fact")
         if not sketch_file(g).exists():
             bad.append("no sketch (tools/make_ghazal_sketches.py)")
         if any(not (ROOT / "assets" / "ghazal" / f"{g['music']}_{s}.m4a").exists() for s in ("bed", "lead")):
             bad.append("music file is missing")
         out += [f"ghazals/{g['id']}: {b}" for b in bad]
+    songs = load_songs()
+    for c in songs["clips"]:
+        if not (ROOT / "assets" / "songs" / f"{c['song']}.m4a").exists() or not 12 <= c["to"] - c["from"] <= 30:
+            out.append(f"songs/{c['id']}: file missing, or the part is not 12 to 30 seconds long")
+    moods, ids = {m for c in songs["clips"] for m in c["moods"]}, set()
+    for t in load() + json.loads((ROOT / "content" / "thoughts.json").read_text(encoding="utf-8")):
+        if t.get("mood") not in moods:
+            out.append(f"{t['id']}: no song for the mood {t.get('mood')}")
+        if t["id"] in ids or t.get("base", t["id"]) not in seen:
+            out.append(f"{t['id']}: id used twice, or no such base")
+        ids.add(t["id"])
+        if "?" not in t["question"] or len(t["title"]) > 70 or len(t["thought"]) > 100:
+            out.append(f"thoughts/{t['id']}: needs a question, a short title and a short thought")
+        if safety.problems(" ".join((t["title"], t["thought"], t["question"]))):
+            out.append(f"thoughts/{t['id']}: not family-safe")
     return out
 
 
 # ---------------------------------------------------------------- sound
 
-def timeline(g, cut="fb"):
-    """[(stage, start, end)]: each page stays as long as reading it takes."""
-    t, marks = 0.0, []
-    for stage in STAGES:
-        if stage == "hook":
-            secs = 3.0
-        else:
-            on = [w for w in words_on(g, stage, cut) if w[3] or not stage.startswith("sher")]
-            letters = sum(len(text) for text, *_ in on) + (len(" ".join(g["words"])) if stage == "sher2" else 0)
-            secs = letters / READ + (.6 if stage == "sher1" else 1.8)
-        marks.append((stage, t, t + secs))
-        t += secs
-    return marks
+def length(p):
+    """Seconds: enough to read it twice without hurry."""
+    return min(max(15.0, 7 + 2 * len(said(p)[0]) / READ), 22.0)
 
 
 def _stem(name, n):
@@ -153,9 +234,14 @@ def _stem(name, n):
     return a[:n] if len(a) >= n else np.pad(a, ((0, n - len(a)), (0, 0)))
 
 
-def mix(secs, music):
+def mix(secs, music, song=None, start=0.0):
+    """Our own tune, or (from start seconds on) a sung track."""
     n = int(secs * SR)
-    out = _stem(f"{music}_bed.m4a", n) * .5 + _stem(f"{music}_lead.m4a", n) * .42
+    if song:
+        out = _stem(Path(song).resolve(), n + int(start * SR))[int(start * SR):].copy()
+        out[:SR // 2] *= np.linspace(0, 1, SR // 2)[:, None]
+    else:
+        out = _stem(f"{music}_bed.m4a", n) * .5 + _stem(f"{music}_lead.m4a", n) * .42
     fade = int(2.5 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     return out
@@ -164,7 +250,7 @@ def mix(secs, music):
 # ---------------------------------------------------------------- picture
 
 PAPER_BOX = (64, 120, 1002, 1846)
-TOP, BOTTOM = 428, 908      # the words live between these; the sketch is below
+TOP, BOTTOM = 330, 900      # the words live between these; the sketch is below
 SKETCH = (533, 1178)        # middle of the sketch
 CX = 533                    # middle of the page
 
@@ -217,61 +303,36 @@ def _wrap(d, text, f, width):
     return lines
 
 
-def split_line(d, line, size):
-    """Break a line where the two halves are most even."""
-    f, words = _font(size), line.split()
-    cut = min(range(1, len(words)), key=lambda i: abs(d.textlength(" ".join(words[:i]), font=f)
-                                                      - d.textlength(" ".join(words[i:]), font=f)))
-    return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
-
-
-def _rule(d, y, half=250):
-    d.line([(CX - half, y), (CX - 24, y)], fill=SEPIA, width=3)
-    d.line([(CX + 24, y), (CX + half, y)], fill=SEPIA, width=3)
-    d.polygon([(CX, y - 11), (CX + 11, y), (CX, y + 11), (CX - 11, y)], fill=SEPIA)
-
-
-def words_on(g, stage, cut="fb"):
-    """[(text, size, ink, marked)] for the middle of the page; one idea at a time."""
-    if stage in ("still", "hook", "sher1", "sher2"):
+def words_on(p):
+    """[(text, size, ink, marked)] for the middle of the page."""
+    text, who = said(p)
+    if p["kind"] == "sher":
         out = []
-        for i, line in enumerate(g["sher"], 1):
-            w, pause = line.split(), g["breath"][i - 1]   # where a reader pauses
-            marked = stage in ("still", "hook") and i == 2 or stage == f"sher{i}"
-            out.append((" ".join(w[:pause]) + "\n" + " ".join(w[pause:]), 62, INK, marked))
-        out.append((f"— {g['poet']} —", 42, RED, False))
-        if stage in ("sher1", "sher2") and g["words"]:
-            out.append(("\n".join(g["words"]), 36, SEPIA, False))
-        return out
-    if stage == "lit":
-        return [(f"“{g['literature']['text']}”", 52, INK, True), (f"— {_credit(g)}", 38, RED, False)]
-    if stage == "fact":
-        return [("क्या आप जानते हैं?", 50, RED, False), (g["fact"], 52, INK, True)]
-    if stage == "thought":
-        return [(g["thought"], 58, INK, True)]
-    return [(g["question"], 62, INK, True), ("कमेंट में लिखिए", 46, RED, False),
-            (YT_CTA if cut == "yt" else CTA, 42, SEPIA, False)]
+        for i, line in enumerate(p["sher"]):
+            w, pause = line.split(), p["breath"][i]   # where a reader pauses
+            out.append((" ".join(w[:pause]) + "\n" + " ".join(w[pause:]), 74, INK, i == 1))
+        return out + [(f"— {who}", 44, RED, False)]
+    start, key = key_line(text)
+    out = [("क्या आप जानते हैं?", 48, RED, False)] if p["kind"] == "fact" else []
+    out += [(start, 76, INK, False)] if start else []
+    out += [(key, 76, INK, True)]
+    return out + ([(f"— {who}", 44, RED, False)] if who else [])
 
 
-def page(g, base, stage, cut="fb"):
+def page(p, base, cut="fb"):
     """(the page with its words, the same page fully marked, boxes of the marked lines)"""
     im = base.copy()
     d = ImageDraw.Draw(im)
     mv.type_pill(d, 230, TYPE_NAME, 32)
-    f = _font(50)
-    title = _wrap(d, g["title"], f, 800)
-    for i, ln in enumerate(title):
-        d.text((CX, (334 if len(title) == 1 else 304) + i * 60), ln, font=f, fill=RED, anchor="mm")
-    _rule(d, TOP - 24)
-    blocks, shrink = words_on(g, stage, cut), 1.0
+    blocks, shrink = words_on(p), 1.0
     while True:   # a long quote gets smaller letters, never a crowded page
         rows = []
         for text, size, ink, marked in blocks:
             f = _font(int(size * shrink))
             step = int(size * shrink * 1.5)
             rows += [(ln, f, ink, marked, step) for part in text.split("\n") for ln in _wrap(d, part, f, 850)]
-            rows.append((None, None, None, False, 14))
-        need = sum(r[4] for r in rows) - 14
+            rows.append((None, None, None, False, 18))
+        need = sum(r[4] for r in rows) - 18
         if need <= BOTTOM - TOP or shrink < .6:
             break
         shrink -= .04
@@ -296,8 +357,10 @@ def page(g, base, stage, cut="fb"):
         name = poster.page_name()
         half = td.textlength(name, font=f) / 2 + 30
         for a, b in ((CX - 440, CX - half), (CX + half, CX + 440)):
-            td.line([(a, 1490), (b, 1490)], fill=SEPIA, width=3)
-        td.text((CX, 1490), name, font=f, fill=INK, anchor="mm")
+            td.line([(a, 1492), (b, 1492)], fill=SEPIA, width=3)
+        td.text((CX, 1492), name, font=f, fill=INK, anchor="mm")
+        for i, ln in enumerate((YT_CTA if cut == "yt" else CTA).split("\n")):
+            td.text((CX, 1570 + i * 46), ln, font=_font(32), fill=SEPIA, anchor="mm")
     return im, lit, boxes
 
 
@@ -313,7 +376,7 @@ def mark(plain, lit, boxes, k):
     return im
 
 
-def render(g, out_dir, tag="", cut="fb"):
+def render(g, out_dir, tag="", cut="fb", song=None, start=0.0, secs=None):
     import safety
     text = json.dumps(g, ensure_ascii=False)
     if not safety.is_clean(text):
@@ -321,21 +384,14 @@ def render(g, out_dir, tag="", cut="fb"):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
-    marks = timeline(g, cut)
-    total = marks[-1][2]
-    sound = mix(total, g["music"])
+    clip = g.get("clip")
+    if clip and not song:   # the user's own song, on every app
+        song, start, secs = ROOT / "assets" / "songs" / f"{clip['song']}.m4a", clip["from"], clip["to"] - clip["from"]
+    total = secs or length(g)
+    sound = mix(total, g["music"], song, start)
     wav = tmp / "mix.f32"
     sound.astype(np.float32).tofile(wav)
-    base = scene(sketch_file(g))
-    pages = {s: page(g, base, s, cut) for s, _, _ in marks}
-    spans = {s: (a, b) for s, a, b in marks}
-
-    def at(stage, t):
-        a, b = spans[stage]
-        pen = len(g["question"]) / READ if stage == "ask" else .8 * (b - a)   # seconds the marker takes
-        k = 1.0 if stage == "hook" else min(max((t - a - .4) / pen, 0), 1)
-        return mark(*pages[stage], k)
-
+    plain, lit, boxes = page(g, scene(sketch_file(g)), cut)
     out = out_dir / f"{g['id']}{tag}.mp4"
     ff = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -343,15 +399,10 @@ def render(g, out_dir, tag="", cut="fb"):
          "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart",
          "-metadata", "comment=Made with AI help", str(out)], stdin=subprocess.PIPE)
-    fade = 0.5
+    done = lit.tobytes()
     for i in range(int(total * FPS)):
-        t = i / FPS
-        k = max(j for j, (_, a, _) in enumerate(marks) if t >= a)
-        frame = at(marks[k][0], t)
-        x = (t - marks[k][1]) / fade
-        if k and x < 1:
-            frame = Image.blend(at(marks[k - 1][0], t), frame, x)
-        ff.stdin.write(frame.tobytes())
+        k = (i / FPS - .8) / 2.2   # the marker takes about two seconds
+        ff.stdin.write(done if k >= 1 else mark(plain, lit, boxes, max(k, 0)).tobytes())
     ff.stdin.close()
     if ff.wait():
         raise RuntimeError("ffmpeg failed")
@@ -360,12 +411,12 @@ def render(g, out_dir, tag="", cut="fb"):
 
 
 def sketch_file(g):
-    return ROOT / "assets" / "ghazal" / "sketch" / f"{g['id']}.jpg"
+    return ROOT / "assets" / "ghazal" / "sketch" / f"{g.get('base', g['id'])}.jpg"
 
 
 def still(g, path, feed=False):
     """The poster as a picture, to post or share by hand. feed: 4:5 for a photo post."""
-    plain, lit, boxes = page(g, scene(sketch_file(g)), "still")
+    plain, lit, boxes = page(g, scene(sketch_file(g)))
     im = mark(plain, lit, boxes, 1)
     if feed:
         im = im.crop((0, 192, W, 1542))
@@ -386,15 +437,16 @@ def by_hand(g, out_dir):
 
 # ---------------------------------------------------------------- schedule
 
-def schedule_short(g, publish_at):
-    """YouTube's own cut (Subscribe ending), public at publish_at."""
+def schedule_short(g, publish_at=None, video=None):
+    """YouTube's own cut (Subscribe ending), public at publish_at (None: at once)."""
     import youtube
-    yt = render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
+    yt = Path(video) if video else render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
     meta = youtube.metadata(record_id(g), "")
     meta["snippet"].update(title=yt_title(g), description=yt_description(g)[:4900],
-                           tags=["शायरी", g["tag"].lstrip("#"), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
-    meta["status"].update(privacyStatus="private",
-                          publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+                           tags=[*(["शायरी", g["tag"].lstrip("#")] if g["kind"] == "sher" else ["सुविचार"]), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
+    if publish_at:
+        meta["status"].update(privacyStatus="private",
+                              publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     return youtube.upload(youtube.access_token(), yt, meta)[0]
 
 
@@ -435,19 +487,67 @@ def schedule(slot_time):
         print(f"  YouTube Short skipped: {exc}", flush=True)
 
 
+def post_now(g, video=None):
+    """Publish one poster at once, on Facebook and Instagram (post_ghazal in
+    samples.yml). Does nothing where the same words are already up."""
+    import instagram as ig
+    import rules
+    from post_facebook import mark_ai, post_reel
+    mp4, out = video or render(g, ROOT / "output" / "ghazal"), {"id": record_id(g)}
+    text = rules.finalize(caption(g), "facebook")
+    recent = ig._get(f"{os.environ['FB_PAGE_ID']}/video_reels", fields="id,description", limit=25).get("data", [])
+    out["reel_id"] = next((r["id"] for r in recent if said(g)[0] in (r.get("description") or "")), None)
+    if not out["reel_id"]:
+        out["reel_id"] = post_reel(str(mp4), text)["video_id"]
+        mark_ai(out["reel_id"])
+    print(json.dumps(out), flush=True)
+    user = ig.ig_user_id()
+    text = rules.finalize(ig.ig_caption(caption(g)), "instagram", TYPE_NAME)
+    out["ig_id"] = ig.already_on_ig(user, text)
+    if not out["ig_id"]:
+        c = ig.send_reel(user, mp4, text)
+        ig._wait_ready(c["id"], "reel")
+        out["ig_id"] = ig._post(f"{user}/media_publish", creation_id=c["id"])["id"]
+    print(json.dumps(out), flush=True)
+    out["instagram"] = ig._get(out["ig_id"], fields="permalink").get("permalink")
+    out["facebook"] = ig._get(out["reel_id"], fields="permalink_url,status")
+    short = Path(video).with_name(Path(video).stem + "_yt.mp4") if video else None
+    try:
+        if short is None or short.exists():
+            out["yt_id"] = schedule_short(g, video=short)
+    except Exception as exc:   # e.g. YouTube's daily upload limit
+        out["youtube"] = f"skipped: {exc}"[:300]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--id", help="id from content/ghazals.json (default: the first)")
+    ap.add_argument("--id", help="id from content/ghazals.json plus -sher, -thought, -lit or -fact (default: the first)")
     ap.add_argument("--out", default="output/ghazal")
     ap.add_argument("--tag", default="", help="added to the file name")
     ap.add_argument("--cut", choices=["fb", "yt"], default="fb")
+    ap.add_argument("--song", help="try this sung track instead of our own tune")
+    ap.add_argument("--start", type=float, default=0.0, help="where in the song to begin")
+    ap.add_argument("--secs", type=float, help="length of the video")
+    ap.add_argument("--post-now", action="store_true", help="publish it on Facebook and Instagram right away")
     a = ap.parse_args()
     mv.load_env()
-    items = load()
+    items = posters()
+    ready = ROOT / "outbox" / f"{a.id}.json"   # a finished video with its words, e.g. with the user's own song
+    if a.post_now and ready.exists():
+        own = json.loads(ready.read_text(encoding="utf-8"))
+        base = next(x for x in load() if x["id"] == own["base"])
+        items = [{**{k: v for k, v in base.items() if not k.startswith("thought_")}, **own, "video": str(ready.with_suffix(".mp4"))}]
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
-        raise SystemExit(f"no ghazal with id {a.id}")
-    render(g, a.out, a.tag, a.cut)
+        raise SystemExit(f"no poster with id {a.id}")
+    if a.post_now:
+        done = post_now(g, g.get("video"))
+        print(json.dumps(done, ensure_ascii=False), flush=True)
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        Path(a.out, "posted.json").write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        return
+    render(g, a.out, a.tag, a.cut, a.song, a.start, a.secs)
     by_hand(g, a.out)
     import rules
     Path(a.out, f"{g['id']}_caption_fb.txt").write_text(rules.finalize(caption(g), "facebook"), encoding="utf-8")

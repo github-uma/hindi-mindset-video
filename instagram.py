@@ -162,9 +162,14 @@ def upload_reel(ig, url, caption):
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
+    return send_reel(ig, tmp, caption)
+
+
+def send_reel(ig, tmp, caption):
+    """A video file on this machine -> an Instagram container, not public yet."""
     c = _post(f"{ig}/media", media_type="REELS", upload_type="resumable",
               caption=caption, share_to_feed="true")
-    size = tmp.stat().st_size
+    size = Path(tmp).stat().st_size
     with open(tmp, "rb") as f:
         up = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{c['id']}",
                            headers={"Authorization": f"OAuth {os.environ['FB_PAGE_TOKEN']}",

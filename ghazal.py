@@ -394,15 +394,16 @@ def by_hand(g, out_dir):
 
 # ---------------------------------------------------------------- schedule
 
-def schedule_short(g, publish_at):
-    """YouTube's own cut (Subscribe ending), public at publish_at."""
+def schedule_short(g, publish_at=None, video=None):
+    """YouTube's own cut (Subscribe ending), public at publish_at (None: at once)."""
     import youtube
-    yt = render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
+    yt = Path(video) if video else render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
     meta = youtube.metadata(record_id(g), "")
     meta["snippet"].update(title=yt_title(g), description=yt_description(g)[:4900],
                            tags=[*(["शायरी", g["tag"].lstrip("#")] if g["kind"] == "sher" else ["सुविचार"]), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
-    meta["status"].update(privacyStatus="private",
-                          publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+    if publish_at:
+        meta["status"].update(privacyStatus="private",
+                              publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     return youtube.upload(youtube.access_token(), yt, meta)[0]
 
 
@@ -467,6 +468,9 @@ def post_now(g, video=None):
     print(json.dumps(out), flush=True)
     out["instagram"] = ig._get(out["ig_id"], fields="permalink").get("permalink")
     out["facebook"] = ig._get(out["reel_id"], fields="permalink_url,status")
+    short = Path(video).with_name(Path(video).stem + "_yt.mp4") if video else None
+    if short is None or short.exists():
+        out["yt_id"] = schedule_short(g, video=short)
     return out
 
 

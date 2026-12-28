@@ -22,7 +22,7 @@ on:
         description: "sher poster video id(s), content/ghazals.json plus -sher, -thought, -lit or -fact, comma separated, both cuts (leave empty to skip)"
         default: ""
       post_ghazal:
-        description: "PUBLISHES this one sher poster video now on Facebook and Instagram (id as above; leave empty)"
+        description: "PUBLISHES this one sher poster video now on Facebook, Instagram and YouTube (id as above; leave empty)"
         default: ""
       songs:
         description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, time to see when each line of our own songs is sung, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries with that seed (leave empty to skip)"

@@ -1218,7 +1218,9 @@
       "published": true,
       "reel_id": "2231356010781607",
       "serial": "monte-cristo",
-      "part": 4
+      "part": 4,
+      "yt_id": "ca1utnzmRk8",
+      "yt_at": "2026-12-30T20:35:00+05:30"
     },
     {
       "id": "chandrakanta-04",
@@ -1232,7 +1234,9 @@
       "published": true,
       "reel_id": "1365422835663795",
       "serial": "chandrakanta",
-      "part": 4
+      "part": 4,
+      "yt_id": "PvhTPqKn_vs",
+      "yt_at": "2026-12-30T21:35:00+05:30"
     },
     {
       "id": "ghazal:iqbal-shaheen-thought",
@@ -1257,7 +1261,8 @@
       "manual": true,
       "reel_id": "2362185501208001",
       "ig_id": "17980245027169554",
-      "slot_time": "2026-12-28T03:51:22+00:00"
+      "slot_time": "2026-12-28T03:51:22+00:00",
+      "yt_id": "ZXoSCzdRkZ8"
     },
     {
       "id": "ghazal:khali-haath",
@@ -1282,7 +1287,8 @@
       "style": "ghazal",
       "slot": "evening",
       "published": true,
-      "reel_id": "1935947587770996"
+      "reel_id": "1935947587770996",
+      "yt_id": "5w9kK9TcasI"
     },
     {
       "id": "ghazal:gehne",
@@ -1294,7 +1300,8 @@
       "style": "ghazal",
       "slot": "evening",
       "published": true,
-      "reel_id": "1038172472082413"
+      "reel_id": "1038172472082413",
+      "yt_id": "q-yzqhAnjMM"
     },
     {
       "id": "ghazal:hali-faraghat-thought",
@@ -1306,7 +1313,8 @@
       "style": "ghazal",
       "slot": "morning",
       "published": true,
-      "reel_id": "1165509396351514"
+      "reel_id": "1165509396351514",
+      "yt_id": "eJNGg2hH0PQ"
     },
     {
       "id": "opportunity-cost",
@@ -1318,7 +1326,8 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1055121100230022"
+      "reel_id": "1055121100230022",
+      "yt_id": "6AJVAmtfxsw"
     },
     {
       "id": "growing-too-fast",
@@ -1330,7 +1339,8 @@
       "style": "explainer",
       "slot": "morning",
       "published": true,
-      "reel_id": "2064240014216666"
+      "reel_id": "2064240014216666",
+      "yt_id": "2ePEolAOsZw"
     },
     {
       "id": "ghazal:akbar-kharidar-nahin-thought",
@@ -1355,13 +1365,26 @@
       "style": "ghazal",
       "slot": "evening",
       "published": true,
-      "reel_id": "1041086295708390"
+      "reel_id": "1041086295708390",
+      "yt_id": "mQa9R0qi0S0"
+    },
+    {
+      "id": "customer-retention",
+      "at": "2026-12-31T08:05:00+00:00",
+      "slot_time": "2026-12-31T13:35:00+05:30",
+      "scheduled": true,
+      "category": "business",
+      "hook": "shock",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1200214256298604"
     }
   ],
   "counts": {
-    "hook": 88,
+    "hook": 89,
     "people": 3,
-    "business": 2,
+    "business": 3,
     "habits": 12,
     "wellbeing": 6,
     "money": 21,

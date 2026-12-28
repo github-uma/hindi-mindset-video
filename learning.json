@@ -1183,6 +1183,54 @@
       "hook": "shock",
       "style": "story",
       "slot": "evening"
+    },
+    "1839858907298921": {
+      "id": "future-self",
+      "at": "2026-12-28T01:05:00+00:00",
+      "score": 0.44,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 1.8,
+      "category": "money",
+      "hook": "shock",
+      "style": "story",
+      "slot": "morning"
+    },
+    "1506723638193750": {
+      "id": "bhajan:kabir-jab-main-tha",
+      "at": "2026-12-28T00:35:00+00:00",
+      "score": 1.23,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 5.9,
+      "category": "bhakti",
+      "hook": "bhajan",
+      "style": "bhajan",
+      "slot": "morning"
+    },
+    "1837513847365620": {
+      "id": "ghazal:iqbal-shaheen-thought",
+      "at": "2026-12-28T01:10:00+00:00",
+      "score": 3.31,
+      "reach": 5.0,
+      "nonfollower_reach": 5.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 15.6,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning"
     }
   },
   "stats": {
@@ -1208,16 +1256,16 @@
         "avg": 3.24
       },
       "money": {
-        "n": 14,
-        "avg": 2.95
+        "n": 15,
+        "avg": 2.78
       },
       "moral": {
         "n": 2,
         "avg": 8.61
       },
       "bhakti": {
-        "n": 12,
-        "avg": 1.52
+        "n": 13,
+        "avg": 1.5
       },
       "maths": {
         "n": 3,
@@ -1246,6 +1294,10 @@
       "serial": {
         "n": 2,
         "avg": 4.5
+      },
+      "ghazal": {
+        "n": 1,
+        "avg": 3.31
       }
     },
     "hook": {
@@ -1278,8 +1330,8 @@
         "avg": 3.67
       },
       "bhajan": {
-        "n": 12,
-        "avg": 1.52
+        "n": 13,
+        "avg": 1.5
       },
       "रुकिए! यह आपके काम की बात है": {
         "n": 16,
@@ -1302,12 +1354,16 @@
         "avg": 3.67
       },
       "shock": {
-        "n": 3,
-        "avg": 3.88
+        "n": 4,
+        "avg": 3.02
       },
       "myth": {
         "n": 1,
         "avg": 2.04
+      },
+      "ghazal": {
+        "n": 1,
+        "avg": 3.31
       }
     },
     "style": {
@@ -1320,16 +1376,20 @@
         "avg": 3.4
       },
       "story": {
-        "n": 37,
-        "avg": 4.7
+        "n": 38,
+        "avg": 4.59
       },
       "bhajan": {
-        "n": 12,
-        "avg": 1.52
+        "n": 13,
+        "avg": 1.5
       },
       "explainer": {
         "n": 9,
         "avg": 6.18
+      },
+      "ghazal": {
+        "n": 1,
+        "avg": 3.31
       }
     },
     "slot": {
@@ -1342,12 +1402,12 @@
         "avg": 6.44
       },
       "morning": {
-        "n": 34,
-        "avg": 3.49
+        "n": 37,
+        "avg": 3.34
       }
     }
   },
-  "updated": "2026-12-28T05:08:14.782339+00:00",
+  "updated": "2026-12-28T13:13:16.933019+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1378,7 +1438,6 @@
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_avg_time_watched:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_followers:  (#100) Tried accessing nonexisting field (video_insights)",
-    "post_video_followers:  Page Insights is temporarily rate limited. Please try again later.",
     "post_video_social_actions:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_view_time:  (#100) Tried accessing nonexisting field (video_insights)"
   ],
@@ -1423,7 +1482,8 @@
     "2026-12-23": 80,
     "2026-12-24": 55,
     "2026-12-25": 54,
-    "2026-12-26": 44
+    "2026-12-26": 44,
+    "2026-12-27": 40
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1446,17 +1506,15 @@
     "2026-12-23": 3,
     "2026-12-24": 1,
     "2026-12-25": 0,
-    "2026-12-26": 0
+    "2026-12-26": 0,
+    "2026-12-27": 0
   },
   "instagram": {
     "username": "umashanker4340",
-    "followers": 29,
-    "media_count": 95,
-    "views_7d": 1253,
+    "followers": 27,
+    "media_count": 96,
+    "views_7d": 1537,
     "daily": {
-      "2026-12-20": {
-        "reach": 143
-      },
       "2026-12-21": {
         "reach": 6
       },
@@ -1476,22 +1534,38 @@
         "reach": 83
       },
       "2026-12-27": {
-        "reach": 87
+        "reach": 253
+      },
+      "2026-12-28": {
+        "reach": 115
       }
     },
     "posts": [
+      {
+        "id": "17874197949660361",
+        "at": "2026-12-28T08:11:34+0000",
+        "type": "REELS",
+        "title": "किसी को अपना बनाना है? उससे मदद माँगिए 🤝",
+        "link": "https://www.instagram.com/reel/DhfCv80sBp8/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 7,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18023758940987896",
         "at": "2026-12-28T04:35:11+0000",
         "type": "REELS",
         "title": "हर चीज़ ख़रीदना ज़रूरी नहीं",
         "link": "https://www.instagram.com/reel/Dhep_GRpedn/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 8,
-        "reach": 0,
+        "views": 143,
+        "reach": 133,
         "shares": 0,
-        "saved": 0
+        "saved": 2
       },
       {
         "id": "18051954050825650",
@@ -1501,8 +1575,8 @@
         "link": "https://www.instagram.com/reel/DhenFI3P4IH/",
         "likes": 0,
         "comments": 0,
-        "views": 7,
-        "reach": 5,
+        "views": 15,
+        "reach": 14,
         "shares": 0,
         "saved": 0
       },
@@ -1512,10 +1586,10 @@
         "type": "REELS",
         "title": "अभिमान किस बात का?",
         "link": "https://www.instagram.com/reel/DhelCbfuLW4/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 18,
-        "reach": 15,
+        "views": 48,
+        "reach": 44,
         "shares": 0,
         "saved": 0
       },
@@ -1527,8 +1601,8 @@
         "link": "https://www.instagram.com/p/Dhej5fnjjwQ/",
         "likes": 0,
         "comments": 0,
-        "views": 2,
-        "reach": 1,
+        "views": 6,
+        "reach": 4,
         "shares": 0,
         "saved": 0
       },
@@ -1540,8 +1614,8 @@
         "link": "https://www.instagram.com/reel/Dhej1czN4GJ/",
         "likes": 0,
         "comments": 0,
-        "views": 15,
-        "reach": 12,
+        "views": 24,
+        "reach": 22,
         "shares": 0,
         "saved": 0
       },
@@ -1553,8 +1627,8 @@
         "link": "https://www.instagram.com/reel/DheSw3aJqtz/",
         "likes": 1,
         "comments": 0,
-        "views": 6,
-        "reach": 3,
+        "views": 14,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1566,8 +1640,8 @@
         "link": "https://www.instagram.com/reel/DheSsu2JyPF/",
         "likes": 1,
         "comments": 0,
-        "views": 3,
-        "reach": 2,
+        "views": 7,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1577,11 +1651,11 @@
         "type": "REELS",
         "title": "छोटी सोच बड़ा काम नहीं करने देती",
         "link": "https://www.instagram.com/reel/DheSqP0v13d/",
-        "likes": 0,
+        "likes": 7,
         "comments": 0,
-        "views": 14,
-        "reach": 12,
-        "shares": 0,
+        "views": 125,
+        "reach": 118,
+        "shares": 1,
         "saved": 1
       },
       {
@@ -1592,8 +1666,8 @@
         "link": "https://www.instagram.com/reel/DhdUg5ox41A/",
         "likes": 0,
         "comments": 0,
-        "views": 11,
-        "reach": 11,
+        "views": 13,
+        "reach": 13,
         "shares": 0,
         "saved": 0
       },
@@ -1605,8 +1679,8 @@
         "link": "https://www.instagram.com/reel/DhdUckbRfq-/",
         "likes": 0,
         "comments": 0,
-        "views": 17,
-        "reach": 15,
+        "views": 24,
+        "reach": 18,
         "shares": 0,
         "saved": 0
       },
@@ -1644,7 +1718,7 @@
         "link": "https://www.instagram.com/p/Dhb_HPlm6J1/",
         "likes": 0,
         "comments": 0,
-        "views": 15,
+        "views": 16,
         "reach": 8,
         "shares": 0,
         "saved": 0
@@ -1735,8 +1809,8 @@
         "link": "https://www.instagram.com/p/DhZyRw8j1E9/",
         "likes": 0,
         "comments": 0,
-        "views": 19,
-        "reach": 6,
+        "views": 20,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1774,8 +1848,8 @@
         "link": "https://www.instagram.com/reel/DhZJI7EARls/",
         "likes": 0,
         "comments": 0,
-        "views": 21,
-        "reach": 15,
+        "views": 22,
+        "reach": 16,
         "shares": 0,
         "saved": 0
       },
@@ -1856,19 +1930,6 @@
         "reach": 6,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18445860727196682",
-        "at": "2026-12-25T03:41:40+0000",
-        "type": "FEED",
-        "title": "ज़िंदगी का कड़वा सच 👇",
-        "link": "https://www.instagram.com/p/DhW1gw_j0_w/",
-        "likes": 0,
-        "comments": 0,
-        "views": 11,
-        "reach": 7,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1893,18 +1954,45 @@
         "views_7d": 1164
       },
       "2026-12-28": {
-        "followers": 29,
-        "views_7d": 1253
+        "followers": 27,
+        "views_7d": 1537
       }
     },
-    "updated": "2026-12-28T05:08:14.782339+00:00"
+    "updated": "2026-12-28T13:13:16.933019+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
     "subscribers": 42,
-    "views": 14738,
-    "videos": 405,
+    "views": 14740,
+    "videos": 407,
     "videos_recent": [
+      {
+        "id": "xQwRWy14yFs",
+        "title": "4500 साल पहले भारत के शहरों में ढकी नालियाँ थीं | यह बदलाव क",
+        "at": "2026-12-28T13:05:20Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Mrrrb6Lersk",
+        "title": "एक घड़ी, 4 सौदे: कुल कितना फ़ायदा हुआ? आधे लोग गलती करते हैं",
+        "at": "2026-12-28T12:09:12Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "PnmYcZRGHMM",
+        "title": "किसी को अपना बनाना है? उससे मदद माँगिए | पीछे का मनोविज्ञान ",
+        "at": "2026-12-28T08:05:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "BanQDejWVck",
         "title": "भीड़ से लड़िए मत, अपना नया बाज़ार बनाइए | पीछे का मनोविज्ञान",
@@ -2140,37 +2228,10 @@
         "comments": 0
       },
       {
-        "id": "xQwRWy14yFs",
-        "title": "4500 साल पहले भारत के शहरों में ढकी नालियाँ थीं | यह बदलाव क",
-        "at": "2026-12-26T11:22:08Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "Icwu3b97-RU",
         "title": "एक झूठी चिट्ठी, और पूरी ज़िंदगी खत्म | भाग 2/21 #Shorts",
         "at": "2026-12-26T11:08:21Z",
         "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "QwHy6XFADoo",
-        "title": "छोटी गलती करने से लोग आपको ज़्यादा पसंद करते हैं | पीछे का म",
-        "at": "2026-12-26T08:05:24Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "UOXtJ-q65gk",
-        "title": "20% ग्राहक, आपकी 80% कमाई देते हैं | पीछे का मनोविज्ञान #Sho",
-        "at": "2026-12-26T02:05:37Z",
-        "privacy": "public",
         "views": 0,
         "likes": 0,
         "comments": 0
@@ -2199,9 +2260,9 @@
       },
       "2026-12-28": {
         "subscribers": 42,
-        "views": 14738
+        "views": 14740
       }
     },
-    "updated": "2026-12-28T05:08:14.782339+00:00"
+    "updated": "2026-12-28T13:13:16.933019+00:00"
   }
 }

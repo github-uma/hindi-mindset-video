@@ -1273,18 +1273,6 @@
       "slot_time": "2026-12-28T04:09:22+00:00"
     },
     {
-      "id": "ghazal:akbar-kharidar-nahin-thought",
-      "at": "2026-12-28T13:35:00+00:00",
-      "slot_time": "2026-12-28T19:05:00+05:30",
-      "scheduled": true,
-      "category": "ghazal",
-      "hook": "ghazal",
-      "style": "ghazal",
-      "slot": "evening",
-      "published": true,
-      "reel_id": "2275517953313294"
-    },
-    {
       "id": "ghazal:ghalib-ranj-se-khugar-thought",
       "at": "2026-12-29T13:35:00+00:00",
       "slot_time": "2026-12-29T19:05:00+05:30",
@@ -1356,6 +1344,18 @@
       "manual": true,
       "reel_id": "2370932143700300",
       "ig_id": "18023758940987896"
+    },
+    {
+      "id": "ghazal:saath-kaun",
+      "at": "2026-12-28T13:35:00+00:00",
+      "slot_time": "2026-12-28T19:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1041086295708390"
     }
   ],
   "counts": {

@@ -1139,14 +1139,14 @@
     "1186910627116371": {
       "id": "samaj-farming",
       "at": "2026-12-27T13:05:00+00:00",
-      "score": 7.46,
+      "score": 5.55,
       "reach": 3.0,
       "nonfollower_reach": 3.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 36.7,
+      "avg_watch_s": 27.2,
       "category": "samaj",
       "hook": "story",
       "style": "story",
@@ -1171,14 +1171,14 @@
     "4725907104403355": {
       "id": "chandrakanta-01",
       "at": "2026-12-27T16:05:00+00:00",
-      "score": 16.46,
+      "score": 8.48,
       "reach": 2.0,
       "nonfollower_reach": 2.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 81.9,
+      "avg_watch_s": 42.0,
       "category": "serial",
       "hook": "shock",
       "style": "story",
@@ -1241,11 +1241,11 @@
       },
       "samaj": {
         "n": 3,
-        "avg": 2.56
+        "avg": 1.92
       },
       "serial": {
         "n": 2,
-        "avg": 8.49
+        "avg": 4.5
       }
     },
     "hook": {
@@ -1299,11 +1299,11 @@
       },
       "story": {
         "n": 3,
-        "avg": 4.31
+        "avg": 3.67
       },
       "shock": {
         "n": 3,
-        "avg": 6.54
+        "avg": 3.88
       },
       "myth": {
         "n": 1,
@@ -1321,7 +1321,7 @@
       },
       "story": {
         "n": 37,
-        "avg": 4.96
+        "avg": 4.7
       },
       "bhajan": {
         "n": 12,
@@ -1335,7 +1335,7 @@
     "slot": {
       "evening": {
         "n": 23,
-        "avg": 4.12
+        "avg": 3.69
       },
       "afternoon": {
         "n": 17,
@@ -1347,7 +1347,7 @@
       }
     }
   },
-  "updated": "2026-12-28T04:14:51.078112+00:00",
+  "updated": "2026-12-28T05:08:14.782339+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1378,6 +1378,7 @@
     "post_impressions_unique:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_avg_time_watched:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_followers:  (#100) Tried accessing nonexisting field (video_insights)",
+    "post_video_followers:  Page Insights is temporarily rate limited. Please try again later.",
     "post_video_social_actions:  (#100) Tried accessing nonexisting field (video_insights)",
     "post_video_view_time:  (#100) Tried accessing nonexisting field (video_insights)"
   ],
@@ -1450,8 +1451,8 @@
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 94,
-    "views_7d": 1196,
+    "media_count": 95,
+    "views_7d": 1253,
     "daily": {
       "2026-12-20": {
         "reach": 143
@@ -1475,10 +1476,23 @@
         "reach": 83
       },
       "2026-12-27": {
-        "reach": 56
+        "reach": 87
       }
     },
     "posts": [
+      {
+        "id": "18023758940987896",
+        "at": "2026-12-28T04:35:11+0000",
+        "type": "REELS",
+        "title": "हर चीज़ ख़रीदना ज़रूरी नहीं",
+        "link": "https://www.instagram.com/reel/Dhep_GRpedn/",
+        "likes": 0,
+        "comments": 0,
+        "views": 8,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18051954050825650",
         "at": "2026-12-28T04:09:48+0000",
@@ -1487,8 +1501,8 @@
         "link": "https://www.instagram.com/reel/DhenFI3P4IH/",
         "likes": 0,
         "comments": 0,
-        "views": 2,
-        "reach": 0,
+        "views": 7,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1500,8 +1514,8 @@
         "link": "https://www.instagram.com/reel/DhelCbfuLW4/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 0,
+        "views": 18,
+        "reach": 15,
         "shares": 0,
         "saved": 0
       },
@@ -1513,8 +1527,8 @@
         "link": "https://www.instagram.com/p/Dhej5fnjjwQ/",
         "likes": 0,
         "comments": 0,
-        "views": 1,
-        "reach": 0,
+        "views": 2,
+        "reach": 1,
         "shares": 0,
         "saved": 0
       },
@@ -1526,8 +1540,8 @@
         "link": "https://www.instagram.com/reel/Dhej1czN4GJ/",
         "likes": 0,
         "comments": 0,
-        "views": 2,
-        "reach": 0,
+        "views": 15,
+        "reach": 12,
         "shares": 0,
         "saved": 0
       },
@@ -1539,8 +1553,8 @@
         "link": "https://www.instagram.com/reel/DheSw3aJqtz/",
         "likes": 1,
         "comments": 0,
-        "views": 5,
-        "reach": 1,
+        "views": 6,
+        "reach": 3,
         "shares": 0,
         "saved": 0
       },
@@ -1553,7 +1567,7 @@
         "likes": 1,
         "comments": 0,
         "views": 3,
-        "reach": 1,
+        "reach": 2,
         "shares": 0,
         "saved": 0
       },
@@ -1565,10 +1579,10 @@
         "link": "https://www.instagram.com/reel/DheSqP0v13d/",
         "likes": 0,
         "comments": 0,
-        "views": 11,
-        "reach": 9,
+        "views": 14,
+        "reach": 12,
         "shares": 0,
-        "saved": 0
+        "saved": 1
       },
       {
         "id": "18016269444007925",
@@ -1578,8 +1592,8 @@
         "link": "https://www.instagram.com/reel/DhdUg5ox41A/",
         "likes": 0,
         "comments": 0,
-        "views": 10,
-        "reach": 10,
+        "views": 11,
+        "reach": 11,
         "shares": 0,
         "saved": 0
       },
@@ -1605,7 +1619,7 @@
         "likes": 0,
         "comments": 0,
         "views": 9,
-        "reach": 4,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1617,7 +1631,7 @@
         "link": "https://www.instagram.com/reel/Dhchii7iQAs/",
         "likes": 0,
         "comments": 0,
-        "views": 15,
+        "views": 16,
         "reach": 8,
         "shares": 0,
         "saved": 0
@@ -1734,8 +1748,8 @@
         "link": "https://www.instagram.com/p/DhZaT0fFlOM/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "reach": 6,
+        "views": 9,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -1760,7 +1774,7 @@
         "link": "https://www.instagram.com/reel/DhZJI7EARls/",
         "likes": 0,
         "comments": 0,
-        "views": 20,
+        "views": 21,
         "reach": 15,
         "shares": 0,
         "saved": 0
@@ -1855,19 +1869,6 @@
         "reach": 7,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18024012077969913",
-        "at": "2026-12-25T03:41:27+0000",
-        "type": "REELS",
-        "title": "अलमारी में पड़ा माल, आपका पैसा खा रहा है 🏪",
-        "link": "https://www.instagram.com/reel/DhW1c6mAwvf/",
-        "likes": 1,
-        "comments": 0,
-        "views": 130,
-        "reach": 115,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1893,10 +1894,10 @@
       },
       "2026-12-28": {
         "followers": 29,
-        "views_7d": 1196
+        "views_7d": 1253
       }
     },
-    "updated": "2026-12-28T04:14:51.078112+00:00"
+    "updated": "2026-12-28T05:08:14.782339+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
@@ -2201,6 +2202,6 @@
         "views": 14738
       }
     },
-    "updated": "2026-12-28T04:14:51.078112+00:00"
+    "updated": "2026-12-28T05:08:14.782339+00:00"
   }
 }

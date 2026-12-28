@@ -1135,6 +1135,54 @@
       "hook": "myth",
       "style": "animation",
       "slot": "afternoon"
+    },
+    "1186910627116371": {
+      "id": "samaj-farming",
+      "at": "2026-12-27T13:05:00+00:00",
+      "score": 7.46,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 36.7,
+      "category": "samaj",
+      "hook": "story",
+      "style": "story",
+      "slot": "evening"
+    },
+    "2435217407221608": {
+      "id": "monte-cristo-01",
+      "at": "2026-12-27T15:05:00+00:00",
+      "score": 0.51,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.4,
+      "category": "serial",
+      "hook": "story",
+      "style": "story",
+      "slot": "evening"
+    },
+    "4725907104403355": {
+      "id": "chandrakanta-01",
+      "at": "2026-12-27T16:05:00+00:00",
+      "score": 16.46,
+      "reach": 2.0,
+      "nonfollower_reach": 2.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 81.9,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -1192,8 +1240,12 @@
         "avg": 5.41
       },
       "samaj": {
+        "n": 3,
+        "avg": 2.56
+      },
+      "serial": {
         "n": 2,
-        "avg": 0.11
+        "avg": 8.49
       }
     },
     "hook": {
@@ -1246,12 +1298,12 @@
         "avg": 1.87
       },
       "story": {
-        "n": 1,
-        "avg": 4.96
+        "n": 3,
+        "avg": 4.31
       },
       "shock": {
-        "n": 2,
-        "avg": 1.58
+        "n": 3,
+        "avg": 6.54
       },
       "myth": {
         "n": 1,
@@ -1268,8 +1320,8 @@
         "avg": 3.4
       },
       "story": {
-        "n": 34,
-        "avg": 4.68
+        "n": 37,
+        "avg": 4.96
       },
       "bhajan": {
         "n": 12,
@@ -1282,8 +1334,8 @@
     },
     "slot": {
       "evening": {
-        "n": 20,
-        "avg": 3.51
+        "n": 23,
+        "avg": 4.12
       },
       "afternoon": {
         "n": 17,
@@ -1295,7 +1347,7 @@
       }
     }
   },
-  "updated": "2026-12-27T20:43:05.966847+00:00",
+  "updated": "2026-12-28T04:14:51.078112+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1344,7 +1396,8 @@
     "2026-12-24": 20,
     "2026-12-25": 20,
     "2026-12-26": 20,
-    "2026-12-27": 20
+    "2026-12-27": 20,
+    "2026-12-28": 20
   },
   "cards": {},
   "card_stats": {},
@@ -1397,8 +1450,8 @@
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 87,
-    "views_7d": 1164,
+    "media_count": 94,
+    "views_7d": 1196,
     "daily": {
       "2026-12-20": {
         "reach": 143
@@ -1422,10 +1475,101 @@
         "reach": 83
       },
       "2026-12-27": {
-        "reach": 32
+        "reach": 56
       }
     },
     "posts": [
+      {
+        "id": "18051954050825650",
+        "at": "2026-12-28T04:09:48+0000",
+        "type": "REELS",
+        "title": "साथ क्या जाता है?",
+        "link": "https://www.instagram.com/reel/DhenFI3P4IH/",
+        "likes": 0,
+        "comments": 0,
+        "views": 2,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17980245027169554",
+        "at": "2026-12-28T03:51:57+0000",
+        "type": "REELS",
+        "title": "अभिमान किस बात का?",
+        "link": "https://www.instagram.com/reel/DhelCbfuLW4/",
+        "likes": 0,
+        "comments": 0,
+        "views": 4,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17892512772626426",
+        "at": "2026-12-28T03:41:41+0000",
+        "type": "FEED",
+        "title": "जिसने यह समझा, वह जीता 👇",
+        "link": "https://www.instagram.com/p/Dhej5fnjjwQ/",
+        "likes": 0,
+        "comments": 0,
+        "views": 1,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17928912822220246",
+        "at": "2026-12-28T03:41:29+0000",
+        "type": "REELS",
+        "title": "भीड़ से लड़िए मत, अपना नया बाज़ार बनाइए 🏪",
+        "link": "https://www.instagram.com/reel/Dhej1czN4GJ/",
+        "likes": 0,
+        "comments": 0,
+        "views": 2,
+        "reach": 0,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18099585047182574",
+        "at": "2026-12-28T01:12:14+0000",
+        "type": "REELS",
+        "title": "आपका दिमाग 20 साल बाद वाले आपको अजनबी मानता है 💰",
+        "link": "https://www.instagram.com/reel/DheSw3aJqtz/",
+        "likes": 1,
+        "comments": 0,
+        "views": 5,
+        "reach": 1,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18124678778066320",
+        "at": "2026-12-28T01:11:43+0000",
+        "type": "REELS",
+        "title": "🙏 प्रेम की गली इतनी पतली, इसमें दो नहीं समा सकते",
+        "link": "https://www.instagram.com/reel/DheSsu2JyPF/",
+        "likes": 1,
+        "comments": 0,
+        "views": 3,
+        "reach": 1,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18118417553608671",
+        "at": "2026-12-28T01:11:22+0000",
+        "type": "REELS",
+        "title": "छोटी सोच बड़ा काम नहीं करने देती",
+        "link": "https://www.instagram.com/reel/DheSqP0v13d/",
+        "likes": 0,
+        "comments": 0,
+        "views": 11,
+        "reach": 9,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18016269444007925",
         "at": "2026-12-27T16:08:18+0000",
@@ -1447,8 +1591,8 @@
         "link": "https://www.instagram.com/reel/DhdUckbRfq-/",
         "likes": 0,
         "comments": 0,
-        "views": 14,
-        "reach": 12,
+        "views": 17,
+        "reach": 15,
         "shares": 0,
         "saved": 0
       },
@@ -1460,7 +1604,7 @@
         "link": "https://www.instagram.com/reel/DhdUYDvxtqk/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
+        "views": 9,
         "reach": 4,
         "shares": 0,
         "saved": 0
@@ -1474,7 +1618,7 @@
         "likes": 0,
         "comments": 0,
         "views": 15,
-        "reach": 7,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -1499,8 +1643,8 @@
         "link": "https://www.instagram.com/reel/Dhb_C4QhsRn/",
         "likes": 1,
         "comments": 0,
-        "views": 84,
-        "reach": 75,
+        "views": 95,
+        "reach": 87,
         "shares": 0,
         "saved": 0
       },
@@ -1616,8 +1760,8 @@
         "link": "https://www.instagram.com/reel/DhZJI7EARls/",
         "likes": 0,
         "comments": 0,
-        "views": 19,
-        "reach": 14,
+        "views": 20,
+        "reach": 15,
         "shares": 0,
         "saved": 0
       },
@@ -1724,97 +1868,6 @@
         "reach": 115,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18155291578564613",
-        "at": "2026-12-25T01:12:06+0000",
-        "type": "REELS",
-        "title": "'एक महीने में पैसा दोगुना'? भागिए वहाँ से 💰",
-        "link": "https://www.instagram.com/reel/DhWkXBZJHYR/",
-        "likes": 0,
-        "comments": 0,
-        "views": 14,
-        "reach": 7,
-        "shares": 0,
-        "saved": 1
-      },
-      {
-        "id": "18105679097421799",
-        "at": "2026-12-25T01:11:34+0000",
-        "type": "REELS",
-        "title": "🙏 गुरु और भगवान दोनों सामने हों, तो पहले किसके पैर छुएँ?",
-        "link": "https://www.instagram.com/reel/DhWkTNwJ-N_/",
-        "likes": 0,
-        "comments": 0,
-        "views": 7,
-        "reach": 6,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18134254616483747",
-        "at": "2026-12-24T17:41:25+0000",
-        "type": "REELS",
-        "title": "क्या आग ने इंसान का दिमाग बड़ा किया? 🌍",
-        "link": "https://www.instagram.com/reel/DhVwyDwgmW2/",
-        "likes": 1,
-        "comments": 0,
-        "views": 8,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18666392899055359",
-        "at": "2026-12-24T15:12:00+0000",
-        "type": "REELS",
-        "title": "बड़ी 'हाँ' चाहिए? पहले यह छोटी चीज़ माँगिए 🤝",
-        "link": "https://www.instagram.com/reel/DhVfr6VhzQ3/",
-        "likes": 0,
-        "comments": 0,
-        "views": 13,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18107959691549537",
-        "at": "2026-12-24T11:35:48+0000",
-        "type": "FEED",
-        "title": "पढ़कर आगे मत बढ़िए 👇",
-        "link": "https://www.instagram.com/p/DhVG-ogHISC/",
-        "likes": 1,
-        "comments": 0,
-        "views": 21,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18099779717274355",
-        "at": "2026-12-24T08:11:37+0000",
-        "type": "REELS",
-        "title": "खाली रेस्टोरेंट छोड़कर भीड़ वाले में क्यों जाते हैं? 🤝",
-        "link": "https://www.instagram.com/reel/DhUvkvspZhL/",
-        "likes": 1,
-        "comments": 0,
-        "views": 18,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18148382134612669",
-        "at": "2026-12-24T07:20:16+0000",
-        "type": "FEED",
-        "title": "यह बात दिल पर लिख लीजिए 👇",
-        "link": "https://www.instagram.com/p/DhUpu2DjRHT/",
-        "likes": 0,
-        "comments": 0,
-        "views": 20,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -1837,16 +1890,47 @@
       "2026-12-27": {
         "followers": 29,
         "views_7d": 1164
+      },
+      "2026-12-28": {
+        "followers": 29,
+        "views_7d": 1196
       }
     },
-    "updated": "2026-12-27T20:43:05.966847+00:00"
+    "updated": "2026-12-28T04:14:51.078112+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
     "subscribers": 42,
-    "views": 14736,
-    "videos": 402,
+    "views": 14738,
+    "videos": 405,
     "videos_recent": [
+      {
+        "id": "BanQDejWVck",
+        "title": "भीड़ से लड़िए मत, अपना नया बाज़ार बनाइए | पीछे का मनोविज्ञान",
+        "at": "2026-12-28T02:05:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "_TJ9x6ACgFE",
+        "title": "आपका दिमाग 20 साल बाद वाले आपको अजनबी मानता है | पीछे का मनो",
+        "at": "2026-12-28T01:05:19Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "xALKggaf7PU",
+        "title": "प्रेम की गली इतनी पतली, इसमें दो नहीं समा सकते #Shorts",
+        "at": "2026-12-28T00:35:09Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "vVm7b6GpdDc",
         "title": "बीच वाला दाम, बड़ी बिक्री का छुपा राज़ | पीछे का मनोविज्ञान ",
@@ -2001,15 +2085,6 @@
         "comments": 0
       },
       {
-        "id": "xALKggaf7PU",
-        "title": "प्रेम की गली इतनी पतली, इसमें दो नहीं समा सकते #Shorts",
-        "at": "2026-12-26T20:14:52Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "9FgWweOG1jM",
         "title": "22 साल, एक हथौड़ा, और एक पूरा पहाड़ #Shorts",
         "at": "2026-12-26T18:56:11Z",
@@ -2098,24 +2173,6 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "IcwhC8Yguc8",
-        "title": "बजट का सबसे आसान नियम, सिर्फ़ 3 नंबर | पीछे का मनोविज्ञान #S",
-        "at": "2026-12-26T01:05:17Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "fXH27w5kKBo",
-        "title": "10 साल काम करके भी लोग एक्सपर्ट क्यों नहीं बनते? | पीछे का म",
-        "at": "2026-12-25T15:05:35Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2138,8 +2195,12 @@
       "2026-12-27": {
         "subscribers": 42,
         "views": 14736
+      },
+      "2026-12-28": {
+        "subscribers": 42,
+        "views": 14738
       }
     },
-    "updated": "2026-12-27T20:43:05.966847+00:00"
+    "updated": "2026-12-28T04:14:51.078112+00:00"
   }
 }

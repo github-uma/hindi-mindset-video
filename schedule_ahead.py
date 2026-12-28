@@ -46,8 +46,8 @@ def extra_times(day):
 
 
 def slots(kind, now, ahead_h):
-    env = {"video": ("VIDEO_SLOTS", "13:35,20:35"), "poster": ("POSTER_SLOTS", "09:05")}[kind]
-    times = [t.strip() for t in os.environ.get(env[0], env[1]).split(",") if t.strip()]
+    times = growth.poster_times() if kind == "poster" else [
+        t.strip() for t in os.environ.get("VIDEO_SLOTS", "13:35,20:35").split(",") if t.strip()]
     if kind == "video":
         # growth only (stdlib): this also runs in the plan step, before numpy is installed
         times += (growth.finance_slots() + growth.strategy_slots() + growth.bhajan_slots()
@@ -333,8 +333,7 @@ def _allowed(t):
 
 def _allowed_times(serials=True):
     vs = os.environ.get("VIDEO_SLOTS", "13:35,20:35")
-    ps = os.environ.get("POSTER_SLOTS", "09:05")
-    return ({t.strip() for t in (vs + "," + ps).split(",") if t.strip()}
+    return ({t.strip() for t in vs.split(",") if t.strip()} | set(growth.poster_times())
             | set(growth.finance_slots()) | set(growth.strategy_slots())
             | set(growth.bhajan_slots()) | set(growth.samaj_slots())
             | set(serial.slot_times() if serials else []))

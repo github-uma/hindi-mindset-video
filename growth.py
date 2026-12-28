@@ -113,16 +113,23 @@ def bhajan_slots():
     return [t.strip() for t in os.environ.get("BHAJAN_SLOTS", "06:05").split(",") if t.strip()]
 
 
-# Sher-and-literature poster video (ghazal.py) at the poster time, instead of the
-# picture card, from this date on (user's choice, Dec 27 2026). GHAZAL=off ends it.
+# One-thought poster video with the user's own songs (ghazal.py): every morning
+# and every evening (user's choice, Dec 28 2026). The morning one replaces the
+# picture card from GHAZAL_FROM on. GHAZAL=off brings the card back, mornings only.
 GHAZAL_FROM = "2026-12-31"
+GHAZAL_EVENING = "19:05"
+
+
+def poster_times():
+    times = [t.strip() for t in os.environ.get("POSTER_SLOTS", "09:05").split(",") if t.strip()]
+    return times + ([GHAZAL_EVENING] if os.environ.get("GHAZAL", "on") != "off" else [])
 
 
 def is_ghazal_slot(when):
     when = when.astimezone(IST)
-    times = [t.strip() for t in os.environ.get("POSTER_SLOTS", "09:05").split(",")]
-    return (os.environ.get("GHAZAL", "on") != "off" and when.date().isoformat() >= GHAZAL_FROM
-            and when.strftime("%H:%M") in times)
+    hm = when.strftime("%H:%M")
+    return (os.environ.get("GHAZAL", "on") != "off" and hm in poster_times()
+            and (hm == GHAZAL_EVENING or when.date().isoformat() >= GHAZAL_FROM))
 
 
 # Daily business strategy case ("बिज़नेस की रणनीति"): one shop/business scenario

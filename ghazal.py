@@ -8,11 +8,13 @@ video. A yellow marker goes over the key line, above a pencil sketch. Everything
   * words   only poets and writers whose work is in the public domain
             (content/ghazals.json). Recordings and modern lyrics by ghazal
             singers are copyrighted, so they are never used or imitated.
-  * music   our own tunes, assets/ghazal/ (made by tools/make_ghazal_music.py)
+  * music   the Page owner's own songs, assets/songs/, made on Suno's free plan:
+            allowed only while the Page and channels earn no money. Which part
+            suits which mood is in content/songs.json (timed by tools/time_songs.py)
   * sketch  J. L. Kipling's "Beast and Man in India" (1891), public domain
 
-Goes out at the poster time (09:05 IST) from growth.GHAZAL_FROM on, instead
-of the picture card. GHAZAL=off brings the card back.
+Goes out twice a day, at growth.poster_times() (09:05 and 19:05 IST), on
+Facebook, Instagram and YouTube. GHAZAL=off brings the 09:05 picture card back.
 
     python ghazal.py --id ghalib-hazaron-khwahishen-sher --out samples/ghazal   # nothing is posted
 """
@@ -48,16 +50,39 @@ def load():
     return json.loads((ROOT / "content" / "ghazals.json").read_text(encoding="utf-8"))
 
 
+def load_songs():
+    """The user's own songs (assets/songs/) and the parts of them that posters use."""
+    return json.loads((ROOT / "content" / "songs.json").read_text(encoding="utf-8"))
+
+
 def posters():
-    """Every item gives four posters, one thought each. Every other day a thought
-    of our own, in everyday words, about what the sketch shows: that is what
-    people watch most on Pages like this (साहित्य प्रकाश's 32 most-viewed Reels,
-    checked Dec 27 2026). A sher, a classic line and a fact take turns between."""
+    """Thoughts first: our own, in everyday words, about what the sketch shows.
+    That is what people watch most on Pages like this (साहित्य प्रकाश's 32
+    most-viewed Reels, checked Dec 27 2026). There are two for every sketch, one
+    in ghazals.json and one in thoughts.json. After them come a sher, a classic
+    line and a fact for each, in turns. Never two of these on one poster."""
     items = load()
+    by_id = {g["id"]: g for g in items}
     one = lambda g, kind: {**g, "id": f"{g['id']}-{kind}", "base": g["id"], "kind": kind}
-    rest = [one(g, ("sher", "lit", "fact")[(i + turn) % 3]) for turn in range(3) for i, g in enumerate(items)]
     own = [one(g, "thought") for g in items]
-    return [p for pair in zip(own, rest) for p in pair] + rest[len(own):]
+    more = [{**{k: v for k, v in by_id[t["base"]].items() if k not in ("from", "thought_title", "thought_question")},
+             **t, "kind": "thought"}
+            for t in json.loads((ROOT / "content" / "thoughts.json").read_text(encoding="utf-8"))]
+    rest = [one(g, ("sher", "lit", "fact")[(i + turn) % 3]) for turn in range(3) for i, g in enumerate(items)]
+    return _with_songs([p for pair in zip(more, own[5:] + own[:5]) for p in pair] + rest)
+
+
+def _with_songs(items):
+    """Each poster gets a part of a song that suits its mood: the one unused for
+    longest. Another song than the one before counts like four posters' rest."""
+    songs = load_songs()
+    last, before = {}, None
+    for i, p in enumerate(items):
+        fit = [c for c in songs["clips"] if p["mood"] in c["moods"]]
+        clip = min(fit, key=lambda c: last.get(c["id"], -9) + 4 * (c["song"] == before))
+        last[clip["id"]], before = i, clip["song"]
+        p["clip"], p["credit"] = clip, f"🎵 गीत: {clip['title']} ({songs['credit']})"
+    return items
 
 
 def _credit(g):
@@ -177,6 +202,21 @@ def problems():
         if any(not (ROOT / "assets" / "ghazal" / f"{g['music']}_{s}.m4a").exists() for s in ("bed", "lead")):
             bad.append("music file is missing")
         out += [f"ghazals/{g['id']}: {b}" for b in bad]
+    songs = load_songs()
+    for c in songs["clips"]:
+        if not (ROOT / "assets" / "songs" / f"{c['song']}.m4a").exists() or not 12 <= c["to"] - c["from"] <= 30:
+            out.append(f"songs/{c['id']}: file missing, or the part is not 12 to 30 seconds long")
+    moods, ids = {m for c in songs["clips"] for m in c["moods"]}, set()
+    for t in load() + json.loads((ROOT / "content" / "thoughts.json").read_text(encoding="utf-8")):
+        if t.get("mood") not in moods:
+            out.append(f"{t['id']}: no song for the mood {t.get('mood')}")
+        if t["id"] in ids or t.get("base", t["id"]) not in seen:
+            out.append(f"{t['id']}: id used twice, or no such base")
+        ids.add(t["id"])
+        if "?" not in t["question"] or len(t["title"]) > 70 or len(t["thought"]) > 100:
+            out.append(f"thoughts/{t['id']}: needs a question, a short title and a short thought")
+        if safety.problems(" ".join((t["title"], t["thought"], t["question"]))):
+            out.append(f"thoughts/{t['id']}: not family-safe")
     return out
 
 
@@ -344,6 +384,9 @@ def render(g, out_dir, tag="", cut="fb", song=None, start=0.0, secs=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ghazal_"))
+    clip = g.get("clip")
+    if clip and not song:   # the user's own song, on every app
+        song, start, secs = ROOT / "assets" / "songs" / f"{clip['song']}.m4a", clip["from"], clip["to"] - clip["from"]
     total = secs or length(g)
     sound = mix(total, g["music"], song, start)
     wav = tmp / "mix.f32"
@@ -469,8 +512,11 @@ def post_now(g, video=None):
     out["instagram"] = ig._get(out["ig_id"], fields="permalink").get("permalink")
     out["facebook"] = ig._get(out["reel_id"], fields="permalink_url,status")
     short = Path(video).with_name(Path(video).stem + "_yt.mp4") if video else None
-    if short is None or short.exists():
-        out["yt_id"] = schedule_short(g, video=short)
+    try:
+        if short is None or short.exists():
+            out["yt_id"] = schedule_short(g, video=short)
+    except Exception as exc:   # e.g. YouTube's daily upload limit
+        out["youtube"] = f"skipped: {exc}"[:300]
     return out
 
 

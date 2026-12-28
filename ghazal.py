@@ -111,7 +111,8 @@ def _body(p):
 
 def _tail(g):
     return (f"\n\n{mv.follow_links()}\n\n"
-            f"#शायरी {g['tag']} #हिंदीसाहित्य #बिज़नेस #सुविचार")
+            + (f"#शायरी {g['tag']} #हिंदीसाहित्य #बिज़नेस #सुविचार" if g["kind"] == "sher" else
+               "#सुविचार #ज़िंदगी #हिंदीसाहित्य #बिज़नेस #सीख"))
 
 
 def caption(g):
@@ -399,7 +400,7 @@ def schedule_short(g, publish_at):
     yt = render(g, ROOT / "output" / "ghazal", tag="_yt", cut="yt")
     meta = youtube.metadata(record_id(g), "")
     meta["snippet"].update(title=yt_title(g), description=yt_description(g)[:4900],
-                           tags=["शायरी", g["tag"].lstrip("#"), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
+                           tags=[*(["शायरी", g["tag"].lstrip("#")] if g["kind"] == "sher" else ["सुविचार"]), "हिंदी साहित्य", "shayari", "sher", "Shorts"])
     meta["status"].update(privacyStatus="private",
                           publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     return youtube.upload(youtube.access_token(), yt, meta)[0]
@@ -442,6 +443,33 @@ def schedule(slot_time):
         print(f"  YouTube Short skipped: {exc}", flush=True)
 
 
+def post_now(g):
+    """Publish one poster at once, on Facebook and Instagram (post_ghazal in
+    samples.yml). Does nothing where the same words are already up."""
+    import instagram as ig
+    import rules
+    from post_facebook import mark_ai, post_reel
+    mp4, out = render(g, ROOT / "output" / "ghazal"), {"id": record_id(g)}
+    text = rules.finalize(caption(g), "facebook")
+    recent = ig._get(f"{os.environ['FB_PAGE_ID']}/video_reels", fields="id,description", limit=25).get("data", [])
+    out["reel_id"] = next((r["id"] for r in recent if said(g)[0] in (r.get("description") or "")), None)
+    if not out["reel_id"]:
+        out["reel_id"] = post_reel(str(mp4), text)["video_id"]
+        mark_ai(out["reel_id"])
+    print(json.dumps(out), flush=True)
+    user = ig.ig_user_id()
+    text = rules.finalize(ig.ig_caption(caption(g)), "instagram", TYPE_NAME)
+    out["ig_id"] = ig.already_on_ig(user, text)
+    if not out["ig_id"]:
+        c = ig.send_reel(user, mp4, text)
+        ig._wait_ready(c["id"], "reel")
+        out["ig_id"] = ig._post(f"{user}/media_publish", creation_id=c["id"])["id"]
+    print(json.dumps(out), flush=True)
+    out["instagram"] = ig._get(out["ig_id"], fields="permalink").get("permalink")
+    out["facebook"] = ig._get(out["reel_id"], fields="permalink_url,status")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="id from content/ghazals.json plus -sher, -thought, -lit or -fact (default: the first)")
@@ -451,12 +479,19 @@ def main():
     ap.add_argument("--song", help="try this sung track instead of our own tune")
     ap.add_argument("--start", type=float, default=0.0, help="where in the song to begin")
     ap.add_argument("--secs", type=float, help="length of the video")
+    ap.add_argument("--post-now", action="store_true", help="publish it on Facebook and Instagram right away")
     a = ap.parse_args()
     mv.load_env()
     items = posters()
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
         raise SystemExit(f"no poster with id {a.id}")
+    if a.post_now:
+        done = post_now(g)
+        print(json.dumps(done, ensure_ascii=False), flush=True)
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        Path(a.out, "posted.json").write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        return
     render(g, a.out, a.tag, a.cut, a.song, a.start, a.secs)
     by_hand(g, a.out)
     import rules

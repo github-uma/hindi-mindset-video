@@ -1,7 +1,8 @@
 name: Make samples (not posted)
 
 # Renders one of each content type and saves them on the "samples" branch,
-# so you can check them before they go out. Nothing is posted to Facebook.
+# so you can check them before they go out. Nothing is posted,
+# except the one poster named in post_ghazal.
 on:
   workflow_dispatch:
     inputs:
@@ -19,6 +20,9 @@ on:
         default: ""
       ghazal_id:
         description: "sher poster video id(s), content/ghazals.json plus -sher, -thought, -lit or -fact, comma separated, both cuts (leave empty to skip)"
+        default: ""
+      post_ghazal:
+        description: "PUBLISHES this one sher poster video now on Facebook and Instagram (id as above; leave empty)"
         default: ""
       songs:
         description: "only search Instagram's free music library: words separated by |, or rate:ID,ID to measure how calm songs are, or sing:NUMBER to have an open-source model sing Ghalib, 12 tries from that seed on (leave empty to skip)"
@@ -124,6 +128,7 @@ jobs:
       - name: Render samples
         env:
           SONGS: ${{ github.event.inputs.songs }}
+          POST_GHAZAL: ${{ github.event.inputs.post_ghazal }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
@@ -138,6 +143,10 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           mkdir -p samples
+          if [ -n "$POST_GHAZAL" ]; then
+            python ghazal.py --id "$POST_GHAZAL" --post-now --out samples/posted
+            exit 0
+          fi
           if [ -n "$SONGS" ]; then
             case "$SONGS" in sing:*) exit 0;; rate:*)
               pip install -q librosa faster-whisper

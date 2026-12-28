@@ -224,6 +224,7 @@ def missing_shorts(now):
     todo = [p for p in _read("state.json", {}).get("posted", [])
             if p.get("reel_id") and not p.get("yt_id") and p.get("slot_time")
             and not p.get("serial")  # serial.py uploads those, in order
+            and p.get("category") != "riddle"  # fill_riddle_shorts() does those
             and p["reel_id"] not in copied
             and datetime.fromisoformat(p["slot_time"]) > back]
     return sorted(todo, key=lambda p: (datetime.fromisoformat(p["slot_time"]) <= now,
@@ -270,30 +271,43 @@ def fill_shorts(now):
                 return
 
 
+def is_quiz(slot_time):
+    return f"{slot_time:%H:%M}" == QUIZ_TIME and quiz_on(f"{slot_time:%Y-%m-%d}")
+
+
 def old_riddles(now):
-    """Queued riddle posters made before the current look (riddle.LOOK)."""
+    """Queued quiz posts made before the current look (riddle.LOOK): Reels in
+    state.json, and photo posters from before Dec 29 in poster_state.json."""
     import re
     from pathlib import Path
     src = (Path(__file__).resolve().parent / "riddle.py").read_text(encoding="utf-8")
     look = int(re.search(r"^LOOK = (\d+)", src, re.M).group(1))  # riddle.py needs Pillow, the plan step has none
-    return [h for h in _read("poster_state.json", {}).get("history", [])
-            if h.get("kind") == "riddle" and h.get("look", 1) != look
-            and datetime.fromisoformat(h["at"]) > now + timedelta(hours=4)]
+    queued = lambda x: datetime.fromisoformat(x["at"]) > now + timedelta(hours=4)
+    return ([h for h in _read("poster_state.json", {}).get("history", []) if h.get("kind") == "riddle" and queued(h)]
+            + [p for p in _read("state.json", {}).get("posted", [])
+               if p.get("category") == "riddle" and p.get("look") != look and queued(p)])
 
 
 def remake_riddles(now):
-    """Take old-look riddle posters off Facebook's queue so this run makes them
+    """Take old-look quiz posts off Facebook's queue so this run makes them
     again for the same time. One that can't be removed stays, never doubled."""
     import requests
     import poster
     from post_facebook import api_version
+    from run_daily import load_state, STATE
     for h in old_riddles(now):
-        r = requests.delete(f"https://graph.facebook.com/{api_version()}/{h['id']}",
+        fid = h.get("reel_id") or h["id"]
+        r = requests.delete(f"https://graph.facebook.com/{api_version()}/{fid}",
                             params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
-        print(f"  old riddle poster for {h['at']} removed: {r.status_code} {r.text[:120]}", flush=True)
+        print(f"  old quiz post for {h['at']} removed: {r.status_code} {r.text[:120]}", flush=True)
         if not r.ok:
             continue
         _drop_yt(h)
+        if h.get("reel_id"):
+            state = load_state()
+            state["posted"] = [p for p in state["posted"] if p.get("reel_id") != fid]
+            STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+            continue
         st = json.loads(poster.STATE.read_text(encoding="utf-8"))
         st["history"] = [x for x in st["history"] if x["id"] != h["id"]]
         st["scheduled"] = [t for t in st.get("scheduled", []) if t != h["at"]]
@@ -301,35 +315,35 @@ def remake_riddles(now):
 
 
 def missing_riddle_shorts(now):
-    """Tricky questions that still lack their YouTube Short. When YouTube's daily
-    limit was closed, one may still follow up to 12 hours after its posters."""
+    """Quiz posts that still lack their YouTube Short. When YouTube's daily limit
+    was closed, one may still follow until shortly before the next quiz."""
     if os.environ.get("YT_CUSTOM", "off") != "on" or os.environ.get("YT_POST", "on") == "off":
         return []
-    return [h for h in _read("poster_state.json", {}).get("history", [])
-            if h.get("kind") == "riddle" and not h.get("yt_id")
-            and datetime.fromisoformat(h["at"]) > now - timedelta(hours=12)]
+    return [p for p in _read("state.json", {}).get("posted", [])
+            if p.get("category") == "riddle" and not p.get("yt_id")
+            and datetime.fromisoformat(p["slot_time"]) > now - timedelta(hours=20)]
 
 
 def fill_riddle_shorts(now):
-    import poster
-    import riddle_short
+    import riddle
     import youtube
+    from run_daily import load_state, STATE
     if not youtube.enabled():
         return
     for todo_ in missing_riddle_shorts(now):
-        when = datetime.fromisoformat(todo_["at"])
+        when = datetime.fromisoformat(todo_["slot_time"])
         r, prev = quiz_for(when)
         try:
-            vid = riddle_short.schedule(r, prev, max(when, datetime.now(timezone.utc) + MIN_LEAD))
+            vid = riddle.schedule_short(r, prev, when, max(when, datetime.now(timezone.utc) + MIN_LEAD))
         except Exception as exc:  # the next run tries again
-            print(f"  YouTube Short for the question at {when:%d %b %H:%M} skipped: {exc}", flush=True)
+            print(f"  YouTube Short for the quiz at {when:%d %b %H:%M} skipped: {exc}", flush=True)
             if "uploadLimitExceeded" in str(exc) or "quotaExceeded" in str(exc):
                 return
             continue
-        st = json.loads(poster.STATE.read_text(encoding="utf-8"))
-        next(h for h in st["history"] if h["id"] == todo_["id"])["yt_id"] = vid
-        poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"  YouTube Short for the question at {when:%d %b %H:%M}: {vid}", flush=True)
+        state = load_state()
+        next(p for p in state["posted"] if p.get("reel_id") == todo_["reel_id"])["yt_id"] = vid
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"  YouTube Short for the quiz at {when:%d %b %H:%M}: {vid}", flush=True)
 
 
 def _allowed(t):
@@ -462,14 +476,13 @@ def schedule_poster(slot_time):
     if growth.is_ghazal_slot(slot_time):  # the poster with sound
         import ghazal
         return ghazal.schedule(slot_time)
+    if is_quiz(slot_time):  # the quiz, also with sound
+        import riddle
+        return riddle.schedule(*quiz_for(slot_time), slot_time)
     import requests
     import poster
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
-    if f"{slot_time:%H:%M}" == QUIZ_TIME and quiz_on(f"{slot_time:%Y-%m-%d}"):  # leaves the daily card's counters alone
-        import riddle
-        q, idx = riddle.card(*quiz_for(slot_time)), 0
-    else:
-        q, idx = poster.next_card(st, slot_time)
+    q, idx = poster.next_card(st, slot_time)
     out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d_%H%M}.jpg"
     out.parent.mkdir(exist_ok=True)
     poster.make_poster(q, idx, out)
@@ -579,7 +592,7 @@ def main():
             remake_riddles(datetime.now(timezone.utc))
             vids, posters = todo(datetime.now(timezone.utc), ahead)
     except Exception as exc:
-        print(f"Riddle posters not remade: {exc}")
+        print(f"Quiz posts not remade: {exc}")
     try:
         drop_repeats(datetime.now(timezone.utc))
         vids, posters = todo(datetime.now(timezone.utc), ahead)
@@ -604,6 +617,14 @@ def main():
         refresh_captions()
     except Exception as exc:
         print(f"Caption refresh failed: {exc}")
+    failed = 0
+    for s in [s for s in posters if is_quiz(s)]:
+        posters.remove(s)
+        try:
+            schedule_poster(s)
+        except Exception as exc:
+            failed += 1
+            print(f"Quiz for {s} failed: {exc}")
     try:  # date-bound, so ahead of everything else in YouTube's daily upload limit
         fill_riddle_shorts(datetime.now(timezone.utc))
     except Exception as exc:
@@ -616,7 +637,6 @@ def main():
         fill_shorts(datetime.now(timezone.utc))
     except Exception as exc:
         print(f"YouTube Shorts fill failed: {exc}")
-    failed = 0
     try:  # WhatsApp Status posters (every 4 h), saved in share/status/
         import status
         status.fill(datetime.now(timezone.utc), ahead)
@@ -628,10 +648,6 @@ def main():
         except Exception as exc:
             failed += 1
             print(f"Poster for {s} failed: {exc}")
-    try:
-        fill_riddle_shorts(datetime.now(timezone.utc))
-    except Exception as exc:
-        print(f"Question Shorts failed: {exc}")
     for s in vids:
         try:
             schedule_video(s)

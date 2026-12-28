@@ -495,8 +495,9 @@ def post_now(g, video=None):
     from post_facebook import mark_ai, post_reel
     mp4, out = video or render(g, ROOT / "output" / "ghazal"), {"id": record_id(g)}
     text = rules.finalize(caption(g), "facebook")
-    recent = ig._get(f"{os.environ['FB_PAGE_ID']}/video_reels", fields="id,description", limit=25).get("data", [])
-    out["reel_id"] = next((r["id"] for r in recent if said(g)[0] in (r.get("description") or "")), None)
+    recent = ig._get(f"{os.environ['FB_PAGE_ID']}/video_reels", fields="id,description,published", limit=25).get("data", [])
+    out["reel_id"] = next((r["id"] for r in recent if r.get("published") is not False   # one that is only queued doesn't count
+                           and said(g)[0] in (r.get("description") or "")), None)
     if not out["reel_id"]:
         out["reel_id"] = post_reel(str(mp4), text)["video_id"]
         mark_ai(out["reel_id"])

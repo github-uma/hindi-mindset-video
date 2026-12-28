@@ -379,6 +379,25 @@ def prune_queue(now):
     print(f"Pruned {n} scheduled posts outside the current slots")
 
 
+def drop_repeats(now):
+    """Take a queued thought poster off again when the same one was published by
+    hand after all (samples.yml post_ghazal). Its slot then gets another thought."""
+    import requests
+    from post_facebook import api_version
+    from run_daily import load_state, STATE
+    state = load_state()
+    out = {p["id"] for p in state["posted"] if p.get("style") == "ghazal" and p.get("manual")}
+    for p in list(state["posted"]):
+        if p.get("scheduled") and p["id"] in out and datetime.fromisoformat(p["slot_time"]) > now + timedelta(minutes=10):
+            r = requests.delete(f"https://graph.facebook.com/{api_version()}/{p['reel_id']}",
+                                params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+            print(f"  {p['id']} is already out, removed from {p['slot_time']}: {r.status_code} {r.text[:120]}", flush=True)
+            if r.ok:
+                _drop_yt(p)
+                state["posted"].remove(p)
+                STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def refresh_captions():
     """Swap the old "comment yes or no" line in cards that are already queued."""
     import requests
@@ -554,6 +573,11 @@ def main():
             vids, posters = todo(datetime.now(timezone.utc), ahead)
     except Exception as exc:
         print(f"Riddle posters not remade: {exc}")
+    try:
+        drop_repeats(datetime.now(timezone.utc))
+        vids, posters = todo(datetime.now(timezone.utc), ahead)
+    except Exception as exc:
+        print(f"Repeat check failed: {exc}")
     try:
         queued = queued_times()
         skip = [x for x in vids + posters if int(x.timestamp()) in queued]

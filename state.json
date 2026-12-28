@@ -1379,6 +1379,20 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1200214256298604"
+    },
+    {
+      "id": "riddle:watch-bought-twice",
+      "at": "2026-12-28T14:35:00+00:00",
+      "slot_time": "2026-12-28T20:05:00+05:30",
+      "scheduled": false,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1823876418673602",
+      "look": 4,
+      "poll": "{\"option_a\":\"₹100\",\"option_b\":\"₹200\",\"option_c\":\"₹300\",\"option_d\":\"कोई फ़ायदा नहीं\"}"
     }
   ],
   "counts": {

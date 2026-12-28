@@ -106,7 +106,7 @@ def _body(p):
     return (f"{heading(p)}\n{apps.type_line(TYPE_NAME)}\n\n{text}" + (f"\n— {who}" if who else "") + words
             + f"\n\n{question(p)} कमेंट में लिखिए 👇\n"
             f"👍 लाइक कीजिए, दोस्तों के साथ शेयर कीजिए और रोज़ ऐसी बातों के लिए पेज को फ़ॉलो करें ✅\n\n"
-            f"{source}{AI_NOTE}")
+            f"{source}" + (p["credit"] + "\n" if p.get("credit") else "") + AI_NOTE)
 
 
 def _tail(g):
@@ -443,13 +443,13 @@ def schedule(slot_time):
         print(f"  YouTube Short skipped: {exc}", flush=True)
 
 
-def post_now(g):
+def post_now(g, video=None):
     """Publish one poster at once, on Facebook and Instagram (post_ghazal in
     samples.yml). Does nothing where the same words are already up."""
     import instagram as ig
     import rules
     from post_facebook import mark_ai, post_reel
-    mp4, out = render(g, ROOT / "output" / "ghazal"), {"id": record_id(g)}
+    mp4, out = video or render(g, ROOT / "output" / "ghazal"), {"id": record_id(g)}
     text = rules.finalize(caption(g), "facebook")
     recent = ig._get(f"{os.environ['FB_PAGE_ID']}/video_reels", fields="id,description", limit=25).get("data", [])
     out["reel_id"] = next((r["id"] for r in recent if said(g)[0] in (r.get("description") or "")), None)
@@ -483,11 +483,16 @@ def main():
     a = ap.parse_args()
     mv.load_env()
     items = posters()
+    ready = ROOT / "outbox" / f"{a.id}.json"   # a finished video with its words, e.g. with the user's own song
+    if a.post_now and ready.exists():
+        own = json.loads(ready.read_text(encoding="utf-8"))
+        base = next(x for x in load() if x["id"] == own["base"])
+        items = [{**{k: v for k, v in base.items() if not k.startswith("thought_")}, **own, "video": str(ready.with_suffix(".mp4"))}]
     g = next((x for x in items if x["id"] == a.id), None) if a.id else items[0]
     if g is None:
         raise SystemExit(f"no poster with id {a.id}")
     if a.post_now:
-        done = post_now(g)
+        done = post_now(g, g.get("video"))
         print(json.dumps(done, ensure_ascii=False), flush=True)
         Path(a.out).mkdir(parents=True, exist_ok=True)
         Path(a.out, "posted.json").write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")

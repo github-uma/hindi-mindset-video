@@ -33,16 +33,25 @@ EXTRA_POSTERS = {
     "2026-12-26": ["12:05", "17:05"],
 }
 
-# Tricky questions (riddle.py): (riddle id, is this the answer poster?).
-# One trial pair; the user moved it to Monday evening on Dec 28 2026.
-RIDDLES = {
-    ("2026-12-28", "20:05"): ("watch-bought-twice", False),
-    ("2026-12-29", "20:05"): ("watch-bought-twice", True),
-}
+# Daily quiz (riddle.py), every evening from this day on, at the same time on all
+# three apps (user's ask, Dec 28 2026). QUIZ=off stops it.
+QUIZ_TIME, QUIZ_FROM = "20:05", "2026-12-28"
+
+
+def quiz_on(day):
+    return os.environ.get("QUIZ", "on") != "off" and day >= QUIZ_FROM
+
+
+def quiz_for(when):
+    """(today's question, yesterday's or None), in file order, then from the start."""
+    from datetime import date
+    every = _read("content/riddles.json", [])
+    n = (when.astimezone(IST).date() - date.fromisoformat(QUIZ_FROM)).days
+    return every[n % len(every)], every[(n - 1) % len(every)] if n > 0 else None
 
 
 def extra_times(day):
-    return EXTRA_POSTERS.get(day, []) + [hm for d, hm in RIDDLES if d == day]
+    return EXTRA_POSTERS.get(day, []) + ([QUIZ_TIME] if quiz_on(day) else [])
 
 
 def slots(kind, now, ahead_h):
@@ -269,7 +278,7 @@ def old_riddles(now):
     look = int(re.search(r"^LOOK = (\d+)", src, re.M).group(1))  # riddle.py needs Pillow, the plan step has none
     return [h for h in _read("poster_state.json", {}).get("history", [])
             if h.get("kind") == "riddle" and h.get("look", 1) != look
-            and datetime.fromisoformat(h["at"]) > now + timedelta(minutes=60)]
+            and datetime.fromisoformat(h["at"]) > now + timedelta(hours=4)]
 
 
 def remake_riddles(now):
@@ -303,17 +312,15 @@ def missing_riddle_shorts(now):
 
 def fill_riddle_shorts(now):
     import poster
-    import riddle
     import riddle_short
     import youtube
     if not youtube.enabled():
         return
-    riddles = {r["id"]: r for r in riddle.load()}
     for todo_ in missing_riddle_shorts(now):
         when = datetime.fromisoformat(todo_["at"])
-        rid, answer = RIDDLES[(f"{when:%Y-%m-%d}", f"{when:%H:%M}")]
+        r, prev = quiz_for(when)
         try:
-            vid = riddle_short.schedule(riddles[rid], answer, max(when, datetime.now(timezone.utc) + MIN_LEAD))
+            vid = riddle_short.schedule(r, prev, max(when, datetime.now(timezone.utc) + MIN_LEAD))
         except Exception as exc:  # the next run tries again
             print(f"  YouTube Short for the question at {when:%d %b %H:%M} skipped: {exc}", flush=True)
             if "uploadLimitExceeded" in str(exc) or "quotaExceeded" in str(exc):
@@ -458,10 +465,9 @@ def schedule_poster(slot_time):
     import requests
     import poster
     st = json.loads(poster.STATE.read_text(encoding="utf-8")) if poster.STATE.exists() else {"next": 0}
-    asked = RIDDLES.get((f"{slot_time:%Y-%m-%d}", f"{slot_time:%H:%M}"))
-    if asked:  # leaves the daily card's own counters alone
+    if f"{slot_time:%H:%M}" == QUIZ_TIME and quiz_on(f"{slot_time:%Y-%m-%d}"):  # leaves the daily card's counters alone
         import riddle
-        q, idx = riddle.card(*asked), 0
+        q, idx = riddle.card(*quiz_for(slot_time)), 0
     else:
         q, idx = poster.next_card(st, slot_time)
     out = poster.ROOT / "output" / f"poster_{slot_time:%Y%m%d_%H%M}.jpg"

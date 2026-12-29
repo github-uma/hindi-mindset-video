@@ -226,7 +226,8 @@ def missing_shorts(now):
             and not p.get("serial")  # serial.py uploads those, in order
             and p.get("category") != "riddle"  # fill_riddle_shorts() does those
             and p["reel_id"] not in copied
-            and datetime.fromisoformat(p["slot_time"]) > back]
+            # a thought poster doesn't age, so it may wait a week for YouTube's daily limit
+            and datetime.fromisoformat(p["slot_time"]) > (back - timedelta(days=6) if p.get("style") == "ghazal" else back)]
     return sorted(todo, key=lambda p: (datetime.fromisoformat(p["slot_time"]) <= now,
                                        datetime.fromisoformat(p["slot_time"])))
 

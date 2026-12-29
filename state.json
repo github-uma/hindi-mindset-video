@@ -1559,6 +1559,60 @@
       "slot": "afternoon",
       "published": true,
       "reel_id": "1059695786417645"
+    },
+    {
+      "id": "riddle:double-discount",
+      "at": "2027-01-01T14:35:00+00:00",
+      "slot_time": "2027-01-01T20:05:00+05:30",
+      "scheduled": true,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2242935926330513",
+      "look": 4,
+      "poll": "{\"option_a\":\"70%\",\"option_b\":\"60%\",\"option_c\":\"50%\",\"option_d\":\"65%\"}"
+    },
+    {
+      "id": "ghazal:mushkil-ki-kamai",
+      "at": "2027-01-01T13:35:00+00:00",
+      "slot_time": "2027-01-01T19:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2452789665529545"
+    },
+    {
+      "id": "monte-cristo-06",
+      "at": "2027-01-01T15:05:00+00:00",
+      "slot_time": "2027-01-01T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1840715863806934",
+      "serial": "monte-cristo",
+      "part": 6
+    },
+    {
+      "id": "chandrakanta-06",
+      "at": "2027-01-01T16:05:00+00:00",
+      "slot_time": "2027-01-01T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1483481940600318",
+      "serial": "chandrakanta",
+      "part": 6
     }
   ],
   "counts": {

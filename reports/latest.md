@@ -10,9 +10,9 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 27** · views in last 7 days: 1962
+**Instagram followers: 28** · views in last 7 days: 2042
 
-12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 7, +0 followers
+12-23: reach 236, +0 followers · 12-24: reach 142, +0 followers · 12-25: reach 108, +0 followers · 12-26: reach 83, +0 followers · 12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 31, +0 followers
 
 Top recent Instagram posts:
 
@@ -20,27 +20,27 @@ Top recent Instagram posts:
 |---|---|---|---|---|---|---|
 | 147 | 135 | 1 | 0 | 0 | 1 | हर चीज़ ख़रीदना ज़रूरी नहीं |
 | 128 | 121 | 7 | 0 | 1 | 1 | छोटी सोच बड़ा काम नहीं करने देती |
+| 119 | 105 | 0 | 0 | 0 | 0 | सबके लिए बनोगे, तो किसी के नहीं बनोगे 🏪 |
 | 114 | 105 | 2 | 0 | 0 | 0 | सफ़र में कौन कब उतर जाए |
-| 112 | 97 | 0 | 0 | 0 | 0 | सबके लिए बनोगे, तो किसी के नहीं बनोगे 🏪 |
 | 96 | 88 | 1 | 0 | 0 | 0 | न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪 |
 
 ## YouTube (महान लोगों की सीख)
 
-**YouTube subscribers: 42** · total views 14743 · videos 416
+**YouTube subscribers: 42** · total views 14768 · videos 423
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
-| 3 | 0 | 0 | public | एक घड़ी, 4 सौदे: कुल कितना फ़ायदा हुआ? आधे लोग गलती करते हैं |
 | 2 | 0 | 0 | public | सबके लिए बनोगे, तो किसी के नहीं बनोगे | पीछे का मनोविज्ञान # |
 | 2 | 0 | 0 | public | अभिमान किस बात का? | हिंदी सुविचार #Shorts |
 | 2 | 0 | 0 | public | सफ़र में कौन कब उतर जाए | हिंदी सुविचार #Shorts |
-| 1 | 0 | 0 | public | जो सबसे कम जानता है, वही सबसे ज़्यादा बोलता है | पीछे का मनो |
+| 1 | 0 | 0 | public | प्रेमी मिल ही रहे थे, कि अंधेरे से काला साया कूदा | भाग 3/25 |
+| 1 | 0 | 0 | public | दाम बढ़ा, फिर घटा। हिसाब बराबर? अब कमीज़ कितने की है? #Short |
 
 ## Facebook posts
 
-Posts scored: 88 · reach 243 · non-follower reach 243 · follows gained 0 · shares 7
+Posts scored: 92 · reach 245 · non-follower reach 245 · follows gained 0 · shares 7
 
 ## Top posts
 
@@ -57,16 +57,16 @@ Posts scored: 88 · reach 243 · non-follower reach 243 · follows gained 0 · s
 - visual: avg 10.1 over 3 posts
 - moral: avg 8.61 over 2 posts
 - science: avg 8.11 over 2 posts
-- ghazal: avg 6.82 over 5 posts
+- ghazal: avg 6.98 over 6 posts
 - riddle: avg 5.94 over 1 posts
 - people: avg 5.73 over 3 posts
-- strategy: avg 5.62 over 10 posts
 - living: avg 5.41 over 2 posts
-- psychology: avg 4.81 over 11 posts
+- strategy: avg 5.1 over 11 posts
 - habits: avg 4.66 over 4 posts
+- psychology: avg 4.41 over 12 posts
 - serial: avg 4.12 over 4 posts
 - wellbeing: avg 3.24 over 3 posts
-- money: avg 2.78 over 15 posts
+- money: avg 2.61 over 16 posts
 - maths: avg 2.57 over 3 posts
 - business: avg 1.83 over 2 posts
 - samaj: avg 1.58 over 4 posts
@@ -77,36 +77,36 @@ Posts scored: 88 · reach 243 · non-follower reach 243 · follows gained 0 · s
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
 - सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 8.26 over 4 posts
 - रुकिए! यह आपके काम की बात है: avg 8.11 over 16 posts
-- ghazal: avg 6.82 over 5 posts
+- ghazal: avg 6.98 over 6 posts
 - riddle: avg 5.94 over 1 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
 - सफल लोग यह बात जानते हैं: avg 3.67 over 6 posts
-- story: avg 3.67 over 3 posts
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
-- shock: avg 3.1 over 6 posts
+- story: avg 2.75 over 4 posts
+- shock: avg 2.66 over 7 posts
 - myth: avg 2.04 over 1 posts
 - question: avg 1.96 over 15 posts
-- secret: avg 1.67 over 4 posts
 - bhajan: avg 1.39 over 14 posts
+- secret: avg 1.34 over 5 posts
 - warning: avg 0.17 over 2 posts
 
 ## By style
 
 - slides: avg 7.13 over 2 posts
-- ghazal: avg 6.82 over 5 posts
+- ghazal: avg 6.98 over 6 posts
 - quiz-song: avg 5.94 over 1 posts
-- explainer: avg 5.62 over 10 posts
-- story: avg 4.41 over 41 posts
-- animation: avg 3.37 over 14 posts
+- explainer: avg 5.1 over 11 posts
+- story: avg 4.31 over 42 posts
+- animation: avg 3.14 over 15 posts
 - bhajan: avg 1.39 over 14 posts
 
 ## By slot
 
-- afternoon: avg 6.01 over 18 posts
+- afternoon: avg 5.69 over 19 posts
 - evening: avg 3.71 over 28 posts
-- morning: avg 3.63 over 42 posts
+- morning: avg 3.56 over 45 posts
 
 ## What the pipeline does with this
 

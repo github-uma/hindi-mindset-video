@@ -1275,7 +1275,8 @@
       "manual": true,
       "reel_id": "2638928793284942",
       "ig_id": "18051954050825650",
-      "slot_time": "2026-12-28T04:09:22+00:00"
+      "slot_time": "2026-12-28T04:09:22+00:00",
+      "yt_id": "g7RPmLHDCW0"
     },
     {
       "id": "ghazal:ghalib-ranj-se-khugar-thought",
@@ -1353,7 +1354,8 @@
       "published": true,
       "manual": true,
       "reel_id": "2370932143700300",
-      "ig_id": "18023758940987896"
+      "ig_id": "18023758940987896",
+      "yt_id": "P6NXQ_2oJIE"
     },
     {
       "id": "ghazal:saath-kaun",
@@ -1378,7 +1380,8 @@
       "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1200214256298604"
+      "reel_id": "1200214256298604",
+      "yt_id": "T3ydyhibFww"
     },
     {
       "id": "riddle:watch-bought-twice",
@@ -1406,7 +1409,8 @@
       "published": true,
       "reel_id": "1174872945468606",
       "look": 4,
-      "poll": "{\"option_a\":\"₹960\",\"option_b\":\"₹1,000\",\"option_c\":\"₹1,040\",\"option_d\":\"₹980\"}"
+      "poll": "{\"option_a\":\"₹960\",\"option_b\":\"₹1,000\",\"option_c\":\"₹1,040\",\"option_d\":\"₹980\"}",
+      "yt_id": "gfK3GIPMVQk"
     },
     {
       "id": "riddle:pen-notebook",
@@ -1420,7 +1424,8 @@
       "published": true,
       "reel_id": "1484714729932335",
       "look": 4,
-      "poll": "{\"option_a\":\"₹15\",\"option_b\":\"₹5\",\"option_c\":\"₹1\",\"option_d\":\"₹10\"}"
+      "poll": "{\"option_a\":\"₹15\",\"option_b\":\"₹5\",\"option_c\":\"₹1\",\"option_d\":\"₹10\"}",
+      "yt_id": "Ci3sVeztmPc"
     },
     {
       "id": "riddle:packing-workers",
@@ -1434,7 +1439,8 @@
       "published": true,
       "reel_id": "1856830395233328",
       "look": 4,
-      "poll": "{\"option_a\":\"20 मिनट\",\"option_b\":\"1 मिनट\",\"option_c\":\"100 मिनट\",\"option_d\":\"5 मिनट\"}"
+      "poll": "{\"option_a\":\"20 मिनट\",\"option_b\":\"1 मिनट\",\"option_c\":\"100 मिनट\",\"option_d\":\"5 मिनट\"}",
+      "yt_id": "gSo00I7ref4"
     },
     {
       "id": "ghazal:zauq-takalluf-thought",
@@ -1446,7 +1452,8 @@
       "style": "ghazal",
       "slot": "evening",
       "published": true,
-      "reel_id": "1026387846732275"
+      "reel_id": "1026387846732275",
+      "yt_id": "fAxcDQqj5qM"
     },
     {
       "id": "monte-cristo-05",
@@ -1460,7 +1467,9 @@
       "published": true,
       "reel_id": "1554054306621262",
       "serial": "monte-cristo",
-      "part": 5
+      "part": 5,
+      "yt_id": "0yF3GUnVo2Y",
+      "yt_at": "2026-12-31T20:35:00+05:30"
     },
     {
       "id": "chandrakanta-05",
@@ -1474,7 +1483,9 @@
       "published": true,
       "reel_id": "3692694197558766",
       "serial": "chandrakanta",
-      "part": 5
+      "part": 5,
+      "yt_id": "QGxXWW_E20U",
+      "yt_at": "2026-12-31T21:35:00+05:30"
     },
     {
       "id": "ghazal:peed-ki-chhaanv",
@@ -1498,23 +1509,72 @@
       "style": "ghazal",
       "slot": "morning",
       "published": true,
-      "reel_id": "1699593705079690"
+      "reel_id": "1699593705079690",
+      "yt_id": "XaH1zI8fIHc"
+    },
+    {
+      "id": "ghazal:iqbal-amal-thought",
+      "at": "2027-01-01T03:35:00+00:00",
+      "slot_time": "2027-01-01T09:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1547756883836146"
+    },
+    {
+      "id": "commitment-savings",
+      "at": "2027-01-01T01:05:00+00:00",
+      "slot_time": "2027-01-01T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "secret",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1008426168730456"
+    },
+    {
+      "id": "markup-vs-margin",
+      "at": "2027-01-01T02:05:00+00:00",
+      "slot_time": "2027-01-01T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "shock",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2142846039697027"
+    },
+    {
+      "id": "five-whys",
+      "at": "2027-01-01T08:05:00+00:00",
+      "slot_time": "2027-01-01T13:35:00+05:30",
+      "scheduled": true,
+      "category": "business",
+      "hook": "secret",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1059695786417645"
     }
   ],
   "counts": {
-    "hook": 89,
+    "hook": 92,
     "people": 3,
-    "business": 3,
+    "business": 4,
     "habits": 12,
     "wellbeing": 6,
-    "money": 21,
+    "money": 22,
     "psychology": 5,
     "moral": 2,
     "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 14,
+    "strategy": 15,
     "samaj": 6,
     "law": 1
   }

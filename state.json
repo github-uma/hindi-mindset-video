@@ -1475,6 +1475,30 @@
       "reel_id": "3692694197558766",
       "serial": "chandrakanta",
       "part": 5
+    },
+    {
+      "id": "ghazal:peed-ki-chhaanv",
+      "at": "2026-12-29T03:35:00+00:00",
+      "slot_time": "2026-12-29T09:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1736453621336996"
+    },
+    {
+      "id": "ghazal:vardi",
+      "at": "2026-12-30T03:35:00+00:00",
+      "slot_time": "2026-12-30T09:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1699593705079690"
     }
   ],
   "counts": {

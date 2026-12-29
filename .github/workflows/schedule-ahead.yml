@@ -15,6 +15,10 @@ on:
         description: "re-make already scheduled videos (e.g. after a voice change)"
         type: boolean
         default: false
+      posters_only:
+        description: "only the posters, quickly (when the next one is due soon)"
+        type: boolean
+        default: false
       finance_slots:
         description: "finance story times IST, e.g. 06:35,17:00 for an extra one today (empty = 06:35)"
         default: ""
@@ -35,6 +39,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Learn from results and write creator ideas
+        if: github.event.inputs.posters_only != 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -48,6 +53,7 @@ jobs:
           python yt_trends.py || echo "YouTube trends skipped"
           python ideas.py
       - name: Copy any missed posts to Instagram
+        if: github.event.inputs.posters_only != 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -55,6 +61,7 @@ jobs:
           IG_POST: ${{ vars.IG_POST || 'on' }}
         run: python instagram.py
       - name: Copy any missed Reels to YouTube
+        if: github.event.inputs.posters_only != 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -111,6 +118,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_POST: ${{ vars.YT_POST || 'on' }}
           YT_CUSTOM: ${{ vars.YT_CUSTOM || 'off' }}
+          POSTERS_ONLY: ${{ github.event.inputs.posters_only == 'true' && '1' || '0' }}
         run: python schedule_ahead.py
       - name: Save progress
         if: always()

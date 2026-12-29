@@ -116,7 +116,7 @@ def bhajan_slots():
 # One-thought poster video with the user's own songs (ghazal.py): every morning
 # and every evening (user's choice, Dec 28 2026). The morning one replaces the
 # picture card from GHAZAL_FROM on. GHAZAL=off brings the card back, mornings only.
-GHAZAL_FROM = "2026-12-31"
+GHAZAL_FROM = "2026-12-29"
 GHAZAL_EVENING = "19:05"
 
 

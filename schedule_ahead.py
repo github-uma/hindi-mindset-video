@@ -420,6 +420,31 @@ def drop_repeats(now):
                 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def old_cards(now):
+    """Queued picture cards at a time that now belongs to the thought posters."""
+    return [h for h in _read("poster_state.json", {}).get("history", [])
+            if h.get("kind") != "riddle" and h.get("at") and datetime.fromisoformat(h["at"]) > now + MIN_LEAD
+            and growth.is_ghazal_slot(datetime.fromisoformat(h["at"]))]
+
+
+def drop_old_cards(now):
+    """Take those cards off Facebook's queue, so this run puts a thought poster
+    there. One that can't be removed stays, never doubled."""
+    import requests
+    import poster
+    from post_facebook import api_version
+    for h in old_cards(now):
+        r = requests.delete(f"https://graph.facebook.com/{api_version()}/{h['id']}",
+                            params={"access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+        print(f"  old card for {h['at']} removed: {r.status_code} {r.text[:120]}", flush=True)
+        if not r.ok:
+            continue
+        st = json.loads(poster.STATE.read_text(encoding="utf-8"))
+        st["history"] = [x for x in st["history"] if x["id"] != h["id"]]
+        st["scheduled"] = [t for t in st.get("scheduled", []) if t != h["at"]]
+        poster.STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def refresh_captions():
     """Swap the old "comment yes or no" line in cards that are already queued."""
     import requests
@@ -580,7 +605,7 @@ def main():
                 need_status = bool(status.missing(datetime.now(timezone.utc), ahead))
                 need_yt = bool(missing_shorts(datetime.now(timezone.utc)) or missing_riddle_shorts(datetime.now(timezone.utc))
                                or serial.youtube_due(_read("state.json", {}).get("posted", [])))
-                f.write(f"work={'yes' if vids or posters or redo or old_riddles(datetime.now(timezone.utc)) or need_status or need_yt else 'no'}\n")
+                f.write(f"work={'yes' if vids or posters or redo or old_cards(datetime.now(timezone.utc)) or old_riddles(datetime.now(timezone.utc)) or need_status or need_yt else 'no'}\n")
         return
     from make_video import load_env
     load_env()
@@ -595,6 +620,7 @@ def main():
         print(f"Quiz posts not remade: {exc}")
     try:
         drop_repeats(datetime.now(timezone.utc))
+        drop_old_cards(datetime.now(timezone.utc))
         vids, posters = todo(datetime.now(timezone.utc), ahead)
     except Exception as exc:
         print(f"Repeat check failed: {exc}")
@@ -609,6 +635,10 @@ def main():
         posters = [x for x in posters if x not in skip]
     except Exception as exc:
         print(f"Queue check failed: {exc}")
+    if os.environ.get("POSTERS_ONLY") == "1":   # a slot that is close: nothing slow before it
+        for s in posters:
+            schedule_poster(s)
+        return
     try:
         prune_queue(datetime.now(timezone.utc))
     except Exception as exc:

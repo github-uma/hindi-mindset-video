@@ -1522,7 +1522,8 @@
       "style": "ghazal",
       "slot": "morning",
       "published": true,
-      "reel_id": "1547756883836146"
+      "reel_id": "1547756883836146",
+      "yt_id": "UM_V3qmlsUg"
     },
     {
       "id": "commitment-savings",
@@ -1534,7 +1535,8 @@
       "style": "story",
       "slot": "morning",
       "published": true,
-      "reel_id": "1008426168730456"
+      "reel_id": "1008426168730456",
+      "yt_id": "ktUpH96TnmA"
     },
     {
       "id": "markup-vs-margin",
@@ -1546,7 +1548,8 @@
       "style": "explainer",
       "slot": "morning",
       "published": true,
-      "reel_id": "2142846039697027"
+      "reel_id": "2142846039697027",
+      "yt_id": "qmjGxUNyKzs"
     },
     {
       "id": "five-whys",
@@ -1558,7 +1561,8 @@
       "style": "animation",
       "slot": "afternoon",
       "published": true,
-      "reel_id": "1059695786417645"
+      "reel_id": "1059695786417645",
+      "yt_id": "ipFK6SoderM"
     },
     {
       "id": "riddle:double-discount",
@@ -1572,7 +1576,8 @@
       "published": true,
       "reel_id": "2242935926330513",
       "look": 4,
-      "poll": "{\"option_a\":\"70%\",\"option_b\":\"60%\",\"option_c\":\"50%\",\"option_d\":\"65%\"}"
+      "poll": "{\"option_a\":\"70%\",\"option_b\":\"60%\",\"option_c\":\"50%\",\"option_d\":\"65%\"}",
+      "yt_id": "tWxLrd6Yr6c"
     },
     {
       "id": "ghazal:mushkil-ki-kamai",
@@ -1598,7 +1603,9 @@
       "published": true,
       "reel_id": "1840715863806934",
       "serial": "monte-cristo",
-      "part": 6
+      "part": 6,
+      "yt_id": "dYYsQfr8uJA",
+      "yt_at": "2027-01-01T20:35:00+05:30"
     },
     {
       "id": "chandrakanta-06",
@@ -1612,7 +1619,9 @@
       "published": true,
       "reel_id": "1483481940600318",
       "serial": "chandrakanta",
-      "part": 6
+      "part": 6,
+      "yt_id": "DsLFcDSa_TI",
+      "yt_at": "2027-01-01T21:35:00+05:30"
     },
     {
       "id": "ghazal:mir-yaad-raho-thought",
@@ -1663,6 +1672,61 @@
       "published": true,
       "reel_id": "2485307208668267",
       "yt_id": "1ykm1VIdhMw"
+    },
+    {
+      "id": "riddle:buy3-get1",
+      "at": "2027-01-02T14:35:00+00:00",
+      "slot_time": "2027-01-02T20:05:00+05:30",
+      "scheduled": true,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1731866035276191",
+      "look": 4,
+      "poll": "{\"option_a\":\"30%\",\"option_b\":\"20%\",\"option_c\":\"33%\",\"option_d\":\"25%\"}",
+      "yt_id": "AM-vbOgepWU"
+    },
+    {
+      "id": "ghazal:kuaan",
+      "at": "2027-01-02T13:35:00+00:00",
+      "slot_time": "2027-01-02T19:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1467616872020124"
+    },
+    {
+      "id": "monte-cristo-07",
+      "at": "2027-01-02T15:05:00+00:00",
+      "slot_time": "2027-01-02T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1654027479319741",
+      "serial": "monte-cristo",
+      "part": 7
+    },
+    {
+      "id": "chandrakanta-07",
+      "at": "2027-01-02T16:05:00+00:00",
+      "slot_time": "2027-01-02T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2307171770179424",
+      "serial": "chandrakanta",
+      "part": 7
     }
   ],
   "counts": {

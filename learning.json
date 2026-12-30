@@ -1379,14 +1379,14 @@
     "1041086295708390": {
       "id": "ghazal:saath-kaun",
       "at": "2026-12-28T13:35:00+00:00",
-      "score": 2.21,
-      "reach": 3.0,
-      "nonfollower_reach": 3.0,
+      "score": 2.32,
+      "reach": 4.0,
+      "nonfollower_reach": 4.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 10.5,
+      "avg_watch_s": 10.8,
       "category": "ghazal",
       "hook": "ghazal",
       "style": "ghazal",
@@ -1471,6 +1471,86 @@
       "hook": "ghazal",
       "style": "ghazal",
       "slot": "morning"
+    },
+    "1811042346675995": {
+      "id": "samaj-writing",
+      "at": "2026-12-29T13:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "samaj",
+      "hook": "myth",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1804362093994302": {
+      "id": "monte-cristo-03",
+      "at": "2026-12-29T15:05:00+00:00",
+      "score": 9.07,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 45.1,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1492642502250967": {
+      "id": "chandrakanta-03",
+      "at": "2026-12-29T16:05:00+00:00",
+      "score": 0.6,
+      "reach": 3.0,
+      "nonfollower_reach": 3.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.4,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1935947587770996": {
+      "id": "ghazal:ghalib-ranj-se-khugar-thought",
+      "at": "2026-12-29T13:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening"
+    },
+    "1174872945468606": {
+      "id": "riddle:raise-then-cut",
+      "at": "2026-12-29T14:35:00+00:00",
+      "score": 11.4,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 56.8,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -1528,20 +1608,20 @@
         "avg": 5.41
       },
       "samaj": {
-        "n": 4,
-        "avg": 1.58
+        "n": 5,
+        "avg": 1.27
       },
       "serial": {
-        "n": 4,
-        "avg": 4.12
+        "n": 6,
+        "avg": 4.36
       },
       "ghazal": {
-        "n": 6,
-        "avg": 6.98
+        "n": 7,
+        "avg": 5.99
       },
       "riddle": {
-        "n": 1,
-        "avg": 5.94
+        "n": 2,
+        "avg": 8.67
       }
     },
     "hook": {
@@ -1598,20 +1678,20 @@
         "avg": 2.75
       },
       "shock": {
-        "n": 7,
-        "avg": 2.66
+        "n": 9,
+        "avg": 3.14
       },
       "myth": {
-        "n": 1,
-        "avg": 2.04
+        "n": 2,
+        "avg": 1.02
       },
       "ghazal": {
-        "n": 6,
-        "avg": 6.98
+        "n": 7,
+        "avg": 5.99
       },
       "riddle": {
-        "n": 1,
-        "avg": 5.94
+        "n": 2,
+        "avg": 8.67
       }
     },
     "style": {
@@ -1624,8 +1704,8 @@
         "avg": 3.14
       },
       "story": {
-        "n": 42,
-        "avg": 4.31
+        "n": 45,
+        "avg": 4.23
       },
       "bhajan": {
         "n": 14,
@@ -1636,18 +1716,18 @@
         "avg": 5.1
       },
       "ghazal": {
-        "n": 6,
-        "avg": 6.98
+        "n": 7,
+        "avg": 5.99
       },
       "quiz-song": {
-        "n": 1,
-        "avg": 5.94
+        "n": 2,
+        "avg": 8.67
       }
     },
     "slot": {
       "evening": {
-        "n": 28,
-        "avg": 3.71
+        "n": 33,
+        "avg": 3.79
       },
       "afternoon": {
         "n": 19,
@@ -1659,7 +1739,7 @@
       }
     }
   },
-  "updated": "2026-12-29T22:14:36.264193+00:00",
+  "updated": "2026-12-30T11:56:12.020536+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1712,7 +1792,8 @@
     "2026-12-26": 20,
     "2026-12-27": 20,
     "2026-12-28": 20,
-    "2026-12-29": 21
+    "2026-12-29": 21,
+    "2026-12-30": 21
   },
   "cards": {},
   "card_stats": {},
@@ -1739,7 +1820,8 @@
     "2026-12-25": 54,
     "2026-12-26": 44,
     "2026-12-27": 40,
-    "2026-12-28": 34
+    "2026-12-28": 34,
+    "2026-12-29": 31
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1764,17 +1846,15 @@
     "2026-12-25": 0,
     "2026-12-26": 0,
     "2026-12-27": 0,
-    "2026-12-28": 0
+    "2026-12-28": 0,
+    "2026-12-29": 0
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 28,
-    "media_count": 111,
-    "views_7d": 2042,
+    "media_count": 116,
+    "views_7d": 1811,
     "daily": {
-      "2026-12-22": {
-        "reach": 4
-      },
       "2026-12-23": {
         "reach": 236
       },
@@ -1794,10 +1874,78 @@
         "reach": 355
       },
       "2026-12-29": {
-        "reach": 31
+        "reach": 74
+      },
+      "2026-12-30": {
+        "reach": 12
       }
     },
     "posts": [
+      {
+        "id": "17874424752662046",
+        "at": "2026-12-30T08:11:33+0000",
+        "type": "REELS",
+        "title": "बड़ी कंपनी के नाम से ईमेल? रुकिए, पहले यह केस देखिए ⚖️",
+        "link": "https://www.instagram.com/reel/DhkMVtfBdei/",
+        "likes": 0,
+        "comments": 0,
+        "views": 7,
+        "reach": 6,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18464056327124675",
+        "at": "2026-12-30T03:42:11+0000",
+        "type": "REELS",
+        "title": "ओहदे के बाद क्या बचता है?",
+        "link": "https://www.instagram.com/reel/Dhjtgd9pHnQ/",
+        "likes": 0,
+        "comments": 0,
+        "views": 15,
+        "reach": 14,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18142966483678463",
+        "at": "2026-12-30T03:41:35+0000",
+        "type": "REELS",
+        "title": "बीच वाला दाम, बड़ी बिक्री का छुपा राज़ 🏪",
+        "link": "https://www.instagram.com/reel/DhjtcLbpKlb/",
+        "likes": 0,
+        "comments": 0,
+        "views": 38,
+        "reach": 33,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18148313608614056",
+        "at": "2026-12-30T01:37:03+0000",
+        "type": "REELS",
+        "title": "पैसे के ये 3 सवाल, ज़्यादातर लोग गलत करते हैं 💰",
+        "link": "https://www.instagram.com/reel/DhjfMN_ukw5/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 7,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18104025704554591",
+        "at": "2026-12-30T01:11:35+0000",
+        "type": "REELS",
+        "title": "🙏 मीठे शब्द, जो चारों तरफ़ सुख फैला दें",
+        "link": "https://www.instagram.com/reel/DhjcRkbulpf/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "17983033104151421",
         "at": "2026-12-29T16:16:28+0000",
@@ -1806,8 +1954,8 @@
         "link": "https://www.instagram.com/reel/DhifB9AOgTJ/",
         "likes": 0,
         "comments": 0,
-        "views": 6,
-        "reach": 5,
+        "views": 7,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1819,8 +1967,8 @@
         "link": "https://www.instagram.com/reel/DhiXWCIx_qU/",
         "likes": 0,
         "comments": 0,
-        "views": 13,
-        "reach": 9,
+        "views": 16,
+        "reach": 11,
         "shares": 0,
         "saved": 0
       },
@@ -1832,8 +1980,8 @@
         "link": "https://www.instagram.com/reel/DhiXSRyxb6v/",
         "likes": 0,
         "comments": 0,
-        "views": 10,
-        "reach": 5,
+        "views": 15,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -1845,8 +1993,8 @@
         "link": "https://www.instagram.com/reel/DhiTuMjNCHr/",
         "likes": 0,
         "comments": 0,
-        "views": 11,
-        "reach": 4,
+        "views": 13,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1858,8 +2006,8 @@
         "link": "https://www.instagram.com/reel/DhiQzatCVVw/",
         "likes": 0,
         "comments": 0,
-        "views": 9,
-        "reach": 8,
+        "views": 12,
+        "reach": 11,
         "shares": 0,
         "saved": 0
       },
@@ -1885,7 +2033,7 @@
         "likes": 0,
         "comments": 0,
         "views": 14,
-        "reach": 13,
+        "reach": 14,
         "shares": 0,
         "saved": 0
       },
@@ -1910,8 +2058,8 @@
         "link": "https://www.instagram.com/reel/Dhg3eNgAYF-/",
         "likes": 0,
         "comments": 0,
-        "views": 4,
-        "reach": 5,
+        "views": 5,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -1936,8 +2084,8 @@
         "link": "https://www.instagram.com/reel/Dhf7HHpF5fI/",
         "likes": 0,
         "comments": 0,
-        "views": 13,
-        "reach": 6,
+        "views": 14,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -2105,8 +2253,8 @@
         "link": "https://www.instagram.com/reel/DheSqP0v13d/",
         "likes": 7,
         "comments": 0,
-        "views": 128,
-        "reach": 121,
+        "views": 129,
+        "reach": 122,
         "shares": 1,
         "saved": 1
       },
@@ -2120,71 +2268,6 @@
         "comments": 0,
         "views": 13,
         "reach": 14,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18160408111539640",
-        "at": "2026-12-27T16:07:45+0000",
-        "type": "REELS",
-        "title": "19 साल का लड़का, सब कुछ मिला, और यही उसका गुनाह बना ⚓",
-        "link": "https://www.instagram.com/reel/DhdUckbRfq-/",
-        "likes": 0,
-        "comments": 0,
-        "views": 25,
-        "reach": 19,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17957024511053864",
-        "at": "2026-12-27T16:07:09+0000",
-        "type": "REELS",
-        "title": "एक बीज ने इंसान का घूमना हमेशा के लिए रोक दिया 🌍",
-        "link": "https://www.instagram.com/reel/DhdUYDvxtqk/",
-        "likes": 0,
-        "comments": 0,
-        "views": 11,
-        "reach": 7,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18116282429184312",
-        "at": "2026-12-27T08:42:58+0000",
-        "type": "REELS",
-        "title": "टैलेंट वाले पीछे रह जाते हैं, अगर उनमें यह नहीं ⏳",
-        "link": "https://www.instagram.com/reel/Dhchii7iQAs/",
-        "likes": 0,
-        "comments": 0,
-        "views": 16,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18140708821667673",
-        "at": "2026-12-27T03:41:47+0000",
-        "type": "FEED",
-        "title": "ज़िंदगी का कड़वा सच 👇",
-        "link": "https://www.instagram.com/p/Dhb_HPlm6J1/",
-        "likes": 0,
-        "comments": 0,
-        "views": 17,
-        "reach": 9,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18247414852317198",
-        "at": "2026-12-27T03:41:33+0000",
-        "type": "REELS",
-        "title": "न सस्ता, न ख़ास? बीच वाला ढाबा बंद होता है 🏪",
-        "link": "https://www.instagram.com/reel/Dhb_C4QhsRn/",
-        "likes": 1,
-        "comments": 0,
-        "views": 96,
-        "reach": 88,
         "shares": 0,
         "saved": 0
       }
@@ -2217,16 +2300,65 @@
       "2026-12-29": {
         "followers": 28,
         "views_7d": 2042
+      },
+      "2026-12-30": {
+        "followers": 28,
+        "views_7d": 1811
       }
     },
-    "updated": "2026-12-29T22:14:36.264193+00:00"
+    "updated": "2026-12-30T11:56:12.020536+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
     "subscribers": 42,
-    "views": 14768,
-    "videos": 423,
+    "views": 14794,
+    "videos": 427,
     "videos_recent": [
+      {
+        "id": "X7gqZtUg5YM",
+        "title": "बड़ी कंपनी के नाम से ईमेल? रुकिए, पहले यह केस देखिए | कानून ",
+        "at": "2026-12-30T08:05:38Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "XaH1zI8fIHc",
+        "title": "ओहदे के बाद क्या बचता है? | हिंदी सुविचार #Shorts",
+        "at": "2026-12-30T03:35:02Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "vVm7b6GpdDc",
+        "title": "बीच वाला दाम, बड़ी बिक्री का छुपा राज़ | पीछे का मनोविज्ञान ",
+        "at": "2026-12-30T02:05:01Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "Lh0H4BBzFMM",
+        "title": "पैसे के ये 3 सवाल, ज़्यादातर लोग गलत करते हैं | पीछे का मनोव",
+        "at": "2026-12-30T01:05:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "pUkn7tTdbp0",
+        "title": "मीठे शब्द, जो चारों तरफ़ सुख फैला दें #Shorts",
+        "at": "2026-12-30T00:35:23Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "FA5IXa-nR5I",
         "title": "प्रेमी मिल ही रहे थे, कि अंधेरे से काला साया कूदा | भाग 3/25",
@@ -2286,7 +2418,7 @@
         "title": "दुनिया का पहला लिखा शब्द कोई कविता नहीं था | यह बदलाव क्यों ",
         "at": "2026-12-29T13:05:28Z",
         "privacy": "public",
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "comments": 0
       },
@@ -2303,15 +2435,6 @@
         "id": "T3ydyhibFww",
         "title": "नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है | पीछे का मनोविज",
         "at": "2026-12-29T12:56:25Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "XaH1zI8fIHc",
-        "title": "ओहदे के बाद क्या बचता है? | हिंदी सुविचार #Shorts",
-        "at": "2026-12-29T12:54:12Z",
         "privacy": "private",
         "views": 0,
         "likes": 0,
@@ -2408,15 +2531,6 @@
         "comments": 0
       },
       {
-        "id": "Mrrrb6Lersk",
-        "title": "एक घड़ी, 4 सौदे: कुल कितना फ़ायदा हुआ? आधे लोग गलती करते हैं",
-        "at": "2026-12-28T14:35:12Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "ZXoSCzdRkZ8",
         "title": "अभिमान किस बात का? | हिंदी सुविचार #Shorts",
         "at": "2026-12-28T14:05:33Z",
@@ -2469,33 +2583,6 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "PvhTPqKn_vs",
-        "title": "झूठ पकड़ा गया, तो उसने पूरी रियासत जलाने की कसम खाई | भाग 4/",
-        "at": "2026-12-28T13:24:42Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "ca1utnzmRk8",
-        "title": "6 साल अँधेरे में, फिर दीवार के पीछे से एक आवाज़ आई | भाग 4/2",
-        "at": "2026-12-28T13:21:15Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "xQwRWy14yFs",
-        "title": "4500 साल पहले भारत के शहरों में ढकी नालियाँ थीं | यह बदलाव क",
-        "at": "2026-12-28T13:05:20Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2526,8 +2613,12 @@
       "2026-12-29": {
         "subscribers": 42,
         "views": 14768
+      },
+      "2026-12-30": {
+        "subscribers": 42,
+        "views": 14794
       }
     },
-    "updated": "2026-12-29T22:14:36.264193+00:00"
+    "updated": "2026-12-30T11:56:12.020536+00:00"
   }
 }

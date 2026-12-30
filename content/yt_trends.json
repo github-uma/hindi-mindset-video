@@ -1,37 +1,35 @@
 {
- "updated": "2026-12-27T11:15:35.997095+00:00",
+ "updated": "2026-12-30T12:00:38.942181+00:00",
  "groups": {
   "psychology": {
-   "score": 37362,
-   "seconds": 52,
+   "score": 21700,
+   "seconds": 47,
    "keywords": [
     "psychology",
-    "friends",
-    "name",
-    "most",
-    "fake",
-    "class",
-    "unfortunate",
-    "letters",
-    "rules",
-    "make"
+    "psychologyfacts",
+    "signs",
+    "attitude",
+    "dark",
+    "make",
+    "motivation"
    ],
    "hashtags": [
     "psychologyfacts",
-    "psychology",
     "darkpsychology",
-    "selfimprovement",
-    "confidence",
-    "viralshorts"
+    "psychology",
+    "humanbehavior",
+    "humanpsychology",
+    "confidence"
    ],
    "tags": [
     "psychology facts",
-    "self improvement"
+    "youtube shorts",
+    "psychology facts in hindi"
    ],
    "style": {
-    "question": 0.25,
-    "number": 0.6,
-    "hindi_script": 0.1
+    "question": 0.15,
+    "number": 0.65,
+    "hindi_script": 0.2
    },
    "top": [
     {
@@ -39,101 +37,104 @@
      "title": "Do Your Friends REALLY Respect You? 😳🧠 | 3 Psychology Signs #shorts #viral",
      "channel": "Phyco Fact",
      "seconds": 60,
-     "views": 1228554,
-     "per_day": 307913
-    },
-    {
-     "id": "oCX2WAC-uno",
-     "title": "Is Your Letter One Of These? | Name Letter Personality #shorts",
-     "channel": "Dr Selfhelp",
-     "seconds": 43,
-     "views": 882330,
-     "per_day": 297211
-    },
-    {
-     "id": "wYJtc7Bdb88",
-     "title": "Class Mein Fake Friends Kaise Pehchane? 🧠🔥 | 3 Tests #shorts",
-     "channel": "Motivation Loop",
-     "seconds": 60,
-     "views": 2609383,
-     "per_day": 213782
-    },
-    {
-     "id": "PCl19rKw7-M",
-     "title": "3 Most Unfortunate Letters name 🫀🫂||#shorts​ #10million #shortsfeed​ #shorts #shortviral #trending",
-     "channel": "Evershine Decode ",
-     "seconds": 39,
-     "views": 660571,
-     "per_day": 135981
+     "views": 1432647,
+     "per_day": 204045
     },
     {
      "id": "Bh2AwDUBunI",
      "title": "Har pleasure tumhare liye faydemand nahi hota. 🧠⚠️ #SelfControl #PsychologyFacts",
      "channel": "Vivek Yadav",
      "seconds": 66,
-     "views": 296584,
-     "per_day": 100660
+     "views": 884237,
+     "per_day": 147923
+    },
+    {
+     "id": "1ff_Ni-RoPw",
+     "title": "Crying Psychology: Loud vs Silent Tears Explained #PsychologyFacts #Shorts",
+     "channel": "Chatting Mindset ",
+     "seconds": 48,
+     "views": 377375,
+     "per_day": 115049
+    },
+    {
+     "id": "vRqyqjMXMss",
+     "title": "इन 3 तरह के इंसानों को कभी हल्के में मत लेना | Dark Psychology | Lalit kumar #lalitkumar #attitude",
+     "channel": "Lalit Kumar",
+     "seconds": 57,
+     "views": 504836,
+     "per_day": 86390
+    },
+    {
+     "id": "PXQ8xT3HSOw",
+     "title": "Is Your Letter On The List? | Name Attitude Personality #shorts",
+     "channel": "Dr Selfhelp",
+     "seconds": 41,
+     "views": 525643,
+     "per_day": 75091
     }
    ]
   },
   "habits": {
-   "score": 328,
-   "seconds": 35,
+   "score": 186,
+   "seconds": 30,
    "keywords": [
     "आदतें",
     "अच्छी",
     "motivation",
-    "आदत",
     "बदल",
+    "आदत",
     "habits",
-    "जिंदगी",
     "देंगी",
-    "दिन",
     "सुबह",
+    "सफल",
+    "बनाएं",
     "good",
-    "पूरा",
-    "उठते",
-    "शुरुआत",
-    "suvichar"
+    "बेहतर",
+    "खुद",
+    "किसी",
+    "बच्चों"
    ],
    "hashtags": [
-    "motivation",
-    "hindimotivation",
-    "morningroutine",
     "goodhabits",
-    "lifelessons",
-    "selfimprovement"
+    "hindimotivation",
+    "motivation",
+    "successtips",
+    "selfimprovement",
+    "hindiquotes"
    ],
-   "tags": [],
+   "tags": [
+    "hindi motivation",
+    "good habits"
+   ],
    "style": {
-    "question": 0.15,
-    "number": 0.35,
-    "hindi_script": 0.95
+    "question": 0.05,
+    "number": 0.65,
+    "hindi_script": 1.0
    },
    "top": [
+    {
+     "id": "lA0OkbrTMIU",
+     "title": "डॉ. एपीजे अब्दुल कलाम की बताई 6 सबसे अच्छी आदतें ❤️ | जीवन बदल देने वाली बातें #Shorts",
+     "channel": "ashok ki story",
+     "seconds": 8,
+     "views": 12226,
+     "per_day": 24452
+    },
     {
      "id": "am6ZZD_5xAM",
      "title": "* श्री कृष्ण कहते हैं: सुबह उठते ही ये आदतें बदल देंगी पूरा दिन! 🙏✨ #shorts दिन की शुरुआत कैसे करे",
      "channel": " श्री कृष्ण प्रेरणा ज्ञान ",
      "seconds": 33,
-     "views": 5032,
-     "per_day": 10064
-    },
-    {
-     "id": "OJsbpe8sFUs",
-     "title": "💙 ये 4 नियम आपका जीवन बदल सकता है। #motivation #lifelessons #suvichar #hindimotivation #bhagwargeeta",
-     "channel": "सीखो और जीतो",
-     "seconds": 40,
-     "views": 29450,
-     "per_day": 4319
+     "views": 17919,
+     "per_day": 5140
     },
     {
      "id": "OgdARj9lRTU",
      "title": "खुद को बेहतर बनाना है तो ये 7 आदतें आज ही अपना लो! 😱🔥 #shorts",
      "channel": "SUCCESS MANTRA",
      "seconds": 7,
-     "views": 17355,
-     "per_day": 3257
+     "views": 17423,
+     "per_day": 2084
     },
     {
      "id": "RBB3dgEC-3I",
@@ -141,24 +142,25 @@
      "channel": "sunil kumar Thakur ",
      "seconds": 6,
      "views": 3645,
-     "per_day": 1521
+     "per_day": 672
     },
     {
      "id": "TyDsL8hzXBE",
      "title": "#अच्छी आदत #motivation #shortvideo",
      "channel": "▶️ Yogita family Vlogs ▶️",
      "seconds": 16,
-     "views": 2790,
-     "per_day": 747
+     "views": 3260,
+     "per_day": 482
     }
    ]
   },
   "people": {
-   "score": 12961,
-   "seconds": 22,
+   "score": 11271,
+   "seconds": 20,
    "keywords": [
     "speaking",
-    "use",
+    "daily",
+    "learn",
     "sentences",
     "practice",
     "jasmine",
@@ -166,21 +168,21 @@
     "kaise",
     "baat",
     "roz",
-    "skills",
+    "language",
+    "questions",
     "wale",
-    "can",
-    "speak",
-    "fake"
+    "use"
    ],
    "hashtags": [
-    "viralshorts",
-    "selfimprovement"
+    "communicationskills",
+    "selfimprovement",
+    "viralshorts"
    ],
    "tags": [],
    "style": {
-    "question": 0.15,
-    "number": 0.2,
-    "hindi_script": 0.05
+    "question": 0.1,
+    "number": 0.1,
+    "hindi_script": 0.15
    },
    "top": [
     {
@@ -188,66 +190,67 @@
      "title": "Jasmine Sandlas Ne Kaise Sikhi Hindi? 😱 | Subhankar Mishra Podcast",
      "channel": "Aayush Yadav",
      "seconds": 52,
-     "views": 2210644,
-     "per_day": 323340
+     "views": 2334533,
+     "per_day": 236572
     },
     {
      "id": "oeJcU2oyAXY",
      "title": "Learn Hindi not English🤦‍♂️",
      "channel": "EAT and ROAM",
      "seconds": 82,
-     "views": 194744,
-     "per_day": 107606
+     "views": 304816,
+     "per_day": 62965
     },
     {
      "id": "CgGm3qTXTZo",
      "title": "Humein Dar Kabhi Nahi Lagta | Jasmine Sandlas Ne Hindi Me Diya Pura Interview |",
      "channel": "talkwithalltime ",
      "seconds": 53,
-     "views": 155186,
-     "per_day": 41012
+     "views": 243226,
+     "per_day": 35689
     },
     {
-     "id": "lLJ59GQbDT8",
-     "title": "5 Rules To Build Unshakable Confidence. 💀",
-     "channel": "MindTheory ",
-     "seconds": 75,
-     "views": 453982,
-     "per_day": 37864
+     "id": "q513aIk2CaE",
+     "title": "How to Become a Better Speaker? 🗣️🔥 | Raj Shamani #shorts #rajshamani #communicationskills #youtube",
+     "channel": "Unique Thinking ",
+     "seconds": 29,
+     "views": 100944,
+     "per_day": 19616
     },
     {
-     "id": "3Fycv8NlJCI",
-     "title": "Let's Make This Clear 💔 | Roz Baat Karoge Toh Feelings Aa Hi Jayengi | Farah Writes",
-     "channel": "Farah writes ",
-     "seconds": 10,
-     "views": 56565,
-     "per_day": 25024
+     "id": "p2b_aZAQm-M",
+     "title": "Hindi Tu vs Bangla Tui: Same Ladder, Different Temperature",
+     "channel": "satadru mukherjee",
+     "seconds": 86,
+     "views": 37076,
+     "per_day": 18938
     }
    ]
   },
   "business": {
-   "score": 12757,
-   "seconds": 47,
+   "score": 10356,
+   "seconds": 43,
    "keywords": [
-    "success",
-    "अमीर",
+    "motivation",
+    "movies",
     "millionaire",
     "बिज़नेस",
-    "माइंडसेट"
+    "अमीर",
+    "maalik"
    ],
    "hashtags": [
-    "successmindset",
     "businessmindset",
+    "successmindset",
     "businessmotivation",
-    "businesstips",
     "entrepreneurship",
-    "hindikahani"
+    "motivation",
+    "viralshorts"
    ],
    "tags": [],
    "style": {
-    "question": 0.25,
-    "number": 0.35,
-    "hindi_script": 0.5
+    "question": 0.3,
+    "number": 0.55,
+    "hindi_script": 0.4
    },
    "top": [
     {
@@ -255,224 +258,231 @@
      "title": "Pehle Ghar Ya Pehle Dukaan? 🏠 | Ajay Ajmera | Business Mindset Hindi",
      "channel": "Ajay Ajmera Clips",
      "seconds": 32,
-     "views": 480587,
-     "per_day": 109158
+     "views": 712297,
+     "per_day": 95817
     },
     {
      "id": "XyOUY7DFHko",
      "title": "Naye Customer Kaise Dhundhe? | Business Tips Hindi",
      "channel": "salesman mindset ",
      "seconds": 54,
-     "views": 605343,
-     "per_day": 76219
+     "views": 766995,
+     "per_day": 69896
     },
     {
      "id": "N8yr-fmkPr0",
      "title": "4 Movies Every Entrepreneur Must Watch! 💰 Millionaire Mindset #Shorts",
      "channel": "Mehak Suri",
      "seconds": 35,
-     "views": 298142,
-     "per_day": 60253
+     "views": 429031,
+     "per_day": 53767
     },
     {
      "id": "v62caWI1np4",
      "title": "25 Lakh Ki Zameen Par Sirf Tin Ka Shed? 🚛 #shorts",
      "channel": "Apero Here",
      "seconds": 148,
-     "views": 269560,
-     "per_day": 54913
+     "views": 354654,
+     "per_day": 44666
     },
     {
      "id": "GlU4ipv38P4",
      "title": "गुजराती बिज़नेस माइंडसेट का सबसे बड़ा राज़ | Gujarati business mindset #shorts #ajayajmera",
      "channel": "Ajmera Fashion - Synthetic Saree Manufacturer",
      "seconds": 30,
-     "views": 234427,
-     "per_day": 39412
+     "views": 294054,
+     "per_day": 32748
     }
    ]
   },
   "wellbeing": {
-   "score": 213,
-   "seconds": 41,
+   "score": 187,
+   "seconds": 40,
    "keywords": [
     "stress",
-    "करने",
-    "anxiety",
-    "दिमाग",
     "तनाव",
+    "दिमाग",
+    "शांत",
     "overthinking",
-    "होने",
-    "कंट्रोल",
     "motivation",
+    "जीवन",
     "शरीर",
+    "आसान",
+    "होने",
     "काम",
+    "नींद",
     "खत्म",
     "स्ट्रेस",
-    "टेंशन",
-    "चिंता"
+    "पाएं"
    ],
    "hashtags": [
+    "stressrelief",
     "mentalhealth",
     "overthinking",
-    "anxiety",
-    "motivation",
-    "stressrelief",
-    "viralshorts"
+    "meditation",
+    "stressmanagement",
+    "stress"
    ],
    "tags": [
-    "mental health hindi"
+    "stress management"
    ],
    "style": {
-    "question": 0.5,
-    "number": 0.25,
+    "question": 0.45,
+    "number": 0.2,
     "hindi_script": 0.8
    },
    "top": [
     {
-     "id": "BIfsE3iNmQA",
-     "title": "Stress Sirf Unko Hota Hai Jinke Paas Kaam Nahi 😶 | Special Forces Colonel #shorts",
-     "channel": "Mr. Sachin Facts",
-     "seconds": 41,
-     "views": 105680,
-     "per_day": 8768
-    },
-    {
-     "id": "_hVl1CqibxY",
-     "title": "हमेशा लगता है कुछ बुरा होने वाला है? | Anxiety & Overthinking को कंट्रोल करने के 5 तरीके",
-     "channel": "Spotlight with Pawan Kamboj",
-     "seconds": 161,
-     "views": 37293,
-     "per_day": 3033
+     "id": "KMP2XsVDNlM",
+     "title": "Mann ka remote?",
+     "channel": "The Divine Verse",
+     "seconds": 21,
+     "views": 1194,
+     "per_day": 1249
     },
     {
      "id": "NPQhEud8lVE",
      "title": "Overthinking कैसे बंद करें? 😟 दिमाग शांत करने की 4 बातें | Newari Sir #shorts #motivation #tips",
      "channel": "NEWARI SIR ( RES )",
      "seconds": 70,
-     "views": 3173,
-     "per_day": 1399
+     "views": 3453,
+     "per_day": 652
     },
     {
-     "id": "vax137DYLY8",
-     "title": "बिना सर हिलाए आँखो की ये ट्रिक आज़माओ! दिमाग तुरंत Relax हो जाएगा #brainfacts#ytshorts",
-     "channel": "infoverse09",
-     "seconds": 40,
-     "views": 1219,
-     "per_day": 659
+     "id": "a0EDIhrj4Yg",
+     "title": "तनाव मुक्त जीवन जीने के टिप्स  ।          trending#viral#youtube shorts#foryou #",
+     "channel": "Prem yt",
+     "seconds": 142,
+     "views": 587,
+     "per_day": 635
+    },
+    {
+     "id": "Z3pMYmdbYrM",
+     "title": "How Meditation Helped Me Handle Work Stress? | Rajnish Sharma",
+     "channel": "PMC Hindi Online TV",
+     "seconds": 56,
+     "views": 442,
+     "per_day": 482
     },
     {
      "id": "rBanEHr6mpA",
      "title": "एक बुरी खबर और शरीर में तूफान! कैसे काम करता है Stress Hormone | #shorts",
      "channel": "Life Signify",
      "seconds": 43,
-     "views": 5728,
-     "per_day": 529
+     "views": 6416,
+     "per_day": 463
     }
    ]
   },
   "visual": {
-   "score": 20019,
-   "seconds": 31,
+   "score": 6178,
+   "seconds": 48,
    "keywords": [
-    "illusion",
-    "eye",
-    "opticalillusion",
+    "optical",
     "challenge",
     "second",
-    "optical",
-    "yang"
+    "believe",
+    "try",
+    "won't",
+    "eyes",
+    "motivation",
+    "horror",
+    "असली",
+    "रहस्य",
+    "magic",
+    "lifeisbutadream",
+    "trick"
    ],
    "hashtags": [
     "opticalillusion",
-    "illusion"
+    "eyechallenge",
+    "psychologyfacts",
+    "visualillusion",
+    "mindblowing",
+    "eyetest"
    ],
-   "tags": [
-    "youtube shorts"
-   ],
+   "tags": [],
    "style": {
     "question": 0.15,
-    "number": 0.35,
-    "hindi_script": 0.3
+    "number": 0.3,
+    "hindi_script": 0.25
    },
    "top": [
-    {
-     "id": "m18y0QGdBzk",
-     "title": "😱 रेगिस्तान में दिखता पानी असली नहीं होता! | मृगतृष्णा का रहस्य 🌵#viral #shorts #trending",
-     "channel": "Interesting Fact8971",
-     "seconds": 50,
-     "views": 132367,
-     "per_day": 64209
-    },
     {
      "id": "8Dm5eEf9Pc8",
      "title": "Stay Focused! 30-sec Eye Illusion Challenge😱👀 #opticalillusion #eyechallenge #shortsfeed",
      "channel": "AuraMine",
      "seconds": 53,
-     "views": 639328,
-     "per_day": 63599
+     "views": 644549,
+     "per_day": 49263
     },
     {
      "id": "6J8Qda5Z80s",
      "title": "Try This 30-Second Optical Illusion! Your Eyes Won't Believe It! 😵‍💫 #shorts",
      "channel": "Sibtain Facts",
      "seconds": 49,
-     "views": 244791,
-     "per_day": 58463
+     "views": 264507,
+     "per_day": 36643
     },
     {
-     "id": "BjkuanHOA6E",
-     "title": "Can You Find the Hidden Oreo Biscuit? 🍪👀 | 99% Fail This Eye Test!",
-     "channel": "Ravi X Jone",
-     "seconds": 35,
-     "views": 354146,
-     "per_day": 44344
+     "id": "ls30lAhBSzo",
+     "title": "दिमाग हिला देने वाला Illusion 🧠🔥 #shorts #illusion",
+     "channel": "Illusion world",
+     "seconds": 49,
+     "views": 324549,
+     "per_day": 35730
     },
     {
-     "id": "6933uSSwgFw",
-     "title": "कमाल की confusing photo_part3#shorts",
-     "channel": " FactAryan ",
-     "seconds": 29,
-     "views": 120255,
-     "per_day": 38135
+     "id": "zMdLX9PMBH0",
+     "title": "#facts #illusion #hindi #horror #motivation",
+     "channel": "SK_LIVE_STAN_05",
+     "seconds": 50,
+     "views": 30981,
+     "per_day": 29543
+    },
+    {
+     "id": "m18y0QGdBzk",
+     "title": "😱 रेगिस्तान में दिखता पानी असली नहीं होता! | मृगतृष्णा का रहस्य 🌵#viral #shorts #trending",
+     "channel": "Interesting Fact8971",
+     "seconds": 50,
+     "views": 135112,
+     "per_day": 26530
     }
    ]
   },
   "maths": {
-   "score": 40135,
-   "seconds": 75,
+   "score": 27562,
+   "seconds": 43,
    "keywords": [
     "trick",
     "mathstricks",
     "easy",
     "tricks",
+    "ट्रिक",
     "mathematics",
-    "education",
+    "multiply",
     "mathshorts",
-    "multiple",
-    "lea",
+    "जानते",
     "students",
-    "digit",
-    "square",
-    "class",
+    "exam",
     "board",
-    "multiplication"
+    "class",
+    "digit",
+    "सेकंड"
    ],
    "hashtags": [
     "mathstricks",
-    "education",
     "mathematics",
     "mathshorts",
     "tricks",
-    "mathtricks"
-   ],
-   "tags": [
+    "mathtricks",
     "education"
    ],
+   "tags": [],
    "style": {
-    "question": 0.15,
-    "number": 0.6,
-    "hindi_script": 0.15
+    "question": 0.1,
+    "number": 0.65,
+    "hindi_script": 0.4
    },
    "top": [
     {
@@ -480,64 +490,66 @@
      "title": "Table of 50 90% fail 😱 #maths #mathstricks #mathsab70",
      "channel": "Mathsab70 ",
      "seconds": 24,
-     "views": 2876646,
-     "per_day": 361931
-    },
-    {
-     "id": "em3rBXNUGUY",
-     "title": "Simple Percentage Trick | 3D Animation #3deye",
-     "channel": "3D Eye",
-     "seconds": 98,
-     "views": 4570704,
-     "per_day": 352685
+     "views": 3117176,
+     "per_day": 283913
     },
     {
      "id": "8LTPThnIaWU",
      "title": "Multiply by 6 with this surprising trick !  #MathTrick #MathShorts #maths #mathematics #mathstricks",
      "channel": "Quickmath shorts",
      "seconds": 20,
-     "views": 2054602,
-     "per_day": 192904
+     "views": 2221946,
+     "per_day": 162397
     },
     {
-     "id": "ATz45-yd2v8",
-     "title": "🧠..Multiple trick..×.. 📚 so easy..... math ke lea..🤔..#shorts #viral #tricks #multiple #maths #easy",
-     "channel": "AB Edu Point",
-     "seconds": 155,
-     "views": 467676,
-     "per_day": 58581
+     "id": "LLcaPtk4gPA",
+     "title": "Easy Math Trick ✍️। Math Hack 🤯। #maths #shorts #tricks #ytshorts #learning #mathematics",
+     "channel": "PoojaWithMath",
+     "seconds": 17,
+     "views": 654023,
+     "per_day": 73238
     },
     {
-     "id": "cUW9eX4cETM",
-     "title": "2-Digit Square Trick | 3D Animation",
-     "channel": "3D Eye",
-     "seconds": 69,
-     "views": 165422,
-     "per_day": 55795
+     "id": "HtwRM2L8D9Y",
+     "title": "2 से गुणा करने की ये जादुई ट्रिक 99% लोग नहीं जानते! | Math Trick #shorts #multiply #mathskillx",
+     "channel": "Math skillx ",
+     "seconds": 30,
+     "views": 130289,
+     "per_day": 54138
+    },
+    {
+     "id": "YIOzMEm9wCs",
+     "title": "Students copy is finished ❌😭 Class 10 | Board exam #cbse #class10 #boardexam2027",
+     "channel": "sikhe hindustan",
+     "seconds": 51,
+     "views": 526138,
+     "per_day": 47537
     }
    ]
   },
   "science": {
-   "score": 145890,
+   "score": 110505,
    "seconds": 97,
    "keywords": [
-    "science",
     "hai",
     "galti",
     "aur",
+    "whale",
     "documentary",
-    "रेगिस्तान"
+    "रेगिस्तान",
+    "साइंस",
+    "sciencefacts"
    ],
    "hashtags": [
-    "science",
     "sciencefacts",
-    "hindifacts"
+    "hindifacts",
+    "amazingfacts"
    ],
    "tags": [],
    "style": {
-    "question": 0.65,
-    "number": 0.35,
-    "hindi_script": 0.45
+    "question": 0.6,
+    "number": 0.3,
+    "hindi_script": 0.4
    },
    "top": [
     {
@@ -545,59 +557,55 @@
      "title": "This Ant Fell From Floor 100 🐜#shorts #ant #science #hindi",
      "channel": "Kai D. Films",
      "seconds": 21,
-     "views": 3222610,
-     "per_day": 1096994
+     "views": 3264196,
+     "per_day": 546862
     },
     {
      "id": "9NRBBGimguw",
      "title": "Dam Kaise Banta Hai? 1 Galti Aur Pura Gaon Beh Jayega 😱",
      "channel": "Code Irfan ",
      "seconds": 67,
-     "views": 3395728,
-     "per_day": 561065
+     "views": 3594403,
+     "per_day": 395704
     },
     {
      "id": "4KtFHOFQus4",
      "title": "How to Design a Blue Whale Bigger Than a Dinosaur #Shorts",
      "channel": "nature engineering ",
      "seconds": 86,
-     "views": 2112381,
-     "per_day": 428074
+     "views": 2238858,
+     "per_day": 281055
+    },
+    {
+     "id": "87Oa5zhaPio",
+     "title": "How tower cranes climb and come down, explained in Hindi 🏗️ #shorts #science",
+     "channel": "Math Motion Science",
+     "seconds": 50,
+     "views": 1486920,
+     "per_day": 279873
     },
     {
      "id": "zG_bDprGq8w",
      "title": "डूबती कार का दरवाज़ा क्यों नहीं खुलता और शीशा मुक्के से क्यों नहीं टूटता? 🤯 #shorts #shortsfeed",
      "channel": "NextGen Facts 2.0",
      "seconds": 152,
-     "views": 3223738,
-     "per_day": 317404
-    },
-    {
-     "id": "1lstsICF2_8",
-     "title": "Nainital mein ye kya chhupa hai? 😳",
-     "channel": "Zero Gravity Gyaan",
-     "seconds": 81,
-     "views": 896713,
-     "per_day": 308546
+     "views": 3471438,
+     "per_day": 263230
     }
    ]
   },
   "moral": {
-   "score": 352112,
-   "seconds": 124,
+   "score": 256697,
+   "seconds": 114,
    "keywords": [
     "story",
     "emotional",
-    "animation",
-    "रात",
-    "देखकर",
-    "आया",
-    "माँ",
-    "गाँव",
-    "इंतज़ार",
     "horror",
-    "जिस",
-    "खाना"
+    "भाई",
+    "माँ",
+    "खाना",
+    "moralstory",
+    "hindikahani"
    ],
    "hashtags": [
     "hindikahani",
@@ -605,73 +613,72 @@
     "moralstory",
     "hearttouchingstory",
     "hindistory",
-    "motivationalstory"
+    "familystory"
    ],
    "tags": [],
    "style": {
-    "question": 0.1,
-    "number": 0.3,
-    "hindi_script": 0.75
+    "question": 0.15,
+    "number": 0.4,
+    "hindi_script": 0.7
    },
    "top": [
     {
-     "id": "ztXUB6d_zfw",
-     "title": "Farmer Insulted at Tractor Showroom, Then Bought All the Tractors! 😱 | Moral Story",
-     "channel": "Simi’s Reverie ",
-     "seconds": 168,
-     "views": 2894229,
-     "per_day": 2416706
-    },
-    {
-     "id": "2R0MIBlE6Ek",
-     "title": "ऐसी शादी आपने कभी नही देखी होगी, क्योंकि #hearttouching #story",
-     "channel": "Rk wedding stories ",
-     "seconds": 132,
-     "views": 10404502,
-     "per_day": 2068647
+     "id": "4Zaek7KdrS4",
+     "title": "सब भागे, पर भाइयों ने रस्सी नहीं छोड़ी | भाई का भरोसा | Emotional Story in Hindi",
+     "channel": "Baba Tales Ai ",
+     "seconds": 149,
+     "views": 4796140,
+     "per_day": 1985694
     },
     {
      "id": "lI7ec_itUEQ",
      "title": "Gaon Ka Pehla Pakka Ghar 90s Ki Emotional Hindi Nostalgia Story|| #90s #nostalgia #90severgreen",
      "channel": "The Nostalgic Cafe",
      "seconds": 87,
-     "views": 3327427,
-     "per_day": 812735
+     "views": 3347229,
+     "per_day": 469761
+    },
+    {
+     "id": "v4yC8EBJTjM",
+     "title": "हर बार मैं ही क्यों पहल करूँ? 💔 | पति-पत्नी की एक अनोखी कहानी ❤️ | #StoriesOfShazia #husband_wife",
+     "channel": "Stories of Shazia ",
+     "seconds": 128,
+     "views": 2405270,
+     "per_day": 397173
+    },
+    {
+     "id": "tLnD-h0o0nQ",
+     "title": "Seat Number 7 💔 Sirf 5 Rupaye Kam The... | Emotional Hindi Story",
+     "channel": "ComoT Boxy",
+     "seconds": 60,
+     "views": 2547292,
+     "per_day": 362742
     },
     {
      "id": "ciIhe4G_-X8",
      "title": "माँ की रिटायरमेंट पार्टी में सिर्फ दाल-चावल… थाली देखकर रो पड़े सभी मेहमान! 🥹❤️ #Shorts #motivation",
      "channel": "StoryZaika",
      "seconds": 98,
-     "views": 1314067,
-     "per_day": 600996
-    },
-    {
-     "id": "MP3IKfu81Xg",
-     "title": "गरीबों की मौत का पाप राजा को नहीं, बल्कि गांव वालों को लगा! 😱 | सच्ची सीख देने वाली कहानी",
-     "channel": "MotivationalBaba02",
-     "seconds": 153,
-     "views": 3971187,
-     "per_day": 575226
+     "views": 1857288,
+     "per_day": 355955
     }
    ]
   },
   "living": {
-   "score": 101334,
-   "seconds": 47,
+   "score": 98671,
+   "seconds": 39,
    "keywords": [
     "lifelessons",
     "motivation",
-    "ghar",
     "जिंदगी",
-    "money",
-    "जीवन",
-    "जीने",
-    "कला",
     "emotional",
-    "story",
-    "करना",
-    "साथ"
+    "lesson",
+    "ghar",
+    "motivational",
+    "सीख",
+    "money",
+    "दर्द",
+    "quotes"
    ],
    "hashtags": [
     "lifelessons",
@@ -681,82 +688,93 @@
     "hindistories",
     "motivationalquotes"
    ],
-   "tags": [],
+   "tags": [
+    "hindi shorts"
+   ],
    "style": {
-    "question": 0.25,
-    "number": 0.2,
+    "question": 0.2,
+    "number": 0.3,
     "hindi_script": 0.6
    },
    "top": [
     {
-     "id": "ykDdlfNPa40",
-     "title": "पैसों की ताकत जाननी है तो इसे पढ़ो ✅🔥 #motivation #lifelessons #trendingshorts",
-     "channel": "Shibbu_facts",
-     "seconds": 6,
-     "views": 4473985,
-     "per_day": 564881
+     "id": "8lnG5U69Rf8",
+     "title": "An Indian Lesson You Can Wear 😂🇮🇳 | Part 2 | COUNTS",
+     "channel": "COUNTS",
+     "seconds": 43,
+     "views": 8422100,
+     "per_day": 650974
     },
     {
      "id": "lzv7uUyw-SI",
      "title": "3 Tarah Ki Auratein Kabhi Apna Ghar Nahi Basa Paati 😱 | Life Reality #short",
      "channel": "Katha Sudha Dhara",
      "seconds": 29,
-     "views": 1013313,
-     "per_day": 348188
-    },
-    {
-     "id": "drR2GLZhT8g",
-     "title": "जिंदगी की सबसे बड़ी सीख 😔 | #shorts #motivation",
-     "channel": "THOUGHT EMPIRE",
-     "seconds": 6,
-     "views": 471566,
-     "per_day": 256381
+     "views": 1492385,
+     "per_day": 251179
     },
     {
      "id": "h7EaL7qSpeU",
      "title": "टेंशन क्यों लेते हो ? 😲 अंगद से सीखो जीवन जीने की कला ! BK Dr. Sachin Parab",
      "channel": "Godlywood Studio",
      "seconds": 76,
-     "views": 2175308,
-     "per_day": 233323
+     "views": 2373255,
+     "per_day": 192097
     },
     {
-     "id": "dl8I1Ph6FoQ",
-     "title": "Rich vs Poor: How Money Shapes Your Mindset | Part 1 #shorts",
-     "channel": "Unkahi Truth",
-     "seconds": 144,
-     "views": 770066,
-     "per_day": 197131
+     "id": "drR2GLZhT8g",
+     "title": "जिंदगी की सबसे बड़ी सीख 😔 | #shorts #motivation",
+     "channel": "THOUGHT EMPIRE",
+     "seconds": 6,
+     "views": 709308,
+     "per_day": 145630
+    },
+    {
+     "id": "zrXSx2KXLpA",
+     "title": "He Destroyed His Enemy With Free Bread #MoralStory #KingStory #LifeLessons",
+     "channel": "World Opinion",
+     "seconds": 146,
+     "views": 588965,
+     "per_day": 125335
     }
    ]
   },
   "money": {
-   "score": 346,
-   "seconds": 26,
+   "score": 756,
+   "seconds": 21,
    "keywords": [
     "बचाने",
     "पैसे",
     "तरीका",
-    "पैसा",
-    "आसान",
-    "अमीर",
     "तरीके",
-    "सैलरी",
-    "जल्दी",
-    "saving",
-    "नया"
+    "पैसा",
+    "नया",
+    "अनोखा",
+    "जानिए",
+    "motivation",
+    "बचत",
+    "निकाला",
+    "चाय",
+    "अमीर",
+    "आसान",
+    "पहली"
    ],
    "hashtags": [
-    "personalfinance",
-    "moneytips",
+    "viralshorts",
+    "funnyshorts",
     "moneymanagement",
-    "hindifinance"
+    "personalfinance",
+    "moneysaving",
+    "financialfreedom"
    ],
-   "tags": [],
+   "tags": [
+    "personal finance india",
+    "salary saving tips"
+   ],
    "style": {
-    "question": 0.35,
-    "number": 0.35,
-    "hindi_script": 0.9
+    "question": 0.3,
+    "number": 0.4,
+    "hindi_script": 0.95
    },
    "top": [
     {
@@ -764,72 +782,71 @@
      "title": "अंकल को बच्चे ने सिखाया पैसे बचाने का तरीका 😂🍎 | Funny Baby Shorts #shorts",
      "channel": "Ai Funny Tool",
      "seconds": 11,
-     "views": 27889,
-     "per_day": 3967
+     "views": 27897,
+     "per_day": 2773
+    },
+    {
+     "id": "769iVXVjn9w",
+     "title": "😂 पैसे बचाने का अनोखा तरीका! 🤣",
+     "channel": "@Rahis Comedian 99",
+     "seconds": 11,
+     "views": 3380,
+     "per_day": 2497
+    },
+    {
+     "id": "Axz1jZf_CHM",
+     "title": "एक चाय की दुकान से समझो पैसे कमाने के 4 तरीके! Job से Investment तक",
+     "channel": "Pramosh",
+     "seconds": 60,
+     "views": 10116,
+     "per_day": 1454
     },
     {
      "id": "1QM-P9PaG8Q",
      "title": "पैसे की बचत कैसे करें? 💰 जानिए धन बचाने के ये खास उपाय | पैसा टिकाने का सरल तरीका | धन प्राप्ति उपाय",
      "channel": "The Shivani Sahu",
      "seconds": 27,
-     "views": 5844,
-     "per_day": 3189
+     "views": 6932,
+     "per_day": 1425
     },
     {
      "id": "4jCAva5dMnk",
      "title": "पैसा बचाने के 4 ऐसे तरीके 💰 | अमीर बनना है तो ये 4 बातें सीख लो! | Business Motivation #shorts",
      "channel": "The Business Mind",
      "seconds": 13,
-     "views": 7613,
-     "per_day": 2312
-    },
-    {
-     "id": "gFAtbMAZgkI",
-     "title": "सैलरी क्यों नहीं बचती? पैसे बचाने का आसान तरीका 🪣 #shorts #moneysystem",
-     "channel": "Money System",
-     "seconds": 48,
-     "views": 1084,
-     "per_day": 2168
-    },
-    {
-     "id": "aA-YAwfciok",
-     "title": "पैसे बचाने के 10 आसान तरीके ✨💰 #shorts #motivation #trending #viral",
-     "channel": "Jj motivationai1989 Jj motivationai",
-     "seconds": 16,
-     "views": 9017,
-     "per_day": 1410
+     "views": 8272,
+     "per_day": 1308
     }
    ]
   },
   "strategy": {
-   "score": 12738,
-   "seconds": 72,
+   "score": 20097,
+   "seconds": 70,
    "keywords": [
+    "business",
     "फिर",
-    "study",
-    "case",
-    "बदल",
-    "जिसने",
-    "story",
-    "shampoo",
-    "chik",
     "crore",
-    "har",
-    "businesscasestudy"
+    "महीना",
+    "case",
+    "study",
+    "story",
+    "जिसने",
+    "बदल",
+    "don't"
    ],
    "hashtags": [
-    "businesscasestudy",
-    "entrepreneurship",
     "businessideas",
-    "successstory",
-    "businessstory",
-    "marketingstrategy"
+    "businesscasestudy",
+    "business",
+    "entrepreneurship",
+    "indianbusiness",
+    "successstory"
    ],
    "tags": [],
    "style": {
-    "question": 0.1,
-    "number": 0.5,
-    "hindi_script": 0.3
+    "question": 0.05,
+    "number": 0.4,
+    "hindi_script": 0.45
    },
    "top": [
     {
@@ -837,211 +854,213 @@
      "title": "Bournvita's Unique Marketing 😲",
      "channel": "Lucky Rathod",
      "seconds": 57,
-     "views": 419185,
-     "per_day": 143037
+     "views": 439812,
+     "per_day": 73770
     },
     {
-     "id": "PU9ko3_Cx-E",
-     "title": "20 पानीपुरी वाले थे, फिर आया 21वां… जिसने पूरा खेल बदल दिया! 😱 | Business Case Study #story",
-     "channel": "HidDoc",
-     "seconds": 131,
-     "views": 130933,
-     "per_day": 68673
+     "id": "PWNr0WaoeFA",
+     "title": "छोटा सा गेट, ₹2 लाख महीना! 😱 EV Charging Business का कमाल #shorts",
+     "channel": "Kadir Khan01",
+     "seconds": 121,
+     "views": 62480,
+     "per_day": 67692
     },
     {
      "id": "jjDYm1Yt-eE",
      "title": "​₹60 का टिफिन, फिर भी बाहर SUV खड़ी है।#shorts  #shortsfeed",
      "channel": "ProfitMantra",
      "seconds": 124,
-     "views": 487893,
-     "per_day": 54275
+     "views": 501396,
+     "per_day": 41712
     },
     {
-     "id": "Uy8jlzzpwWg",
-     "title": "Defender NOT Ready for This #shorts #millionairemindset #viral #tranding",
+     "id": "PU9ko3_Cx-E",
+     "title": "20 पानीपुरी वाले थे, फिर आया 21वां… जिसने पूरा खेल बदल दिया! 😱 | Business Case Study #story",
+     "channel": "HidDoc",
+     "seconds": 131,
+     "views": 193150,
+     "per_day": 39116
+    },
+    {
+     "id": "_u_gd-Ku3_4",
+     "title": "Don't Miss Science Class #shortsviral #tranding #viral #shorts #motivation",
      "channel": "Akash Speaks",
-     "seconds": 33,
-     "views": 35803,
-     "per_day": 41205
-    },
-    {
-     "id": "Y10ZNGukNo0",
-     "title": "दूल्हा नहीं, दुल्हन नहीं, फिर भी 280 लोग पैसे देकर आए 😳 #shorts",
-     "channel": "Vyapaar Nama",
-     "seconds": 164,
-     "views": 56587,
-     "per_day": 39577
+     "seconds": 25,
+     "views": 65499,
+     "per_day": 31260
     }
    ]
   },
   "kahani": {
-   "score": 166225,
-   "seconds": 134,
+   "score": 125929,
+   "seconds": 102,
    "keywords": [
-    "story",
     "motivation",
-    "kahani",
-    "गांव",
+    "story",
     "कहानी",
-    "sir",
-    "लेकिन"
+    "पिता",
+    "hindikahani",
+    "motivational",
+    "sir"
    ],
    "hashtags": [
     "hindikahani",
     "motivationalstory",
     "lifelessons",
     "moralstory",
-    "hearttouchingstory",
-    "emotionalstory"
+    "emotionalstory",
+    "motivation"
    ],
    "tags": [],
    "style": {
     "question": 0.05,
-    "number": 0.1,
-    "hindi_script": 0.6
+    "number": 0.05,
+    "hindi_script": 0.65
    },
    "top": [
+    {
+     "id": "M_-ypE8xrLw",
+     "title": "एक पिता का अनदेखा प्यार ❤️  #motivationmonday #cartoon #transformyourlifetoday",
+     "channel": "Rajan Gond",
+     "seconds": 73,
+     "views": 2811973,
+     "per_day": 716120
+    },
     {
      "id": "LLmSKT-5Odk",
      "title": "मकान मिला, मगर रिश्ते खो गए! 😢💔  #motivationmonday #cartoon #transformyourlifetoday",
      "channel": "Rajan Gond",
      "seconds": 106,
-     "views": 2490746,
-     "per_day": 1068581
-    },
-    {
-     "id": "ciIhe4G_-X8",
-     "title": "माँ की रिटायरमेंट पार्टी में सिर्फ दाल-चावल… थाली देखकर रो पड़े सभी मेहमान! 🥹❤️ #Shorts #motivation",
-     "channel": "StoryZaika",
-     "seconds": 98,
-     "views": 1314067,
-     "per_day": 600996
+     "views": 2495827,
+     "per_day": 465450
     },
     {
      "id": "MP3IKfu81Xg",
      "title": "गरीबों की मौत का पाप राजा को नहीं, बल्कि गांव वालों को लगा! 😱 | सच्ची सीख देने वाली कहानी",
      "channel": "MotivationalBaba02",
      "seconds": 153,
-     "views": 3971187,
-     "per_day": 575226
+     "views": 4561434,
+     "per_day": 459128
     },
     {
-     "id": "w07BXGA_5ao",
-     "title": "\"सरपंच ने पूरा गांव खा लिया!\"  #motivationmonday #cartoon #transformyourlifetoday",
-     "channel": "Rajan Gond",
-     "seconds": 56,
-     "views": 1448635,
-     "per_day": 499290
+     "id": "ciIhe4G_-X8",
+     "title": "माँ की रिटायरमेंट पार्टी में सिर्फ दाल-चावल… थाली देखकर रो पड़े सभी मेहमान! 🥹❤️ #Shorts #motivation",
+     "channel": "StoryZaika",
+     "seconds": 98,
+     "views": 1857288,
+     "per_day": 355955
     },
     {
      "id": "xiHTsNj9dOA",
      "title": "Sone Ka Katora Aur Chor Ki Sachchi Kahani | Acharya Nagarjun Story #shorts #youtubeshorts #viral",
      "channel": "Mastermind ASHU",
      "seconds": 175,
-     "views": 2824643,
-     "per_day": 476158
+     "views": 3110049,
+     "per_day": 346971
     }
    ]
   },
   "bhakti": {
-   "score": 267055,
-   "seconds": 15,
+   "score": 382784,
+   "seconds": 85,
    "keywords": [
-    "भजन",
-    "राधा",
-    "radha",
-    "laddugopal",
-    "shortvideo",
-    "hanuman",
-    "par",
-    "hoi",
-    "kripa",
-    "ram",
-    "सुख"
+    "radhakrishna",
+    "montage",
+    "song",
+    "love",
+    "krishnastatus",
+    "status",
+    "गोपाल",
+    "लड्डू",
+    "laddugopal"
    ],
    "hashtags": [
-    "shortvideo",
-    "krishna"
+    "radhakrishna",
+    "krishna",
+    "radheradhe"
    ],
    "tags": [],
    "style": {
-    "question": 0.05,
-    "number": 0.05,
-    "hindi_script": 0.7
+    "question": 0.0,
+    "number": 0.1,
+    "hindi_script": 0.5
    },
    "top": [
     {
-     "id": "UqhDzqDGhKw",
-     "title": "🙏 राधा की तमन्ना 🥰 राधे कृष्णा 💕🌹 #shorts #radha #trending #reel #yt #youtubeshorts #viral #bhakti",
-     "channel": "Creator Amit Bhakti ",
-     "seconds": 10,
-     "views": 974107,
-     "per_day": 1948214
+     "id": "rAqRTStR1ag",
+     "title": "#montage",
+     "channel": "Movie Nest 7",
+     "seconds": 178,
+     "views": 2358835,
+     "per_day": 2460355
     },
     {
-     "id": "RhBJanFBo0I",
-     "title": "Jagannath Chakanayan ‼️🛕‼️ inderdesh ji Upadhyay #agnipath #indreshji #jagannath #bhajan #devotional",
-     "channel": "Sanatan vibes 2006",
+     "id": "_BMDzTtUIB0",
+     "title": "Jagannath Chaka Nain Neelachal Wale | Puri Jagannath Bhajan 2026 | Jagannath Song | #shorts",
+     "channel": "mythological.artiest",
+     "seconds": 16,
+     "views": 5751259,
+     "per_day": 1470332
+    },
+    {
+     "id": "8OT61eLCQow",
+     "title": "#comedian",
+     "channel": "ExplainCell",
+     "seconds": 113,
+     "views": 921273,
+     "per_day": 1090728
+    },
+    {
+     "id": "AiTUwS9OW9Q",
+     "title": "#contentcreator",
+     "channel": "CineTadkaYT",
+     "seconds": 32,
+     "views": 3022150,
+     "per_day": 879171
+    },
+    {
+     "id": "DlpDS6N8lxI",
+     "title": "कृष्ण की तमन्ना है🌺🦚🙏🕉️#radhakrishna #status #krishnastatus #bhajan #bhakti #love #viral",
+     "channel": "RS BHAKTI 90",
      "seconds": 11,
-     "views": 1706770,
-     "per_day": 1250858
-    },
-    {
-     "id": "6FEEoAGJOTI",
-     "title": "दलदल में फंसे जैक को बचाने आए दो छोटे नेवले ! 😳 #shorts",
-     "channel": "MOVIE MYSTERY",
-     "seconds": 86,
-     "views": 3617260,
-     "per_day": 1245735
-    },
-    {
-     "id": "amxnV84B6yU",
-     "title": "mere chote se laddugopal 🧿✨ #shorts #shortvideo #trending #bhakti #bhajan #balgopal #reel I",
-     "channel": "~ JAGAT BHAKTI ॥",
-     "seconds": 10,
-     "views": 1387459,
-     "per_day": 669062
-    },
-    {
-     "id": "xxN0I0kgaq0",
-     "title": "🥰राधा ले आईं लड्डू गोपाल का नाश्ता🥰#cute#laddugopal#radhakrishna#bhakti#trending#shorts#bhajan 🪷🦚🪈🐚",
-     "channel": "Rai's Thought",
-     "seconds": 15,
-     "views": 2835452,
-     "per_day": 645506
+     "views": 3647768,
+     "per_day": 867066
     }
    ]
   },
   "law": {
-   "score": 205,
+   "score": 100,
    "seconds": 64,
    "keywords": [
     "case",
     "section",
-    "कोर्ट",
-    "साथ",
-    "केस",
-    "advice",
-    "kya",
     "hai",
-    "baad",
-    "know",
-    "jail",
     "contract",
-    "free",
+    "indianlaw",
+    "पूरी",
+    "baad",
+    "kya",
+    "act",
+    "jail",
+    "aur",
+    "know",
     "supremecourt"
    ],
    "hashtags": [
     "indianlaw",
     "lawstudents",
     "supremecourt",
-    "legalawareness"
+    "legaleducation",
+    "legalawareness",
+    "llb"
    ],
-   "tags": [],
+   "tags": [
+    "indian contract act 1872"
+   ],
    "style": {
-    "question": 0.5,
-    "number": 0.55,
-    "hindi_script": 0.45
+    "question": 0.65,
+    "number": 0.45,
+    "hindi_script": 0.4
    },
    "top": [
     {
@@ -1049,115 +1068,110 @@
      "title": "पत्नी अपनी मर्जी से ससुराल छोड़ दे तो क्या वापस आने का हक है? 😱 High Court का फैसला! #shorts",
      "channel": "Court & Crime Podcast India",
      "seconds": 73,
-     "views": 156465,
-     "per_day": 21989
+     "views": 160528,
+     "per_day": 15820
     },
     {
      "id": "SCjDaphriLA",
      "title": "Kesavananda Bharati Case in Hindi: Basic Structure क्या है? #shorts",
      "channel": "Law Logic And Learning",
      "seconds": 75,
-     "views": 36204,
-     "per_day": 15868
+     "views": 65576,
+     "per_day": 12343
     },
     {
-     "id": "U5_vxX3bA_I",
-     "title": "₹60 लाख का शादी खर्च मांगा, कोर्ट ने पूछा बिल कहाँ हैं? 😱 CPC Order 11 | Matrimonial Case #shorts",
+     "id": "hvvaNLnOA90",
+     "title": "Court Order की Certified Copy कैसे मिलेगी? 😱 जानिए पूरी प्रक्रिया | Legal Advice #shorts",
      "channel": "Court & Crime Podcast India",
-     "seconds": 80,
-     "views": 59729,
-     "per_day": 9713
+     "seconds": 11,
+     "views": 12605,
+     "per_day": 4016
     },
     {
-     "id": "MxxZbp_gpGY",
-     "title": "46 साल बाद सोनिया पर FIR! कानून पर उठे सवाल! | Sonia Gandhi | the live tv",
-     "channel": "The Live Tv",
-     "seconds": 67,
-     "views": 34354,
-     "per_day": 7039
+     "id": "o5G2brGk2l8",
+     "title": "BJP और Congress ने 42 साल पीछे जाकर कानून कैसे बदला? 😱 #shorts #fcra",
+     "channel": "professor Khurana",
+     "seconds": 83,
+     "views": 748,
+     "per_day": 1496
     },
     {
-     "id": "lmsTf1rh7E0",
-     "title": "कोर्ट में केस चल रहा है, फिर भी बेच दी प्रॉपर्टी? खरीदार के साथ क्या होगा! | Section 52 TPA",
-     "channel": "Advocate Yogesh Aggarwal",
-     "seconds": 116,
-     "views": 15922,
-     "per_day": 4215
+     "id": "xdYdyzs1Ud8",
+     "title": "⚖️ जज (Judge) कैसे बनें? पूरी जानकारी हिंदी में!#short#viralvideo",
+     "channel": "2D Cartoon Duniya",
+     "seconds": 58,
+     "views": 1183,
+     "per_day": 1228
     }
    ]
   },
   "samaj": {
-   "score": 793,
-   "seconds": 60,
+   "score": 607,
+   "seconds": 53,
    "keywords": [
-    "भारत",
-    "रहते",
-    "hain",
-    "indianhistory",
-    "geography",
-    "factshindi",
-    "पहले",
-    "map",
+    "bharat",
+    "ट्रेन",
+    "असली",
+    "india's",
+    "कहानी",
+    "खतरनाक",
     "samosa",
-    "nahi"
+    "kaise",
+    "mein"
    ],
    "hashtags": [
     "indianhistory",
-    "hindifacts",
     "historyfacts",
-    "geography",
-    "historyinhindi",
-    "historyshorts"
+    "amazingfacts",
+    "historyshorts",
+    "hindifacts"
    ],
-   "tags": [
-    "hindi facts",
-    "youtube shorts"
-   ],
+   "tags": [],
    "style": {
-    "question": 0.5,
-    "number": 0.35,
+    "question": 0.55,
+    "number": 0.3,
     "hindi_script": 0.55
    },
    "top": [
     {
-     "id": "oFqvS-KzsFk",
-     "title": "Kya Aapko Ye Sikke Yaad Hain? #shorts #facts #viral #history #ytshorts #documentary #amazingfacts",
-     "channel": "Factz Verse",
-     "seconds": 32,
-     "views": 1116375,
-     "per_day": 86740
+     "id": "IRTvD27enIs",
+     "title": "डंडे के सहारे 1 पटरी पर चलती ट्रेन! 😱 फिर बंद क्यों हुई? #shorts",
+     "channel": "EW: Education For Win",
+     "seconds": 17,
+     "views": 202274,
+     "per_day": 40452
     },
     {
-     "id": "JjiYVOqvExY",
-     "title": "Why he Burned Bones Secretly | 1893 Midnight Raid #history #facts #indianhistory #motivation #shorts",
-     "channel": "खोऽनन्तः",
-     "seconds": 172,
-     "views": 856283,
-     "per_day": 71917
+     "id": "BgyH7RhpZj4",
+     "title": "भारत की आधी पटरी, आधी सड़क वाली ट्रेन! 😱 क्या थी नाकामी की असली वजह? #shorts #GK",
+     "channel": "EW: Education For Win",
+     "seconds": 18,
+     "views": 94921,
+     "per_day": 11623
     },
     {
      "id": "WwLUsn_7zYw",
      "title": "Jodhpur Almost Joined Pakistan (1947) #facts #history #india #geography #hindi #maps #geopolitics",
      "channel": "Maddy Bwaz",
      "seconds": 84,
-     "views": 22043,
-     "per_day": 18481
+     "views": 34210,
+     "per_day": 8099
     },
     {
-     "id": "eF616spXVxg",
-     "title": "भारत में कितने ईसाई रहते हैं? /Jesus Christ History #shorts #Christianity #JesusChrist  #FactsHindi",
-     "channel": "IndiaParoles",
-     "seconds": 42,
-     "views": 79001,
-     "per_day": 8913
+     "id": "otSCU4pvIU8",
+     "title": "पहले अग्रेज भारतीय लोगों पे अत्याचार #भारतीयलोग #भारत # #hindi #facts",
+     "channel": "gudiya all songs 0895",
+     "seconds": 45,
+     "views": 20969,
+     "per_day": 3064
     },
     {
-     "id": "5h3ES0oKrJs",
-     "title": "India Ke 28 States Bane Kaise? 😱 1947 Se 2026 Tak Map Badal Gaya!",
-     "channel": "50secondexplain",
-     "seconds": 132,
-     "views": 47967,
-     "per_day": 6082
+     "id": "Lx-GqugRu3c",
+     "title": "🇮🇳 **भारत की सीमाएं कैसे बनीं? पूरी कहानी! 🗺️ | History of India's Borders**",
+     "channel": "The Curious Lab",
+     "seconds": 142,
+     "views": 1243,
+     "per_day": 2486
     }
    ]
   }

@@ -1631,6 +1631,86 @@
       "hook": "ghazal",
       "style": "ghazal",
       "slot": "morning"
+    },
+    "3344908222381142": {
+      "id": "samaj-coins",
+      "at": "2026-12-30T13:05:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "samaj",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening"
+    },
+    "2231356010781607": {
+      "id": "monte-cristo-04",
+      "at": "2026-12-30T15:05:00+00:00",
+      "score": 14.84,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 1.0,
+      "reactions": 1.0,
+      "avg_watch_s": 59.0,
+      "category": "serial",
+      "hook": "story",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1365422835663795": {
+      "id": "chandrakanta-04",
+      "at": "2026-12-30T16:05:00+00:00",
+      "score": 1.32,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 6.4,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1038172472082413": {
+      "id": "ghazal:gehne",
+      "at": "2026-12-30T13:35:00+00:00",
+      "score": 0.0,
+      "reach": 0.0,
+      "nonfollower_reach": 0.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 0.0,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening"
+    },
+    "1484714729932335": {
+      "id": "riddle:pen-notebook",
+      "at": "2026-12-30T14:35:00+00:00",
+      "score": 9.5,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 47.3,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -1688,20 +1768,20 @@
         "avg": 5.41
       },
       "samaj": {
-        "n": 5,
-        "avg": 1.27
+        "n": 6,
+        "avg": 1.06
       },
       "serial": {
-        "n": 6,
-        "avg": 4.36
+        "n": 8,
+        "avg": 5.29
       },
       "ghazal": {
-        "n": 8,
-        "avg": 6.54
+        "n": 9,
+        "avg": 5.82
       },
       "riddle": {
-        "n": 2,
-        "avg": 8.67
+        "n": 3,
+        "avg": 8.95
       },
       "law": {
         "n": 1,
@@ -1754,28 +1834,28 @@
         "avg": 1.93
       },
       "secret": {
-        "n": 6,
-        "avg": 1.22
+        "n": 7,
+        "avg": 1.04
       },
       "story": {
-        "n": 4,
-        "avg": 2.75
+        "n": 5,
+        "avg": 5.17
       },
       "shock": {
-        "n": 9,
-        "avg": 3.14
+        "n": 10,
+        "avg": 2.96
       },
       "myth": {
         "n": 2,
         "avg": 1.02
       },
       "ghazal": {
-        "n": 8,
-        "avg": 6.54
+        "n": 9,
+        "avg": 5.82
       },
       "riddle": {
-        "n": 2,
-        "avg": 8.67
+        "n": 3,
+        "avg": 8.95
       }
     },
     "style": {
@@ -1788,8 +1868,8 @@
         "avg": 3.14
       },
       "story": {
-        "n": 47,
-        "avg": 4.11
+        "n": 50,
+        "avg": 4.19
       },
       "bhajan": {
         "n": 15,
@@ -1800,18 +1880,18 @@
         "avg": 4.73
       },
       "ghazal": {
-        "n": 8,
-        "avg": 6.54
+        "n": 9,
+        "avg": 5.82
       },
       "quiz-song": {
-        "n": 2,
-        "avg": 8.67
+        "n": 3,
+        "avg": 8.95
       }
     },
     "slot": {
       "evening": {
-        "n": 33,
-        "avg": 3.79
+        "n": 38,
+        "avg": 3.96
       },
       "afternoon": {
         "n": 20,
@@ -1823,7 +1903,7 @@
       }
     }
   },
-  "updated": "2026-12-30T22:10:39.350688+00:00",
+  "updated": "2026-12-31T12:23:50.604661+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -1877,7 +1957,8 @@
     "2026-12-27": 20,
     "2026-12-28": 20,
     "2026-12-29": 21,
-    "2026-12-30": 21
+    "2026-12-30": 21,
+    "2026-12-31": 21
   },
   "cards": {},
   "card_stats": {},
@@ -1905,7 +1986,8 @@
     "2026-12-26": 44,
     "2026-12-27": 40,
     "2026-12-28": 34,
-    "2026-12-29": 31
+    "2026-12-29": 31,
+    "2026-12-30": 21
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -1931,17 +2013,15 @@
     "2026-12-26": 0,
     "2026-12-27": 0,
     "2026-12-28": 0,
-    "2026-12-29": 0
+    "2026-12-29": 0,
+    "2026-12-30": 1
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 28,
-    "media_count": 121,
-    "views_7d": 1907,
+    "media_count": 125,
+    "views_7d": 1739,
     "daily": {
-      "2026-12-23": {
-        "reach": 236
-      },
       "2026-12-24": {
         "reach": 142
       },
@@ -1961,10 +2041,65 @@
         "reach": 74
       },
       "2026-12-30": {
-        "reach": 26
+        "reach": 56
+      },
+      "2026-12-31": {
+        "reach": 23
       }
     },
     "posts": [
+      {
+        "id": "18120296357623594",
+        "at": "2026-12-31T08:11:28+0000",
+        "type": "REELS",
+        "title": "नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है 📈",
+        "link": "https://www.instagram.com/reel/DhmxIShvX5B/",
+        "likes": 0,
+        "comments": 0,
+        "views": 15,
+        "reach": 10,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18125046055959524",
+        "at": "2026-12-31T07:53:51+0000",
+        "type": "REELS",
+        "title": "आज का आराम कल महँगा पड़ता है",
+        "link": "https://www.instagram.com/reel/DhmvG74PRJ6/",
+        "likes": 0,
+        "comments": 0,
+        "views": 9,
+        "reach": 8,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18101287622660622",
+        "at": "2026-12-31T03:41:36+0000",
+        "type": "REELS",
+        "title": "बड़ा ऑर्डर मिला, और बिज़नेस डूबने लगा 🏪",
+        "link": "https://www.instagram.com/reel/DhmSPPAyASV/",
+        "likes": 0,
+        "comments": 0,
+        "views": 48,
+        "reach": 39,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "17923930776499085",
+        "at": "2026-12-31T01:11:33+0000",
+        "type": "REELS",
+        "title": "यह खरीदने से पहले बस एक सवाल पूछिए 💰",
+        "link": "https://www.instagram.com/reel/DhmBETJxkC8/",
+        "likes": 0,
+        "comments": 0,
+        "views": 5,
+        "reach": 5,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "17962625991309367",
         "at": "2026-12-30T17:41:28+0000",
@@ -1973,8 +2108,8 @@
         "link": "https://www.instagram.com/reel/DhlNjyGhWGb/",
         "likes": 0,
         "comments": 0,
-        "views": 3,
-        "reach": 1,
+        "views": 11,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -1999,8 +2134,8 @@
         "link": "https://www.instagram.com/reel/Dhk4dFQhjfc/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "reach": 5,
+        "views": 10,
+        "reach": 7,
         "shares": 0,
         "saved": 0
       },
@@ -2038,8 +2173,8 @@
         "link": "https://www.instagram.com/reel/DhkMVtfBdei/",
         "likes": 0,
         "comments": 0,
-        "views": 13,
-        "reach": 10,
+        "views": 14,
+        "reach": 11,
         "shares": 0,
         "saved": 0
       },
@@ -2077,8 +2212,8 @@
         "link": "https://www.instagram.com/reel/DhjfMN_ukw5/",
         "likes": 0,
         "comments": 0,
-        "views": 11,
-        "reach": 8,
+        "views": 13,
+        "reach": 9,
         "shares": 0,
         "saved": 0
       },
@@ -2090,8 +2225,8 @@
         "link": "https://www.instagram.com/reel/DhjcRkbulpf/",
         "likes": 0,
         "comments": 0,
-        "views": 9,
-        "reach": 5,
+        "views": 10,
+        "reach": 6,
         "shares": 0,
         "saved": 0
       },
@@ -2302,58 +2437,6 @@
         "reach": 7,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "18023758940987896",
-        "at": "2026-12-28T04:35:11+0000",
-        "type": "REELS",
-        "title": "हर चीज़ ख़रीदना ज़रूरी नहीं",
-        "link": "https://www.instagram.com/reel/Dhep_GRpedn/",
-        "likes": 1,
-        "comments": 0,
-        "views": 147,
-        "reach": 135,
-        "shares": 0,
-        "saved": 1
-      },
-      {
-        "id": "18051954050825650",
-        "at": "2026-12-28T04:09:48+0000",
-        "type": "REELS",
-        "title": "साथ क्या जाता है?",
-        "link": "https://www.instagram.com/reel/DhenFI3P4IH/",
-        "likes": 0,
-        "comments": 0,
-        "views": 17,
-        "reach": 16,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17980245027169554",
-        "at": "2026-12-28T03:51:57+0000",
-        "type": "REELS",
-        "title": "अभिमान किस बात का?",
-        "link": "https://www.instagram.com/reel/DhelCbfuLW4/",
-        "likes": 2,
-        "comments": 0,
-        "views": 66,
-        "reach": 64,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "17892512772626426",
-        "at": "2026-12-28T03:41:41+0000",
-        "type": "FEED",
-        "title": "जिसने यह समझा, वह जीता 👇",
-        "link": "https://www.instagram.com/p/Dhej5fnjjwQ/",
-        "likes": 0,
-        "comments": 0,
-        "views": 12,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -2388,16 +2471,128 @@
       "2026-12-30": {
         "followers": 28,
         "views_7d": 1907
+      },
+      "2026-12-31": {
+        "followers": 28,
+        "views_7d": 1739
       }
     },
-    "updated": "2026-12-30T22:10:39.350688+00:00"
+    "updated": "2026-12-31T12:23:50.604661+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
     "subscribers": 42,
-    "views": 14799,
-    "videos": 432,
+    "views": 14815,
+    "videos": 436,
     "videos_recent": [
+      {
+        "id": "T3ydyhibFww",
+        "title": "नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है | पीछे का मनोविज",
+        "at": "2026-12-31T08:05:09Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "eJNGg2hH0PQ",
+        "title": "आज का आराम कल महँगा पड़ता है | हिंदी सुविचार #Shorts",
+        "at": "2026-12-31T03:35:12Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "2ePEolAOsZw",
+        "title": "बड़ा ऑर्डर मिला, और बिज़नेस डूबने लगा | पीछे का मनोविज्ञान #",
+        "at": "2026-12-31T02:05:30Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "6AJVAmtfxsw",
+        "title": "यह खरीदने से पहले बस एक सवाल पूछिए | पीछे का मनोविज्ञान #per",
+        "at": "2026-12-31T01:05:24Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "ipFK6SoderM",
+        "title": "5 बार 'क्यों' पूछिए, हर समस्या की जड़ मिल जाएगी | पीछे का मन",
+        "at": "2026-12-30T23:07:31Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "UM_V3qmlsUg",
+        "title": "किस्मत नहीं, काम ज़िंदगी बनाता है | हिंदी सुविचार #Shorts",
+        "at": "2026-12-30T22:57:10Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "qmjGxUNyKzs",
+        "title": "50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है | पीछे का मनो",
+        "at": "2026-12-30T22:56:59Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "ktUpH96TnmA",
+        "title": "बचत नहीं टिकती? उसे ताले में बंद कीजिए | पीछे का मनोविज्ञान ",
+        "at": "2026-12-30T22:38:26Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "DsLFcDSa_TI",
+        "title": "शेर की जीभ खींचो, तो पहाड़ में रास्ता खुलता है | भाग 6/25 #h",
+        "at": "2026-12-30T22:25:05Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "dYYsQfr8uJA",
+        "title": "3 सवाल पूछे, और 6 साल पुरानी साज़िश खुल गई | भाग 6/21 #hindi",
+        "at": "2026-12-30T22:20:54Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "AM-vbOgepWU",
+        "title": "3 पर 1 मुफ़्त: असली छूट कितनी? असल में कितने % छूट मिली? #Sh",
+        "at": "2026-12-30T22:16:34Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "tWxLrd6Yr6c",
+        "title": "50% + 20% = 70% छूट? रुकिए! कुल कितनी छूट मिली? #Shorts",
+        "at": "2026-12-30T22:16:25Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "PvhTPqKn_vs",
         "title": "झूठ पकड़ा गया, तो उसने पूरी रियासत जलाने की कसम खाई | भाग 4/",
@@ -2559,114 +2754,6 @@
         "views": 1,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "62fjygIBJM0",
-        "title": "दुनिया का पहला लिखा शब्द कोई कविता नहीं था | यह बदलाव क्यों ",
-        "at": "2026-12-29T13:05:28Z",
-        "privacy": "public",
-        "views": 2,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "fAxcDQqj5qM",
-        "title": "दिखावे की क़ीमत कौन चुकाता है? | हिंदी सुविचार #Shorts",
-        "at": "2026-12-29T12:56:35Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "T3ydyhibFww",
-        "title": "नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है | पीछे का मनोविज",
-        "at": "2026-12-29T12:56:25Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "QGxXWW_E20U",
-        "title": "राजकुमार ने फल उठाया ही था, कि दोस्त चिल्लाया | भाग 5/25 #hi",
-        "at": "2026-12-29T12:54:02Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "0yF3GUnVo2Y",
-        "title": "सालों सुरंग खोदी, और निकला दूसरी कोठरी में! | भाग 5/21 #hind",
-        "at": "2026-12-29T12:49:59Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "gSo00I7ref4",
-        "title": "दिमाग तुरंत गलत जवाब देता है! कितने मिनट लगेंगे? #Shorts",
-        "at": "2026-12-29T12:46:03Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "hPMfH4r7z28",
-        "title": "जो सबसे कम जानता है, वही सबसे ज़्यादा बोलता है | पीछे का मनो",
-        "at": "2026-12-29T08:05:16Z",
-        "privacy": "public",
-        "views": 2,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "4MSP4LWeYEo",
-        "title": "सबके लिए बनोगे, तो किसी के नहीं बनोगे | पीछे का मनोविज्ञान #",
-        "at": "2026-12-29T02:05:21Z",
-        "privacy": "public",
-        "views": 2,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "YM2-zXtWeGM",
-        "title": "बच्चों की फ़ोटो वाले लिफ़ाफ़े ने बचत दोगुनी कर दी | पीछे का ",
-        "at": "2026-12-29T01:05:33Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "tqbR7yC9Czk",
-        "title": "प्रेम न खेत में उगता है, न बाज़ार में बिकता है #Shorts",
-        "at": "2026-12-29T00:35:06Z",
-        "privacy": "public",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "p9ixA5amsEw",
-        "title": "राजकुमारी की सहेली ने जिसे पकड़ा, उसने सब बदल दिया | भाग 2/2",
-        "at": "2026-12-28T16:05:13Z",
-        "privacy": "public",
-        "views": 2,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "Icwu3b97-RU",
-        "title": "एक झूठी चिट्ठी, और पूरी ज़िंदगी खत्म | भाग 2/21 #Shorts",
-        "at": "2026-12-28T15:05:15Z",
-        "privacy": "public",
-        "views": 1,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2701,8 +2788,12 @@
       "2026-12-30": {
         "subscribers": 42,
         "views": 14799
+      },
+      "2026-12-31": {
+        "subscribers": 42,
+        "views": 14815
       }
     },
-    "updated": "2026-12-30T22:10:39.350688+00:00"
+    "updated": "2026-12-31T12:23:50.604661+00:00"
   }
 }

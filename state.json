@@ -1900,6 +1900,61 @@
       "published": true,
       "reel_id": "1883065086641328",
       "yt_id": "8fPVL19jEN8"
+    },
+    {
+      "id": "riddle:fall-and-recover",
+      "at": "2027-01-04T14:35:00+00:00",
+      "slot_time": "2027-01-04T20:05:00+05:30",
+      "scheduled": true,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1243351591749048",
+      "look": 4,
+      "poll": "{\"option_a\":\"100%\",\"option_b\":\"75%\",\"option_c\":\"50%\",\"option_d\":\"150%\"}",
+      "yt_id": "U3qnnUx3rlw"
+    },
+    {
+      "id": "ghazal:samay-par",
+      "at": "2027-01-04T13:35:00+00:00",
+      "slot_time": "2027-01-04T19:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1179784124952864"
+    },
+    {
+      "id": "monte-cristo-09",
+      "at": "2027-01-04T15:05:00+00:00",
+      "slot_time": "2027-01-04T20:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "2861367174258251",
+      "serial": "monte-cristo",
+      "part": 9
+    },
+    {
+      "id": "chandrakanta-09",
+      "at": "2027-01-04T16:05:00+00:00",
+      "slot_time": "2027-01-04T21:35:00+05:30",
+      "scheduled": true,
+      "category": "serial",
+      "hook": "shock",
+      "style": "story",
+      "slot": "evening",
+      "published": true,
+      "reel_id": "1640485167884459",
+      "serial": "chandrakanta",
+      "part": 9
     }
   ],
   "counts": {

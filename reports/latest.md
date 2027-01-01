@@ -10,23 +10,23 @@
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 29** (+0 in 7 days) · views in last 7 days: 1800
+**Instagram followers: 29** (+0 in 7 days) · views in last 7 days: 1936
 
-12-26: reach 83, +0 followers · 12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 74, +0 followers · 12-30: reach 56, +0 followers · 12-31: reach 122, +0 followers · 01-01: reach 45, +0 followers
+12-26: reach 83, +0 followers · 12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 74, +0 followers · 12-30: reach 56, +0 followers · 12-31: reach 122, +0 followers · 01-01: reach 99, +0 followers
 
 Top recent Instagram posts:
 
 | Views | Reach | Likes | Comments | Shares | Saves | Post |
 |---|---|---|---|---|---|---|
-| 130 | 118 | 1 | 0 | 0 | 0 | बड़ा ऑर्डर मिला, और बिज़नेस डूबने लगा 🏪 |
-| 119 | 105 | 0 | 0 | 0 | 0 | सबके लिए बनोगे, तो किसी के नहीं बनोगे 🏪 |
-| 45 | 37 | 0 | 0 | 0 | 0 | 50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है 🏪 |
+| 132 | 121 | 1 | 0 | 0 | 0 | बड़ा ऑर्डर मिला, और बिज़नेस डूबने लगा 🏪 |
+| 57 | 45 | 0 | 0 | 0 | 0 | किस्मत नहीं, काम ज़िंदगी बनाता है |
+| 52 | 42 | 0 | 0 | 0 | 0 | 50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है 🏪 |
 | 40 | 36 | 0 | 0 | 0 | 0 | बीच वाला दाम, बड़ी बिक्री का छुपा राज़ 🏪 |
-| 21 | 13 | 0 | 0 | 0 | 0 | नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है 📈 |
+| 22 | 14 | 0 | 0 | 0 | 0 | नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है 📈 |
 
 ## YouTube (महान लोगों की सीख)
 
-**YouTube subscribers: 42** (+0 in 7 days) · total views 14818 (+99 in 7 days) · videos 444
+**YouTube subscribers: 42** (+0 in 7 days) · total views 14828 (+109 in 7 days) · videos 449
 
 Top recent Shorts:
 
@@ -34,13 +34,13 @@ Top recent Shorts:
 |---|---|---|---|---|
 | 7 | 0 | 0 | public | किस्मत नहीं, काम ज़िंदगी बनाता है | हिंदी सुविचार #Shorts |
 | 1 | 0 | 0 | public | दिमाग तुरंत गलत जवाब देता है! कितने मिनट लगेंगे? #Shorts |
-| 0 | 0 | 0 | public | 5 बार 'क्यों' पूछिए, हर समस्या की जड़ मिल जाएगी | पीछे का मन |
-| 0 | 0 | 0 | public | 50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है | पीछे का मनो |
-| 0 | 0 | 0 | public | बचत नहीं टिकती? उसे ताले में बंद कीजिए | पीछे का मनोविज्ञान  |
+| 0 | 0 | 0 | public | शेर की जीभ खींचो, तो पहाड़ में रास्ता खुलता है | भाग 6/25 #h |
+| 0 | 0 | 0 | public | 3 सवाल पूछे, और 6 साल पुरानी साज़िश खुल गई | भाग 6/21 #hindi |
+| 0 | 0 | 0 | public | 50% + 20% = 70% छूट? रुकिए! कुल कितनी छूट मिली? #Shorts |
 
 ## Facebook posts
 
-Posts scored: 115 · reach 282 · non-follower reach 282 · follows gained 0 · shares 8
+Posts scored: 119 · reach 283 · non-follower reach 283 · follows gained 0 · shares 8
 
 ## Top posts
 
@@ -60,15 +60,15 @@ Posts scored: 115 · reach 282 · non-follower reach 282 · follows gained 0 · 
 - riddle: avg 7.34 over 4 posts
 - people: avg 5.73 over 3 posts
 - living: avg 5.41 over 2 posts
-- ghazal: avg 5.24 over 11 posts
+- ghazal: avg 5.17 over 12 posts
 - habits: avg 4.66 over 4 posts
 - psychology: avg 4.41 over 12 posts
-- strategy: avg 4.39 over 13 posts
+- strategy: avg 4.08 over 14 posts
 - serial: avg 4.03 over 10 posts
 - wellbeing: avg 3.24 over 3 posts
-- business: avg 3.1 over 3 posts
 - maths: avg 2.57 over 3 posts
-- money: avg 2.42 over 18 posts
+- business: avg 2.33 over 4 posts
+- money: avg 2.29 over 19 posts
 - bhakti: avg 1.3 over 15 posts
 - law: avg 1.16 over 1 posts
 - samaj: avg 1.06 over 6 posts
@@ -80,34 +80,34 @@ Posts scored: 115 · reach 282 · non-follower reach 282 · follows gained 0 · 
 - रुकिए! यह आपके काम की बात है: avg 8.11 over 16 posts
 - riddle: avg 7.34 over 4 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
-- ghazal: avg 5.24 over 11 posts
+- ghazal: avg 5.17 over 12 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - story: avg 3.86 over 6 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
 - सफल लोग यह बात जानते हैं: avg 3.67 over 6 posts
 - रिसर्च ने यह साबित किया है: avg 3.66 over 1 posts
-- shock: avg 2.99 over 12 posts
+- shock: avg 2.76 over 13 posts
 - question: avg 1.84 over 17 posts
 - bhajan: avg 1.3 over 15 posts
-- secret: avg 1.04 over 7 posts
 - myth: avg 1.02 over 2 posts
+- secret: avg 0.81 over 9 posts
 - warning: avg 0.46 over 4 posts
 
 ## By style
 
 - quiz-song: avg 7.34 over 4 posts
 - slides: avg 7.13 over 2 posts
-- ghazal: avg 5.24 over 11 posts
-- explainer: avg 4.39 over 13 posts
-- story: avg 3.92 over 53 posts
-- animation: avg 3.3 over 16 posts
+- ghazal: avg 5.17 over 12 posts
+- explainer: avg 4.08 over 14 posts
+- story: avg 3.85 over 54 posts
+- animation: avg 3.1 over 17 posts
 - bhajan: avg 1.3 over 15 posts
 
 ## By slot
 
-- afternoon: avg 5.48 over 21 posts
+- afternoon: avg 5.23 over 22 posts
 - evening: avg 3.62 over 42 posts
-- morning: avg 3.42 over 52 posts
+- morning: avg 3.31 over 55 posts
 
 ## What the pipeline does with this
 

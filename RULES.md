@@ -35,7 +35,15 @@ For two weeks every app gets only business and money content plus the two
 nightly serials: 06:35 money story, 07:35 business case, 09:05 and 19:05
 thought posters, 13:35 business video, 20:35 and 21:35 serials. Bhakti (06:05), बदलता समाज
 (18:35), the 19:30 kahani and other topics pause. The dates are in `growth.py`
-(`FOCUS_FROM`, `FOCUS_UNTIL`); the normal schedule returns by itself on Jan 14.
+(`FOCUS_FROM`, `FOCUS_UNTIL`).
+
+## Fewer, stronger posts (from Jan 5 2027)
+
+Six posts a day: 07:35 business case, 09:05 thought poster, 13:35 video, 20:05
+quiz, 20:35 and 21:35 serials. The 06:35 money story, 19:05 thought poster, bhakti,
+बदलता समाज and the 19:30 kahani stop (`LEAN_FROM` in `growth.py`), also after the
+test above ends. Until Jan 13 the 13:35 video is a business case every second day
+and a business or money story on the others; from Jan 14 it is any topic again.
 
 ## Working rules (keep effort low)
 

@@ -70,7 +70,7 @@ def slots(kind, now, ahead_h):
         for t in times + extra:
             h, m = map(int, t.split(":"))
             dt = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
-            if start <= dt <= end and not (kind == "video" and growth.paused(dt)):
+            if start <= dt <= end and not growth.paused(dt):
                 out.append(dt)
         if datetime(day.year, day.month, day.day, tzinfo=IST) > end:
             return sorted(out)
@@ -132,7 +132,8 @@ def schedule_video(slot_time):
         if first:
             topic = first[0]
         elif growth.in_focus(slot_time):  # two-week business-and-money test
-            topic = growth.pick_focus(topics, state["posted"])
+            topic = growth.pick_focus(topics, state["posted"], slot_time)
+            finance = growth.is_finance_story(topic)  # real footage matched to each line
             strategy = growth.is_strategy_story(topic)  # same look and pace as at 07:35
         else:
             topic = growth.pick_topic(left, now=slot_time)

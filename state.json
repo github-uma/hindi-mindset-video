@@ -1497,7 +1497,8 @@
       "style": "ghazal",
       "slot": "morning",
       "published": true,
-      "reel_id": "1736453621336996"
+      "reel_id": "1736453621336996",
+      "yt_id": "6pSHTpGgvAo"
     },
     {
       "id": "ghazal:vardi",
@@ -1746,7 +1747,8 @@
       "style": "ghazal",
       "slot": "morning",
       "published": true,
-      "reel_id": "3064651397233174"
+      "reel_id": "3064651397233174",
+      "yt_id": "uyujNQzudiU"
     },
     {
       "id": "save-more-tomorrow",
@@ -1812,7 +1814,8 @@
       "style": "ghazal",
       "slot": "evening",
       "published": true,
-      "reel_id": "2068359770502540"
+      "reel_id": "2068359770502540",
+      "yt_id": "LIlMcjGpQKo"
     },
     {
       "id": "monte-cristo-08",
@@ -1826,7 +1829,9 @@
       "published": true,
       "reel_id": "1722986272625386",
       "serial": "monte-cristo",
-      "part": 8
+      "part": 8,
+      "yt_id": "U6bQ8xLL77A",
+      "yt_at": "2027-01-03T20:35:00+05:30"
     },
     {
       "id": "chandrakanta-08",
@@ -1840,23 +1845,77 @@
       "published": true,
       "reel_id": "1918625766159193",
       "serial": "chandrakanta",
-      "part": 8
+      "part": 8,
+      "yt_id": "U9dye9JA8_w",
+      "yt_at": "2027-01-03T21:35:00+05:30"
+    },
+    {
+      "id": "ghazal:ghalib-dushwar-thought",
+      "at": "2027-01-04T03:35:00+00:00",
+      "slot_time": "2027-01-04T09:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1170690728908411",
+      "yt_id": "0qoh1j_BT6I"
+    },
+    {
+      "id": "spending-on-others",
+      "at": "2027-01-04T01:05:00+00:00",
+      "slot_time": "2027-01-04T06:35:00+05:30",
+      "scheduled": true,
+      "category": "money",
+      "hook": "shock",
+      "style": "story",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "2714658948978476",
+      "yt_id": "HVjaeaBnAvM"
+    },
+    {
+      "id": "online-reviews-revenue",
+      "at": "2027-01-04T02:05:00+00:00",
+      "slot_time": "2027-01-04T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "shock",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1680370113269880",
+      "yt_id": "6XcinSkPilI"
+    },
+    {
+      "id": "two-pizza-team",
+      "at": "2027-01-04T08:05:00+00:00",
+      "slot_time": "2027-01-04T13:35:00+05:30",
+      "scheduled": true,
+      "category": "business",
+      "hook": "secret",
+      "style": "animation",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1883065086641328",
+      "yt_id": "8fPVL19jEN8"
     }
   ],
   "counts": {
-    "hook": 98,
+    "hook": 101,
     "people": 3,
-    "business": 6,
+    "business": 7,
     "habits": 12,
     "wellbeing": 6,
-    "money": 24,
+    "money": 25,
     "psychology": 5,
     "moral": 2,
     "maths": 5,
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 17,
+    "strategy": 18,
     "samaj": 6,
     "law": 1
   }

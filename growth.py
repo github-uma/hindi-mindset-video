@@ -290,17 +290,36 @@ def in_focus(when):
     return FOCUS_FROM <= when.astimezone(IST).date().isoformat() <= FOCUS_UNTIL
 
 
+# Fewer, stronger posts (user's ask, Jan 1 2027): from this day on 6 posts a day
+# instead of 8. The money story, bhakti, बदलता समाज, the evening thought poster and
+# the 7:30 PM kahani stop until the user wants them back. LEAN=off brings them back.
+LEAN_FROM = "2027-01-05"
+
+
+def is_lean(when):
+    return os.environ.get("LEAN", "on") != "off" and when.astimezone(IST).date().isoformat() >= LEAN_FROM
+
+
 def paused(when):
-    """A bhakti or बदलता समाज slot that stays empty during the test."""
-    return in_focus(when) and when.astimezone(IST).strftime("%H:%M") in bhajan_slots() + samaj_slots()
+    """A slot that stays empty: bhakti and बदलता समाज during the business test,
+    those two, the money story and the evening thought poster in the lean plan."""
+    off = bhajan_slots() + samaj_slots() if in_focus(when) or is_lean(when) else []
+    if is_lean(when):
+        off = off + finance_slots() + [GHAZAL_EVENING]
+    return when.astimezone(IST).strftime("%H:%M") in off
 
 
-def pick_focus(topics, posted):
-    """The normal video slots during the test: business topics never posted,
-    then business cases never posted, then whichever was posted longest ago."""
+def pick_focus(topics, posted, when=None):
+    """The normal video slots during the test: topics never posted, then whichever
+    was posted longest ago. In the lean plan business cases take every second day,
+    to see if they do as well here as at 07:35, and money stories join the rest."""
     last = {p.get("id"): i for i, p in enumerate(posted)}
     pool = [t for t in topics if category(t) in FOCUS_CATEGORIES]
-    for cat in ("business", "strategy"):
+    order = ("business", "strategy")
+    if when and is_lean(when):
+        case_day = when.astimezone(IST).date().toordinal() % 2 == 0
+        order = ("strategy", "business", "money") if case_day else ("business", "money", "strategy")
+    for cat in order:
         fresh = [t for t in pool if category(t) == cat and t["id"] not in last]
         if fresh:
             return _best_trend_match(fresh)

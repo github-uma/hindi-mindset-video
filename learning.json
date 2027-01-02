@@ -1891,18 +1891,82 @@
     "1059695786417645": {
       "id": "five-whys",
       "at": "2027-01-01T08:05:00+00:00",
-      "score": 0.0,
-      "reach": 0.0,
-      "nonfollower_reach": 0.0,
+      "score": 0.19,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
       "follows": 0.0,
       "shares": 0.0,
       "comments": 0.0,
       "reactions": 0.0,
-      "avg_watch_s": 0.0,
+      "avg_watch_s": 0.8,
       "category": "business",
       "hook": "secret",
       "style": "animation",
       "slot": "afternoon"
+    },
+    "2242935926330513": {
+      "id": "riddle:double-discount",
+      "at": "2027-01-01T14:35:00+00:00",
+      "score": 4.36,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 21.6,
+      "category": "riddle",
+      "hook": "riddle",
+      "style": "quiz-song",
+      "slot": "evening"
+    },
+    "2452789665529545": {
+      "id": "ghazal:mushkil-ki-kamai",
+      "at": "2027-01-01T13:35:00+00:00",
+      "score": 0.43,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.0,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "evening"
+    },
+    "1840715863806934": {
+      "id": "monte-cristo-06",
+      "at": "2027-01-01T15:05:00+00:00",
+      "score": 0.47,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 2.1,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening"
+    },
+    "1483481940600318": {
+      "id": "chandrakanta-06",
+      "at": "2027-01-01T16:05:00+00:00",
+      "score": 1.14,
+      "reach": 1.0,
+      "nonfollower_reach": 1.0,
+      "follows": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "reactions": 0.0,
+      "avg_watch_s": 5.5,
+      "category": "serial",
+      "hook": "secret",
+      "style": "story",
+      "slot": "evening"
     }
   },
   "stats": {
@@ -1917,7 +1981,7 @@
       },
       "business": {
         "n": 4,
-        "avg": 2.33
+        "avg": 2.38
       },
       "habits": {
         "n": 4,
@@ -1964,16 +2028,16 @@
         "avg": 1.06
       },
       "serial": {
-        "n": 10,
-        "avg": 4.03
+        "n": 12,
+        "avg": 3.49
       },
       "ghazal": {
-        "n": 12,
-        "avg": 5.17
+        "n": 13,
+        "avg": 4.8
       },
       "riddle": {
-        "n": 4,
-        "avg": 7.34
+        "n": 5,
+        "avg": 6.75
       },
       "law": {
         "n": 1,
@@ -2026,8 +2090,8 @@
         "avg": 1.84
       },
       "secret": {
-        "n": 9,
-        "avg": 0.81
+        "n": 11,
+        "avg": 0.83
       },
       "story": {
         "n": 6,
@@ -2042,12 +2106,12 @@
         "avg": 1.02
       },
       "ghazal": {
-        "n": 12,
-        "avg": 5.17
+        "n": 13,
+        "avg": 4.8
       },
       "riddle": {
-        "n": 4,
-        "avg": 7.34
+        "n": 5,
+        "avg": 6.75
       }
     },
     "style": {
@@ -2057,11 +2121,11 @@
       },
       "animation": {
         "n": 17,
-        "avg": 3.1
+        "avg": 3.12
       },
       "story": {
-        "n": 54,
-        "avg": 3.85
+        "n": 56,
+        "avg": 3.74
       },
       "bhajan": {
         "n": 15,
@@ -2072,22 +2136,22 @@
         "avg": 4.08
       },
       "ghazal": {
-        "n": 12,
-        "avg": 5.17
+        "n": 13,
+        "avg": 4.8
       },
       "quiz-song": {
-        "n": 4,
-        "avg": 7.34
+        "n": 5,
+        "avg": 6.75
       }
     },
     "slot": {
       "evening": {
-        "n": 42,
-        "avg": 3.62
+        "n": 46,
+        "avg": 3.45
       },
       "afternoon": {
         "n": 22,
-        "avg": 5.23
+        "avg": 5.24
       },
       "morning": {
         "n": 55,
@@ -2095,7 +2159,7 @@
       }
     }
   },
-  "updated": "2027-01-01T22:18:23.342149+00:00",
+  "updated": "2027-01-02T11:32:09.080205+00:00",
   "warnings": [
     "basic:  Unsupported get request. Object with ID '1159404636871917' does not exist, cannot be load",
     "basic:  Unsupported get request. Object with ID '1199847109240539' does not exist, cannot be load",
@@ -2151,7 +2215,8 @@
     "2026-12-29": 21,
     "2026-12-30": 21,
     "2026-12-31": 21,
-    "2027-01-01": 21
+    "2027-01-01": 21,
+    "2027-01-02": 21
   },
   "cards": {},
   "card_stats": {},
@@ -2181,7 +2246,8 @@
     "2026-12-28": 34,
     "2026-12-29": 31,
     "2026-12-30": 21,
-    "2026-12-31": 32
+    "2026-12-31": 32,
+    "2027-01-01": 28
   },
   "daily_new_follows": {
     "2026-12-06": 0,
@@ -2209,17 +2275,15 @@
     "2026-12-28": 0,
     "2026-12-29": 0,
     "2026-12-30": 1,
-    "2026-12-31": 0
+    "2026-12-31": 0,
+    "2027-01-01": 0
   },
   "instagram": {
     "username": "umashanker4340",
     "followers": 29,
-    "media_count": 137,
-    "views_7d": 1936,
+    "media_count": 141,
+    "views_7d": 1958,
     "daily": {
-      "2026-12-25": {
-        "reach": 108
-      },
       "2026-12-26": {
         "reach": 83
       },
@@ -2239,10 +2303,65 @@
         "reach": 122
       },
       "2027-01-01": {
-        "reach": 99
+        "reach": 191
+      },
+      "2027-01-02": {
+        "reach": 18
       }
     },
     "posts": [
+      {
+        "id": "17923150113519808",
+        "at": "2027-01-02T08:11:30+0000",
+        "type": "REELS",
+        "title": "बड़ा प्रोडक्ट बनाने से पहले यह गलती मत कीजिए 📈",
+        "link": "https://www.instagram.com/reel/Dhr6tVhCfW6/",
+        "likes": 0,
+        "comments": 0,
+        "views": 12,
+        "reach": 8,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18439659142144532",
+        "at": "2027-01-02T03:41:47+0000",
+        "type": "REELS",
+        "title": "दौलत नहीं, काम याद रहता है",
+        "link": "https://www.instagram.com/reel/Dhrb3VJgsvy/",
+        "likes": 0,
+        "comments": 0,
+        "views": 12,
+        "reach": 4,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18082481570596936",
+        "at": "2027-01-02T03:41:22+0000",
+        "type": "REELS",
+        "title": "पुराना ग्राहक, आपका सबसे सस्ता सेल्समैन 🏪",
+        "link": "https://www.instagram.com/reel/DhrbzX7gujf/",
+        "likes": 0,
+        "comments": 0,
+        "views": 55,
+        "reach": 47,
+        "shares": 0,
+        "saved": 0
+      },
+      {
+        "id": "18195706966410566",
+        "at": "2027-01-02T01:11:20+0000",
+        "type": "REELS",
+        "title": "बार-बार पैसा चेक करना, आपको डराकर नुकसान कराता है 💰",
+        "link": "https://www.instagram.com/reel/DhrKoiBM9aK/",
+        "likes": 2,
+        "comments": 0,
+        "views": 11,
+        "reach": 6,
+        "shares": 0,
+        "saved": 0
+      },
       {
         "id": "18104548388098730",
         "at": "2027-01-01T16:08:43+0000",
@@ -2251,8 +2370,8 @@
         "link": "https://www.instagram.com/reel/DhqMiQjRQ--/",
         "likes": 0,
         "comments": 0,
-        "views": 11,
-        "reach": 6,
+        "views": 13,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -2264,8 +2383,8 @@
         "link": "https://www.instagram.com/reel/DhqG0aTJZQ7/",
         "likes": 0,
         "comments": 0,
-        "views": 13,
-        "reach": 11,
+        "views": 14,
+        "reach": 12,
         "shares": 0,
         "saved": 0
       },
@@ -2277,8 +2396,8 @@
         "link": "https://www.instagram.com/reel/DhqCCgNoWdW/",
         "likes": 0,
         "comments": 0,
-        "views": 8,
-        "reach": 4,
+        "views": 9,
+        "reach": 5,
         "shares": 0,
         "saved": 0
       },
@@ -2303,8 +2422,8 @@
         "link": "https://www.instagram.com/reel/DhpV6OghJWs/",
         "likes": 0,
         "comments": 0,
-        "views": 12,
-        "reach": 8,
+        "views": 15,
+        "reach": 10,
         "shares": 0,
         "saved": 0
       },
@@ -2316,9 +2435,9 @@
         "link": "https://www.instagram.com/reel/DhpVRzTB9Ab/",
         "likes": 0,
         "comments": 0,
-        "views": 52,
-        "reach": 42,
-        "shares": 0,
+        "views": 92,
+        "reach": 78,
+        "shares": 1,
         "saved": 0
       },
       {
@@ -2327,9 +2446,9 @@
         "type": "REELS",
         "title": "बचत नहीं टिकती? उसे ताले में बंद कीजिए 💰",
         "link": "https://www.instagram.com/reel/DhpVN4Gh6Yl/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 12,
+        "views": 13,
         "reach": 8,
         "shares": 0,
         "saved": 0
@@ -2340,10 +2459,10 @@
         "type": "REELS",
         "title": "किस्मत नहीं, काम ज़िंदगी बनाता है",
         "link": "https://www.instagram.com/reel/Dho3LVkOJdT/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 57,
-        "reach": 45,
+        "views": 77,
+        "reach": 65,
         "shares": 0,
         "saved": 0
       },
@@ -2392,9 +2511,9 @@
         "type": "REELS",
         "title": "दिखावे की क़ीमत कौन चुकाता है?",
         "link": "https://www.instagram.com/reel/DhnaU3AKHaB/",
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "views": 6,
+        "views": 7,
         "reach": 6,
         "shares": 0,
         "saved": 0
@@ -2407,8 +2526,8 @@
         "link": "https://www.instagram.com/reel/DhmxIShvX5B/",
         "likes": 0,
         "comments": 0,
-        "views": 22,
-        "reach": 14,
+        "views": 23,
+        "reach": 15,
         "shares": 0,
         "saved": 0
       },
@@ -2485,8 +2604,8 @@
         "link": "https://www.instagram.com/reel/Dhk4dFQhjfc/",
         "likes": 0,
         "comments": 0,
-        "views": 10,
-        "reach": 7,
+        "views": 11,
+        "reach": 8,
         "shares": 0,
         "saved": 0
       },
@@ -2580,58 +2699,6 @@
         "reach": 6,
         "shares": 0,
         "saved": 0
-      },
-      {
-        "id": "17983033104151421",
-        "at": "2026-12-29T16:16:28+0000",
-        "type": "REELS",
-        "title": "प्रेमी मिल ही रहे थे, कि अंधेरे से काला साया कूदा 🗡️",
-        "link": "https://www.instagram.com/reel/DhifB9AOgTJ/",
-        "likes": 0,
-        "comments": 0,
-        "views": 10,
-        "reach": 8,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18026121050951394",
-        "at": "2026-12-29T15:09:15+0000",
-        "type": "REELS",
-        "title": "वकील जानता था वह बेकसूर है, फिर भी कैद में डाल दिया ⚓",
-        "link": "https://www.instagram.com/reel/DhiXWCIx_qU/",
-        "likes": 0,
-        "comments": 0,
-        "views": 17,
-        "reach": 12,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18127269382994987",
-        "at": "2026-12-29T15:08:44+0000",
-        "type": "REELS",
-        "title": "दुनिया का पहला लिखा शब्द कोई कविता नहीं था 🌍",
-        "link": "https://www.instagram.com/reel/DhiXSRyxb6v/",
-        "likes": 0,
-        "comments": 0,
-        "views": 18,
-        "reach": 12,
-        "shares": 0,
-        "saved": 0
-      },
-      {
-        "id": "18206981890385121",
-        "at": "2026-12-29T14:37:31+0000",
-        "type": "REELS",
-        "title": "दाम बढ़ा, फिर घटा। हिसाब बराबर? अब कमीज़ कितने की है? 🤔",
-        "link": "https://www.instagram.com/reel/DhiTuMjNCHr/",
-        "likes": 0,
-        "comments": 0,
-        "views": 15,
-        "reach": 7,
-        "shares": 0,
-        "saved": 0
       }
     ],
     "history": {
@@ -2674,16 +2741,65 @@
       "2027-01-01": {
         "followers": 29,
         "views_7d": 1936
+      },
+      "2027-01-02": {
+        "followers": 29,
+        "views_7d": 1958
       }
     },
-    "updated": "2027-01-01T22:18:23.342149+00:00"
+    "updated": "2027-01-02T11:32:09.080205+00:00"
   },
   "youtube": {
     "channel": "महान लोगों की सीख",
     "subscribers": 42,
-    "views": 14828,
-    "videos": 449,
+    "views": 14834,
+    "videos": 453,
     "videos_recent": [
+      {
+        "id": "1ykm1VIdhMw",
+        "title": "बड़ा प्रोडक्ट बनाने से पहले यह गलती मत कीजिए | पीछे का मनोवि",
+        "at": "2027-01-02T08:05:11Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "ieISlMK3TxI",
+        "title": "दौलत नहीं, काम याद रहता है | हिंदी सुविचार #Shorts",
+        "at": "2027-01-02T03:35:37Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "UTeftABsCvI",
+        "title": "पुराना ग्राहक, आपका सबसे सस्ता सेल्समैन | पीछे का मनोविज्ञान",
+        "at": "2027-01-02T02:05:11Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "JZNVquGYwKo",
+        "title": "बार-बार पैसा चेक करना, आपको डराकर नुकसान कराता है | पीछे का ",
+        "at": "2027-01-02T01:05:37Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "id": "U3qnnUx3rlw",
+        "title": "गिरना आसान, लौटना मुश्किल! वापस ₹200 के लिए कितना % बढ़े? #S",
+        "at": "2027-01-01T22:25:08Z",
+        "privacy": "private",
+        "views": 0,
+        "likes": 0,
+        "comments": 0
+      },
       {
         "id": "DsLFcDSa_TI",
         "title": "शेर की जीभ खींचो, तो पहाड़ में रास्ता खुलता है | भाग 6/25 #h",
@@ -2743,7 +2859,7 @@
         "title": "यह छाँव किसकी देन है? | हिंदी सुविचार #Shorts",
         "at": "2027-01-01T13:25:03Z",
         "privacy": "public",
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0
       },
@@ -2847,24 +2963,6 @@
         "comments": 0
       },
       {
-        "id": "ieISlMK3TxI",
-        "title": "दौलत नहीं, काम याद रहता है | हिंदी सुविचार #Shorts",
-        "at": "2026-12-31T22:20:09Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "JZNVquGYwKo",
-        "title": "बार-बार पैसा चेक करना, आपको डराकर नुकसान कराता है | पीछे का ",
-        "at": "2026-12-31T22:19:59Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
         "id": "Oq-gIjJpFz0",
         "title": "दुश्मन के दरबार में गाने वाली लड़की ने आँख मारी | भाग 7/25 #",
         "at": "2026-12-31T22:08:49Z",
@@ -2926,33 +3024,6 @@
         "views": 0,
         "likes": 0,
         "comments": 0
-      },
-      {
-        "id": "wbP3tK4T4QA",
-        "title": "काम में खुशी का सबसे बड़ा राज़, पैसा नहीं | पीछे का मनोविज्ञ",
-        "at": "2026-12-31T13:29:40Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "8Jgy-m1eLh4",
-        "title": "एक बड़ा ग्राहक, आपके बिज़नेस का सबसे बड़ा ख़तरा | पीछे का मन",
-        "at": "2026-12-31T13:17:53Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      {
-        "id": "SXwNmSOhu6k",
-        "title": "बचत नहीं होती? अगली तनख़्वाह से शुरू कीजिए | पीछे का मनोविज्",
-        "at": "2026-12-31T12:59:01Z",
-        "privacy": "private",
-        "views": 0,
-        "likes": 0,
-        "comments": 0
       }
     ],
     "history": {
@@ -2995,8 +3066,12 @@
       "2027-01-01": {
         "subscribers": 42,
         "views": 14828
+      },
+      "2027-01-02": {
+        "subscribers": 42,
+        "views": 14834
       }
     },
-    "updated": "2027-01-01T22:18:23.342149+00:00"
+    "updated": "2027-01-02T11:32:09.080205+00:00"
   }
 }

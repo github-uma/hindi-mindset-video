@@ -1,4 +1,4 @@
-# Growth report — 2027-01-01
+# Growth report — 2027-01-02
 
 > ⚠️ Full insights need the **read_insights** permission on the Page token. Only comments and reactions were counted.
 
@@ -6,41 +6,41 @@
 
 **Different people who saw the Page each day** (the number that must grow first):
 
-12-25: 54 seen, +0 follows · 12-26: 44 seen, +0 follows · 12-27: 40 seen, +0 follows · 12-28: 34 seen, +0 follows · 12-29: 31 seen, +0 follows · 12-30: 21 seen, +1 follows · 12-31: 32 seen, +0 follows
+12-26: 44 seen, +0 follows · 12-27: 40 seen, +0 follows · 12-28: 34 seen, +0 follows · 12-29: 31 seen, +0 follows · 12-30: 21 seen, +1 follows · 12-31: 32 seen, +0 follows · 01-01: 28 seen, +0 follows
 
 ## Instagram (@umashanker4340)
 
-**Instagram followers: 29** (+0 in 7 days) · views in last 7 days: 1936
+**Instagram followers: 29** (+0 in 7 days) · views in last 7 days: 1958
 
-12-26: reach 83, +0 followers · 12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 74, +0 followers · 12-30: reach 56, +0 followers · 12-31: reach 122, +0 followers · 01-01: reach 99, +0 followers
+12-27: reach 253, +0 followers · 12-28: reach 355, +0 followers · 12-29: reach 74, +0 followers · 12-30: reach 56, +0 followers · 12-31: reach 122, +0 followers · 01-01: reach 191, +0 followers · 01-02: reach 18, +0 followers
 
 Top recent Instagram posts:
 
 | Views | Reach | Likes | Comments | Shares | Saves | Post |
 |---|---|---|---|---|---|---|
 | 132 | 121 | 1 | 0 | 0 | 0 | बड़ा ऑर्डर मिला, और बिज़नेस डूबने लगा 🏪 |
-| 57 | 45 | 0 | 0 | 0 | 0 | किस्मत नहीं, काम ज़िंदगी बनाता है |
-| 52 | 42 | 0 | 0 | 0 | 0 | 50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है 🏪 |
+| 92 | 78 | 0 | 0 | 1 | 0 | 50% मुनाफ़ा समझ रहे हैं? असल में सिर्फ़ 33% है 🏪 |
+| 77 | 65 | 1 | 0 | 0 | 0 | किस्मत नहीं, काम ज़िंदगी बनाता है |
+| 55 | 47 | 0 | 0 | 0 | 0 | पुराना ग्राहक, आपका सबसे सस्ता सेल्समैन 🏪 |
 | 40 | 36 | 0 | 0 | 0 | 0 | बीच वाला दाम, बड़ी बिक्री का छुपा राज़ 🏪 |
-| 22 | 14 | 0 | 0 | 0 | 0 | नया ग्राहक, पुराने से 5 गुना महँगा पड़ता है 📈 |
 
 ## YouTube (महान लोगों की सीख)
 
-**YouTube subscribers: 42** (+0 in 7 days) · total views 14828 (+109 in 7 days) · videos 449
+**YouTube subscribers: 42** (+0 in 7 days) · total views 14834 (+107 in 7 days) · videos 453
 
 Top recent Shorts:
 
 | Views | Likes | Comments | Status | Short |
 |---|---|---|---|---|
 | 7 | 0 | 0 | public | किस्मत नहीं, काम ज़िंदगी बनाता है | हिंदी सुविचार #Shorts |
+| 2 | 0 | 0 | public | दौलत नहीं, काम याद रहता है | हिंदी सुविचार #Shorts |
+| 1 | 0 | 0 | public | यह छाँव किसकी देन है? | हिंदी सुविचार #Shorts |
 | 1 | 0 | 0 | public | दिमाग तुरंत गलत जवाब देता है! कितने मिनट लगेंगे? #Shorts |
-| 0 | 0 | 0 | public | शेर की जीभ खींचो, तो पहाड़ में रास्ता खुलता है | भाग 6/25 #h |
-| 0 | 0 | 0 | public | 3 सवाल पूछे, और 6 साल पुरानी साज़िश खुल गई | भाग 6/21 #hindi |
-| 0 | 0 | 0 | public | 50% + 20% = 70% छूट? रुकिए! कुल कितनी छूट मिली? #Shorts |
+| 0 | 0 | 0 | public | बड़ा प्रोडक्ट बनाने से पहले यह गलती मत कीजिए | पीछे का मनोवि |
 
 ## Facebook posts
 
-Posts scored: 119 · reach 283 · non-follower reach 283 · follows gained 0 · shares 8
+Posts scored: 123 · reach 288 · non-follower reach 288 · follows gained 0 · shares 8
 
 ## Top posts
 
@@ -57,17 +57,17 @@ Posts scored: 119 · reach 283 · non-follower reach 283 · follows gained 0 · 
 - visual: avg 10.1 over 3 posts
 - moral: avg 8.61 over 2 posts
 - science: avg 8.11 over 2 posts
-- riddle: avg 7.34 over 4 posts
+- riddle: avg 6.75 over 5 posts
 - people: avg 5.73 over 3 posts
 - living: avg 5.41 over 2 posts
-- ghazal: avg 5.17 over 12 posts
+- ghazal: avg 4.8 over 13 posts
 - habits: avg 4.66 over 4 posts
 - psychology: avg 4.41 over 12 posts
 - strategy: avg 4.08 over 14 posts
-- serial: avg 4.03 over 10 posts
+- serial: avg 3.49 over 12 posts
 - wellbeing: avg 3.24 over 3 posts
 - maths: avg 2.57 over 3 posts
-- business: avg 2.33 over 4 posts
+- business: avg 2.38 over 4 posts
 - money: avg 2.29 over 19 posts
 - bhakti: avg 1.3 over 15 posts
 - law: avg 1.16 over 1 posts
@@ -78,9 +78,9 @@ Posts scored: 119 · reach 283 · non-follower reach 283 · follows gained 0 · 
 - यह वीडियो आपके लिए है: avg 9.25 over 1 posts
 - सिर्फ़ 1 मिनट में एक बड़ी सीख: avg 8.26 over 4 posts
 - रुकिए! यह आपके काम की बात है: avg 8.11 over 16 posts
-- riddle: avg 7.34 over 4 posts
+- riddle: avg 6.75 over 5 posts
 - 99% लोग यह बात नहीं जानते: avg 5.48 over 2 posts
-- ghazal: avg 5.17 over 12 posts
+- ghazal: avg 4.8 over 13 posts
 - क्या आप भी ऐसा करते हैं?: avg 4.24 over 2 posts
 - story: avg 3.86 over 6 posts
 - एक सच्ची रिसर्च की कहानी: avg 3.67 over 2 posts
@@ -90,23 +90,23 @@ Posts scored: 119 · reach 283 · non-follower reach 283 · follows gained 0 · 
 - question: avg 1.84 over 17 posts
 - bhajan: avg 1.3 over 15 posts
 - myth: avg 1.02 over 2 posts
-- secret: avg 0.81 over 9 posts
+- secret: avg 0.83 over 11 posts
 - warning: avg 0.46 over 4 posts
 
 ## By style
 
-- quiz-song: avg 7.34 over 4 posts
 - slides: avg 7.13 over 2 posts
-- ghazal: avg 5.17 over 12 posts
+- quiz-song: avg 6.75 over 5 posts
+- ghazal: avg 4.8 over 13 posts
 - explainer: avg 4.08 over 14 posts
-- story: avg 3.85 over 54 posts
-- animation: avg 3.1 over 17 posts
+- story: avg 3.74 over 56 posts
+- animation: avg 3.12 over 17 posts
 - bhajan: avg 1.3 over 15 posts
 
 ## By slot
 
-- afternoon: avg 5.23 over 22 posts
-- evening: avg 3.62 over 42 posts
+- afternoon: avg 5.24 over 22 posts
+- evening: avg 3.45 over 46 posts
 - morning: avg 3.31 over 55 posts
 
 ## What the pipeline does with this

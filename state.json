@@ -1955,10 +1955,46 @@
       "reel_id": "1640485167884459",
       "serial": "chandrakanta",
       "part": 9
+    },
+    {
+      "id": "ghazal:iqbal-khudi-thought",
+      "at": "2027-01-05T03:35:00+00:00",
+      "slot_time": "2027-01-05T09:05:00+05:30",
+      "scheduled": true,
+      "category": "ghazal",
+      "hook": "ghazal",
+      "style": "ghazal",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1200091572412052"
+    },
+    {
+      "id": "positioning-one-word",
+      "at": "2027-01-05T02:05:00+00:00",
+      "slot_time": "2027-01-05T07:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "morning",
+      "published": true,
+      "reel_id": "1929342821830689"
+    },
+    {
+      "id": "bundling-school-kit",
+      "at": "2027-01-05T08:05:00+00:00",
+      "slot_time": "2027-01-05T13:35:00+05:30",
+      "scheduled": true,
+      "category": "strategy",
+      "hook": "secret",
+      "style": "explainer",
+      "slot": "afternoon",
+      "published": true,
+      "reel_id": "1745385423699576"
     }
   ],
   "counts": {
-    "hook": 101,
+    "hook": 103,
     "people": 3,
     "business": 7,
     "habits": 12,
@@ -1970,7 +2006,7 @@
     "science": 2,
     "visual": 5,
     "living": 4,
-    "strategy": 18,
+    "strategy": 20,
     "samaj": 6,
     "law": 1
   }
